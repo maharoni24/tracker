@@ -35,6 +35,8 @@
     return;
   }
   var f = document.createElement('iframe');
+  f.credentialless = true;   // load without the browser's Google sign-in cookies (the cause of "unable to open the file")
+  f.setAttribute('credentialless', '');
   f.src = EXEC + '?dl=' + k;
   f.title = 'Agent Deal Tracker';
   f.setAttribute('allow', 'clipboard-write');
