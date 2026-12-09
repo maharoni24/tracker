@@ -150,7 +150,7 @@
           '<button class="act" type="button" id="shareBtn">' + I.share + 'Share</button></div>' +
         '<button class="save" type="button" id="saveBtn">Save to my contacts</button>' +
         '<div class="info">' +
-          '<a class="li" href="' + telUrl(c.cell) + '"><span class="ic">' + I.call + '</span><span><small>Cell</small><b>' + esc(c.cell) + '</b></span></a>' +
+          '<a class="li" href="' + telUrl(c.cell) + '"><span class="ic">' + I.call + '</span><span><small>Mobile</small><b>' + esc(c.cell) + '</b></span></a>' +
           (c.email ? '<a class="li" href="mailto:' + esc(c.email) + '"><span class="ic">' + I.mail + '</span><span><small>Email</small><b>' + esc(c.email) + '</b></span></a>' : '') +
           (c.website ? '<a class="li" href="' + esc(link(c.website)) + '" target="_blank" rel="noopener"><span class="ic">' + I.web + '</span><span><small>Website</small><b>' + esc(String(c.website).replace(/^https?:\/\//i, '').replace(/\/$/, '')) + '</b></span></a>' : '') +
         '</div>' + (soc ? '<div class="soc">' + soc + '</div>' : '') +
