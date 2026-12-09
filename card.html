@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#012169">
+<title>Contact card · Coldwell Banker American Homes</title>
+<style>
+  :root { --navy:#012169; --blue:#1f69ff; --ink:#111827; --sub:#6b7280; --line:#e8ebf1; --bg:#eef2f8; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  main { max-width:460px; margin:0 auto; padding:18px 14px 40px; }
+  .wait { text-align:center; color:var(--sub); padding:80px 10px; }
+  .spin { width:30px; height:30px; border:3px solid #dbe3f3; border-top-color:var(--navy); border-radius:50%; margin:0 auto 14px; animation:s 1s linear infinite; }
+  @keyframes s { to { transform:rotate(360deg); } }
+  .pv { background:#fffbeb; color:#92400e; border:1px solid #fde68a; border-radius:12px; padding:10px 12px; font-size:14px; margin-bottom:12px; }
+  .card { background:#fff; border-radius:24px; overflow:hidden; box-shadow:0 18px 50px rgba(1,33,105,.18); }
+  .top { position:relative; padding:30px 22px 24px; text-align:center; background:var(--navy); color:#fff; }
+  .photo { width:116px; height:116px; border-radius:50%; object-fit:cover; border:4px solid #fff; display:block; margin:0 auto 14px; background:#dbe4ff; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+  .ini { display:grid; place-items:center; font-size:40px; font-weight:800; color:var(--navy); }
+  h1 { font-size:27px; line-height:1.15; margin:0; letter-spacing:-.015em; font-weight:800; }
+  h1 span { display:block; font-size:16px; font-weight:600; opacity:.85; margin-top:3px; letter-spacing:0; }
+  .title { margin-top:6px; font-size:15px; opacity:.92; }
+  .des { font-size:13px; opacity:.8; margin-top:2px; letter-spacing:.03em; }
+  .tag { margin:12px auto 0; font-style:italic; font-size:15px; opacity:.92; max-width:330px; }
+  .acts { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:16px 14px 6px; }
+  .act { display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; color:var(--navy); font-size:12.5px; font-weight:700; background:#eef3ff; border-radius:14px; padding:12px 4px 10px; border:0; font-family:inherit; cursor:pointer; }
+  .act svg { width:22px; height:22px; }
+  .save { display:block; margin:10px 14px 4px; text-align:center; background:var(--navy); color:#fff; font-weight:700; font-size:16px; border-radius:14px; padding:15px; text-decoration:none; border:0; width:calc(100% - 28px); font-family:inherit; cursor:pointer; }
+  .info { padding:10px 20px 6px; }
+  .li { display:flex; gap:12px; align-items:center; padding:11px 0; border-bottom:1px solid var(--line); text-decoration:none; color:inherit; }
+  .li:last-child { border-bottom:0; }
+  .li small { display:block; color:var(--sub); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; font-weight:700; }
+  .li b { font-weight:600; font-size:15.5px; word-break:break-word; }
+  .ic { width:36px; height:36px; border-radius:10px; background:#eef3ff; color:var(--navy); display:grid; place-items:center; flex:none; }
+  .ic svg { width:18px; height:18px; }
+  .soc { display:flex; gap:10px; justify-content:center; padding:6px 20px 14px; }
+  .soc a { width:42px; height:42px; border-radius:50%; background:#eef3ff; color:var(--navy); display:grid; place-items:center; }
+  .soc svg { width:20px; height:20px; }
+  .off { margin:4px 20px 0; padding:14px 0 6px; border-top:1px solid var(--line); font-size:14.5px; }
+  .off b { display:block; font-size:15.5px; }
+  .off a { color:var(--navy); }
+  .foot { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 20px 18px; margin-top:10px; border-top:1px solid var(--line); background:#fff; }
+  .logo { height:38px; max-width:72%; object-fit:contain; }
+  .eho { font-size:11px; color:var(--sub); padding:0 20px 18px; line-height:1.4; background:#fff; }
+  .more { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .more button { padding:13px; border-radius:12px; border:1px solid #d6dde9; background:#fff; color:var(--navy); font:inherit; font-weight:700; font-size:14.5px; cursor:pointer; }
+  .box { background:#fff; border-radius:20px; padding:18px; margin-top:14px; box-shadow:0 8px 24px rgba(1,33,105,.08); }
+  .box h2 { margin:0 0 4px; font-size:18px; }
+  .box p { margin:0 0 12px; color:var(--sub); font-size:14px; }
+  label { display:block; font-size:13px; font-weight:700; margin:10px 0 4px; color:#374151; }
+  input, textarea { width:100%; border:1px solid #d6dde9; border-radius:11px; padding:12px; font:inherit; font-size:16px; background:#fafbfd; }
+  textarea { min-height:90px; resize:vertical; }
+  .send { margin-top:14px; width:100%; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .ok { text-align:center; padding:10px 0; color:#047857; font-weight:700; }
+  .err { color:#b91c1c; font-size:14px; margin-top:8px; }
+  .modal { position:fixed; inset:0; background:rgba(17,24,39,.65); display:grid; place-items:center; padding:20px; z-index:9; }
+  .modal .in { background:#fff; border-radius:22px; padding:22px; text-align:center; width:min(340px,100%); }
+  .modal img { width:100%; height:auto; border-radius:10px; }
+  .modal button { margin-top:12px; }
+  .hidden { display:none !important; }
+  .t-white .top { background:#fff; color:var(--navy); border-bottom:5px solid var(--blue); }
+  .t-white .photo { border-color:var(--blue); }
+  .t-blue .top { background:linear-gradient(140deg, #1f69ff 0%, #012169 100%); }
+  .t-slate .top { background:#111827; }
+  .t-slate .save { background:#111827; }
+</style>
+</head>
+<body>
+<main>
+  <div id="wait" class="wait"><div class="spin"></div>Opening contact card…</div>
+  <div id="app" class="hidden"></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyNwNmatH-N4N6Ii01-IjaD1Sd4O7GK4rZTNfCa_xba8zfkUSLmk7_xHsFgvLfsMPVt/exec';
+  var EXEC_TEST = 'https://script.google.com/macros/s/AKfycbyUEfapxuhvLLxPrNxCYVMfyOoit0Ym5o9LYF1lUKulGqjNXtQNTE-3OczmwhjNv54r/exec';
+  var q = new URLSearchParams(location.search), slug = (q.get('c') || '').replace(/[^a-z0-9-]/gi, ''), ver = (q.get('v') || '').replace(/[^0-9a-f]/gi, '');
+  var api = q.get('t') === '1' ? EXEC_TEST : EXEC, D = null;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var I = {
+    call: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+    text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
+    web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.7C11.4 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></svg>',
+    li: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+  };
+  var EHO = '<svg viewBox="0 0 120 132" width="38" height="42" role="img" aria-label="Equal Housing Opportunity"><path d="M60 6 6 44v12h10v46h88V56h10V44z" fill="none" stroke="#111827" stroke-width="8"/><rect x="36" y="58" width="48" height="10" fill="#111827"/><rect x="36" y="76" width="48" height="10" fill="#111827"/><text x="60" y="122" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle" fill="#111827">EQUAL HOUSING</text><text x="60" y="131" font-family="Arial" font-size="8.6" font-weight="700" text-anchor="middle" fill="#111827">OPPORTUNITY</text></svg>';
+  function digits(s) { return String(s || '').replace(/\D/g, ''); }
+  function telUrl(s) { var d = digits(s); if (d.length === 10) d = '1' + d; return 'tel:+' + d; }
+  function link(u) { u = String(u || ''); return /^https?:\/\//i.test(u) ? u : 'https://' + u; }
+  function social(u, base) { u = String(u || '').trim(); if (!u) return ''; if (/^https?:\/\//i.test(u)) return u; if (/^(www\.)?[a-z]+\.com\//i.test(u)) return 'https://' + u; return base + u.replace(/^@/, ''); }
+  function fail(msg) { $('wait').innerHTML = '<div style="font-size:18px;font-weight:700;color:#111827;margin-bottom:6px">Contact card</div>' + esc(msg); }
+
+  function vcard() {
+    var c = D.card, parts = String(c.name).trim().split(/\s+/), last = parts.length > 1 ? parts.pop() : '', first = parts.join(' ');
+    var e = function (s) { return String(s || '').replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;').replace(/\n/g, '\\n'); };
+    var adr = String(c.office_address || ''), m = adr.match(/^(.*?),\s*([^,]+),\s*([A-Z]{2})\s+(\d{5})/);
+    var L = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + e(last) + ';' + e(first) + ';;;', 'FN:' + e(c.name)];
+    if (c.nickname) L.push('NICKNAME:' + e(c.nickname));
+    L.push('ORG:' + e(c.brokerage));
+    if (c.title || c.role) L.push('TITLE:' + e([c.title, c.role].filter(Boolean).join(', ')));
+    if (c.cell) L.push('TEL;TYPE=CELL,VOICE:' + c.cell);
+    if (c.office_phone) L.push('TEL;TYPE=WORK,VOICE:' + c.office_phone);
+    if (c.email) L.push('EMAIL;TYPE=INTERNET,WORK:' + c.email);
+    if (c.website) L.push('URL:' + link(c.website));
+    if (m) L.push('ADR;TYPE=WORK:;;' + e(m[1]) + ';' + e(m[2]) + ';' + m[3] + ';' + m[4] + ';USA');
+    [['instagram', 'https://instagram.com/'], ['facebook', 'https://facebook.com/'], ['linkedin', 'https://linkedin.com/in/']].forEach(function (s) { if (c[s[0]]) L.push('X-SOCIALPROFILE;TYPE=' + s[0] + ':' + social(c[s[0]], s[1])); });
+    var ph = String(D.photo || '').match(/^data:image\/(jpeg|jpg|png);base64,(.+)$/);
+    if (ph) { var b = 'PHOTO;ENCODING=b;TYPE=' + (ph[1] === 'png' ? 'PNG' : 'JPEG') + ':' + ph[2], out = b.slice(0, 75); for (var i = 75; i < b.length; i += 74) out += '\r\n ' + b.slice(i, i + 74); L.push(out); }
+    L.push('END:VCARD');
+    return L.join('\r\n');
+  }
+  function saveContact() {
+    var blob = new Blob([vcard()], { type: 'text/vcard;charset=utf-8' }), name = String(D.card.name || 'contact').replace(/[^A-Za-z0-9 .'-]/g, '') + '.vcf';
+    try { var f = new File([blob], name, { type: 'text/vcard' }); if (navigator.canShare && navigator.canShare({ files: [f] }) && /iPhone|iPad|Android/i.test(navigator.userAgent)) { navigator.share({ files: [f] }).catch(function () { dl(blob, name); }); return; } } catch (e) {}
+    dl(blob, name);
+  }
+  function dl(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+  function cardUrl() { return location.origin + location.pathname + '?c=' + encodeURIComponent(slug) + (api === EXEC_TEST ? '&t=1' : ''); }
+
+  function render() {
+    var c = D.card, first = String(c.nickname || c.name || '').split(' ')[0];
+    var ini = String(c.name || '?').split(' ').map(function (w) { return w.charAt(0); }).slice(0, 2).join('');
+    var sms = 'sms:' + digits(c.cell);
+    var mapq = 'https://maps.google.com/?q=' + encodeURIComponent(c.brokerage + ' ' + c.office_address);
+    var soc = [['instagram', 'https://instagram.com/', I.ig, 'Instagram'], ['facebook', 'https://facebook.com/', I.fb, 'Facebook'], ['linkedin', 'https://linkedin.com/in/', I.li, 'LinkedIn']]
+      .filter(function (s) { return c[s[0]]; }).map(function (s) { return '<a href="' + esc(social(c[s[0]], s[1])) + '" target="_blank" rel="noopener" aria-label="' + s[3] + '">' + s[2] + '</a>'; }).join('');
+    document.title = c.name + ' · ' + c.brokerage;
+    $('app').innerHTML =
+      (D.preview ? '<div class="pv"><b>Preview.</b> This card isn\'t live yet — it goes live once Mac approves it.</div>' : '') +
+      '<div class="card t-' + esc(c.template || 'navy') + '">' +
+        '<div class="top">' + (D.photo ? '<img class="photo" src="' + esc(D.photo) + '" alt="">' : '<div class="photo ini">' + esc(ini) + '</div>') +
+          '<h1>' + esc(c.name) + (c.nickname ? '<span>“' + esc(c.nickname) + '”</span>' : '') + '</h1>' +
+          '<div class="title">' + esc([c.title, c.role].filter(Boolean).join(' · ')) + '</div>' +
+          (c.designations ? '<div class="des">' + esc(c.designations) + '</div>' : '') +
+          (c.tagline ? '<div class="tag">' + esc(c.tagline) + '</div>' : '') + '</div>' +
+        '<div class="acts"><a class="act" href="' + telUrl(c.cell) + '">' + I.call + 'Call</a><a class="act" href="' + sms + '">' + I.text + 'Text</a>' +
+          (c.email ? '<a class="act" href="mailto:' + esc(c.email) + '">' + I.mail + 'Email</a>' : '<a class="act" href="' + esc(link(c.website)) + '" target="_blank" rel="noopener">' + I.web + 'Website</a>') +
+          '<button class="act" type="button" id="shareBtn">' + I.share + 'Share</button></div>' +
+        '<button class="save" type="button" id="saveBtn">Save to my contacts</button>' +
+        '<div class="info">' +
+          '<a class="li" href="' + telUrl(c.cell) + '"><span class="ic">' + I.call + '</span><span><small>Cell</small><b>' + esc(c.cell) + '</b></span></a>' +
+          (c.email ? '<a class="li" href="mailto:' + esc(c.email) + '"><span class="ic">' + I.mail + '</span><span><small>Email</small><b>' + esc(c.email) + '</b></span></a>' : '') +
+          (c.website ? '<a class="li" href="' + esc(link(c.website)) + '" target="_blank" rel="noopener"><span class="ic">' + I.web + '</span><span><small>Website</small><b>' + esc(String(c.website).replace(/^https?:\/\//i, '').replace(/\/$/, '')) + '</b></span></a>' : '') +
+        '</div>' + (soc ? '<div class="soc">' + soc + '</div>' : '') +
+        '<div class="off"><b>' + esc(c.brokerage) + '</b><a href="' + mapq + '" target="_blank" rel="noopener">' + esc(c.office_address) + '</a>' +
+          (c.office_phone ? '<br>Office <a href="' + telUrl(c.office_phone) + '">' + esc(c.office_phone) + '</a>' : '') + '</div>' +
+        '<div class="foot">' + (D.logo ? '<img class="logo" src="' + esc(D.logo) + '" alt="' + esc(c.brokerage) + '">' : '<b>' + esc(c.brokerage) + '</b>') + EHO + '</div>' +
+        '<div class="eho">Equal Housing Opportunity. We are pledged to the letter and spirit of U.S. policy for the achievement of equal housing opportunity throughout the Nation.</div>' +
+      '</div>' +
+      '<div class="more"><button type="button" id="qrBtn">Show QR code</button><button type="button" id="saveBtn2">Save contact</button></div>' +
+      '<div class="box" id="backBox"><h2>Send ' + esc(first) + ' your info</h2><p>Share your details and ' + esc(first) + ' will be in touch.</p>' +
+        '<form id="backForm" novalidate><div class="hp"><label>Leave blank<input name="hp" tabindex="-1" autocomplete="off"></label></div>' +
+        '<label for="f_name">Your name</label><input id="f_name" autocomplete="name" maxlength="100" required>' +
+        '<label for="f_phone">Phone</label><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required>' +
+        '<label for="f_email">Email <span style="font-weight:400;color:#6b7280">(optional)</span></label><input id="f_email" type="email" autocomplete="email" maxlength="120">' +
+        '<label for="f_msg">Message <span style="font-weight:400;color:#6b7280">(optional)</span></label><textarea id="f_msg" maxlength="1500" placeholder="I\'m thinking about buying, selling, renting…"></textarea>' +
+        '<button class="save send" type="submit" id="sendBtn"' + (D.preview ? ' disabled title="Available once the card is live"' : '') + '>Send my info</button><div class="err hidden" id="err"></div></form></div>' +
+      '<div class="modal hidden" id="qrModal"><div class="in"><b>Scan to open this card</b><img id="qrImg" alt="QR code"><button class="save" type="button" id="qrClose" style="width:100%;margin:12px 0 0">Done</button></div></div>';
+    $('wait').classList.add('hidden'); $('app').classList.remove('hidden');
+    $('saveBtn').onclick = saveContact; $('saveBtn2').onclick = saveContact;
+    $('shareBtn').onclick = function () {
+      var u = cardUrl();
+      if (navigator.share) { navigator.share({ title: c.name + ' · ' + c.brokerage, text: c.name + ' — ' + (c.title || c.role), url: u }).catch(function () {}); }
+      else { try { navigator.clipboard.writeText(u); this.lastChild.textContent = 'Copied'; } catch (e) { prompt('Copy this link', u); } }
+    };
+    $('qrBtn').onclick = function () { $('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=12&data=' + encodeURIComponent(cardUrl()); $('qrModal').classList.remove('hidden'); };
+    $('qrClose').onclick = function () { $('qrModal').classList.add('hidden'); };
+    $('backForm').onsubmit = function (ev) {
+      ev.preventDefault();
+      var b = $('sendBtn'), err = $('err'), body = { action: 'bcardBack', slug: slug, name: $('f_name').value.trim(), phone: $('f_phone').value.trim(), email: $('f_email').value.trim(), message: $('f_msg').value.trim(), hp: this.hp.value };
+      err.classList.add('hidden');
+      if (!body.name || digits(body.phone).length < 7) { err.textContent = 'Please add your name and a phone number.'; err.classList.remove('hidden'); return; }
+      b.disabled = true; b.textContent = 'Sending…';
+      fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r.ok) throw new Error(r.error || 'That didn\'t go through.');
+        $('backBox').innerHTML = '<div class="ok">✓ Sent! ' + esc(first) + ' will be in touch soon.</div>';
+      }).catch(function (e) { b.disabled = false; b.textContent = 'Send my info'; err.textContent = (e && e.message && !/fetch|network/i.test(e.message)) ? e.message : 'That didn\'t go through. Please try again, or call ' + c.cell + '.'; err.classList.remove('hidden'); });
+    };
+  }
+
+  if (!slug) { fail('This link is missing its card. Please ask for the link again.'); return; }
+  fetch(api + '?bcard=' + encodeURIComponent(slug) + (ver ? '&v=' + ver : '')).then(function (r) { return r.json(); }).then(function (r) {
+    if (!r || !r.ok) { fail((r && r.error) || 'This card isn\'t available.'); return; }
+    D = r; render();
+  }).catch(function () { fail('This card couldn\'t load. Check your connection and try again.'); });
+})();
+</script>
+</body>
+</html>
