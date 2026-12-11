@@ -63,7 +63,14 @@
   f.credentialless = true;
   f.setAttribute('credentialless', '');
   var get = function () { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
-  var put = function (s) { try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch (e) {} };
+  var put = function (s) { try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '_cache'); } } catch (e) {} };
+  // Last copy of screens like the deals list, so the app shows them instantly next time (only on this device).
+  var cget = function () { try { return JSON.parse(localStorage.getItem(KEY + '_cache') || '{}') || {}; } catch (e) { return {}; } };
+  var cput = function (k, v) {
+    if (!get()) return;   // only while signed in
+    var c = cget(); c[k] = v;
+    try { var txt = JSON.stringify(c); if (txt.length < 3500000) localStorage.setItem(KEY + '_cache', txt); } catch (e) {}
+  };
   var ours = function (w) {   // the message came from the Deal Tracker inside this page's own frame
     var walk = function (fr, depth) {
       if (fr === w) return true;
@@ -86,9 +93,11 @@
     if (d.dtApp) setTimeout(hide, 300);   // the tracker is up: drop the splash
     if (d.dtApp === 'hello') {
       var s = get();
-      ev.source.postMessage({ dtApp: 'session', token: s && s.token || null, user: s && s.user || null, installed: installed }, ev.origin);
+      ev.source.postMessage({ dtApp: 'session', token: s && s.token || null, user: s && s.user || null, installed: installed, cache: s ? cget() : null }, ev.origin);
     } else if (d.dtApp === 'ready') {
-      ev.source.postMessage({ dtApp: 'shell', installed: installed }, ev.origin);
+      ev.source.postMessage({ dtApp: 'shell', installed: installed, cache: get() ? cget() : null }, ev.origin);
+    } else if (d.dtApp === 'cache' && typeof d.key === 'string' && d.key.length < 200) {
+      cput(d.key, d.value);
     } else if (d.dtApp === 'shareOpen') {   // Share to social from inside the app: this page opens the share window
       shareData = null; shareReady = false;
       try { shareWin = window.open('/share.html', 'dtshare'); } catch (e) { shareWin = null; }
