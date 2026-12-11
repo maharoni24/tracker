@@ -73,6 +73,13 @@
     };
     return !!f.contentWindow && walk(f.contentWindow, 0);
   };
+  var shareWin = null, shareData = null, shareReady = false;
+  var shareSend = function () {
+    if (shareWin && shareReady && shareData) { try { shareWin.postMessage(shareData, location.origin); } catch (e) {} shareData = null; }
+  };
+  window.addEventListener('message', function (ev) {   // the share window says it is ready
+    if (ev.origin === location.origin && shareWin && ev.source === shareWin && ev.data && ev.data.type === 'dtshare-ready') { shareReady = true; shareSend(); }
+  });
   window.addEventListener('message', function (ev) {
     if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(ev.origin) || !ours(ev.source)) return;
     var d = ev.data || {};
@@ -82,6 +89,13 @@
       ev.source.postMessage({ dtApp: 'session', token: s && s.token || null, user: s && s.user || null, installed: installed }, ev.origin);
     } else if (d.dtApp === 'ready') {
       ev.source.postMessage({ dtApp: 'shell', installed: installed }, ev.origin);
+    } else if (d.dtApp === 'shareOpen') {   // Share to social from inside the app: this page opens the share window
+      shareData = null; shareReady = false;
+      try { shareWin = window.open('/share.html', 'dtshare'); } catch (e) { shareWin = null; }
+      if (!shareWin) ev.source.postMessage({ dtApp: 'shareBlocked' }, ev.origin);
+    } else if (d.dtApp === 'shareData') {
+      shareData = { type: 'dtshare-data', image: d.image || '', caption: d.caption || '', title: d.title || '', name: d.name || '' };
+      shareSend();
     } else if (d.dtApp === 'session') {
       put(d.token && d.user ? { token: String(d.token), user: d.user } : null);
     }

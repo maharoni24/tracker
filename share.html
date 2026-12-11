@@ -121,7 +121,8 @@
   }
 
   window.addEventListener('message', function (ev) {
-    if (!ALLOWED.test(ev.origin) || !ev.data || ev.data.type !== 'dtshare-data') return;
+    // From the Deal Tracker's own window, or (since Dec 11, 2026) from the agentdealtracker.com app page.
+    if (!(ALLOWED.test(ev.origin) || ev.origin === location.origin) || !ev.data || ev.data.type !== 'dtshare-data') return;
     if (window.opener && ev.source !== window.opener) return;
     load(ev.data);
   });
