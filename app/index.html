@@ -47,9 +47,8 @@
 (function () {
   var LIVE = 'https://script.google.com/macros/s/AKfycbyNwNmatH-N4N6Ii01-IjaD1Sd4O7GK4rZTNfCa_xba8zfkUSLmk7_xHsFgvLfsMPVt/exec';
   var TEST = 'https://script.google.com/macros/s/AKfycbyUEfapxuhvLLxPrNxCYVMfyOoit0Ym5o9LYF1lUKulGqjNXtQNTE-3OczmwhjNv54r/exec';
-  // TRIAL: the app runs on the TEST deployment (same data) until Mac approves moving it to LIVE.
-  // When it goes LIVE, change this line to: var isTest = /[?&]t=1\b/.test(location.search);
-  var isTest = true;
+  var isTest = /[?&]t=1\b/.test(location.search);   // ?t=1 opens the TEST deployment (same data)
+  var installed = !!((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone);
   var EXEC = isTest ? TEST : LIVE;
   var KEY = isTest ? 'dt_app_session_test' : 'dt_app_session';
   var splash = document.getElementById('splash'), hidden = false;
@@ -80,7 +79,9 @@
     if (d.dtApp) setTimeout(hide, 300);   // the tracker is up: drop the splash
     if (d.dtApp === 'hello') {
       var s = get();
-      ev.source.postMessage({ dtApp: 'session', token: s && s.token || null, user: s && s.user || null }, ev.origin);
+      ev.source.postMessage({ dtApp: 'session', token: s && s.token || null, user: s && s.user || null, installed: installed }, ev.origin);
+    } else if (d.dtApp === 'ready') {
+      ev.source.postMessage({ dtApp: 'shell', installed: installed }, ev.origin);
     } else if (d.dtApp === 'session') {
       put(d.token && d.user ? { token: String(d.token), user: d.user } : null);
     }
