@@ -45,8 +45,38 @@
  * (the same live web app the Google Site shows) inside agentdealtracker.com. It stores nothing.
  */
 (function () {
-  var EXEC = 'https://script.google.com/macros/s/AKfycbyNwNmatH-N4N6Ii01-IjaD1Sd4O7GK4rZTNfCa_xba8zfkUSLmk7_xHsFgvLfsMPVt/exec';
+  var LIVE = 'https://script.google.com/macros/s/AKfycbyNwNmatH-N4N6Ii01-IjaD1Sd4O7GK4rZTNfCa_xba8zfkUSLmk7_xHsFgvLfsMPVt/exec';
+  var TEST = 'https://script.google.com/macros/s/AKfycbyUEfapxuhvLLxPrNxCYVMfyOoit0Ym5o9LYF1lUKulGqjNXtQNTE-3OczmwhjNv54r/exec';
+  var isTest = /[?&]t=1\b/.test(location.search);
+  var EXEC = isTest ? TEST : LIVE;
+  var KEY = isTest ? 'dt_app_session_test' : 'dt_app_session';
   var f = document.createElement('iframe');
+  // Loaded without the browser's Google cookies, so phones signed in to several Google accounts don't
+  // show "Sorry, unable to open the file". Such a frame forgets its storage, so this page keeps the
+  // agent's Deal Tracker sign-in (only on this device) and hands it back when the app opens.
+  f.credentialless = true;
+  f.setAttribute('credentialless', '');
+  var get = function () { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+  var put = function (s) { try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch (e) {} };
+  var ours = function (w) {   // the message came from the Deal Tracker inside this page's own frame
+    var walk = function (fr, depth) {
+      if (fr === w) return true;
+      if (depth > 3) return false;
+      try { for (var i = 0; i < fr.frames.length; i++) if (walk(fr.frames[i], depth + 1)) return true; } catch (e) {}
+      return false;
+    };
+    return !!f.contentWindow && walk(f.contentWindow, 0);
+  };
+  window.addEventListener('message', function (ev) {
+    if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(ev.origin) || !ours(ev.source)) return;
+    var d = ev.data || {};
+    if (d.dtApp === 'hello') {
+      var s = get();
+      ev.source.postMessage({ dtApp: 'session', token: s && s.token || null, user: s && s.user || null }, ev.origin);
+    } else if (d.dtApp === 'session') {
+      put(d.token && d.user ? { token: String(d.token), user: d.user } : null);
+    }
+  });
   f.src = EXEC;
   f.title = 'Agent Deal Tracker';
   f.setAttribute('allow', 'clipboard-write; web-share; camera; geolocation');
