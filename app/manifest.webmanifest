@@ -1,0 +1,17 @@
+{
+  "id": "/app/",
+  "name": "Agent Deal Tracker",
+  "short_name": "Deal Tracker",
+  "description": "Coldwell Banker American Homes — Dix Hills & Farmingdale agent Deal Tracker.",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#012169",
+  "theme_color": "#012169",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
