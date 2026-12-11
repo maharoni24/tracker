@@ -68,7 +68,7 @@
   var cget = function () { try { return JSON.parse(localStorage.getItem(KEY + '_cache') || '{}') || {}; } catch (e) { return {}; } };
   var cput = function (k, v) {
     if (!get()) return;   // only while signed in
-    var c = cget(); c[k] = v;
+    var c = cget(); if (v == null) delete c[k]; else c[k] = v;
     try { var txt = JSON.stringify(c); if (txt.length < 3500000) localStorage.setItem(KEY + '_cache', txt); } catch (e) {}
   };
   var ours = function (w) {   // the message came from the Deal Tracker inside this page's own frame
