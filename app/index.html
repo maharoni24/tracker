@@ -47,7 +47,9 @@
 (function () {
   var LIVE = 'https://script.google.com/macros/s/AKfycbyNwNmatH-N4N6Ii01-IjaD1Sd4O7GK4rZTNfCa_xba8zfkUSLmk7_xHsFgvLfsMPVt/exec';
   var TEST = 'https://script.google.com/macros/s/AKfycbyUEfapxuhvLLxPrNxCYVMfyOoit0Ym5o9LYF1lUKulGqjNXtQNTE-3OczmwhjNv54r/exec';
-  var isTest = /[?&]t=1\b/.test(location.search);
+  // TRIAL: the app runs on the TEST deployment (same data) until Mac approves moving it to LIVE.
+  // When it goes LIVE, change this line to: var isTest = /[?&]t=1\b/.test(location.search);
+  var isTest = true;
   var EXEC = isTest ? TEST : LIVE;
   var KEY = isTest ? 'dt_app_session_test' : 'dt_app_session';
   var splash = document.getElementById('splash'), hidden = false;
