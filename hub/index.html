@@ -28,7 +28,7 @@ a{color:#1f5fd6}
 .serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.3px}
 .app{display:flex;height:100%}
 /* sidebar */
-.side{width:248px;flex-shrink:0;background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:26px 16px 22px;gap:26px;overflow:auto}
+.side{width:var(--w-side,248px);flex-shrink:0;background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:26px 16px 22px;gap:26px;overflow:auto}
 .brand{display:flex;align-items:center;gap:12px;padding:0 6px}
 .brand .mark{width:42px;height:42px;border-radius:12px;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
 .brand b{display:block;font-size:17px;font-weight:800}.brand small{font-size:12px;color:#9fb0d6}
@@ -118,8 +118,8 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .chips button .ini{width:26px;height:26px;border-radius:13px;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .chips button.on{background:var(--navy);color:#fff}
 .chips button.all{padding:0 16px}
-.split{flex:1;min-height:0;display:flex;gap:16px}
-.list{width:410px;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden}
+.split{flex:1;min-height:0;display:flex;gap:0}
+.list{width:var(--w-list,410px);flex-shrink:0;display:flex;flex-direction:column;overflow:hidden}
 .tabs{display:flex;gap:18px;padding:14px 18px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
 .tabs button{border:0;background:none;padding:0 0 12px;color:var(--mute);font-weight:700;border-bottom:3px solid transparent}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
@@ -163,8 +163,8 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .seg button{height:38px;padding:0 16px;border:0;border-radius:19px;background:transparent;font-weight:600;color:var(--mute)}
 .seg button.on{background:var(--navy);color:#fff;font-weight:700}
 .navbtn{width:40px;height:40px;border-radius:20px;border:1px solid #dfe4ee;background:#fff;font-size:18px}
-.calwrap{flex:1;min-height:0;display:flex;gap:16px}
-.calside{width:236px;flex-shrink:0;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.calwrap{flex:1;min-height:0;display:flex;gap:0}
+.calside{width:var(--w-calside,236px);flex-shrink:0;display:flex;flex-direction:column;gap:16px;overflow:auto}
 .calside .card{padding:16px;display:flex;flex-direction:column;gap:8px}
 .mm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
 .mm span{font-size:10px;font-weight:700;color:#8a94ab;padding-bottom:4px}
@@ -202,8 +202,8 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .month .cell.out .n{color:#b5bccb}.month .cell.today .n{color:#fff;background:var(--navy);border-radius:10px;align-self:flex-start;padding:2px 7px}
 .month .more{font-size:11px;color:var(--mute);font-weight:600;padding-left:4px}
 /* chat */
-.chatwrap{flex:1;min-height:0;display:flex;gap:16px}
-.spaces{width:330px;flex-shrink:0;display:flex;flex-direction:column;overflow:auto;padding-bottom:10px}
+.chatwrap{flex:1;min-height:0;display:flex;gap:0}
+.spaces{width:var(--w-spaces,330px);flex-shrink:0;display:flex;flex-direction:column;overflow:auto;padding-bottom:10px}
 .spaces h1{margin:0;font-size:28px}
 .sp{display:flex;align-items:center;gap:12px;margin:2px 10px;padding:10px;border-radius:14px;border:0;background:transparent;text-align:left}
 .sp.on{background:#f0f4fd}
@@ -225,7 +225,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .csend{padding:12px 18px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
 .csend input{flex:1;height:46px;border:0;border-radius:23px;background:#f5f7fb;padding:0 18px;outline:0}
 /* folders (Gmail-style rail) */
-.folders{width:204px;flex-shrink:0;padding:10px 8px;display:flex;flex-direction:column;gap:1px;overflow:auto}
+.folders{width:var(--w-folders,204px);flex-shrink:0;padding:10px 8px;display:flex;flex-direction:column;gap:1px;overflow:auto}
 .folders button{display:flex;align-items:center;gap:12px;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:none;font-size:14px;font-weight:600;color:var(--ink);text-align:left;width:100%}
 .folders button:hover{background:#f3f5fa}
 .folders button.on{background:#fbefd2;color:var(--navy);font-weight:800}
@@ -243,8 +243,31 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .sigbox iframe{border:0;width:100%;height:60px;display:block}
 .sigbox.off iframe{opacity:.35}
 .replybox .sigbox{background:#fff}
-@media (max-width:1250px){.list{width:350px}.folders{width:180px}}
+@media (max-width:1250px){.list{width:var(--w-list,350px)}.folders{width:var(--w-folders,180px)}}
 @media (max-width:900px){.folders{width:auto;flex-direction:row;overflow-x:auto;padding:8px;margin-bottom:12px;gap:4px}.folders button{width:auto;flex-shrink:0}.folders h4{display:none}}
+/* column resizers */
+.rsz{width:16px;flex-shrink:0;cursor:col-resize;position:relative;touch-action:none;align-self:stretch}
+.rsz::after{content:'';position:absolute;left:7px;top:12%;bottom:12%;width:2px;border-radius:2px;background:transparent;transition:background .15s}
+.rsz:hover::after,.rsz.drag::after{background:var(--gold)}
+.rsz.thin{width:6px;margin-right:-6px;z-index:5}.rsz.thin::after{left:2px;top:0;bottom:0}
+body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-events:none}
+/* list tools + row hover actions (Gmail-style) */
+.ltools{display:flex;align-items:center;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);min-height:48px;flex-wrap:wrap}
+.ltools .ib,.hov button{width:34px;height:34px;border:0;border-radius:17px;background:none;display:inline-flex;align-items:center;justify-content:center;color:#56617a}
+.ltools .ib:hover,.hov button:hover{background:#eef1f7;color:var(--ink)}
+.ltools .cnt{font-size:12px;font-weight:700;color:var(--mute);margin:0 6px}
+.ltools .txt{height:32px;padding:0 12px;border-radius:16px;border:1px solid #dfe4ee;background:#fff;font-size:12px;font-weight:700;color:var(--ink)}
+.ltools .txt.red{color:#b42318;border-color:#f3c7c2}
+.ltools input,.mrow .cb input{width:16px;height:16px;accent-color:var(--navy);margin:0}
+.ltools label{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center}
+.mrow{position:relative;display:flex;align-items:stretch;background:#fff}
+.mrow .cb{display:flex;align-items:center;padding:0 0 0 14px}
+.mrow .msg{padding-left:10px}
+.mrow.chk,.mrow.chk .msg{background:#fdf6e4}
+.hov{position:absolute;right:10px;top:8px;display:none;gap:2px;background:#fff;border-radius:18px;box-shadow:0 2px 8px rgba(16,26,51,.12);padding:2px}
+.mrow:hover .hov{display:flex}
+.mrow.chk .hov{background:#fdf6e4}
+@media (hover:none){.hov{display:none!important}}
 /* attachments */
 .files{display:flex;flex-wrap:wrap;gap:8px}
 .files:empty{display:none}
@@ -275,6 +298,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
  body{overflow:auto}
  .app{flex-direction:column;height:auto;min-height:100%}
  .side{display:none}
+ .rsz{display:none}
  main{overflow:visible;padding-bottom:90px}
  .view{padding:16px;overflow:visible}
  #v-tracker{position:fixed;inset:0 0 86px 0}
@@ -317,6 +341,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
     <button class="connect" data-act="manage" style="background:transparent">Manage &amp; sign out</button>
   </div>
 </aside>
+<div class="rsz thin" data-rsz="side" title="Drag to resize · double-click to reset"></div>
 <main>
   <div class="banner" id="banner"><span id="bannerText"></span></div>
 
@@ -368,11 +393,11 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
     </div>
     <div class="chips" id="chips"></div>
     <div class="split">
-      <nav class="card folders" id="folders" aria-label="Mail folders"></nav>
+      <nav class="card folders" id="folders" aria-label="Mail folders"></nav><div class="rsz" data-rsz="folders" title="Drag to resize · double-click to reset"></div>
       <section class="card list" aria-label="Messages">
         <div class="tabs" id="itabs"><button data-tab="primary" class="on">Priority</button><button data-tab="other">Everything else</button><button data-tab="unread">Unread</button></div>
-        <div class="fnote" id="fnote" hidden></div><div class="msgs" id="msgs"></div>
-      </section>
+        <div class="ltools" id="ltools"></div><div class="fnote" id="fnote" hidden></div><div class="msgs" id="msgs"></div>
+      </section><div class="rsz" data-rsz="list" title="Drag to resize · double-click to reset"></div>
       <article class="card reader" id="reader"><div class="empty">Choose an email to read it here.</div></article>
     </div>
   </section>
@@ -386,13 +411,13 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
       <button class="pill gold" data-act="event" style="height:46px;border-radius:23px">+ New event</button>
     </div>
     <div class="calwrap">
-      <aside class="calside"><div class="card" id="mini"></div><div class="card" id="calPick"></div></aside>
+      <aside class="calside"><div class="card" id="mini"></div><div class="card" id="calPick"></div></aside><div class="rsz" data-rsz="calside" title="Drag to resize · double-click to reset"></div>
       <section class="card calmain" id="calMain"><div class="empty">Loading your calendars…</div></section>
     </div>
   </section>
   <section class="view" id="v-chat">
     <div class="chatwrap" id="chatWrap">
-      <aside class="card spaces" id="spaces"></aside>
+      <aside class="card spaces" id="spaces"></aside><div class="rsz" data-rsz="spaces" title="Drag to resize · double-click to reset"></div>
       <section class="card convo" id="convo"><div class="empty">Choose a group to open the conversation.</div></section>
     </div>
   </section>
@@ -400,6 +425,14 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Command Center"></nav>
 
+<div class="modal" id="permm" role="dialog" aria-modal="true" aria-labelledby="permT">
+  <div class="sheet" style="width:min(480px,100%)">
+    <h3 class="serif" id="permT">Allow Delete forever</h3>
+    <p style="margin:0;font-size:14px;color:#56617a;line-height:1.5">Google asks once per account before anything can be deleted permanently. Click the account, then tick the box on Google's screen. After that, Delete forever and Empty Trash just work.</p>
+    <div id="permList" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="btns"><button type="button" class="pill ghost" data-close>Not now</button></div>
+  </div>
+</div>
 <div class="modal" id="compose" role="dialog" aria-modal="true" aria-labelledby="cTitle">
   <form class="sheet" id="cForm">
     <h3 class="serif" id="cTitle">New email</h3>
@@ -679,7 +712,7 @@ function renderFolders(){
   el.innerHTML=h;
   $('iTitle').textContent=query?'Search':curFolder().name;
   $('itabs').style.display=folder==='inbox'&&!query?'':'none';
-  var note=$('fnote'),msg=folder==='trash'?'Gmail empties Trash on its own after 30 days.':folder==='spam'?'Gmail deletes Spam on its own after 30 days.':folder==='drafts'?'Tap a draft to keep writing it.':'';
+  var note=$('fnote'),msg=folder==='trash'?'Messages in Trash are deleted forever after 30 days.':folder==='spam'?'Messages in Spam are deleted forever after 30 days.':folder==='drafts'?'Tap a draft to keep writing it.':'';
   note.hidden=!msg;note.textContent=msg;
 }
 function loadFolderCounts(){
@@ -749,9 +782,79 @@ function fetchDraftRow(acct,d){
   return api(acct,G+'drafts/'+d.id+'?format=metadata').then(function(x){var m=x.message||{},h=hdrs(m),to=String(h.to||'').split(',').map(function(y){return parseFrom(y).name;}).filter(Boolean);
     return {acct:acct,id:'d:'+d.id,draftId:d.id,threadId:m.threadId,isDraftRow:true,count:1,fromName:'Draft',fromEmail:'',people:to.length?'To: '+to.slice(0,3).join(', '):'(no recipients)',subject:h.subject||'(No subject)',snippet:m.snippet||'',date:Number(m.internalDate)||0,unread:false,labels:{}};});
 }
+var FULL='https://mail.google.com/',checked={};
+function rowKey(m){return m.acct+'|'+m.id;}
+function ico(k){var P={archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',read:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',unread:'<path d="M21 10v9H3V7l9 6 3-2"/><circle cx="19" cy="5" r="3"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',restore:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',spam:'<path d="M12 3 21 19H3z"/><path d="M12 10v4M12 17v.01"/>',notspam:'<path d="M5 12l5 5 9-10"/>',forever:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11l4 5M14 11l-4 5"/>'};return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(P[k]||'')+'</svg>';}
+var ACTNAME={archive:'Archive',trash:'Delete',read:'Mark as read',unread:'Mark as unread',restore:'Restore',spam:'Report spam',notspam:'Not spam',forever:'Delete forever',discard:'Discard draft'};
+function folderActs(){
+  if(folder==='drafts'&&!query)return ['discard'];
+  if(folder==='trash'&&!query)return ['restore','forever','read','unread'];
+  if(folder==='spam'&&!query)return ['notspam','forever','read','unread'];
+  return [folder==='inbox'||query?'archive':null,'trash','read','unread','spam'].filter(Boolean);
+}
+function renderTools(){
+  var el=$('ltools');if(!el)return;
+  var keys=Object.keys(checked),n=keys.length,all=mail.length&&n===mail.length;
+  var h='<label title="Select all"><input type="checkbox" id="chkAll"'+(all?' checked':'')+' aria-label="Select all"></label>';
+  if(n){h+='<span class="cnt">'+n+' selected</span>'+folderActs().map(function(k){return '<button class="ib" data-bulk="'+k+'" title="'+ACTNAME[k]+'" aria-label="'+ACTNAME[k]+'">'+ico(k==='discard'?'trash':k)+'</button>';}).join('');}
+  else{h+='<button class="ib" id="refreshBtn" title="Refresh" aria-label="Refresh">'+ico('refresh')+'</button>';
+    if((folder==='trash'||folder==='spam')&&!query&&mail.length)h+='<span style="flex:1"></span><button class="txt red" id="emptyBtn">Empty '+(folder==='trash'?'Trash':'Spam')+' now</button>';}
+  el.innerHTML=h;var ca=$('chkAll');if(ca)ca.indeterminate=n>0&&!all;
+}
+function needFull(accts){
+  var list=accts.filter(function(e,i){return accts.indexOf(e)===i;});
+  $('permList').innerHTML=list.map(function(e){var m=meta(e);return '<button class="pill dark" data-fullperm="'+esc(e)+'" style="justify-content:flex-start;gap:10px;display:flex;align-items:center"><span class="ini" style="width:26px;height:26px;border-radius:13px;background:'+m.c+';color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center">'+esc(m.ini)+'</span>Allow for '+esc(m.name)+'</button>';}).join('');
+  $('permm').classList.add('on');
+}
+function isScopeErr(e){return e&&e.status===403&&/insufficient|scope|PERMISSION/i.test(e.text||'');}
+function runBulk(kind,items,retry){
+  if(!items.length)return;
+  if(!retry&&kind==='forever'&&!confirm('Delete '+items.length+' conversation'+(items.length>1?'s':'')+' forever? This can\'t be undone.'))return;
+  if(!retry&&kind==='discard'&&!confirm('Discard '+items.length+' draft'+(items.length>1?'s':'')+'?'))return;
+  var post=function(m,url,body){return api(m.acct,url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});};
+  var one=function(m){var T=G+'threads/'+m.id;
+    switch(kind){
+      case 'archive':return post(m,T+'/modify',{removeLabelIds:['INBOX']});
+      case 'trash':return api(m.acct,T+'/trash',{method:'POST'});
+      case 'read':return post(m,T+'/modify',{removeLabelIds:['UNREAD']});
+      case 'unread':return post(m,T+'/modify',{addLabelIds:['UNREAD']});
+      case 'restore':return api(m.acct,T+'/untrash',{method:'POST'});
+      case 'spam':return post(m,T+'/modify',{addLabelIds:['SPAM'],removeLabelIds:['INBOX']});
+      case 'notspam':return post(m,T+'/modify',{removeLabelIds:['SPAM'],addLabelIds:['INBOX']});
+      case 'forever':return api(m.acct,T,{method:'DELETE'});
+      case 'discard':return api(m.acct,G+'drafts/'+m.draftId,{method:'DELETE'});
+    }};
+  var stays=kind==='read'||kind==='unread';
+  Promise.all(items.map(function(m){return one(m).then(function(){return {m:m,ok:1};},function(e){return {m:m,e:e};});})).then(function(rs){
+    var done=rs.filter(function(r){return r.ok;}).map(function(r){return r.m;}),perm=rs.filter(function(r){return isScopeErr(r.e);}).map(function(r){return r.m.acct;});
+    if(stays)done.forEach(function(m){m.unread=kind==='unread';});
+    else{mail=mail.filter(function(m){return done.indexOf(m)<0;});if(selected&&done.indexOf(selected)>=0){selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Choose an email to read it here.</div>';}}
+    done.forEach(function(m){delete checked[rowKey(m)];});
+    renderList();loadUnread();loadFolderCounts();
+    if(done.length)toast(ACTNAME[kind]+(done.length>1?' · '+done.length+' conversations':''));
+    if(perm.length&&!retry){perm.forEach(function(e){delete tokens[e];});runBulk(kind,rs.filter(function(r){return isScopeErr(r.e);}).map(function(r){return r.m;}),true);return;}
+    if(perm.length)needFull(perm);else if(done.length<items.length)toast('Some of those didn\'t go through. Try again.');
+  });
+}
+function emptyFolder(){
+  var lab=folder==='trash'?'in:trash':'in:spam',targets=(filter==='all'?accounts:[filter]).filter(ok);
+  var listAll=function(acct){var ids=[];var page=function(tok){return api(acct,G+'messages?maxResults=500&includeSpamTrash=true&q='+encodeURIComponent(lab)+(tok?'&pageToken='+tok:'')).then(function(r){(r.messages||[]).forEach(function(x){ids.push(x.id);});return r.nextPageToken&&ids.length<20000?page(r.nextPageToken):ids;});};return page();};
+  toast('Counting…');
+  Promise.all(targets.map(function(a){return listAll(a).then(function(ids){return {a:a,ids:ids};},function(){return {a:a,ids:[]};});})).then(function(sets){
+    var total=sets.reduce(function(n,x){return n+x.ids.length;},0);if(!total){toast('Already empty.');return;}
+    if(!confirm('Delete all '+total+' messages in '+(folder==='trash'?'Trash':'Spam')+(filter==='all'?' across your accounts':' for '+meta(filter).name)+' forever? This can\'t be undone.'))return;
+    var perm=[];
+    Promise.all(sets.filter(function(x){return x.ids.length;}).map(function(x){var chunks=[];for(var i=0;i<x.ids.length;i+=1000)chunks.push(x.ids.slice(i,i+1000));
+      var run=function(){return chunks.reduce(function(pr,c){return pr.then(function(){return api(x.a,G+'messages/batchDelete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:c})});});},Promise.resolve());};
+      return run().catch(function(e){if(!isScopeErr(e))throw e;delete tokens[x.a];return run();}).catch(function(e){if(isScopeErr(e))perm.push(x.a);else throw e;});
+    })).then(function(){checked={};loadInbox();loadFolderCounts();if(perm.length)needFull(perm);else toast((folder==='trash'?'Trash':'Spam')+' emptied');}).catch(function(){toast('Could not empty it all. Try again.');loadInbox();});
+  });
+}
 function renderList(){
   var more=Object.keys(pages).some(function(k){return pages[k];});
-  $('msgs').innerHTML=mail.length?mail.map(function(m){var a=meta(m.acct);return '<button class="msg'+(m.unread?' unread':'')+(selected&&selected.id===m.id?' sel':'')+'" data-msg="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+'</span><span class="m"><span class="r1"><b>'+(m.starred?'<span class="star">★</span> ':'')+(m.isDraftRow?'<span class="drf">Draft</span> ':'')+esc(m.people)+(m.count>1?' <span style="font-weight:600;color:#8a94ab">'+m.count+'</span>':'')+(m.hasDraft&&!m.isDraftRow?' <span class="drf">Draft</span>':'')+'</b><small>'+fmtWhen(m.date)+'</small></span><span class="s">'+esc(m.subject)+'</span><span class="sn"><span style="font-weight:700;color:'+a.c+'">'+esc(a.name)+'</span> · '+esc(m.snippet)+'</span></span></button>';}).join('')+(more?'<button class="pill ghost more" id="moreBtn">Load more</button>':''):'<div class="empty">'+(query?'No emails match that search.':folder==='inbox'?'You\'re all caught up here.':'Nothing in '+esc(curFolder().name)+'.')+'</div>';
+  Object.keys(checked).forEach(function(k){if(!mail.some(function(m){return rowKey(m)===k;}))delete checked[k];});renderTools();
+  var hovActs=folderActs().filter(function(k){return k!=='spam'&&k!=='unread'&&k!=='read';});
+  $('msgs').innerHTML=mail.length?mail.map(function(m){var a=meta(m.acct),k=rowKey(m),hv=hovActs.concat(folder==='drafts'?[]:[m.unread?'read':'unread']);return '<div class="mrow'+(checked[k]?' chk':'')+'"><label class="cb"><input type="checkbox" data-chk="'+esc(k)+'"'+(checked[k]?' checked':'')+' aria-label="Select"></label><button class="msg'+(m.unread?' unread':'')+(selected&&selected.id===m.id?' sel':'')+'" data-msg="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+'</span><span class="m"><span class="r1"><b>'+(m.starred?'<span class="star">★</span> ':'')+(m.isDraftRow?'<span class="drf">Draft</span> ':'')+esc(m.people)+(m.count>1?' <span style="font-weight:600;color:#8a94ab">'+m.count+'</span>':'')+(m.hasDraft&&!m.isDraftRow?' <span class="drf">Draft</span>':'')+'</b><small>'+fmtWhen(m.date)+'</small></span><span class="s">'+esc(m.subject)+'</span><span class="sn"><span style="font-weight:700;color:'+a.c+'">'+esc(a.name)+'</span> · '+esc(m.snippet)+'</span></span></button><div class="hov">'+hv.map(function(x){return '<button data-rowdo="'+x+'" data-key="'+esc(k)+'" title="'+ACTNAME[x]+'" aria-label="'+ACTNAME[x]+'">'+ico(x==='discard'?'trash':x)+'</button>';}).join('')+'</div></div>';}).join('')+(more?'<button class="pill ghost more" id="moreBtn">Load more</button>':''):'<div class="empty">'+(query?'No emails match that search.':folder==='inbox'?'You\'re all caught up here.':'Nothing in '+esc(curFolder().name)+'.')+'</div>';
   renderNeeds();
 }
 function renderNeeds(){
@@ -779,8 +882,8 @@ function openMsg(id){
     var last=m.parts[m.parts.length-1];m.h=last.h;m.text=last.text;m.fromName=last.f.name;m.fromEmail=last.f.email;
     var mineLast=last.f.email.toLowerCase()===m.acct.toLowerCase();m.mineLast=mineLast;
     var replyTo=mineLast?(last.h.to||''):(last.h['reply-to']||last.f.email);m.replyTo=replyTo;
-    var L=m.labels,acts=L.TRASH?'<button data-do="untrash">Restore</button>':L.SPAM?'<button data-do="notspam">Not spam</button><button data-do="trash">Delete</button>':
-      '<button data-do="reply">Reply</button><button data-do="forward">Forward</button>'+(L.INBOX?'<button data-do="archive">Archive</button>':'<button data-do="inbox">Move to Inbox</button>')+'<button data-do="trash">Delete</button><button data-do="'+(L.STARRED?'unstar':'star')+'" aria-label="'+(L.STARRED?'Remove star':'Star')+'" style="'+(L.STARRED?'color:#b7861d;border-color:#e2b04a':'')+'">'+(L.STARRED?'★ Starred':'☆ Star')+'</button><button data-do="unread">Mark unread</button>';
+    var L=m.labels,acts=L.TRASH?'<button data-do="untrash">Restore</button><button data-do="forever" style="color:#b42318">Delete forever</button>':L.SPAM?'<button data-do="notspam">Not spam</button><button data-do="forever" style="color:#b42318">Delete forever</button>':
+      '<button data-do="reply">Reply</button><button data-do="forward">Forward</button>'+(L.INBOX?'<button data-do="archive">Archive</button>':'<button data-do="inbox">Move to Inbox</button>')+'<button data-do="trash">Delete</button><button data-do="'+(L.STARRED?'unstar':'star')+'" aria-label="'+(L.STARRED?'Remove star':'Star')+'" style="'+(L.STARRED?'color:#b7861d;border-color:#e2b04a':'')+'">'+(L.STARRED?'★ Starred':'☆ Star')+'</button><button data-do="unread">Mark unread</button><button data-do="spamit">Report spam</button>';
     r.innerHTML='<div class="ractions"><button class="back" data-back>‹ Back</button>'+acts+'<span class="sp"></span><button class="a1" data-do="cal">Add to calendar</button><button class="a2" data-do="todo">Make a follow-up</button></div>'+
       '<h2 class="serif">'+esc(m.subject)+'</h2>'+(m.parts.length>1?'<div style="font-size:13px;color:#56617a;margin-top:-8px">'+m.parts.length+' messages in this conversation · <span class="tag" style="font-weight:700;color:'+a.c+'">'+esc(a.name)+'</span></div>':'')+
       m.parts.map(function(pt,i){var open=i===m.parts.length-1||(i===m.parts.length-2&&m.parts.length<=3);
@@ -844,6 +947,8 @@ function doAction(kind){
   var mod=function(body,url){return api(m.acct,url||G+'threads/'+m.id+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});};
   var drop=function(msg){mail=mail.filter(function(x){return x!==m;});selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">'+msg+'</div>';renderList();loadUnread();loadFolderCounts();toast(msg);};
   var fail=function(){toast('That didn\'t go through. Try again.');};
+  if(kind==='forever'){runBulk('forever',[m]);return;}
+  if(kind==='spamit'){runBulk('spam',[m]);return;}
   if(kind==='star'){mod({addLabelIds:['STARRED']},G+'messages/'+m.lastId+'/modify').then(function(){m.starred=true;openMsg(m.id);}).catch(fail);return;}
   if(kind==='unstar'){mod({removeLabelIds:['STARRED']}).then(function(){m.starred=false;if(folder==='starred')drop('Star removed.');else openMsg(m.id);}).catch(fail);return;}
   if(kind==='unread'){mod({addLabelIds:['UNREAD']}).then(function(){m.unread=true;selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Marked as unread.</div>';renderList();loadUnread();}).catch(fail);return;}
@@ -1092,10 +1197,15 @@ document.addEventListener('click',function(ev){
   if(t.dataset.go){go(t.dataset.go);return;}
   if(t.dataset.act){var a=t.dataset.act;if(a==='compose')openCompose();else if(a==='manage'){renderManage();$('manage').classList.add('on');}else if(a==='event')openEvent();else if(a==='todo'){go('today');$('todoIn').focus();}else if(a==='tracker')go('tracker');return;}
   if(t.dataset.acct){var e=t.dataset.acct;if(broken[e]){connect(e);return;}filter=e;if(folder.indexOf('L:')===0)folder='inbox';go('inbox');renderAccts();loadInbox();return;}
-  if(t.dataset.filter){filter=t.dataset.filter;if(folder.indexOf('L:')===0)folder='inbox';selected=null;renderAccts();loadInbox();return;}
-  if(t.dataset.folder){folder=t.dataset.folder;query='';$('q').value='';selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Choose an email to read it here.</div>';loadInbox();return;}
+  if(t.dataset.filter){filter=t.dataset.filter;checked={};if(folder.indexOf('L:')===0)folder='inbox';selected=null;renderAccts();loadInbox();return;}
+  if(t.dataset.folder){folder=t.dataset.folder;checked={};query='';$('q').value='';selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Choose an email to read it here.</div>';loadInbox();return;}
   if(t.dataset.tab){tab=t.dataset.tab;query='';$('q').value='';document.querySelectorAll('#itabs button').forEach(function(b){b.classList.toggle('on',b===t);});loadInbox();return;}
   if(t.dataset.unfile){var u=t.dataset.unfile.split(':'),arr=u[0]==='c'?composeFiles:replyFiles;arr.splice(Number(u[1]),1);renderFiles(u[0]==='c'?'cFiles':'rFiles',arr,u[0]);return;}
+  if(t.dataset.bulk){runBulk(t.dataset.bulk,mail.filter(function(m){return checked[rowKey(m)];}));return;}
+  if(t.dataset.rowdo){var rm=mail.filter(function(m){return rowKey(m)===t.dataset.key;})[0];if(rm)runBulk(t.dataset.rowdo,[rm]);return;}
+  if(t.id==='refreshBtn'){loadInbox();loadUnread();return;}
+  if(t.id==='emptyBtn'){emptyFolder();return;}
+  if(t.dataset.fullperm){$('permm').classList.remove('on');connect(t.dataset.fullperm,FULL);return;}
   if(t.dataset.msg){openMsg(t.dataset.msg);return;}
   if(t.dataset.tog){var tb=$('tb'+t.dataset.tog);if(tb){var show=tb.style.display==='none';tb.style.display=show?'block':'none';if(show&&selected)fillFrame(selected,Number(t.dataset.tog));}return;}
   if(t.dataset.calview){calView=t.dataset.calview;save('cc_calview',calView);loadCal();return;}
@@ -1139,6 +1249,24 @@ $('cForm').addEventListener('submit',function(ev){ev.preventDefault();var from=$
   var dr=composeDraft;
   resolveFiles(composeFiles).then(function(fs){return send(from,composeRaw(fs),dr&&dr.threadId);})
     .then(function(){$('compose').classList.remove('on');composeFiles=[];composeDraft=null;toast('Sent from '+meta(from).name);if(dr){api(from,G+'drafts/'+dr.id,{method:'DELETE'}).catch(function(){}).then(afterDraftChange);}if(folder==='sent')loadInbox();}).catch(function(e){toast(e&&e.expired?'Connect that account again first.':'Not sent. Check the address and try again.');}).then(function(){b.disabled=false;b.textContent='Send';});});
+document.addEventListener('change',function(ev){
+  var c=ev.target;
+  if(c.id==='chkAll'){checked={};if(c.checked)mail.forEach(function(m){checked[rowKey(m)]=1;});renderList();return;}
+  if(c.dataset&&c.dataset.chk){if(c.checked)checked[c.dataset.chk]=1;else delete checked[c.dataset.chk];c.closest('.mrow').classList.toggle('chk',c.checked);renderTools();}
+});
+/* drag-to-resize columns, remembered on this device */
+var COLW=load('cc_cols',{}),COLLIM={side:[190,420],folders:[140,380],list:[260,900],calside:[180,460],spaces:[220,620]};
+function applyCols(){Object.keys(COLLIM).forEach(function(k){if(COLW[k])document.documentElement.style.setProperty('--w-'+k,COLW[k]+'px');else document.documentElement.style.removeProperty('--w-'+k);});}
+applyCols();
+document.addEventListener('pointerdown',function(ev){
+  var r=ev.target.closest&&ev.target.closest('.rsz');if(!r)return;ev.preventDefault();
+  var k=r.dataset.rsz,el=r.previousElementSibling,x0=ev.clientX,w0=el.getBoundingClientRect().width,lim=COLLIM[k];
+  r.classList.add('drag');document.body.classList.add('resizing');try{r.setPointerCapture(ev.pointerId);}catch(e){}
+  var mv=function(e){var w=Math.round(Math.max(lim[0],Math.min(lim[1],w0+e.clientX-x0)));COLW[k]=w;document.documentElement.style.setProperty('--w-'+k,w+'px');};
+  var up=function(){r.classList.remove('drag');document.body.classList.remove('resizing');r.removeEventListener('pointermove',mv);r.removeEventListener('pointerup',up);r.removeEventListener('pointercancel',up);save('cc_cols',COLW);};
+  r.addEventListener('pointermove',mv);r.addEventListener('pointerup',up);r.addEventListener('pointercancel',up);
+});
+document.addEventListener('dblclick',function(ev){var r=ev.target.closest&&ev.target.closest('.rsz');if(!r)return;delete COLW[r.dataset.rsz];save('cc_cols',COLW);applyCols();toast('Column width reset');});
 $('cFrom').addEventListener('change',function(){renderSig('cSig','cSigBox',$('cFrom').value);});
 $('cSigOn').addEventListener('change',function(){$('cSigBox').classList.toggle('off',!$('cSigOn').checked);});
 document.addEventListener('change',function(ev){if(ev.target.id==='rSigOn')$('rSigBox').classList.toggle('off',!ev.target.checked);});
