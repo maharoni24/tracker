@@ -5,7 +5,7 @@ self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: 'Command Center', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Command Center', {
-    body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag, icon: '/app/icon-192.png', badge: '/app/icon-192.png',
+    body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag, icon: '/hub/cc-192.png', badge: '/hub/cc-192.png',
     data: { url: d.url || '/hub/' }
   }));
 });
