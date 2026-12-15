@@ -1410,7 +1410,7 @@ function hideAcl(){['eWhereList','eGuestList'].forEach(function(id){$(id).classL
 function placeLine(p){var street=[p.housenumber,p.street].filter(Boolean).join(' '),town=[p.city||p.town||p.village||p.county,[p.state,p.postcode].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   var title=p.name&&p.name!==street?p.name:street||p.name||town,rest=[p.name&&p.name!==street?street:'',town].filter(Boolean).join(', ');return {title:title||'',sub:rest,full:[title,rest].filter(Boolean).join(', ')};}
 $('eWhere').addEventListener('input',function(){
-  var v=this.value.trim(),my=++acSeq;clearTimeout(acTimer);if(v.length<3){hideAcl();return;}
+  var v=this.value.trim(),my=++acSeq;$('eGuestList').classList.remove('on');clearTimeout(acTimer);if(v.length<3){hideAcl();return;}
   var past=[];calEvents.forEach(function(e){if(e.where&&e.where.toLowerCase().indexOf(v.toLowerCase())>=0&&past.indexOf(e.where)<0)past.push(e.where);});
   acTimer=setTimeout(function(){
     fetch('https://photon.komoot.io/api/?limit=10&lang=en&lat=40.8&lon=-73.3&q='+encodeURIComponent(v)).then(function(r){return r.json();}).then(function(j){
@@ -1439,7 +1439,7 @@ function guestMatches(v){v=v.toLowerCase();var have={};guests.forEach(function(g
 function renderGuests(){$('eGuests').innerHTML=guests.map(function(g,i){var st={accepted:'✓ Going',declined:'✗ Not going',tentative:'Maybe'}[g.st]||'';return '<span class="gchip" title="'+esc(g.email)+'">'+esc(g.name||g.email)+(st?' <span class="st">'+st+'</span>':'')+'<button type="button" data-ungst="'+i+'" aria-label="Remove '+esc(g.name||g.email)+'">×</button></span>';}).join('');}
 function addGuest(email,name){email=String(email).trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return false;if(!guests.some(function(g){return g.email===email;}))guests.push({email:email,name:name||''});renderGuests();$('eGuestIn').value='';hideAcl();return true;}
 function addGuestText(t){var ok2=true;String(t).split(/[,;\s]+/).filter(Boolean).forEach(function(x){var f=parseFrom(x);if(!addGuest(f.email||x))ok2=false;});return ok2;}
-$('eGuestIn').addEventListener('input',function(){var v=this.value.trim(),el=$('eGuestList');if(v.length<1){hideAcl();return;}
+$('eGuestIn').addEventListener('input',function(){var v=this.value.trim(),el=$('eGuestList');$('eWhereList').classList.remove('on');if(v.length<1){hideAcl();return;}
   var rows=guestMatches(v);if(!rows.length){el.classList.remove('on');return;}
   el.innerHTML=rows.map(function(x){return '<button type="button" role="option" data-guest="'+esc(x.e)+'" data-gname="'+esc(x.n||'')+'"><span class="pin">'+esc(initials(x.n||x.e))+'</span><span>'+esc(x.n||x.e)+'<small>'+esc(x.n?x.e:'')+'</small></span></button>';}).join('');el.classList.add('on');});
 $('eGuestIn').addEventListener('keydown',function(ev){
