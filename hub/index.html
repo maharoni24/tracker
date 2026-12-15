@@ -156,6 +156,74 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .replybox{border-radius:16px;background:#f5f7fb;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .replybox textarea{min-height:80px;border:0;resize:vertical;background:transparent;outline:0}
 .replybox .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+/* calendar */
+.calbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex-shrink:0}
+.calbar h1{margin:0;font-size:30px}
+.seg{display:flex;background:#fff;border-radius:23px;padding:4px;box-shadow:var(--shadow)}
+.seg button{height:38px;padding:0 16px;border:0;border-radius:19px;background:transparent;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--navy);color:#fff;font-weight:700}
+.navbtn{width:40px;height:40px;border-radius:20px;border:1px solid #dfe4ee;background:#fff;font-size:18px}
+.calwrap{flex:1;min-height:0;display:flex;gap:16px}
+.calside{width:236px;flex-shrink:0;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.calside .card{padding:16px;display:flex;flex-direction:column;gap:8px}
+.mm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.mm span{font-size:10px;font-weight:700;color:#8a94ab;padding-bottom:4px}
+.mm button{height:28px;border:0;border-radius:14px;background:transparent;font-size:12px;font-weight:600;padding:0}
+.mm button.out{color:#b5bccb}.mm button.inr{background:#eef3fd}.mm button.today{background:var(--navy);color:#fff}
+.calchk{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.calchk input{width:18px;height:18px;margin:0;flex-shrink:0}
+.calchk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calacct{font-size:11px;font-weight:800;letter-spacing:1px;color:#8a94ab;margin-top:6px}
+.calmain{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.chead{display:flex;border-bottom:1px solid var(--line);flex-shrink:0}
+.chead .gut{width:56px;flex-shrink:0}
+.chead .d{flex:1;min-width:0;text-align:center;padding:10px 0 8px}
+.chead .d small{display:block;font-size:11px;font-weight:700;color:#8a94ab;letter-spacing:.6px}
+.chead .d b{display:inline-flex;width:32px;height:32px;border-radius:16px;align-items:center;justify-content:center;font-size:15px}
+.chead .d.today b{background:var(--navy);color:#fff}
+.allday{display:flex;border-bottom:1px solid var(--line);flex-shrink:0;min-height:8px}
+.allday .gut{width:56px;flex-shrink:0;font-size:10px;color:#8a94ab;text-align:right;padding:4px 8px 0 0}
+.allday .d{flex:1;min-width:0;padding:3px;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
+.cbody{flex:1;overflow:auto;position:relative}
+.cgrid{display:flex;position:relative}
+.hours{width:56px;flex-shrink:0}
+.hours div{height:48px;font-size:11px;font-weight:600;color:#8a94ab;text-align:right;padding-right:8px;margin-top:-7px}
+.dcol{flex:1;min-width:0;position:relative;border-left:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,#f0f2f7 0,#f0f2f7 1px,transparent 1px,transparent 48px);cursor:pointer}
+.dcol.today{background-color:#fafbfe}
+.ev2{position:absolute;border-radius:9px;padding:4px 7px;overflow:hidden;font-size:11px;line-height:1.25;border:0;text-align:left;cursor:pointer;box-shadow:inset 3px 0 0 var(--c)}
+.ev2 b{display:block;font-weight:800;color:var(--ink)}.ev2 small{color:var(--c);font-weight:600}
+.chip2{border:0;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.nowline{position:absolute;left:-4px;right:0;height:2px;background:var(--red);z-index:3;pointer-events:none}
+.nowline:before{content:"";position:absolute;left:-2px;top:-4px;width:10px;height:10px;border-radius:5px;background:var(--red)}
+.month{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(96px,1fr);overflow:auto}
+.month .wd{grid-row:auto;height:auto;min-height:0;font-size:11px;font-weight:700;color:#8a94ab;text-align:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.month .cell{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;display:flex;flex-direction:column;gap:2px;min-width:0;cursor:pointer}
+.month .cell .n{font-size:12px;font-weight:700;padding:2px 4px}
+.month .cell.out .n{color:#b5bccb}.month .cell.today .n{color:#fff;background:var(--navy);border-radius:10px;align-self:flex-start;padding:2px 7px}
+.month .more{font-size:11px;color:var(--mute);font-weight:600;padding-left:4px}
+/* chat */
+.chatwrap{flex:1;min-height:0;display:flex;gap:16px}
+.spaces{width:330px;flex-shrink:0;display:flex;flex-direction:column;overflow:auto;padding-bottom:10px}
+.spaces h1{margin:0;font-size:28px}
+.sp{display:flex;align-items:center;gap:12px;margin:2px 10px;padding:10px;border-radius:14px;border:0;background:transparent;text-align:left}
+.sp.on{background:#f0f4fd}
+.sp .ic{width:42px;height:42px;flex-shrink:0;border-radius:14px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.sp span{min-width:0;flex:1}.sp b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sp small{font-size:12px;color:var(--mute)}
+.slbl{padding:12px 20px 6px;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#8a94ab}
+.convo{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.convo header{min-height:72px;display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid var(--line)}
+.convo header h2{margin:0;font-size:18px;font-weight:800}
+.cmsgs{flex:1;overflow:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px;background:#fafbfd}
+.cm{display:flex;gap:10px;align-items:flex-end;max-width:640px}
+.cm.me{flex-direction:row-reverse;align-self:flex-end}
+.cm .ini{width:34px;height:34px;flex-shrink:0;border-radius:17px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.cm .w{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cm.me .w{align-items:flex-end}
+.cm .who{font-size:12px;color:var(--mute)}.cm .who b{color:var(--ink)}
+.cm .bub{font-size:14px;line-height:1.5;padding:11px 15px;border-radius:18px;background:#fff;box-shadow:0 1px 3px rgba(16,26,51,.06);white-space:pre-wrap;word-wrap:break-word}
+.cm.me .bub{background:var(--navy);color:#fff}
+.csend{padding:12px 18px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.csend input{flex:1;height:46px;border:0;border-radius:23px;background:#f5f7fb;padding:0 18px;outline:0}
 /* placeholders */
 .soon{margin:auto;max-width:520px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
 .soon h1{margin:0;font-size:34px}.soon p{margin:0;color:var(--mute)}
@@ -193,6 +261,11 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
  body.reading .reader{display:flex;position:fixed;inset:0;z-index:15;border-radius:0;padding:56px 16px 24px}
  body.reading .ractions .back{display:inline-block}
  .banner{margin:10px 16px 0}
+ .calside{display:none}
+ .calbar h1{font-size:24px}
+ .chatwrap{display:block}
+ .spaces{width:auto;margin-bottom:12px;max-height:none}
+ .convo{min-height:70vh}
  .tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;height:86px;background:#fff;box-shadow:0 -4px 16px rgba(16,26,51,.06);grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 6px 26px;z-index:10}
  .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--mute);position:relative}
  .tabbar button svg{width:22px;height:22px}
@@ -274,8 +347,25 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
     </div>
   </section>
 
-  <section class="view" id="v-calendar"><div class="soon"><h1 class="serif">Calendar</h1><p>The full week view with all seven calendars is the next build. For now, today's events from every account are on Today, and you can add events with New event.</p><button class="pill dark" data-go="today">Go to Today</button></div></section>
-  <section class="view" id="v-chat"><div class="soon"><h1 class="serif">Google Chat</h1><p>Your agent groups come in a later build, after the Coldwell Banker Google admin allows Chat access.</p><button class="pill dark" data-go="today">Go to Today</button></div></section>
+  <section class="view" id="v-calendar">
+    <div class="calbar">
+      <h1 class="serif" id="calTitle">Calendar</h1>
+      <button class="navbtn" data-calnav="-1" aria-label="Previous">‹</button><button class="pill ghost" data-calnav="0">Today</button><button class="navbtn" data-calnav="1" aria-label="Next">›</button>
+      <span style="flex:1"></span>
+      <div class="seg" id="calSeg"><button data-calview="day">Day</button><button data-calview="week">Week</button><button data-calview="month">Month</button></div>
+      <button class="pill gold" data-act="event" style="height:46px;border-radius:23px">+ New event</button>
+    </div>
+    <div class="calwrap">
+      <aside class="calside"><div class="card" id="mini"></div><div class="card" id="calPick"></div></aside>
+      <section class="card calmain" id="calMain"><div class="empty">Loading your calendars…</div></section>
+    </div>
+  </section>
+  <section class="view" id="v-chat">
+    <div class="chatwrap" id="chatWrap">
+      <aside class="card spaces" id="spaces"></aside>
+      <section class="card convo" id="convo"><div class="empty">Choose a group to open the conversation.</div></section>
+    </div>
+  </section>
 </main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Command Center"></nav>
@@ -296,10 +386,11 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
     <h3 class="serif" id="eTitle">New event</h3>
     <label>Calendar<select id="eAcct"></select></label>
     <label>Title<input id="eName" required></label>
-    <div class="row"><label>Date<input id="eDate" type="date" required></label><label>Starts<input id="eStart" type="time" value="09:00" required></label><label>Ends<input id="eEnd" type="time" value="10:00" required></label></div>
+    <div class="row"><label>Date<input id="eDate" type="date" required></label><label>Starts<input id="eStart" type="time" value="09:00"></label><label>Ends<input id="eEnd" type="time" value="10:00"></label></div>
+    <label style="flex-direction:row;align-items:center;gap:8px;color:#101a33"><input id="eAll" type="checkbox" style="width:18px;height:18px">All day</label>
     <label>Where<input id="eWhere"></label>
     <label>Notes<textarea id="eNotes" style="height:90px"></textarea></label>
-    <div class="btns"><button type="button" class="pill ghost" data-close>Cancel</button><button class="pill dark" type="submit">Add to calendar</button></div>
+    <div class="btns"><button type="button" class="pill ghost" id="eDel" style="margin-right:auto;color:#b42318;display:none">Delete event</button><button type="button" class="pill ghost" data-close>Cancel</button><button class="pill dark" type="submit" id="eSave">Add to calendar</button></div>
   </form>
 </div>
 <div class="modal" id="manage" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -354,6 +445,7 @@ function b64url(s){return utf8b64(s).replace(/\+/g,'-').replace(/\//g,'_').repla
 function encHeader(s){return /^[\x20-\x7e]*$/.test(s)?s:'=?UTF-8?B?'+utf8b64(s)+'?=';}
 
 /* ---------- Google sign-in (lasting, through the key keeper) ---------- */
+var OWNER='mike.aharoni@gmail.com';
 var KEEPER='https://script.google.com/macros/s/AKfycbyNENEC4WuAPEii73gF_a4spWw6FHWKWuDl8ngz5N4mLesCDUn07RRfkPz_9DFMjBNhEQ/exec';
 var device=load('cc_device','');
 var broken=load('cc_broken',{});   // accounts that need connecting again
@@ -363,9 +455,9 @@ function keeper(body){
   return fetch(KEEPER,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();});
 }
 function gisReady(){return !!(window.google&&google.accounts&&google.accounts.oauth2);}
-function connect(hint){
+function connect(hint,extra){
   if(!gisReady()){toast('Google sign-in is still loading. Try again in a moment.');return;}
-  var client=google.accounts.oauth2.initCodeClient({client_id:CLIENT_ID,scope:SCOPES,ux_mode:'popup',hint:hint||undefined,select_account:!hint,
+  var client=google.accounts.oauth2.initCodeClient({client_id:CLIENT_ID,scope:SCOPES+(extra?' '+extra:''),include_granted_scopes:true,ux_mode:'popup',hint:hint||undefined,select_account:!hint,
     callback:function(r){
       if(r.error){toast('Google did not connect the account ('+r.error+').');return;}
       if(!google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/gmail.modify','https://www.googleapis.com/auth/calendar.events')){toast('Please tick every box on Google\'s screen so the Command Center can show that inbox and calendar.');return;}
@@ -376,10 +468,11 @@ function connect(hint){
         if(j.error||!j.email||!j.access_token){toast('That account did not connect ('+(j.error||'no reply from the key keeper')+'). Try again.');console.warn('keeper reply',JSON.stringify(j).slice(0,300));return;}
         if(j.device){device=j.device;save('cc_device',device);}
         var email=j.email;tokens[email]={t:j.access_token,exp:Date.now()+(Number(j.expires_in)||3600)*1000};saveTokens();
-        delete broken[email];saveBroken();
-        if(accounts.indexOf(email)<0){accounts.push(email);sortAccts();save('cc_accounts',accounts);}
-        toast(meta(email).name+' connected and will stay signed in');
-        refreshAll();
+        var all=(j.emails||[email]).filter(function(e){return typeof e==='string'&&e.indexOf('@')>0;});
+        all.forEach(function(e){delete broken[e];if(accounts.indexOf(e)<0)accounts.push(e);});saveBroken();sortAccts();save('cc_accounts',accounts);
+        if(extra&&/chat/.test(extra)){chatOn=true;save('cc_chat_on',true);}
+        toast(all.length>1&&email===OWNER?'Signed in. All '+all.length+' accounts are here and will stay signed in':meta(email).name+' connected and will stay signed in');
+        calsLoaded=false;refreshAll();syncTodos();if(current==='chat')loadChat();if(current==='calendar')loadCal();
       }).catch(function(){toast('Could not reach the key keeper. Try again.');});
     },
     error_callback:function(e){if(e&&e.type==='popup_failed_to_open')toast('Your browser blocked the Google window. Allow pop-ups for agentdealtracker.com.');}
@@ -452,6 +545,9 @@ function go(v){
   renderNav();
   if(v==='tracker'&&!$('v-tracker').firstChild){var f=document.createElement('iframe');f.src='/app/';f.title='Deal Tracker';f.setAttribute('allow','clipboard-write; web-share; camera; geolocation');$('v-tracker').appendChild(f);}
   if(v==='inbox'&&!inboxLoaded)loadInbox();
+  if(v==='calendar')loadCal();
+  if(v==='chat')loadChat();
+  if(v!=='chat')clearInterval(chatTimer);
 }
 
 /* ---------- accounts + banner ---------- */
@@ -468,7 +564,7 @@ function renderAccts(){
 function renderBanner(){
   var b=$('banner'),t=$('bannerText');
   b.querySelectorAll('.chip').forEach(function(x){x.remove();});
-  if(!accounts.length){t.textContent='Connect your inboxes once and they stay signed in until you sign out. Start with any account:';b.classList.add('on');var k=document.createElement('button');k.className='chip';k.style.background='#0b1f4d';k.textContent='+ Connect an account';k.onclick=function(){connect();};b.appendChild(k);return;}
+  if(!accounts.length){t.textContent='Sign in once with your personal Gmail and all your connected accounts come over to this device:';b.classList.add('on');var k=document.createElement('button');k.className='chip';k.style.background='#0b1f4d';k.textContent='Sign in with mike.aharoni@gmail.com';k.onclick=function(){connect(OWNER);};b.appendChild(k);var k2=document.createElement('button');k2.className='chip';k2.style.background='#56617a';k2.textContent='Use another account';k2.onclick=function(){connect();};b.appendChild(k2);return;}
   var exp=accounts.filter(function(e){return broken[e];});
   if(!exp.length){b.classList.remove('on');renderAccts();return;}
   t.textContent='Google needs you to connect these again (a password change or a removed permission does this):';
@@ -515,7 +611,21 @@ function renderTodos(){
   $('tProg').style.width=todos.length?Math.round((todos.length-left)/todos.length*100)+'%':'0';
   $('tTodos').innerHTML=todos.length?todos.map(function(t){return '<div class="todo'+(t.done?' done':'')+'"><input type="checkbox" aria-label="Done" data-todo="'+t.id+'"'+(t.done?' checked':'')+'><span><b>'+esc(t.title)+'</b>'+(t.tag?'<small>'+esc(t.tag)+'</small>':'')+'</span><button class="x" aria-label="Delete" data-deltodo="'+t.id+'">×</button></div>';}).join(''):'<div class="empty">No follow-ups yet. Add one below, or from any email.</div>';
 }
-function addTodo(title,tag){todos.unshift({id:Date.now()+''+Math.random().toString(36).slice(2,6),title:title,tag:tag||'',done:false});save('cc_todos',todos);renderTodos();}
+var todoTimer=null;
+function saveTodos(){save('cc_todos',todos);if(!device)return;clearTimeout(todoTimer);todoTimer=setTimeout(function(){keeper({action:'todos_set',todos:todos}).catch(function(){});},800);}
+function syncTodos(){
+  if(!device)return;
+  keeper({action:'todos_get'}).then(function(j){
+    if(!j||!Array.isArray(j.todos))return;
+    if(!j.todos.length&&todos.length){saveTodos();return;}
+    var have={};j.todos.forEach(function(x){have[x.id]=1;});
+    todos=j.todos.concat(todos.filter(function(x){return !have[x.id]&&!x.synced;}));
+    todos.forEach(function(x){x.synced=1;});
+    save('cc_todos',todos);renderTodos();
+    if(todos.length!==j.todos.length)saveTodos();
+  }).catch(function(){});
+}
+function addTodo(title,tag){todos.unshift({id:Date.now()+''+Math.random().toString(36).slice(2,6),title:title,tag:tag||'',done:false});saveTodos();renderTodos();}
 
 /* ---------- Inbox ---------- */
 var filter='all',tab='primary',query='',inboxLoaded=false,mail=[],pages={},selected=null;
@@ -531,57 +641,76 @@ function fetchMeta(acct,id){
     return {acct:acct,id:m.id,threadId:m.threadId,fromName:f.name,fromEmail:f.email,subject:h.subject||'(No subject)',snippet:m.snippet||'',date:Number(m.internalDate)||Date.parse(h.date)||0,unread:(m.labelIds||[]).indexOf('UNREAD')>=0};
   });
 }
+function hdrs(m){var h={};(m.payload&&m.payload.headers||[]).forEach(function(x){h[x.name.toLowerCase()]=x.value;});return h;}
+function fetchThread(acct,id){   // one conversation: newest message on top of the list, every message inside
+  return api(acct,G+'threads/'+id+'?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date').then(function(t){
+    var msgs=t.messages||[];if(!msgs.length)return null;
+    var first=msgs[0],last=msgs[msgs.length-1],hf=hdrs(first),hl=hdrs(last),f=parseFrom(hl.from);
+    var names=[];msgs.forEach(function(m){var n=parseFrom(hdrs(m).from).name.split(' ')[0];if(n&&names.indexOf(n)<0)names.push(n);});
+    return {acct:acct,id:t.id,threadId:t.id,count:msgs.length,fromName:f.name,fromEmail:f.email,people:names.length>1?names.slice(-3).join(', '):f.name,subject:hf.subject||hl.subject||'(No subject)',snippet:last.snippet||'',date:Number(last.internalDate)||0,unread:msgs.some(function(m){return (m.labelIds||[]).indexOf('UNREAD')>=0;})};
+  });
+}
 function loadInbox(more){
   inboxLoaded=true;
   var targets=(filter==='all'?accounts:[filter]).filter(ok);
   if(!more){mail=[];pages={};$('msgs').innerHTML='<div class="empty">Loading…</div>';}
-  if(!targets.length){$('msgs').innerHTML='<div class="empty">'+(accounts.length?'Refresh access above to load mail.':'Connect an account to see your mail.')+'</div>';renderNeeds();return Promise.resolve();}
+  if(!targets.length){$('msgs').innerHTML='<div class="empty">'+(accounts.length?'Connect your accounts again to load mail.':'Connect an account to see your mail.')+'</div>';renderNeeds();return Promise.resolve();}
   var q=tabQuery();
   return Promise.all(targets.map(function(acct){
     if(more&&!pages[acct])return [];
-    var url=G+'messages?maxResults='+(filter==='all'?12:30)+'&q='+encodeURIComponent(q)+(more?'&pageToken='+pages[acct]:'');
-    return api(acct,url).then(function(r){pages[acct]=r.nextPageToken||null;return Promise.all((r.messages||[]).map(function(x){return fetchMeta(acct,x.id).catch(function(){return null;});}));}).catch(function(){return [];});
+    var url=G+'threads?maxResults='+(filter==='all'?12:30)+'&q='+encodeURIComponent(q)+(more?'&pageToken='+pages[acct]:'');
+    return api(acct,url).then(function(r){pages[acct]=r.nextPageToken||null;return Promise.all((r.threads||[]).map(function(x){return fetchThread(acct,x.id).catch(function(){return null;});}));}).catch(function(){return [];});
   })).then(function(lists){
     var add=[].concat.apply([],lists).filter(Boolean),have={};
-    mail.forEach(function(m){have[m.id]=1;});
-    mail=mail.concat(add.filter(function(m){return !have[m.id];})).sort(function(a,b){return b.date-a.date;});
+    mail.forEach(function(m){have[m.acct+m.id]=1;});
+    mail=mail.concat(add.filter(function(m){return !have[m.acct+m.id];})).sort(function(a,b){return b.date-a.date;});
     renderList();
   });
 }
 function renderList(){
   var more=Object.keys(pages).some(function(k){return pages[k];});
-  $('msgs').innerHTML=mail.length?mail.map(function(m){var a=meta(m.acct);return '<button class="msg'+(m.unread?' unread':'')+(selected&&selected.id===m.id?' sel':'')+'" data-msg="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+'</span><span class="m"><span class="r1"><b>'+esc(m.fromName)+'</b><small>'+fmtWhen(m.date)+'</small></span><span class="s">'+esc(m.subject)+'</span><span class="sn"><span style="font-weight:700;color:'+a.c+'">'+esc(a.name)+'</span> · '+esc(m.snippet)+'</span></span></button>';}).join('')+(more?'<button class="pill ghost more" id="moreBtn">Load more</button>':''):'<div class="empty">'+(query?'No emails match that search.':'You\'re all caught up here.')+'</div>';
+  $('msgs').innerHTML=mail.length?mail.map(function(m){var a=meta(m.acct);return '<button class="msg'+(m.unread?' unread':'')+(selected&&selected.id===m.id?' sel':'')+'" data-msg="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+'</span><span class="m"><span class="r1"><b>'+esc(m.people)+(m.count>1?' <span style="font-weight:600;color:#8a94ab">'+m.count+'</span>':'')+'</b><small>'+fmtWhen(m.date)+'</small></span><span class="s">'+esc(m.subject)+'</span><span class="sn"><span style="font-weight:700;color:'+a.c+'">'+esc(a.name)+'</span> · '+esc(m.snippet)+'</span></span></button>';}).join('')+(more?'<button class="pill ghost more" id="moreBtn">Load more</button>':''):'<div class="empty">'+(query?'No emails match that search.':'You\'re all caught up here.')+'</div>';
   renderNeeds();
 }
 function renderNeeds(){
   var list=mail.filter(function(m){return m.unread;}).slice(0,5);
-  $('tMail').innerHTML=list.length?list.map(function(m){var a=meta(m.acct);return '<button class="mini" data-open="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+'</span><span><b>'+esc(m.fromName)+'</b><small>'+esc(m.subject)+'</small></span></button>';}).join(''):'<div class="empty">'+(accounts.length?'No unread priority mail.':'Connect an account to see what needs you.')+'</div>';
+  $('tMail').innerHTML=list.length?list.map(function(m){var a=meta(m.acct);return '<button class="mini" data-open="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+'</span><span><b>'+esc(m.people)+(m.count>1?' ('+m.count+')':'')+'</b><small>'+esc(m.subject)+'</small></span></button>';}).join(''):'<div class="empty">'+(accounts.length?'No unread priority mail.':'Connect an account to see what needs you.')+'</div>';
 }
 function findPart(p,type){if(!p)return null;if(p.mimeType===type&&p.body&&p.body.data)return p;var parts=p.parts||[];for(var i=0;i<parts.length;i++){var r=findPart(parts[i],type);if(r)return r;}return null;}
-function collectAtts(p,out){if(!p)return out;if(p.filename&&p.body&&p.body.attachmentId)out.push({name:p.filename,type:p.mimeType,size:p.body.size,id:p.body.attachmentId});(p.parts||[]).forEach(function(x){collectAtts(x,out);});return out;}
+function collectAtts(p,out,msgId){if(!p)return out;if(p.filename&&p.body&&p.body.attachmentId)out.push({name:p.filename,type:p.mimeType,size:p.body.size,id:p.body.attachmentId,msg:msgId});(p.parts||[]).forEach(function(x){collectAtts(x,out,msgId);});return out;}
+var FRAMECSS='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src https: data: cid:; style-src \'unsafe-inline\' https:; font-src https: data:"><base target="_blank"><style>body{margin:0;font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#2b364d;word-wrap:break-word}img{max-width:100%;height:auto}</style>';
 function openMsg(id){
   var m=mail.filter(function(x){return x.id===id;})[0];if(!m)return;
   selected=m;renderList();document.body.classList.add('reading');
   var r=$('reader');r.innerHTML='<div class="empty">Opening…</div>';
-  api(m.acct,G+'messages/'+id+'?format=full').then(function(full){
-    var h={};(full.payload.headers||[]).forEach(function(x){h[x.name.toLowerCase()]=x.value;});
-    m.full=full;m.h=h;
-    var html=findPart(full.payload,'text/html'),txt=findPart(full.payload,'text/plain');
-    var body=html?b64urlDecode(html.body.data):'<pre style="white-space:pre-wrap;font:15px/1.6 -apple-system,sans-serif">'+esc(txt?b64urlDecode(txt.body.data):m.snippet)+'</pre>';
-    m.text=txt?b64urlDecode(txt.body.data):m.snippet;
-    var atts=collectAtts(full.payload,[]);m.atts=atts;
-    var a=meta(m.acct);
+  api(m.acct,G+'threads/'+id+'?format=full').then(function(t){
+    var msgs=t.messages||[],a=meta(m.acct);m.atts=[];m.parts=[];
+    msgs.forEach(function(x,i){
+      var h=hdrs(x),f=parseFrom(h.from),html=findPart(x.payload,'text/html'),txt=findPart(x.payload,'text/plain');
+      var text=txt?b64urlDecode(txt.body.data):(x.snippet||'');
+      var atts=collectAtts(x.payload,[],x.id),base=m.atts.length;m.atts=m.atts.concat(atts);
+      m.parts.push({h:h,f:f,text:text,html:html?b64urlDecode(html.body.data):'',date:Number(x.internalDate)||0,id:x.id,atts:atts,base:base,snippet:x.snippet||''});
+    });
+    var last=m.parts[m.parts.length-1];m.h=last.h;m.text=last.text;m.fromName=last.f.name;m.fromEmail=last.f.email;
+    var replyTo=last.h['reply-to']||last.f.email;
     r.innerHTML='<div class="ractions"><button class="back" data-back>‹ Back</button><button data-do="reply">Reply</button><button data-do="forward">Forward</button><button data-do="archive">Archive</button><button data-do="trash">Delete</button><span class="sp"></span><button class="a1" data-do="cal">Add to calendar</button><button class="a2" data-do="todo">Make a follow-up</button></div>'+
-      '<h2 class="serif">'+esc(m.subject)+'</h2>'+
-      '<div class="from"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+'</span><div><b>'+esc(m.fromName)+'</b><small>'+esc(m.fromEmail)+' → '+esc(m.acct)+' · '+new Date(m.date).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</small></div><span class="tag" style="background:'+a.t+';color:'+a.c+'">'+esc(a.name)+'</span></div>'+
-      '<iframe class="body" id="mbody" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin" title="Email"></iframe>'+
-      (atts.length?'<div class="atts">'+atts.map(function(x,i){return '<button class="att" data-att="'+i+'"><span class="ic">'+esc((x.name.split('.').pop()||'FILE').slice(0,4).toUpperCase())+'</span><span><b>'+esc(x.name)+'</b><small>'+Math.max(1,Math.round(x.size/1024))+' KB · Download</small></span></button>';}).join('')+'</div>':'')+
-      '<form class="replybox" id="replyBox"><div class="row"><span>Reply from <b style="color:'+a.c+'">'+esc(m.acct)+'</b> to '+esc(h['reply-to']||m.fromEmail)+'</span></div><label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea><div class="row"><span></span><button class="pill dark" type="submit">Send</button></div></form>';
-    var fr=$('mbody');
-    fr.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src https: data: cid:; style-src \'unsafe-inline\' https:; font-src https: data:"><base target="_blank"><style>body{margin:0;font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#2b364d;word-wrap:break-word}img{max-width:100%;height:auto}</style></head><body>'+body+'</body></html>';
-    fr.onload=function(){try{fr.style.height=Math.min(4000,fr.contentDocument.documentElement.scrollHeight+20)+'px';}catch(e){}};
-    if(m.unread){api(m.acct,G+'messages/'+id+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({removeLabelIds:['UNREAD']})}).then(function(){m.unread=false;unread[m.acct]=Math.max(0,(unread[m.acct]||1)-1);renderAccts();renderList();$('sUnread').textContent=totalUnread();}).catch(function(){});}
-  }).catch(function(e){r.innerHTML='<div class="empty">'+(e&&e.expired?'Refresh access for this account above, then open it again.':'Could not open this email.')+'</div>';});
+      '<h2 class="serif">'+esc(m.subject)+'</h2>'+(m.parts.length>1?'<div style="font-size:13px;color:#56617a;margin-top:-8px">'+m.parts.length+' messages in this conversation · <span class="tag" style="font-weight:700;color:'+a.c+'">'+esc(a.name)+'</span></div>':'')+
+      m.parts.map(function(pt,i){var open=i===m.parts.length-1||(i===m.parts.length-2&&m.parts.length<=3);
+        return '<div class="tmsg" style="border-top:1px solid #f0f2f7;padding-top:14px;display:flex;flex-direction:column;gap:10px">'+
+          '<button class="from" data-tog="'+i+'" style="border:0;background:none;padding:0;text-align:left;width:100%"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(pt.f.name))+'</span><div style="min-width:0;flex:1"><b>'+esc(pt.f.name)+'</b><small>'+(open?esc(pt.f.email)+' · ':'')+new Date(pt.date).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</small>'+(open?'':'<small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(pt.snippet)+'</small>')+'</div>'+(i===m.parts.length-1&&m.parts.length===1?'<span class="tag" style="background:'+a.t+';color:'+a.c+'">'+esc(a.name)+'</span>':'')+'</button>'+
+          '<div id="tb'+i+'" style="display:'+(open?'block':'none')+'"><iframe class="body" data-fr="'+i+'" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin" title="Email"></iframe>'+
+          (pt.atts.length?'<div class="atts">'+pt.atts.map(function(x,k){return '<button class="att" data-att="'+(pt.base+k)+'"><span class="ic">'+esc((x.name.split('.').pop()||'FILE').slice(0,4).toUpperCase())+'</span><span><b>'+esc(x.name)+'</b><small>'+Math.max(1,Math.round(x.size/1024))+' KB · Download</small></span></button>';}).join('')+'</div>':'')+'</div></div>';}).join('')+
+      '<form class="replybox" id="replyBox"><div class="row"><span>Reply from <b style="color:'+a.c+'">'+esc(m.acct)+'</b> to '+esc(replyTo)+'</span></div><label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea><div class="row"><span></span><button class="pill dark" type="submit">Send</button></div></form>';
+    m.parts.forEach(function(pt,i){if($('tb'+i).style.display!=='none')fillFrame(m,i);});
+    var lastFrame=r.querySelector('.tmsg:last-of-type');if(lastFrame&&m.parts.length>2)setTimeout(function(){lastFrame.scrollIntoView({block:'start'});},50);
+    if(m.unread){api(m.acct,G+'threads/'+id+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({removeLabelIds:['UNREAD']})}).then(function(){m.unread=false;loadUnread();renderList();}).catch(function(){});}
+  }).catch(function(e){r.innerHTML='<div class="empty">'+(e&&e.expired?'Connect this account again, then open it.':'Could not open this conversation.')+'</div>';});
+}
+function fillFrame(m,i){
+  var fr=document.querySelector('iframe[data-fr="'+i+'"]');if(!fr||fr.dataset.done)return;fr.dataset.done=1;
+  var pt=m.parts[i],body=pt.html||'<pre style="white-space:pre-wrap;font:15px/1.6 -apple-system,sans-serif">'+esc(pt.text)+'</pre>';
+  fr.srcdoc='<!doctype html><html><head><meta charset="utf-8">'+FRAMECSS+'</head><body>'+body+'</body></html>';
+  fr.onload=function(){try{fr.style.height=Math.min(4000,fr.contentDocument.documentElement.scrollHeight+20)+'px';}catch(e){}};
 }
 function mime(from,to,cc,subject,body,extra){
   var lines=['From: '+from,'To: '+to];if(cc)lines.push('Cc: '+cc);
@@ -596,12 +725,166 @@ function send(acct,raw,threadId){
 function doAction(kind){
   var m=selected;if(!m)return;
   if(kind==='reply'){$('replyText').focus();return;}
-  if(kind==='forward'){openCompose(m.acct,'','Fwd: '+m.subject.replace(/^(fwd?:\s*)+/i,''),'\n\n---------- Forwarded message ----------\nFrom: '+m.fromName+' <'+m.fromEmail+'>\nDate: '+new Date(m.date).toLocaleString()+'\nSubject: '+m.subject+'\n\n'+(m.text||''));return;}
+  if(kind==='forward'){openCompose(m.acct,'','Fwd: '+m.subject.replace(/^(fwd?:\s*)+/i,''),'\n\n---------- Forwarded message ----------\nFrom: '+m.fromName+' <'+m.fromEmail+'>\nSubject: '+m.subject+'\n\n'+(m.text||''));return;}
   if(kind==='todo'){addTodo('Follow up: '+m.fromName,m.subject+' · '+meta(m.acct).name);toast('Added to your follow-ups');return;}
   if(kind==='cal'){openEvent(m.acct,m.subject);return;}
-  var body=kind==='archive'?{removeLabelIds:['INBOX']}:null;
-  var p=kind==='trash'?api(m.acct,G+'messages/'+m.id+'/trash',{method:'POST'}):api(m.acct,G+'messages/'+m.id+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  p.then(function(){mail=mail.filter(function(x){return x.id!==m.id;});selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">'+(kind==='trash'?'Moved to trash.':'Archived.')+'</div>';renderList();toast(kind==='trash'?'Moved to trash':'Archived');}).catch(function(){toast('That didn\'t go through. Try again.');});
+  var p=kind==='trash'?api(m.acct,G+'threads/'+m.id+'/trash',{method:'POST'}):api(m.acct,G+'threads/'+m.id+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({removeLabelIds:['INBOX']})});
+  p.then(function(){mail=mail.filter(function(x){return x!==m;});selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">'+(kind==='trash'?'Conversation moved to trash.':'Conversation archived.')+'</div>';renderList();loadUnread();toast(kind==='trash'?'Moved to trash':'Archived');}).catch(function(){toast('That didn\'t go through. Try again.');});
+}
+
+/* ---------- Calendar ---------- */
+var HOUR=48,FIRST=6,LAST=23;
+var calView=load('cc_calview','week'),calAnchor=new Date(),calList=[],calOff=load('cc_caloff',{}),calEvents=[],calsLoaded=false,calBusy=0;
+function sod(d){var x=new Date(d);x.setHours(0,0,0,0);return x;}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function sameDay(a,b){return new Date(a).toDateString()===new Date(b).toDateString();}
+function ymd(d){d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function hm(d){d=new Date(d);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function parseDay(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getTime();}
+function calRange(){var a=sod(calAnchor);if(calView==='day')return [a,addDays(a,1)];if(calView==='week'){var s=addDays(a,-a.getDay());return [s,addDays(s,7)];}var m=new Date(a.getFullYear(),a.getMonth(),1),s2=addDays(m,-m.getDay());return [s2,addDays(s2,42)];}
+function calKey(c){return c.acct+'|'+c.id;}
+function calTitle(){var r=calRange();if(calView==='day')return calAnchor.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});if(calView==='month')return calAnchor.toLocaleDateString([], {month:'long',year:'numeric'});var e=addDays(r[1],-1);return r[0].toLocaleDateString([], {month:'short',day:'numeric'})+' – '+(r[0].getMonth()===e.getMonth()?e.getDate():e.toLocaleDateString([], {month:'short',day:'numeric'}))+', '+e.getFullYear();}
+function loadCalList(){
+  return Promise.all(accounts.filter(ok).map(function(acct){
+    return api(acct,C+'users/me/calendarList?minAccessRole=reader').then(function(r){return (r.items||[]).filter(function(c){return !c.hidden&&!c.deleted;}).map(function(c){return {acct:acct,id:c.id,name:c.summaryOverride||c.summary||c.id,primary:!!c.primary,role:c.accessRole};});}).catch(function(){return [{acct:acct,id:'primary',name:meta(acct).name,primary:true,role:'owner'}];});
+  })).then(function(ls){calList=[].concat.apply([],ls).sort(function(a,b){var i=ORDER.indexOf(a.acct)-ORDER.indexOf(b.acct);return i||(b.primary-a.primary)||a.name.localeCompare(b.name);});calsLoaded=true;});
+}
+function loadCal(){
+  $('calTitle').textContent=calTitle();
+  document.querySelectorAll('#calSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.calview===calView);});
+  renderMini();
+  if(!accounts.length){$('calMain').innerHTML='<div class="empty">Connect an account to see your calendars.</div>';return;}
+  var mine=++calBusy;
+  (calsLoaded?Promise.resolve():loadCalList()).then(function(){
+    renderCalPick();
+    var r=calRange(),on=calList.filter(function(c){return !calOff[calKey(c)];});
+    return Promise.all(on.map(function(c){
+      return api(c.acct,C+'calendars/'+encodeURIComponent(c.id)+'/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin='+encodeURIComponent(r[0].toISOString())+'&timeMax='+encodeURIComponent(r[1].toISOString()))
+        .then(function(x){return (x.items||[]).filter(function(e){return e.status!=='cancelled';}).map(function(e){var all=!e.start.dateTime;return {id:e.id,cal:c,acct:c.acct,title:e.summary||'(No title)',start:all?parseDay(e.start.date):Date.parse(e.start.dateTime),end:all?parseDay(e.end.date):Date.parse(e.end.dateTime),allDay:all,where:e.location||'',notes:e.description||'',link:e.hangoutLink||'',editable:(c.role==='owner'||c.role==='writer')&&!e.recurringEventId?true:(c.role==='owner'||c.role==='writer')};});})
+        .catch(function(){return [];});
+    }));
+  }).then(function(ls){if(mine!==calBusy||!ls)return;var seen={};calEvents=[].concat.apply([],ls).filter(function(e){var k=e.title+'|'+e.start+'|'+e.end;if(seen[k])return false;seen[k]=1;return true;}).sort(function(a,b){return a.start-b.start;});renderCal();});
+}
+function renderMini(){
+  var a=sod(calAnchor),m=new Date(a.getFullYear(),a.getMonth(),1),s=addDays(m,-m.getDay()),r=calRange(),h='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">'+esc(m.toLocaleDateString([], {month:'long',year:'numeric'}))+'</b><span><button class="link" data-minav="-1" style="border:0;background:none;font-size:16px">‹</button><button class="link" data-minav="1" style="border:0;background:none;font-size:16px">›</button></span></div><div class="mm">';
+  ['S','M','T','W','T','F','S'].forEach(function(d){h+='<span>'+d+'</span>';});
+  for(var i=0;i<42;i++){var d=addDays(s,i),cls=(d.getMonth()!==m.getMonth()?'out ':'')+(sameDay(d,new Date())?'today ':'')+(d>=r[0]&&d<r[1]&&calView!=='month'?'inr':'');h+='<button class="'+cls+'" data-calday="'+ymd(d)+'">'+d.getDate()+'</button>';}
+  $('mini').innerHTML=h+'</div>';
+}
+function renderCalPick(){
+  var h='<b style="font-size:14px">My calendars</b>',last='';
+  calList.forEach(function(c){var m=meta(c.acct);if(c.acct!==last){h+='<div class="calacct" style="color:'+m.c+'">'+esc(m.name.toUpperCase())+'</div>';last=c.acct;}
+    h+='<label class="calchk"><input type="checkbox" data-calkey="'+esc(calKey(c))+'"'+(calOff[calKey(c)]?'':' checked')+' style="accent-color:'+m.c+'"><span title="'+esc(c.name)+'">'+esc(c.primary?'Main calendar':c.name)+'</span></label>';});
+  $('calPick').innerHTML=h;
+}
+function lanes(list){ // side-by-side placement for overlapping events
+  var out=[],cluster=[],end=0;
+  function flush(){var cols=[];cluster.forEach(function(e){for(var i=0;i<cols.length;i++){if(cols[i]<=e.start){cols[i]=e.end;e._lane=i;return;}}e._lane=cols.length;cols.push(e.end);});cluster.forEach(function(e){e._n=cols.length;out.push(e);});cluster=[];}
+  list.forEach(function(e){if(cluster.length&&e.start>=end){flush();end=0;}cluster.push(e);end=Math.max(end,e.end);});flush();return out;
+}
+function renderCal(){
+  var r=calRange(),now=Date.now();
+  if(calView==='month'){
+    var h='<div class="month">';['SUN','MON','TUE','WED','THU','FRI','SAT'].forEach(function(d){h+='<div class="wd">'+d+'</div>';});
+    for(var i=0;i<42;i++){var d=addDays(r[0],i),de=addDays(d,1).getTime(),evs=calEvents.filter(function(e){return e.start<de&&e.end>d.getTime();});
+      h+='<div class="cell'+(d.getMonth()!==calAnchor.getMonth()?' out':'')+(sameDay(d,now)?' today':'')+'" data-mday="'+ymd(d)+'"><span class="n">'+d.getDate()+'</span>';
+      evs.slice(0,3).forEach(function(e){var m=meta(e.acct);h+='<button class="chip2" data-calev="'+calEvents.indexOf(e)+'" style="background:'+m.t+';color:'+m.c+'">'+(e.allDay?'':esc(fmtTime(new Date(e.start)).replace(':00',''))+' ')+esc(e.title)+'</button>';});
+      if(evs.length>3)h+='<span class="more">+'+(evs.length-3)+' more</span>';h+='</div>';}
+    $('calMain').innerHTML=h+'</div>';return;
+  }
+  var days=calView==='day'?1:7,head='<div class="chead"><div class="gut"></div>',ad='<div class="allday"><div class="gut">all-day</div>',cols='';
+  for(var k=0;k<days;k++){
+    var d=addDays(r[0],k),ds=d.getTime(),de=addDays(d,1).getTime(),today=sameDay(d,now);
+    head+='<div class="d'+(today?' today':'')+'"><small>'+d.toLocaleDateString([], {weekday:'short'}).toUpperCase()+'</small><b>'+d.getDate()+'</b></div>';
+    ad+='<div class="d">'+calEvents.filter(function(e){return e.allDay&&e.start<de&&e.end>ds;}).map(function(e){var m=meta(e.acct);return '<button class="chip2" data-calev="'+calEvents.indexOf(e)+'" style="background:'+m.t+';color:'+m.c+'">'+esc(e.title)+'</button>';}).join('')+'</div>';
+    var timed=lanes(calEvents.filter(function(e){return !e.allDay&&e.start<de&&e.end>ds;}).map(function(e){return {e:e,start:Math.max(e.start,ds),end:Math.min(e.end,de)};}));
+    var col='<div class="dcol'+(today?' today':'')+'" data-dcol="'+ds+'" style="height:'+((LAST-FIRST+1)*HOUR)+'px">';
+    timed.forEach(function(x){var e=x.e,m=meta(e.acct),st=new Date(x.start),top=((st.getHours()+st.getMinutes()/60)-FIRST)*HOUR,hgt=Math.max(22,(x.end-x.start)/3600000*HOUR-3);if(top<0){hgt+=top;top=0;}if(hgt<14)return;
+      col+='<button class="ev2" data-calev="'+calEvents.indexOf(e)+'" style="--c:'+m.c+';background:'+m.t+';top:'+(top+1)+'px;height:'+hgt+'px;left:calc('+(x._lane/x._n*100)+'% + 3px);width:calc('+(100/x._n)+'% - 6px)"><b>'+esc(e.title)+'</b><small>'+esc(fmtTime(new Date(e.start)))+(e.where?' · '+esc(e.where):'')+'</small></button>';});
+    if(today){var n=new Date();var t=((n.getHours()+n.getMinutes()/60)-FIRST)*HOUR;if(t>=0)col+='<div class="nowline" style="top:'+t+'px"></div>';}
+    cols+=col+'</div>';
+  }
+  var hrs='<div class="hours">';for(var hh=FIRST;hh<=LAST;hh++){hrs+='<div>'+(hh===12?'12 PM':hh>12?(hh-12)+' PM':hh+' AM')+'</div>';}hrs+='</div>';
+  $('calMain').innerHTML=head+'</div>'+ad+'</div><div class="cbody" id="cbody"><div class="cgrid">'+hrs+cols+'</div></div>';
+  var b=$('cbody');if(b)b.scrollTop=Math.max(0,((new Date().getHours()-1)-FIRST)*HOUR);
+}
+function calOptions(sel,chosen){
+  var opts=calList.filter(function(c){return c.role==='owner'||c.role==='writer';});
+  if(!opts.length)opts=accounts.map(function(e){return {acct:e,id:'primary',name:meta(e).name,primary:true};});
+  sel.innerHTML=opts.map(function(c){var k=calKey(c);return '<option value="'+esc(k)+'"'+(k===chosen?' selected':'')+'>'+esc(meta(c.acct).name+(c.primary?'':' · '+c.name))+'</option>';}).join('');
+  if(!chosen||!sel.value){var p=opts.filter(function(c){return c.primary;})[0];if(p)sel.value=calKey(p);}
+}
+
+/* ---------- Google Chat ---------- */
+var CHAT_ACCT='maharoni@cbamhomes.com',CHAT_SCOPES='https://www.googleapis.com/auth/chat.spaces.readonly https://www.googleapis.com/auth/chat.messages https://www.googleapis.com/auth/directory.readonly';
+var CHATAPI='https://chat.googleapis.com/v1/',PEOPLE='https://people.googleapis.com/v1/';
+var chatOn=load('cc_chat_on',false),spaces=[],curSpace=null,people=load('cc_people',{}),meId=load('cc_chat_me',''),chatTimer=null;
+var GCOL=['#1f5fd6','#0f9d6e','#d64545','#c08a00','#7c4dcc','#0891b2','#c2417f'];
+function chatGate(msg){
+  $('spaces').innerHTML='<div class="empty" style="padding:28px 20px"><h2 class="serif" style="margin:0 0 8px;font-size:26px;color:#101a33">Google Chat</h2>'+msg+'</div>';
+  $('convo').innerHTML='<div class="empty">Your agent groups will show here.</div>';
+}
+function loadChat(){
+  if(accounts.indexOf(CHAT_ACCT)<0){chatGate('Connect your Coldwell Banker account (maharoni@cbamhomes.com) first.');return;}
+  if(!chatOn){chatGate('One more step: let the Command Center see your Coldwell Banker Chat groups.<br><br><button class="pill dark" id="chatOnBtn">Turn on Google Chat</button>');return;}
+  $('spaces').innerHTML='<div class="empty">Loading your groups…</div>';
+  api(CHAT_ACCT,CHATAPI+'spaces?pageSize=200').then(function(r){
+    spaces=(r.spaces||[]).filter(function(x){return x.spaceType!=='DIRECT_MESSAGE'||x.displayName;}).concat((r.spaces||[]).filter(function(x){return x.spaceType==='DIRECT_MESSAGE'&&!x.displayName;}));
+    renderSpaces();
+    if(!meId)api(CHAT_ACCT,PEOPLE+'people/me?personFields=names').then(function(p){meId=(p.resourceName||'').replace('people/','');save('cc_chat_me',meId);}).catch(function(){});
+    var first=curSpace||spaces.filter(function(x){return x.spaceType!=='DIRECT_MESSAGE';})[0]||spaces[0];if(first)openSpace(first.name);
+    (r.spaces||[]).filter(function(x){return x.spaceType==='DIRECT_MESSAGE';}).slice(0,30).forEach(dmName);
+  }).catch(function(e){
+    if(e&&e.status===403){chatGate('Google turned down Chat access for the Coldwell Banker account. Usually the company\'s Google admin has to allow it. <br><br><button class="pill dark" id="chatOnBtn">Try again</button>');}
+    else if(e&&e.status===401){chatOn=false;save('cc_chat_on',false);loadChat();}
+    else chatGate('Could not load Chat right now. <button class="pill ghost" id="chatRetry">Try again</button>');
+  });
+}
+function spaceLabel(sp){return sp.displayName||sp._dm||'Direct message';}
+function renderSpaces(){
+  var groups=spaces.filter(function(x){return x.spaceType!=='DIRECT_MESSAGE';}),dms=spaces.filter(function(x){return x.spaceType==='DIRECT_MESSAGE';});
+  function row(sp,i){var nm=spaceLabel(sp);return '<button class="sp'+(curSpace===sp.name?' on':'')+'" data-space="'+esc(sp.name)+'"><span class="ic" style="background:'+(sp.spaceType==='DIRECT_MESSAGE'?'#e8f0fd;color:#1f5fd6':GCOL[i%GCOL.length])+'">'+esc(initials(nm))+'</span><span><b>'+esc(nm)+'</b><small>'+(sp.spaceType==='DIRECT_MESSAGE'?'Direct message':'Group')+'</small></span></button>';}
+  $('spaces').innerHTML='<div style="padding:20px 20px 6px;display:flex;justify-content:space-between;align-items:center"><h1 class="serif">Chat</h1><button class="pill ghost" id="chatRefresh">Refresh</button></div>'+
+    (groups.length?'<div class="slbl">GROUPS</div>'+groups.map(row).join(''):'')+(dms.length?'<div class="slbl">DIRECT MESSAGES</div>'+dms.map(row).join(''):'')+(spaces.length?'':'<div class="empty">No Chat groups found.</div>');
+}
+function personName(uid){return people[uid]||'';}
+function resolvePeople(ids){
+  ids=ids.filter(function(x){return x&&!people[x];});if(!ids.length)return Promise.resolve();
+  var q=ids.slice(0,50).map(function(id){return 'resourceNames=people/'+encodeURIComponent(id);}).join('&');
+  return api(CHAT_ACCT,PEOPLE+'people:batchGet?'+q+'&personFields=names&sources=READ_SOURCE_TYPE_PROFILE&sources=READ_SOURCE_TYPE_DOMAIN_CONTACT').then(function(r){
+    (r.responses||[]).forEach(function(x){var p=x.person;if(p&&p.names&&p.names[0])people[(p.resourceName||'').replace('people/','')]=p.names[0].displayName;});save('cc_people',people);
+  }).catch(function(){});
+}
+function dmName(sp){
+  api(CHAT_ACCT,CHATAPI+sp.name+'/members?pageSize=10').then(function(r){
+    var ids=(r.memberships||[]).map(function(m){return m.member&&m.member.name&&m.member.name.replace('users/','');}).filter(function(x){return x&&x!==meId;});
+    return resolvePeople(ids).then(function(){var n=ids.map(personName).filter(Boolean).join(', ');if(n){sp._dm=n;renderSpaces();}});
+  }).catch(function(){});
+}
+function openSpace(name){
+  curSpace=name;renderSpaces();var sp=spaces.filter(function(x){return x.name===name;})[0];if(!sp)return;
+  var nm=spaceLabel(sp);
+  $('convo').innerHTML='<header><span class="sp" style="margin:0;padding:0"><span class="ic" style="background:#1f5fd6">'+esc(initials(nm))+'</span></span><div><h2>'+esc(nm)+'</h2><small style="color:#56617a;font-size:12px">Coldwell Banker · Google Chat</small></div></header><div class="cmsgs" id="cmsgs"><div class="empty">Loading…</div></div><form class="csend" id="csend"><label class="sr" for="ctext">Message</label><input id="ctext" placeholder="Message '+esc(nm)+'" autocomplete="off"><button class="pill dark" type="submit">Send</button></form>';
+  loadMsgs(true);
+  clearInterval(chatTimer);chatTimer=setInterval(function(){if(current==='chat'&&!document.hidden)loadMsgs(false);},20000);
+}
+function loadMsgs(scroll){
+  var name=curSpace;if(!name)return;
+  api(CHAT_ACCT,CHATAPI+name+'/messages?pageSize=50&orderBy=createTime%20desc').then(function(r){
+    if(name!==curSpace)return;
+    var list=(r.messages||[]).slice().reverse();
+    var ids=list.map(function(m){return m.sender&&m.sender.name&&m.sender.name.replace('users/','');});
+    return resolvePeople(ids).then(function(){
+      var box=$('cmsgs');if(!box)return;var atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+      var lastDay='';
+      box.innerHTML=list.length?list.map(function(m,i){
+        var uid=(m.sender&&m.sender.name||'').replace('users/',''),me=uid&&uid===meId,nm=me?'You':(personName(uid)||(m.sender&&m.sender.type==='BOT'?'App':'Agent'));
+        var d=new Date(m.createTime),day=d.toDateString(),sep='';if(day!==lastDay){lastDay=day;sep='<div style="align-self:center;font-size:11px;font-weight:700;color:#8a94ab;background:#eef1f7;border-radius:10px;padding:4px 12px">'+esc(sameDay(d,new Date())?'TODAY':d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}).toUpperCase())+'</div>';}
+        return sep+'<div class="cm'+(me?' me':'')+'"><span class="ini" style="background:'+(me?'#e2b04a':GCOL[(uid.length+uid.charCodeAt(uid.length-1||0))%GCOL.length])+'">'+esc(me?'MA':initials(nm))+'</span><div class="w"><span class="who"><b>'+esc(nm)+'</b> · '+esc(fmtTime(d))+'</span><div class="bub">'+esc(m.text||m.formattedText||(m.attachment?'[Attachment]':''))+'</div></div></div>';
+      }).join(''):'<div class="empty">No messages yet.</div>';
+      if(scroll||atBottom)box.scrollTop=box.scrollHeight;
+    });
+  }).catch(function(e){var box=$('cmsgs');if(box)box.innerHTML='<div class="empty">Could not load messages'+(e&&e.status?' ('+e.status+')':'')+'.</div>';});
 }
 
 /* ---------- compose + event ---------- */
@@ -612,12 +895,25 @@ function openCompose(from,to,subj,body){
   $('cTo').value=to||'';$('cCc').value='';$('cSubj').value=subj||'';$('cBody').value=body||'';
   $('compose').classList.add('on');setTimeout(function(){(to?$('cBody'):$('cTo')).focus();},50);
 }
-function openEvent(acct,title){
+var editing=null;
+function openEvent(acct,title,o){
   if(!accounts.length){toast('Connect an account first.');return;}
-  acctOptions($('eAcct'),acct||accounts[0]);
-  var d=new Date();$('eDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  $('eName').value=title||'';$('eWhere').value='';$('eNotes').value='';
-  $('evm').classList.add('on');setTimeout(function(){$('eName').focus();},50);
+  o=o||{};editing=o.ev||null;
+  var go2=function(){
+    var e=editing;
+    calOptions($('eAcct'),e?calKey(e.cal):(acct?acct+'|primary':''));
+    if(!e&&acct){var p=calList.filter(function(c){return c.acct===acct&&c.primary;})[0];if(p)$('eAcct').value=calKey(p);}
+    $('eAcct').disabled=!!e;
+    var st=e?new Date(e.start):(o.start?new Date(o.start):new Date()),en=e?new Date(e.end):new Date(st.getTime()+3600000);
+    if(!e&&!o.start){st.setMinutes(st.getMinutes()<30?30:60,0,0);en=new Date(st.getTime()+3600000);}
+    $('eDate').value=ymd(st);$('eStart').value=hm(st);$('eEnd').value=hm(en);$('eAll').checked=!!(e&&e.allDay);
+    $('eName').value=e?e.title:(title||'');$('eWhere').value=e?e.where:'';$('eNotes').value=e?e.notes:'';
+    $('eTitle').textContent=e?'Edit event':'New event';$('eSave').textContent=e?'Save changes':'Add to calendar';$('eDel').style.display=e?'':'none';
+    var ro=e&&!e.editable;['eName','eDate','eStart','eEnd','eWhere','eNotes','eAll'].forEach(function(id){$(id).disabled=ro;});$('eSave').style.display=ro?'none':'';$('eDel').style.display=e&&!ro?'':'none';
+    if(ro)$('eTitle').textContent='Event (view only)';
+    $('evm').classList.add('on');setTimeout(function(){if(!ro)$('eName').focus();},50);
+  };
+  if(!calsLoaded&&accounts.length)loadCalList().then(go2);else go2();
 }
 
 /* ---------- new-mail alerts (while the Command Center is open) ---------- */
@@ -631,7 +927,7 @@ function checkNew(){
       if(!firstPass[acct]&&!old.length){firstPass[acct]=1;return;}
       firstPass[acct]=1;
       fresh.forEach(function(id){fetchMeta(acct,id).then(function(m){
-        if(window.Notification&&Notification.permission==='granted'){var n=new Notification('New email · '+meta(acct).name,{body:m.fromName+': '+m.subject,tag:id});n.onclick=function(){window.focus();go('inbox');mail.unshift(m);renderList();openMsg(id);};}
+        if(window.Notification&&Notification.permission==='granted'){var n=new Notification('New email · '+meta(acct).name,{body:m.fromName+': '+m.subject,tag:id});n.onclick=function(){window.focus();go('inbox');loadInbox().then(function(){openMsg(m.threadId);});};}
       }).catch(function(){});});
       if(fresh.length){loadUnread();if(current==='inbox'&&filter!=='all'&&filter!==acct)return;if(current==='inbox'&&!query)loadInbox();}
     }).catch(function(){});
@@ -641,6 +937,10 @@ function checkNew(){
 /* ---------- wiring ---------- */
 function refreshAll(){renderBanner();renderAccts();loadUnread();loadEvents();loadInbox();}
 document.addEventListener('click',function(ev){
+  var col=ev.target.closest('.dcol');
+  if(col&&!ev.target.closest('.ev2')){var y=ev.clientY-col.getBoundingClientRect().top,mins=Math.floor(y/HOUR*2)*30+FIRST*60,st=new Date(Number(col.dataset.dcol)+mins*60000);openEvent('','',{start:st.getTime()});return;}
+  var cell=ev.target.closest('.month .cell');
+  if(cell&&!ev.target.closest('button')){calAnchor=new Date(parseDay(cell.dataset.mday));calView='day';save('cc_calview',calView);loadCal();return;}
   var t=ev.target.closest('button,[data-go]');if(!t)return;
   if(t.dataset.go){go(t.dataset.go);return;}
   if(t.dataset.act){var a=t.dataset.act;if(a==='compose')openCompose();else if(a==='manage'){renderManage();$('manage').classList.add('on');}else if(a==='event')openEvent();else if(a==='todo'){go('today');$('todoIn').focus();}else if(a==='tracker')go('tracker');return;}
@@ -648,6 +948,15 @@ document.addEventListener('click',function(ev){
   if(t.dataset.filter){filter=t.dataset.filter;renderAccts();loadInbox();return;}
   if(t.dataset.tab){tab=t.dataset.tab;query='';$('q').value='';document.querySelectorAll('#itabs button').forEach(function(b){b.classList.toggle('on',b===t);});loadInbox();return;}
   if(t.dataset.msg){openMsg(t.dataset.msg);return;}
+  if(t.dataset.tog){var tb=$('tb'+t.dataset.tog);if(tb){var show=tb.style.display==='none';tb.style.display=show?'block':'none';if(show&&selected)fillFrame(selected,Number(t.dataset.tog));}return;}
+  if(t.dataset.calview){calView=t.dataset.calview;save('cc_calview',calView);loadCal();return;}
+  if(t.dataset.calnav){var n=Number(t.dataset.calnav);if(!n)calAnchor=new Date();else calAnchor=calView==='month'?new Date(calAnchor.getFullYear(),calAnchor.getMonth()+n,1):addDays(calAnchor,n*(calView==='week'?7:1));loadCal();return;}
+  if(t.dataset.minav){calAnchor=new Date(calAnchor.getFullYear(),calAnchor.getMonth()+Number(t.dataset.minav),1);renderMini();return;}
+  if(t.dataset.calday){calAnchor=new Date(parseDay(t.dataset.calday));loadCal();return;}
+  if(t.dataset.calev){var ce=calEvents[Number(t.dataset.calev)];if(ce)openEvent(ce.acct,'',{ev:ce});return;}
+  if(t.dataset.space){openSpace(t.dataset.space);document.getElementById('convo').scrollIntoView({block:'start'});return;}
+  if(t.id==='chatOnBtn'){connect(CHAT_ACCT,CHAT_SCOPES);return;}
+  if(t.id==='chatRetry'||t.id==='chatRefresh'){loadChat();return;}
   if(t.dataset.open){go('inbox');openMsg(t.dataset.open);return;}
   if(t.dataset.do){doAction(t.dataset.do);return;}
   if(t.hasAttribute('data-back')){document.body.classList.remove('reading');return;}
@@ -656,27 +965,36 @@ document.addEventListener('click',function(ev){
   if(t.id==='mOutAll'){if(confirm('Sign out of all accounts on this device?'))signOutAll();return;}
   if(t.dataset.signout){if(confirm('Sign out of '+meta(t.dataset.signout).name+'?'))signOut(t.dataset.signout);return;}
   if(t.dataset.reconnect){connect(t.dataset.reconnect);return;}
-  if(t.id==='clearDone'){todos=todos.filter(function(x){return !x.done;});save('cc_todos',todos);renderTodos();return;}
-  if(t.dataset.deltodo){todos=todos.filter(function(x){return x.id!==t.dataset.deltodo;});save('cc_todos',todos);renderTodos();return;}
+  if(t.id==='clearDone'){todos=todos.filter(function(x){return !x.done;});saveTodos();renderTodos();return;}
+  if(t.dataset.deltodo){todos=todos.filter(function(x){return x.id!==t.dataset.deltodo;});saveTodos();renderTodos();return;}
   if(t.dataset.att){var m=selected,x=m&&m.atts[Number(t.dataset.att)];if(!x)return;toast('Downloading '+x.name+'…');
-    api(m.acct,G+'messages/'+m.id+'/attachments/'+x.id).then(function(r){var blob=new Blob([b64urlToBytes(r.data)],{type:x.type||'application/octet-stream'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=x.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},5000);}).catch(function(){toast('Could not download that file.');});return;}
+    api(m.acct,G+'messages/'+(x.msg||m.id)+'/attachments/'+x.id).then(function(r){var blob=new Blob([b64urlToBytes(r.data)],{type:x.type||'application/octet-stream'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=x.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},5000);}).catch(function(){toast('Could not download that file.');});return;}
   if(t.hasAttribute('data-close')){t.closest('.modal').classList.remove('on');return;}
 });
-document.addEventListener('change',function(ev){var id=ev.target.dataset&&ev.target.dataset.todo;if(!id)return;todos.forEach(function(x){if(x.id===id)x.done=ev.target.checked;});save('cc_todos',todos);renderTodos();});
+document.addEventListener('change',function(ev){var ck=ev.target.dataset&&ev.target.dataset.calkey;if(ck){if(ev.target.checked)delete calOff[ck];else calOff[ck]=1;save('cc_caloff',calOff);loadCal();return;}var id=ev.target.dataset&&ev.target.dataset.todo;if(!id)return;todos.forEach(function(x){if(x.id===id)x.done=ev.target.checked;});saveTodos();renderTodos();});
 $('todoForm').addEventListener('submit',function(ev){ev.preventDefault();var v=$('todoIn').value.trim();if(!v)return;addTodo(v,'');$('todoIn').value='';});
 $('searchForm').addEventListener('submit',function(ev){ev.preventDefault();query=$('q').value.trim();loadInbox();});
 document.addEventListener('submit',function(ev){
+  if(ev.target.id==='csend'){ev.preventDefault();var txt=$('ctext').value.trim(),sp=curSpace;if(!txt||!sp)return;$('ctext').value='';
+    api(CHAT_ACCT,CHATAPI+sp+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})}).then(function(){loadMsgs(true);}).catch(function(e){$('ctext').value=txt;toast('Message not sent'+(e&&e.status===403?': Chat access is blocked for this account.':'. Try again.'));});return;}
   if(ev.target.id==='replyBox'){ev.preventDefault();var m=selected,txt=$('replyText').value.trim();if(!m||!txt)return;
-    var h=m.h||{},to=h['reply-to']||h.from,subj=/^re:/i.test(m.subject)?m.subject:'Re: '+m.subject,mid=h['message-id'];
+    var h=m.h||{},to=h['reply-to']||h.from||m.fromEmail,subj=/^re:/i.test(m.subject)?m.subject:'Re: '+m.subject,mid=h['message-id'];
     var extra=mid?['In-Reply-To: '+mid,'References: '+((h.references?h.references+' ':'')+mid)]:[];
     send(m.acct,mime(m.acct,to,'',subj,txt,extra),m.threadId).then(function(){$('replyText').value='';toast('Reply sent from '+meta(m.acct).name);}).catch(function(){toast('Reply not sent. Try again.');});}
 });
 $('cForm').addEventListener('submit',function(ev){ev.preventDefault();var from=$('cFrom').value;
   send(from,mime(from,$('cTo').value.trim(),$('cCc').value.trim(),$('cSubj').value.trim(),$('cBody').value)).then(function(){$('compose').classList.remove('on');toast('Sent from '+meta(from).name);}).catch(function(e){toast(e&&e.expired?'Refresh access for that account first.':'Not sent. Check the address and try again.');});});
-$('eForm').addEventListener('submit',function(ev){ev.preventDefault();var acct=$('eAcct').value,d=$('eDate').value;
-  var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
-  var body={summary:$('eName').value.trim(),location:$('eWhere').value.trim()||undefined,description:$('eNotes').value.trim()||undefined,start:{dateTime:d+'T'+$('eStart').value+':00',timeZone:tz},end:{dateTime:d+'T'+$('eEnd').value+':00',timeZone:tz}};
-  api(acct,C+'calendars/primary/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(){$('evm').classList.remove('on');toast('Added to '+meta(acct).name+' calendar');loadEvents();}).catch(function(e){toast(e&&e.expired?'Refresh access for that account first.':'Event not added. Check the times.');});});
+$('eForm').addEventListener('submit',function(ev){ev.preventDefault();
+  var key=editing?calKey(editing.cal):$('eAcct').value,i=key.indexOf('|'),acct=key.slice(0,i),cal=key.slice(i+1),d=$('eDate').value,all=$('eAll').checked;
+  var tz=Intl.DateTimeFormat().resolvedOptions().timeZone,s1=$('eStart').value||'09:00',e1=$('eEnd').value||'10:00';
+  if(!all&&e1<=s1){toast('The end time needs to be after the start time.');return;}
+  var body={summary:$('eName').value.trim(),location:$('eWhere').value.trim(),description:$('eNotes').value.trim(),
+    start:all?{date:d,dateTime:null}:{dateTime:d+'T'+s1+':00',timeZone:tz,date:null},end:all?{date:ymd(addDays(parseDay(d),1)),dateTime:null}:{dateTime:d+'T'+e1+':00',timeZone:tz,date:null}};
+  var url=C+'calendars/'+encodeURIComponent(cal)+'/events'+(editing?'/'+encodeURIComponent(editing.id):'');
+  api(acct,url,{method:editing?'PATCH':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(){$('evm').classList.remove('on');toast((editing?'Saved to ':'Added to ')+meta(acct).name+' calendar');editing=null;loadEvents();if(current==='calendar')loadCal();}).catch(function(e){toast(e&&e.expired?'Connect that account again first.':'That didn\'t save. Check the date and times.');});});
+$('eDel').addEventListener('click',function(){var e=editing;if(!e||!confirm('Delete "'+e.title+'"?'))return;
+  api(e.acct,C+'calendars/'+encodeURIComponent(e.cal.id)+'/events/'+encodeURIComponent(e.id),{method:'DELETE'}).then(function(){$('evm').classList.remove('on');editing=null;toast('Event deleted');loadEvents();if(current==='calendar')loadCal();}).catch(function(){toast('Could not delete that event.');});});
+$('eAll').addEventListener('change',function(){$('eStart').disabled=$('eEnd').disabled=this.checked;});
 document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(ev){if(ev.target===m)m.classList.remove('on');});});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.querySelectorAll('.modal.on').forEach(function(m){m.classList.remove('on');});});
 
@@ -685,6 +1003,8 @@ document.addEventListener('click',function ask(){document.removeEventListener('c
 
 if(!device&&accounts.length){accounts.forEach(function(e){broken[e]=1;});saveBroken();}   // connected before the lasting sign-in existed
 sortAccts();renderNav();renderToday();go(current);refreshAll();
+if(device){keeper({action:'list'}).then(function(j){if(!j)return;if(j.error==='unknown_device'){device='';save('cc_device','');accounts=[];save('cc_accounts',accounts);refreshAll();return;}
+  if(Array.isArray(j.emails)){var changed=false;j.emails.forEach(function(e){if(accounts.indexOf(e)<0){accounts.push(e);changed=true;}});accounts=accounts.filter(function(e){var keep=j.emails.indexOf(e)>=0;if(!keep)changed=true;return keep;});if(changed){sortAccts();save('cc_accounts',accounts);calsLoaded=false;refreshAll();}}}).catch(function(){});syncTodos();}
 setInterval(function(){renderToday();renderEvents();renderBanner();},60000);
 setInterval(checkNew,90000);setTimeout(checkNew,5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){renderBanner();loadUnread();}});
