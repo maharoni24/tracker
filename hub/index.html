@@ -212,6 +212,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
     <span class="lbl">YOUR INBOXES</span>
     <div class="agrid" id="agrid"></div>
     <button class="connect" id="connectBtn">+ Connect an account</button>
+    <button class="connect" data-act="manage" style="background:transparent">Manage &amp; sign out</button>
   </div>
 </aside>
 <main>
@@ -241,7 +242,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
       <div class="stat"><span class="num" style="background:#e8f0fd;color:#1f5fd6" id="sUnread">–</span><div><b>Unread emails</b><small id="sUnreadSub">Across your inboxes</small></div></div>
       <div class="stat"><span class="num" style="background:#f1ebfc;color:#7c4dcc" id="sEvents">–</span><div><b>Events today</b><small id="sEventsSub">All calendars</small></div></div>
       <div class="stat"><span class="num" style="background:#e6f6ef;color:#0f9d6e" id="sTodos">0</span><div><b>Follow-ups left</b><small id="sTodosSub">Your list</small></div></div>
-      <div class="stat"><span class="num" style="background:#fdece6;color:#e0623c" id="sAccts">0</span><div><b>Inboxes connected</b><small id="sAcctsSub">of 7</small></div></div>
+      <button class="stat" data-act="manage" style="border:0;text-align:left;font:inherit;color:inherit"><span class="num" style="background:#fdece6;color:#e0623c" id="sAccts">0</span><div><b>Inboxes connected</b><small id="sAcctsSub">Manage &amp; sign out</small></div></button>
     </div>
     <div class="cols">
       <section class="card"><div class="hd"><h2>Your day</h2></div><div id="tEvents"></div></section>
@@ -301,6 +302,14 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
     <div class="btns"><button type="button" class="pill ghost" data-close>Cancel</button><button class="pill dark" type="submit">Add to calendar</button></div>
   </form>
 </div>
+<div class="modal" id="manage" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <h3 class="serif" id="mTitle">Your accounts</h3>
+    <p style="margin:0;color:#56617a;font-size:14px">Accounts stay signed in on this device until you sign out here.</p>
+    <div id="mList"></div>
+    <div class="btns"><button type="button" class="pill ghost" id="mConnect">+ Connect an account</button><button type="button" class="pill ghost" data-close>Close</button><button type="button" class="pill dark" id="mOutAll">Sign out of everything</button></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -344,36 +353,79 @@ function utf8b64(s){var b=new TextEncoder().encode(s),bin='';for(var i=0;i<b.len
 function b64url(s){return utf8b64(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function encHeader(s){return /^[\x20-\x7e]*$/.test(s)?s:'=?UTF-8?B?'+utf8b64(s)+'?=';}
 
-/* ---------- Google sign-in ---------- */
-var pending=null;
+/* ---------- Google sign-in (lasting, through the key keeper) ---------- */
+var KEEPER='https://script.google.com/macros/s/AKfycbyNENEC4WuAPEii73gF_a4spWw6FHWKWuDl8ngz5N4mLesCDUn07RRfkPz_9DFMjBNhEQ/exec';
+var device=load('cc_device','');
+var broken=load('cc_broken',{});   // accounts that need connecting again
+function saveBroken(){save('cc_broken',broken);}
+function keeper(body){
+  if(device&&!body.device)body.device=device;
+  return fetch(KEEPER,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();});
+}
 function gisReady(){return !!(window.google&&google.accounts&&google.accounts.oauth2);}
 function connect(hint){
   if(!gisReady()){toast('Google sign-in is still loading. Try again in a moment.');return;}
-  var client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPES,hint:hint||undefined,prompt:hint?'':'select_account',
+  var client=google.accounts.oauth2.initCodeClient({client_id:CLIENT_ID,scope:SCOPES,ux_mode:'popup',hint:hint||undefined,select_account:!hint,
     callback:function(r){
       if(r.error){toast('Google did not connect the account ('+r.error+').');return;}
-      if(!google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/gmail.modify')){toast('Please tick every box on Google\'s screen so the Command Center can show that inbox.');return;}
-      var tok=r.access_token,exp=Date.now()+(Number(r.expires_in)||3600)*1000;
-      fetch('https://gmail.googleapis.com/gmail/v1/users/me/profile',{headers:{Authorization:'Bearer '+tok}}).then(function(x){return x.json();}).then(function(p){
-        var email=String(p.emailAddress||'').toLowerCase();if(!email){toast('Could not read that account.');return;}
-        tokens[email]={t:tok,exp:exp};saveTokens();
+      if(!google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/gmail.modify','https://www.googleapis.com/auth/calendar.events')){toast('Please tick every box on Google\'s screen so the Command Center can show that inbox and calendar.');return;}
+      toast('Connecting…');
+      keeper({action:'exchange',code:r.code}).then(function(j){
+        if(j.error==='no_refresh'){toast('Google needs one more pass for '+meta(j.email).name+'. Click it again in the bar above.');broken[j.email]=1;saveBroken();if(accounts.indexOf(j.email)<0){accounts.push(j.email);sortAccts();save('cc_accounts',accounts);}renderBanner();return;}
+        if(j.error==='not_allowed'){toast(j.email+' is not one of your seven accounts.');return;}
+        if(j.error){toast('That account did not connect ('+j.error+'). Try again.');return;}
+        if(j.device){device=j.device;save('cc_device',device);}
+        var email=j.email;tokens[email]={t:j.access_token,exp:Date.now()+(Number(j.expires_in)||3600)*1000};saveTokens();
+        delete broken[email];saveBroken();
         if(accounts.indexOf(email)<0){accounts.push(email);sortAccts();save('cc_accounts',accounts);}
-        toast(meta(email).name+' connected');
+        toast(meta(email).name+' connected and will stay signed in');
         refreshAll();
-      }).catch(function(){toast('Could not reach Gmail for that account.');});
+      }).catch(function(){toast('Could not reach the key keeper. Try again.');});
     },
     error_callback:function(e){if(e&&e.type==='popup_failed_to_open')toast('Your browser blocked the Google window. Allow pop-ups for agentdealtracker.com.');}
   });
-  client.requestAccessToken();
+  client.requestCode();
 }
-function api(email,url,opt){
-  if(!live(email))return Promise.reject({expired:email});
-  opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+tokens[email].t},opt.headers||{});
-  return fetch(url,opt).then(function(r){
-    if(r.status===401){delete tokens[email];saveTokens();renderBanner();throw {expired:email};}
-    if(!r.ok)return r.text().then(function(t){throw {status:r.status,text:t};});
-    return r.status===204?{}:r.json();
+var inflight={};
+function ensure(email){
+  if(live(email))return Promise.resolve(tokens[email].t);
+  if(broken[email]||!device)return Promise.reject({expired:email});
+  if(inflight[email])return inflight[email];
+  inflight[email]=keeper({action:'token',email:email}).then(function(j){
+    delete inflight[email];
+    if(j.access_token){tokens[email]={t:j.access_token,exp:Date.now()+(Number(j.expires_in)||3600)*1000};saveTokens();return j.access_token;}
+    if(j.error==='reconnect'||j.error==='unknown_device'){broken[email]=1;saveBroken();renderBanner();}
+    throw {expired:email};
+  },function(e){delete inflight[email];throw {offline:email};});
+  return inflight[email];
+}
+function api(email,url,opt,retried){
+  return ensure(email).then(function(t){
+    var o=Object.assign({},opt||{});o.headers=Object.assign({Authorization:'Bearer '+t},(opt&&opt.headers)||{});
+    return fetch(url,o).then(function(r){
+      if(r.status===401&&!retried){delete tokens[email];saveTokens();return api(email,url,opt,true);}
+      if(!r.ok)return r.text().then(function(tx){throw {status:r.status,text:tx};});
+      return r.status===204?{}:r.json();
+    });
   });
+}
+function ok(e){return !broken[e];}
+function signOut(email){
+  keeper({action:'signout',email:email}).catch(function(){});
+  delete tokens[email];saveTokens();delete broken[email];saveBroken();
+  accounts=accounts.filter(function(x){return x!==email;});save('cc_accounts',accounts);
+  if(filter===email)filter='all';
+  mail=mail.filter(function(m){return m.acct!==email;});delete unread[email];
+  toast(meta(email).name+' signed out');refreshAll();renderManage();
+}
+function signOutAll(){
+  keeper({action:'signout_all'}).catch(function(){});
+  ['cc_tokens','cc_accounts','cc_device','cc_broken','cc_seen'].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});
+  tokens={};accounts=[];device='';broken={};mail=[];unread={};filter='all';
+  $('manage').classList.remove('on');toast('Signed out of everything');refreshAll();
+}
+function renderManage(){
+  $('mList').innerHTML=accounts.length?accounts.map(function(e){var m=meta(e);return '<div class="todo"><span class="av" style="background:'+m.c+';width:36px;height:36px;font-size:11px">'+esc(m.ini)+'</span><span><b>'+esc(m.name)+'</b><small>'+esc(e)+(broken[e]?' · needs connecting again':' · signed in')+'</small></span>'+(broken[e]?'<button class="pill ghost" data-reconnect="'+esc(e)+'">Connect</button>':'')+'<button class="pill ghost" data-signout="'+esc(e)+'">Sign out</button></div>';}).join(''):'<div class="empty">No accounts connected on this device.</div>';
 }
 var G='https://gmail.googleapis.com/gmail/v1/users/me/';
 var C='https://www.googleapis.com/calendar/v3/';
@@ -407,7 +459,7 @@ var unread={};
 function totalUnread(){var s=0;accounts.forEach(function(e){s+=unread[e]||0;});return s;}
 function setBadge(){var n=totalUnread()||'';['nb-inbox','tb-inbox'].forEach(function(id){var b=$(id);if(b)b.textContent=n;});}
 function renderAccts(){
-  $('agrid').innerHTML=accounts.map(function(e){var m=meta(e);return '<button class="av'+(live(e)?'':' off')+'" style="background:'+m.c+';--ring:'+m.ring+'" title="'+esc(m.name+' — '+e)+'" data-acct="'+esc(e)+'">'+esc(m.ini)+'<span class="n">'+(unread[e]||'')+'</span></button>';}).join('');
+  $('agrid').innerHTML=accounts.map(function(e){var m=meta(e);return '<button class="av'+(broken[e]?' off':'')+'" style="background:'+m.c+';--ring:'+m.ring+'" title="'+esc(m.name+' — '+e)+'" data-acct="'+esc(e)+'">'+esc(m.ini)+'<span class="n">'+(unread[e]||'')+'</span></button>';}).join('');
   $('sAccts').textContent=accounts.length;
   var c=$('chips');
   c.innerHTML='<button class="all'+(filter==='all'?' on':'')+'" data-filter="all">All inboxes</button>'+accounts.map(function(e){var m=meta(e);return '<button data-filter="'+esc(e)+'" class="'+(filter===e?'on':'')+'"><span class="ini" style="background:'+m.c+'">'+esc(m.ini)+'</span>'+esc(m.name)+'</button>';}).join('');
@@ -416,10 +468,10 @@ function renderAccts(){
 function renderBanner(){
   var b=$('banner'),t=$('bannerText');
   b.querySelectorAll('.chip').forEach(function(x){x.remove();});
-  if(!accounts.length){t.textContent='Connect your inboxes to fill the Command Center. Start with any account:';b.classList.add('on');var k=document.createElement('button');k.className='chip';k.style.background='#0b1f4d';k.textContent='+ Connect an account';k.onclick=function(){connect();};b.appendChild(k);return;}
-  var exp=accounts.filter(function(e){return !live(e);});
+  if(!accounts.length){t.textContent='Connect your inboxes once and they stay signed in until you sign out. Start with any account:';b.classList.add('on');var k=document.createElement('button');k.className='chip';k.style.background='#0b1f4d';k.textContent='+ Connect an account';k.onclick=function(){connect();};b.appendChild(k);return;}
+  var exp=accounts.filter(function(e){return broken[e];});
   if(!exp.length){b.classList.remove('on');renderAccts();return;}
-  t.textContent='Google asks you to refresh access each hour. Tap to refresh:';
+  t.textContent='Google needs you to connect these again (a password change or a removed permission does this):';
   exp.forEach(function(e){var m=meta(e),k=document.createElement('button');k.className='chip';k.style.background=m.c;k.textContent=m.name;k.onclick=function(){connect(e);};b.appendChild(k);});
   b.classList.add('on');renderAccts();
 }
@@ -434,7 +486,7 @@ function renderToday(){
 var events=[];
 function loadEvents(){
   var s=new Date();s.setHours(0,0,0,0);var e=new Date(s);e.setDate(s.getDate()+1);
-  var jobs=accounts.filter(live).map(function(acct){
+  var jobs=accounts.filter(ok).map(function(acct){
     return api(acct,C+'calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=50&timeMin='+encodeURIComponent(s.toISOString())+'&timeMax='+encodeURIComponent(e.toISOString()))
       .then(function(r){return (r.items||[]).filter(function(x){return x.status!=='cancelled';}).map(function(x){var allDay=!x.start.dateTime;return {acct:acct,title:x.summary||'(No title)',start:allDay?s.getTime():Date.parse(x.start.dateTime),end:allDay?e.getTime():Date.parse(x.end.dateTime),allDay:allDay,where:x.location||'',link:x.hangoutLink||''};});})
       .catch(function(){return [];});
@@ -469,7 +521,7 @@ function addTodo(title,tag){todos.unshift({id:Date.now()+''+Math.random().toStri
 var filter='all',tab='primary',query='',inboxLoaded=false,mail=[],pages={},selected=null;
 function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' category:primary';else if(tab==='other')q+=' -category:primary';else q+=' is:unread';return query?query:q;}
 function loadUnread(){
-  accounts.filter(live).forEach(function(e){api(e,G+'labels/INBOX').then(function(l){unread[e]=l.messagesUnread||0;renderAccts();$('sUnread').textContent=totalUnread();}).catch(function(){});});
+  accounts.filter(ok).forEach(function(e){api(e,G+'labels/INBOX').then(function(l){unread[e]=l.messagesUnread||0;renderAccts();$('sUnread').textContent=totalUnread();}).catch(function(){});});
 }
 function fetchMeta(acct,id){
   return api(acct,G+'messages/'+id+'?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date').then(function(m){
@@ -480,7 +532,7 @@ function fetchMeta(acct,id){
 }
 function loadInbox(more){
   inboxLoaded=true;
-  var targets=(filter==='all'?accounts:[filter]).filter(live);
+  var targets=(filter==='all'?accounts:[filter]).filter(ok);
   if(!more){mail=[];pages={};$('msgs').innerHTML='<div class="empty">Loading…</div>';}
   if(!targets.length){$('msgs').innerHTML='<div class="empty">'+(accounts.length?'Refresh access above to load mail.':'Connect an account to see your mail.')+'</div>';renderNeeds();return Promise.resolve();}
   var q=tabQuery();
@@ -570,7 +622,7 @@ function openEvent(acct,title){
 /* ---------- new-mail alerts (while the Command Center is open) ---------- */
 var seen=load('cc_seen',{}),firstPass={};
 function checkNew(){
-  accounts.filter(live).forEach(function(acct){
+  accounts.filter(ok).forEach(function(acct){
     api(acct,G+'messages?maxResults=5&q='+encodeURIComponent('in:inbox is:unread category:primary')).then(function(r){
       var ids=(r.messages||[]).map(function(x){return x.id;}),old=seen[acct]||[];
       var fresh=ids.filter(function(id){return old.indexOf(id)<0;});
@@ -590,8 +642,8 @@ function refreshAll(){renderBanner();renderAccts();loadUnread();loadEvents();loa
 document.addEventListener('click',function(ev){
   var t=ev.target.closest('button,[data-go]');if(!t)return;
   if(t.dataset.go){go(t.dataset.go);return;}
-  if(t.dataset.act){var a=t.dataset.act;if(a==='compose')openCompose();else if(a==='event')openEvent();else if(a==='todo'){go('today');$('todoIn').focus();}else if(a==='tracker')go('tracker');return;}
-  if(t.dataset.acct){var e=t.dataset.acct;if(!live(e)){connect(e);return;}filter=e;go('inbox');renderAccts();loadInbox();return;}
+  if(t.dataset.act){var a=t.dataset.act;if(a==='compose')openCompose();else if(a==='manage'){renderManage();$('manage').classList.add('on');}else if(a==='event')openEvent();else if(a==='todo'){go('today');$('todoIn').focus();}else if(a==='tracker')go('tracker');return;}
+  if(t.dataset.acct){var e=t.dataset.acct;if(broken[e]){connect(e);return;}filter=e;go('inbox');renderAccts();loadInbox();return;}
   if(t.dataset.filter){filter=t.dataset.filter;renderAccts();loadInbox();return;}
   if(t.dataset.tab){tab=t.dataset.tab;query='';$('q').value='';document.querySelectorAll('#itabs button').forEach(function(b){b.classList.toggle('on',b===t);});loadInbox();return;}
   if(t.dataset.msg){openMsg(t.dataset.msg);return;}
@@ -599,7 +651,10 @@ document.addEventListener('click',function(ev){
   if(t.dataset.do){doAction(t.dataset.do);return;}
   if(t.hasAttribute('data-back')){document.body.classList.remove('reading');return;}
   if(t.id==='moreBtn'){loadInbox(true);return;}
-  if(t.id==='connectBtn'){connect();return;}
+  if(t.id==='connectBtn'||t.id==='mConnect'){connect();return;}
+  if(t.id==='mOutAll'){if(confirm('Sign out of all accounts on this device?'))signOutAll();return;}
+  if(t.dataset.signout){if(confirm('Sign out of '+meta(t.dataset.signout).name+'?'))signOut(t.dataset.signout);return;}
+  if(t.dataset.reconnect){connect(t.dataset.reconnect);return;}
   if(t.id==='clearDone'){todos=todos.filter(function(x){return !x.done;});save('cc_todos',todos);renderTodos();return;}
   if(t.dataset.deltodo){todos=todos.filter(function(x){return x.id!==t.dataset.deltodo;});save('cc_todos',todos);renderTodos();return;}
   if(t.dataset.att){var m=selected,x=m&&m.atts[Number(t.dataset.att)];if(!x)return;toast('Downloading '+x.name+'…');
