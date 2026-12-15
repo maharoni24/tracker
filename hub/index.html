@@ -482,7 +482,7 @@ function loadInbox(more){
   inboxLoaded=true;
   var targets=(filter==='all'?accounts:[filter]).filter(live);
   if(!more){mail=[];pages={};$('msgs').innerHTML='<div class="empty">Loading…</div>';}
-  if(!targets.length){$('msgs').innerHTML='<div class="empty">'+(accounts.length?'Refresh access above to load mail.':'Connect an account to see your mail.')+'</div>';return Promise.resolve();}
+  if(!targets.length){$('msgs').innerHTML='<div class="empty">'+(accounts.length?'Refresh access above to load mail.':'Connect an account to see your mail.')+'</div>';renderNeeds();return Promise.resolve();}
   var q=tabQuery();
   return Promise.all(targets.map(function(acct){
     if(more&&!pages[acct])return [];
