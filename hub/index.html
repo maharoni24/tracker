@@ -1176,7 +1176,7 @@ function calOptions(sel,chosen){
 }
 
 /* ---------- Google Chat (laid out like Google Chat) ---------- */
-var CHAT_ACCT='maharoni@cbamhomes.com',CHAT_SCOPES='https://www.googleapis.com/auth/chat.spaces.readonly https://www.googleapis.com/auth/chat.messages https://www.googleapis.com/auth/directory.readonly https://www.googleapis.com/auth/chat.users.readstate';
+var CHAT_ACCT='maharoni@cbamhomes.com',CHAT_SCOPES='https://www.googleapis.com/auth/chat.spaces.readonly https://www.googleapis.com/auth/chat.messages https://www.googleapis.com/auth/directory.readonly https://www.googleapis.com/auth/chat.users.readstate https://www.googleapis.com/auth/chat.memberships.readonly';
 var CHATAPI='https://chat.googleapis.com/v1/',PEOPLE='https://people.googleapis.com/v1/';
 var chatOn=load('cc_chat_on',false),spaces=[],curSpace=null,people=load('cc_people',{}),photos=load('cc_photos',{}),meId=load('cc_chat_me',''),chatTimer=null,listTimer=null,readState={},readOk=true,chatQ='',secClosed=load('cc_chat_sec',{});
 var GCOL=['#1a73e8','#188038','#d93025','#e37400','#9334e6','#007b83','#c5221f','#1967d2','#b06000','#a142f4'];
@@ -1198,7 +1198,7 @@ function loadChat(){
   var page=function(tok){return api(CHAT_ACCT,CHATAPI+'spaces?pageSize=1000'+(tok?'&pageToken='+tok:'')).then(function(r){all=all.concat(r.spaces||[]);return r.nextPageToken&&all.length<3000?page(r.nextPageToken):all;});};
   page().then(function(list){
     var old={};spaces.forEach(function(x){old[x.name]=x;});
-    spaces=list.map(function(x){var o=old[x.name];if(o){x._dm=o._dm;x._uid=o._uid;}return x;}).sort(function(a,b){return String(b.lastActiveTime||b.createTime||'').localeCompare(String(a.lastActiveTime||a.createTime||''));});
+    spaces=list.map(function(x){var o=old[x.name]||{},c=dmCache[x.name]||{};x._dm=o._dm||c.n;x._uid=o._uid||c.u;return x;}).sort(function(a,b){return String(b.lastActiveTime||b.createTime||'').localeCompare(String(a.lastActiveTime||a.createTime||''));});
     renderSpaces();
     if(!meId)api(CHAT_ACCT,PEOPLE+'people/me?personFields=names,photos').then(function(p){meId=(p.resourceName||'').replace('people/','');save('cc_chat_me',meId);if(p.photos&&p.photos[0]){photos[meId]=p.photos[0].url;save('cc_photos',photos);}}).catch(function(){});
     if(!curSpace){var pl=pins(),first=spaces.filter(function(x){return pl.indexOf(x.name)>=0;})[0]||spaces[0];if(first)openSpace(first.name);}
@@ -1237,7 +1237,7 @@ function renderSpaces(){
   var keep=$('chq')&&document.activeElement===$('chq');
   $('spaces').innerHTML='<div class="chhead"><h1 class="serif">Chat</h1><span><button class="icb" id="chatRefresh" title="Refresh" aria-label="Refresh">'+ms('refresh')+'</button><a class="icb" href="https://mail.google.com/chat/u/'+esc(CHAT_ACCT)+'/#chat/home" target="_blank" rel="noopener" title="Open Google Chat" aria-label="Open Google Chat">'+ms('open_in_new')+'</a></span></div>'+
     '<label class="chsearch">'+ms('search')+'<input id="chq" placeholder="Search chats" value="'+esc(chatQ)+'" aria-label="Search chats"></label>'+
-    (readOk?'':'<div class="chnote">'+ms('mark_chat_unread')+'<span>Show which chats are unread</span><button id="chatOnBtn">Turn on</button></div>')+
+    (readOk?'':'<div class="chnote">'+ms('mark_chat_unread')+'<span>Show people\'s names, photos and unread chats</span><button id="chatOnBtn">Turn on</button></div>')+
     '<div class="chlist">'+sec('pin','Pinned',pinned)+sec('dm','Direct messages',dms,15)+sec('sp','Spaces',grp,20)+(spaces.length?'':'<div class="empty">No chats found.</div>')+'</div>';
   if(keep){var i=$('chq');i.focus();i.setSelectionRange(i.value.length,i.value.length);}
 }
@@ -1253,15 +1253,17 @@ function resolvePeople(ids){
 function dmName(sp){
   api(CHAT_ACCT,CHATAPI+sp.name+'/members?pageSize=10').then(function(r){
     var ids=(r.memberships||[]).map(function(m){return m.member&&m.member.name&&m.member.name.replace('users/','');}).filter(function(x){return x&&x!==meId;});
-    return resolvePeople(ids).then(function(){var n=ids.map(personName).filter(Boolean).join(', ');if(n){sp._dm=n;sp._uid=ids[0];renderSpacesSoon();if(curSpace===sp.name)renderHeader();}});
-  }).catch(function(){});
+    return resolvePeople(ids).then(function(){var n=ids.map(personName).filter(Boolean).join(', ');if(n){sp._dm=n;sp._uid=ids[0];saveDm();renderSpacesSoon();if(curSpace===sp.name)renderHeader();}});
+  }).catch(function(e){if(e&&e.status===403&&readOk){readOk=false;renderSpaces();}});
 }
+var dmCache=load('cc_dm',{});
+function saveDm(){spaces.forEach(function(x){if(x._dm)dmCache[x.name]={n:x._dm,u:x._uid};});save('cc_dm',dmCache);}
 function renderHeader(){
   var sp=spaces.filter(function(x){return x.name===curSpace;})[0];if(!sp||!$('chHead'))return;var p=pins().indexOf(sp.name)>=0,dm=sp.spaceType==='DIRECT_MESSAGE';
   var n=sp.membershipCount&&sp.membershipCount.joinedDirectHumanUserCount;
   $('chHead').innerHTML=avatarHtml(sp,'av2')+'<div style="min-width:0;flex:1"><h2 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(spaceLabel(sp))+'</h2><small>'+(dm?'Direct message':(n?n+' members':'Space'))+'</small></div>'+
     '<button class="icb'+(p?' on':'')+'" data-pin="'+esc(sp.name)+'" title="'+(p?'Unpin':'Pin')+'" aria-label="'+(p?'Unpin':'Pin')+'">'+ms('push_pin',p)+'</button>'+
-    '<a class="icb" href="https://mail.google.com/chat/u/'+esc(CHAT_ACCT)+'/#chat/'+(dm?'dm':'space')+'/'+esc(spaceId(sp.name))+'" target="_blank" rel="noopener" title="Open in Google Chat" aria-label="Open in Google Chat">'+ms('open_in_new')+'</a>';
+    '<a class="icb" href="'+esc(sp.spaceUri||('https://chat.google.com/'+(dm?'dm':'room')+'/'+spaceId(sp.name)))+'" target="_blank" rel="noopener" title="Open in Google Chat" aria-label="Open in Google Chat">'+ms('open_in_new')+'</a>';
 }
 function openSpace(name){
   curSpace=name;var sp=spaces.filter(function(x){return x.name===name;})[0];if(!sp)return;renderSpaces();
@@ -1282,6 +1284,8 @@ function loadMsgs(scroll){
     var list=(r.messages||[]).slice().reverse();
     var ids=list.map(function(m){return m.sender&&m.sender.name&&m.sender.name.replace('users/','');});
     return resolvePeople(ids).then(function(){
+      var sp0=spaces.filter(function(x){return x.name===name;})[0];
+      if(sp0&&sp0.spaceType==='DIRECT_MESSAGE'&&!sp0._dm){var other=ids.filter(function(x){return x&&x!==meId;})[0];if(other&&personName(other)){sp0._dm=personName(other);sp0._uid=other;saveDm();renderSpaces();renderHeader();}}
       var box=$('cmsgs');if(!box)return;var atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
       var lastDay='',prevUid='',prevT=0;
       box.innerHTML=list.length?list.map(function(m){
