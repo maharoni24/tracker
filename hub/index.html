@@ -437,6 +437,26 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .pick{display:flex;flex-direction:column;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
 .pick button{display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid #f0f2f7;background:#fff;padding:10px 12px;text-align:left;font-size:14px}
 .pick button:hover{background:#f3f5fa}.pick img{width:18px;height:18px}
+/* private gate + lock */
+#gate,#lockScr{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 30% 20%,#173a85,#0b1f4d 60%);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+#gate.on,#lockScr.on{display:flex}
+.gbox2{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:420px}
+.gbox2 .mk{width:72px;height:72px;border-radius:20px;background:#e2b04a;color:#0b1f4d;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px}
+.gbox2 h1{margin:0;font-size:34px}.gbox2 p{margin:0;color:#c9d2e6;font-size:15px;line-height:1.5}
+.gbox2 button{height:50px;padding:0 26px;border-radius:25px;border:0;background:#e2b04a;color:#0b1f4d;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:10px}
+.lockset{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.lockset .rowx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+/* undo bar, menus, shortcuts help */
+#undoBar{position:fixed;left:24px;bottom:24px;z-index:70;background:#1f2433;color:#fff;border-radius:12px;padding:12px 10px 12px 18px;display:none;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px}
+#undoBar.on{display:flex}
+#undoBar button{border:0;background:none;color:#8ab4f8;font-weight:800;font-size:14px;padding:6px 8px;border-radius:8px}
+#undoBar button:hover{background:rgba(255,255,255,.1)}
+@media (max-width:900px){#undoBar{left:12px;right:12px;bottom:100px}}
+.newmenu .chk2{display:flex;align-items:center;gap:10px}
+.newmenu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.newmenu .x{margin-left:auto;color:#8a94ab;font-size:16px;padding:0 4px}
+.newmenu small{color:var(--mute);font-size:12px;padding:4px 16px;display:block}
+#keysHelp .sheet table{border-collapse:collapse;font-size:14px}#keysHelp td{padding:5px 10px;border-bottom:1px solid var(--line)}#keysHelp kbd{display:inline-block;min-width:22px;text-align:center;border:1px solid #c9d0dc;border-bottom-width:2px;border-radius:6px;padding:1px 6px;font:700 12px ui-monospace,monospace;background:#f8f9fc}
 /* column resizers */
 .rsz{width:16px;flex-shrink:0;cursor:col-resize;position:relative;touch-action:none;align-self:stretch}
 .rsz::after{content:'';position:absolute;left:7px;top:12%;bottom:12%;width:2px;border-radius:2px;background:transparent;transition:background .15s}
@@ -531,6 +551,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
     <div class="agrid" id="agrid"></div>
     <button class="connect" id="connectBtn">+ Connect an account</button>
     <button class="connect" data-act="manage" style="background:transparent">Manage &amp; sign out</button>
+    <button class="connect" id="lockNow" style="background:transparent;display:none"><span class="ms" style="font-size:16px;vertical-align:-3px">lock</span> Lock now</button>
   </div>
 </aside>
 <div class="rsz thin" data-rsz="side" title="Drag to resize · double-click to reset"></div>
@@ -711,7 +732,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
     <label>Message<textarea id="cBody"></textarea></label>
     <div class="sigbox" id="cSigBox"><label class="sigtog"><input type="checkbox" id="cSigOn" checked> Add my Gmail signature</label><iframe id="cSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>
     <div class="files" id="cFiles"></div>
-    <div class="btns"><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach files<input type="file" id="cPick" multiple class="sr"></label><button type="button" class="attach" id="cDrive" style="margin-right:auto"><span class="ms" style="font-size:18px">add_to_drive</span>Drive</button><button type="button" class="pill ghost" id="cDiscard">Discard</button><button type="button" class="pill ghost" id="cDraft">Save draft</button><button class="pill dark" type="submit" id="cSend">Send</button></div>
+    <div class="btns"><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach files<input type="file" id="cPick" multiple class="sr"></label><button type="button" class="attach" id="cTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button type="button" class="attach" id="cDrive" style="margin-right:auto"><span class="ms" style="font-size:18px">add_to_drive</span>Drive</button><button type="button" class="pill ghost" id="cDiscard">Discard</button><button type="button" class="pill ghost" id="cDraft">Save draft</button><button class="pill dark" type="submit" id="cSend">Send</button></div>
   </form>
 </div>
 <div class="modal" id="evm" role="dialog" aria-modal="true" aria-labelledby="eTitle">
@@ -735,10 +756,24 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
     <h3 class="serif" id="mTitle">Your accounts</h3>
     <p style="margin:0;color:#56617a;font-size:14px">Accounts stay signed in until you sign out here. Use ▲ ▼ to set the order your accounts appear in everywhere. The order carries over to your other devices.</p>
     <div id="mList"></div>
+    <div class="lockset" id="lockSet"></div>
     <div class="btns"><button type="button" class="pill ghost" id="mConnect">+ Connect an account</button><button type="button" class="pill ghost" data-close>Close</button><button type="button" class="pill dark" id="mOutAll">Sign out of everything</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div id="undoBar" role="status"><span id="undoTxt">Sending…</span><button id="undoBtn">Undo</button><button id="undoNow">Send now</button></div>
+<div class="modal" id="keysHelp" role="dialog" aria-modal="true" aria-labelledby="khT"><div class="sheet" style="width:min(520px,100%)"><h3 class="serif" id="khT">Keyboard shortcuts</h3><table>
+<tr><td><kbd>c</kbd></td><td>Write a new email</td></tr><tr><td><kbd>r</kbd></td><td>Reply</td></tr><tr><td><kbd>f</kbd></td><td>Forward</td></tr><tr><td><kbd>e</kbd></td><td>Archive</td></tr><tr><td><kbd>#</kbd></td><td>Delete</td></tr><tr><td><kbd>s</kbd></td><td>Star / unstar</td></tr><tr><td><kbd>l</kbd></td><td>Label</td></tr><tr><td><kbd>Shift</kbd>+<kbd>u</kbd></td><td>Mark unread</td></tr><tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>Next / previous email</td></tr><tr><td><kbd>u</kbd></td><td>Back to the list</td></tr><tr><td><kbd>/</kbd></td><td>Search</td></tr><tr><td><kbd>g</kbd> then <kbd>i</kbd> <kbd>t</kbd> <kbd>c</kbd> <kbd>d</kbd> <kbd>m</kbd> <kbd>h</kbd> <kbd>p</kbd></td><td>Go to Inbox, Today, Calendar, Drive, Meet, cHat, People</td></tr><tr><td><kbd>?</kbd></td><td>This list</td></tr></table>
+<div class="btns"><button type="button" class="pill dark" data-close>Got it</button></div></div></div>
+<div class="modal" id="oom" role="dialog" aria-modal="true" aria-labelledby="ooT"><form class="sheet" id="ooForm" style="width:min(560px,100%)"><h3 class="serif" id="ooT">Out of office</h3>
+<label class="chkrow"><input type="checkbox" id="ooOn"> Auto-reply is on</label>
+<div class="row"><label>First day<input id="ooStart" type="date"></label><label>Last day (optional)<input id="ooEnd" type="date"></label></div>
+<label>Subject<input id="ooSubj" placeholder="Out of office"></label>
+<label>Message<textarea id="ooMsg" style="height:140px"></textarea></label>
+<label class="chkrow"><input type="checkbox" id="ooContacts"> Only send a reply to people in my contacts</label>
+<div class="btns"><button type="button" class="pill ghost" data-close>Cancel</button><button class="pill dark" type="submit" id="ooSave">Save</button></div></form></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="gbox2"><div class="mk">CC</div><h1 class="serif" id="gateT">Private</h1><p>This Command Center is private. Sign in with an account that belongs to it.</p><button id="gateIn"><span class="ms">login</span>Sign in with Google</button></div></div>
+<div id="lockScr" role="dialog" aria-modal="true" aria-labelledby="lockT"><div class="gbox2"><div class="mk">MA</div><h1 class="serif" id="lockT">Locked</h1><p>Your Command Center locked itself to keep your accounts private.</p><button id="unlockBtn"><span class="ms">fingerprint</span>Unlock with Face ID or Touch ID</button><p style="font-size:12px" id="lockErr"></p></div></div>
 
 <script>
 (function(){
@@ -854,8 +889,34 @@ function signOutAll(){
   tokens={};accounts=[];device='';broken={};mail=[];unread={};filter='all';
   $('manage').classList.remove('on');toast('Signed out of everything');refreshAll();
 }
+/* ---------- Face ID / Touch ID lock (a privacy screen for this device) ---------- */
+var LOCK=load('cc_lock',{on:false,cred:'',mins:15}),lastAct=Date.now(),locked=false;
+function b64e(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a;}
+function lockSupported(){return !!(window.PublicKeyCredential&&navigator.credentials);}
+function renderLockSet(){
+  var el=$('lockSet');if(!el)return;
+  if(!lockSupported()){el.innerHTML='<b>Face ID / Touch ID lock</b><div style="font-size:13px;color:var(--mute)">This browser can\'t use Face ID or Touch ID.</div>';return;}
+  el.innerHTML='<b style="display:flex;align-items:center;gap:8px"><span class="ms">fingerprint</span>Face ID / Touch ID lock on this device</b><div class="rowx"><label class="chkrow"><input type="checkbox" id="lockOn"'+(LOCK.on?' checked':'')+'> Lock the Command Center</label><span>after</span><select id="lockMins" style="height:34px;border:1px solid #dfe4ee;border-radius:10px">'+[[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes'],[60,'1 hour'],[240,'4 hours']].map(function(o){return '<option value="'+o[0]+'"'+(LOCK.mins===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select><span>away, and every time it opens.</span></div>';
+}
+function saveLock(){save('cc_lock',LOCK);$('lockNow').style.display=LOCK.on?'':'none';}
+function setupLock(){
+  return navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Command Center',id:location.hostname},user:{id:rnd(16),name:'command-center',displayName:'Command Center'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}})
+    .then(function(c){LOCK.cred=b64e(c.rawId);LOCK.on=true;saveLock();toast('Lock is on. Face ID or Touch ID will open it.');});
+}
+function lockNow(){if(!LOCK.on||!LOCK.cred||locked)return;locked=true;$('lockErr').textContent='';$('lockScr').classList.add('on');document.querySelectorAll('.modal.on').forEach(function(m){if(m.id!=='lockScr')m.classList.remove('on');});}
+function unlock(){
+  navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:b64d(LOCK.cred),transports:['internal','hybrid']}],userVerification:'required',timeout:60000}})
+    .then(function(){locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');})
+    .catch(function(){$('lockErr').textContent='Not unlocked. Try again.';});
+}
+['mousemove','keydown','touchstart','scroll','click'].forEach(function(n){document.addEventListener(n,function(){if(!locked)lastAct=Date.now();},{passive:true,capture:true});});
+setInterval(function(){if(LOCK.on&&!locked&&Date.now()-lastAct>LOCK.mins*60000)lockNow();},15000);
+document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(LOCK.on&&!locked&&Date.now()-lastAct>LOCK.mins*60000)lockNow();});
+if(LOCK.on&&LOCK.cred){locked=true;}
 function renderManage(){
-  $('mList').innerHTML=accounts.length?accounts.map(function(e,i){var m=meta(e);return '<div class="todo"><span class="av" style="background:'+m.c+';width:36px;height:36px;font-size:11px">'+esc(m.ini)+'</span><span><b>'+esc(m.name)+'</b><small>'+esc(e)+(broken[e]?' · needs connecting again':' · signed in')+'</small></span>'+(broken[e]?'<button class="pill ghost" data-reconnect="'+esc(e)+'">Connect</button>':'')+'<button class="pill ghost" data-signout="'+esc(e)+'">Sign out</button><span style="display:flex;flex-direction:column;gap:2px;margin-left:4px"><button class="pill ghost" style="height:24px;padding:0 10px" data-mv="'+esc(e)+'|-1" aria-label="Move '+esc(m.name)+' up"'+(i===0?' disabled':'')+'>▲</button><button class="pill ghost" style="height:24px;padding:0 10px" data-mv="'+esc(e)+'|1" aria-label="Move '+esc(m.name)+' down"'+(i===accounts.length-1?' disabled':'')+'>▼</button></span></div>';}).join(''):'<div class="empty">No accounts connected on this device.</div>';
+  $('mList').innerHTML=accounts.length?accounts.map(function(e,i){var m=meta(e);return '<div class="todo"><span class="av" style="background:'+m.c+';width:36px;height:36px;font-size:11px">'+esc(m.ini)+'</span><span><b>'+esc(m.name)+'</b><small>'+esc(e)+(broken[e]?' · needs connecting again':' · signed in')+'</small></span>'+(broken[e]?'<button class="pill ghost" data-reconnect="'+esc(e)+'">Connect</button>':'')+'<button class="pill ghost" data-ooo="'+esc(e)+'" title="Out of office auto-reply">Out of office</button><button class="pill ghost" data-signout="'+esc(e)+'">Sign out</button><span style="display:flex;flex-direction:column;gap:2px;margin-left:4px"><button class="pill ghost" style="height:24px;padding:0 10px" data-mv="'+esc(e)+'|-1" aria-label="Move '+esc(m.name)+' up"'+(i===0?' disabled':'')+'>▲</button><button class="pill ghost" style="height:24px;padding:0 10px" data-mv="'+esc(e)+'|1" aria-label="Move '+esc(m.name)+' down"'+(i===accounts.length-1?' disabled':'')+'>▼</button></span></div>';}).join(''):'<div class="empty">No accounts connected on this device.</div>';
 }
 var G='https://gmail.googleapis.com/gmail/v1/users/me/';
 var C='https://www.googleapis.com/calendar/v3/';
@@ -912,7 +973,8 @@ function renderAccts(){
 function renderBanner(){
   var b=$('banner'),t=$('bannerText');
   b.querySelectorAll('.chip').forEach(function(x){x.remove();});
-  if(!accounts.length){t.textContent='Sign in once with your personal Gmail and all your connected accounts come over to this device:';b.classList.add('on');var k=document.createElement('button');k.className='chip';k.style.background='#0b1f4d';k.textContent='Sign in with mike.aharoni@gmail.com';k.onclick=function(){connect(OWNER);};b.appendChild(k);var k2=document.createElement('button');k2.className='chip';k2.style.background='#56617a';k2.textContent='Use another account';k2.onclick=function(){connect();};b.appendChild(k2);return;}
+  $('gate').classList.toggle('on',!accounts.length);
+  if(!accounts.length){b.classList.remove('on');return;}
   var exp=accounts.filter(function(e){return broken[e];});
   if(!exp.length){b.classList.remove('on');renderAccts();return;}
   t.textContent='Google needs you to connect these again (a password change or a removed permission does this):';
@@ -1094,7 +1156,7 @@ function renderTools(){
   var el=$('ltools');if(!el)return;
   var keys=Object.keys(checked),n=keys.length,all=mail.length&&n===mail.length;
   var h='<label title="Select all"><input type="checkbox" id="chkAll"'+(all?' checked':'')+' aria-label="Select all"></label>';
-  if(n){h+='<span class="cnt">'+n+' selected</span>'+folderActs().map(function(k){return '<button class="ib" data-bulk="'+k+'" title="'+ACTNAME[k]+'" aria-label="'+ACTNAME[k]+'">'+ico(k==='discard'?'trash':k)+'</button>';}).join('');}
+  if(n){h+='<span class="cnt">'+n+' selected</span>'+folderActs().map(function(k){return '<button class="ib" data-bulk="'+k+'" title="'+ACTNAME[k]+'" aria-label="'+ACTNAME[k]+'">'+ico(k==='discard'?'trash':k)+'</button>';}).join('')+(folder!=='drafts'?'<button class="ib" id="bulkLabel" title="Label" aria-label="Label"><span class="ms">label</span></button>':'');}
   else{h+='<button class="ib" id="refreshBtn" title="Refresh" aria-label="Refresh">'+ico('refresh')+'</button>';
     if((folder==='trash'||folder==='spam')&&!query&&mail.length)h+='<span style="flex:1"></span><button class="txt red" id="emptyBtn">Empty '+(folder==='trash'?'Trash':'Spam')+' now</button>';}
   el.innerHTML=h;var ca=$('chkAll');if(ca)ca.indeterminate=n>0&&!all;
@@ -1181,7 +1243,7 @@ function openMsg(id){
     var mineLast=last.f.email.toLowerCase()===m.acct.toLowerCase();m.mineLast=mineLast;
     var replyTo=mineLast?(last.h.to||''):(last.h['reply-to']||last.f.email);m.replyTo=replyTo;
     var L=m.labels,acts=L.TRASH?'<button data-do="untrash">Restore</button><button data-do="forever" style="color:#b42318">Delete forever</button>':L.SPAM?'<button data-do="notspam">Not spam</button><button data-do="forever" style="color:#b42318">Delete forever</button>':
-      '<button data-do="reply">Reply</button><button data-do="forward">Forward</button>'+(L.INBOX?'<button data-do="archive">Archive</button>':'<button data-do="inbox">Move to Inbox</button>')+'<button data-do="trash">Delete</button><button data-do="'+(L.STARRED?'unstar':'star')+'" aria-label="'+(L.STARRED?'Remove star':'Star')+'" style="'+(L.STARRED?'color:#b7861d;border-color:#e2b04a':'')+'">'+(L.STARRED?'★ Starred':'☆ Star')+'</button><button data-do="unread">Mark unread</button><button data-do="spamit">Report spam</button>';
+      '<button data-do="reply">Reply</button><button data-do="forward">Forward</button>'+(L.INBOX?'<button data-do="archive">Archive</button>':'<button data-do="inbox">Move to Inbox</button>')+'<button data-do="trash">Delete</button><button data-do="'+(L.STARRED?'unstar':'star')+'" aria-label="'+(L.STARRED?'Remove star':'Star')+'" style="'+(L.STARRED?'color:#b7861d;border-color:#e2b04a':'')+'">'+(L.STARRED?'★ Starred':'☆ Star')+'</button><button data-do="unread">Mark unread</button><button data-do="label">Label</button><button data-do="spamit">Report spam</button>';
     r.innerHTML='<div class="ractions"><button class="back" data-back>‹ Back</button>'+acts+'<span class="sp"></span><button class="a1" data-do="cal">Add to calendar</button><button class="a2" data-do="todo">Make a follow-up</button></div>'+
       '<h2 class="serif">'+esc(m.subject)+'</h2>'+(m.parts.length>1?'<div style="font-size:13px;color:#56617a;margin-top:-8px">'+m.parts.length+' messages in this conversation · <span class="tag" style="font-weight:700;color:'+a.c+'">'+esc(a.name)+'</span></div>':'')+
       m.parts.map(function(pt,i){var open=i===m.parts.length-1||(i===m.parts.length-2&&m.parts.length<=3);
@@ -1189,7 +1251,7 @@ function openMsg(id){
           '<button class="from" data-tog="'+i+'" style="border:0;background:none;padding:0;text-align:left;width:100%"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(pt.f.name))+'</span><div style="min-width:0;flex:1"><b>'+esc(pt.f.name)+'</b><small>'+(open?esc(pt.f.email)+' · ':'')+new Date(pt.date).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</small>'+(open?'':'<small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(pt.snippet)+'</small>')+'</div>'+(i===m.parts.length-1&&m.parts.length===1?'<span class="tag" style="background:'+a.t+';color:'+a.c+'">'+esc(a.name)+'</span>':'')+'</button>'+
           '<div id="tb'+i+'" style="display:'+(open?'block':'none')+'"><iframe class="body" data-fr="'+i+'" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin" title="Email"></iframe>'+
           (pt.atts.length?'<div class="atts">'+pt.atts.map(function(x,k){return '<span class="attw"><button class="att" data-attpv="'+(pt.base+k)+'" title="Preview"><span class="ic">'+esc((x.name.split('.').pop()||'FILE').slice(0,4).toUpperCase())+'</span><span><b>'+esc(x.name)+'</b><small>'+(x.size>1048576?(x.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(x.size/1024))+' KB')+' · <span class="pv">Preview</span></small></span></button><button class="attdl" data-att="'+(pt.base+k)+'" title="Download" aria-label="Download '+esc(x.name)+'">'+ms('download')+'</button></span>';}).join('')+'</div>':'')+'</div></div>';}).join('')+
-      '<form class="replybox" id="replyBox"><div class="row"><span>Reply from <b style="color:'+a.c+'">'+esc(m.acct)+'</b> to '+esc(replyTo)+'</span></div><label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea><div class="sigbox" id="rSigBox"><label class="sigtog" style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:#56617a"><input type="checkbox" id="rSigOn" checked> Add my Gmail signature</label><iframe id="rSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div><div class="files" id="rFiles"></div><div class="row"><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach<input type="file" id="rPick" multiple class="sr"></label><button class="pill dark" type="submit" id="rSend">Send</button></div></form>';replyFiles=[];renderSig('rSig','rSigBox',m.acct);
+      '<form class="replybox" id="replyBox"><div class="row"><span>Reply from <b style="color:'+a.c+'">'+esc(m.acct)+'</b> to '+esc(replyTo)+'</span></div><label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea><div class="sigbox" id="rSigBox"><label class="sigtog" style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:#56617a"><input type="checkbox" id="rSigOn" checked> Add my Gmail signature</label><iframe id="rSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div><div class="files" id="rFiles"></div><div class="row"><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach<input type="file" id="rPick" multiple class="sr"></label><span style="display:flex;gap:8px"><button type="button" class="attach" id="rTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button class="pill dark" type="submit" id="rSend">Send</button></span></div></form>';replyFiles=[];renderSig('rSig','rSigBox',m.acct);
     if(L.TRASH||L.SPAM)$('replyBox').style.display='none';
     m.parts.forEach(function(pt,i){if($('tb'+i).style.display!=='none')fillFrame(m,i);});
     var lastFrame=r.querySelector('.tmsg:last-of-type');if(lastFrame&&m.parts.length>2)setTimeout(function(){lastFrame.scrollIntoView({block:'start'});},50);
@@ -1246,6 +1308,7 @@ function doAction(kind){
   var drop=function(msg){mail=mail.filter(function(x){return x!==m;});selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">'+msg+'</div>';renderList();loadUnread();loadFolderCounts();toast(msg);};
   var fail=function(){toast('That didn\'t go through. Try again.');};
   if(kind==='forever'){runBulk('forever',[m]);return;}
+  if(kind==='label'){labelMenu(document.querySelector('[data-do="label"]'),[m]);return;}
   if(kind==='spamit'){runBulk('spam',[m]);return;}
   if(kind==='star'){mod({addLabelIds:['STARRED']},G+'messages/'+m.lastId+'/modify').then(function(){m.starred=true;openMsg(m.id);}).catch(fail);return;}
   if(kind==='unstar'){mod({removeLabelIds:['STARRED']}).then(function(){m.starred=false;if(folder==='starred')drop('Star removed.');else openMsg(m.id);}).catch(fail);return;}
@@ -1891,6 +1954,95 @@ document.addEventListener('dragleave',function(ev){var m=$('drMain');if(m&&(!ev.
 document.addEventListener('drop',function(ev){var m=ev.target.closest&&ev.target.closest('#drMain');if(!m)return;ev.preventDefault();m.classList.remove('drop');if(ev.dataTransfer&&ev.dataTransfer.files.length)driveUploadFiles(ev.dataTransfer.files);});
 document.addEventListener('input',function(ev){if(ev.target.id==='drq'){var v=ev.target.value;clearTimeout(DR.t);DR.t=setTimeout(function(){DR.q=v.trim();renderDriveSide();driveList();},350);}});
 
+/* ---------- pop-up menus ---------- */
+function popMenu(anchor,html){closePop();var r=anchor.getBoundingClientRect(),mn=document.createElement('div');mn.className='newmenu';mn.id='popMenu';mn.innerHTML=html;document.body.appendChild(mn);
+  var w=mn.offsetWidth,h=mn.offsetHeight,x=Math.min(r.left,window.innerWidth-w-10),y=r.bottom+6;if(y+h>window.innerHeight-10)y=Math.max(10,r.top-h-6);mn.style.left=Math.max(10,x)+'px';mn.style.top=y+'px';mn.style.position='fixed';mn.style.maxHeight='70vh';mn.style.overflow='auto';return mn;}
+function closePop(){var m=$('popMenu');if(m)m.remove();}
+
+/* ---------- undo send ---------- */
+var UNDO=null;
+function delaySend(label,run,undo){
+  if(UNDO){clearInterval(UNDO.iv);var prev=UNDO;UNDO=null;prev.run();}
+  var left=8,bar=$('undoBar');$('undoTxt').textContent=label+' '+left;bar.classList.add('on');
+  UNDO={run:run,undo:undo,iv:setInterval(function(){left--;if(left<=0){finishUndo(true);}else $('undoTxt').textContent=label+' '+left;},1000)};
+}
+function finishUndo(go){if(!UNDO)return;var u=UNDO;UNDO=null;clearInterval(u.iv);$('undoBar').classList.remove('on');if(go)u.run();else u.undo();}
+$('undoBtn').addEventListener('click',function(){finishUndo(false);});
+$('undoNow').addEventListener('click',function(){finishUndo(true);});
+window.addEventListener('beforeunload',function(ev){if(UNDO){finishUndo(true);}});
+
+/* ---------- labels ---------- */
+function acctLabels(acct){if(labelsBy[acct])return Promise.resolve(labelsBy[acct]);return api(acct,G+'labels').then(function(r){labelsBy[acct]=(r.labels||[]).filter(function(l){return l.type==='user'&&l.labelListVisibility!=='labelHide';}).sort(function(x,y){return x.name.localeCompare(y.name);});return labelsBy[acct];});}
+function labelMenu(anchor,items){
+  var accts=items.map(function(m){return m.acct;}).filter(function(a,i,arr){return arr.indexOf(a)===i;});
+  if(accts.length>1){toast('Pick conversations from one account to label them together.');return;}
+  var acct=accts[0];acctLabels(acct).then(function(ls){
+    var on=function(id){return items.every(function(m){return m.labels&&m.labels[id];});};
+    popMenu(anchor,'<small>Label as · '+esc(meta(acct).name)+'</small>'+ls.map(function(l){var c=l.color&&l.color.backgroundColor;return '<button class="chk2" data-lbltog="'+esc(l.id)+'"><span class="ms'+(on(l.id)?' fill':'')+'" style="color:'+(c||'#56617a')+'">'+(on(l.id)?'check_box':'check_box_outline_blank')+'</span>'+esc(l.name)+'</button>';}).join('')+'<hr><button data-lblnew="1">'+ms('new_label')+'Create new label</button>'+(folder==='inbox'?'<button data-lblmove="1">'+ms('drive_file_move')+'Label and move out of Inbox</button>':''));
+    LBL={acct:acct,items:items};
+  }).catch(function(){toast('Could not load labels.');});
+}
+var LBL=null;
+function applyLabel(id,add,move){
+  var L=LBL;if(!L)return;var body=add?{addLabelIds:[id]}:{removeLabelIds:[id]};if(move)body.removeLabelIds=['INBOX'];
+  Promise.all(L.items.map(function(m){return api(m.acct,G+'threads/'+m.id+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(){m.labels=m.labels||{};if(add)m.labels[id]=1;else delete m.labels[id];if(move)delete m.labels.INBOX;});}))
+    .then(function(){var nm=((labelsBy[L.acct]||[]).filter(function(l){return l.id===id;})[0]||{}).name||'label';toast((add?'Labeled ':'Removed ')+nm+(move?' · moved out of Inbox':''));
+      if(move&&folder==='inbox'){mail=mail.filter(function(m){return L.items.indexOf(m)<0;});if(selected&&L.items.indexOf(selected)>=0){selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Moved.</div>';}checked={};renderList();loadUnread();}
+      else if(selected&&L.items.indexOf(selected)>=0&&!move)openMsg(selected.id);})
+    .catch(function(){toast('That didn\'t go through.');});
+}
+
+/* ---------- saved replies (templates), kept with your synced settings ---------- */
+function templates(){var p=prefsItem();return (p&&Array.isArray(p.templates))?p.templates:[];}
+function setTemplates(l){var p=prefsItem();if(!p){p={id:'__prefs',prefs:true,done:false,title:''};todos.push(p);}p.templates=l;p.synced=0;saveTodos();}
+function tplMenu(anchor,target){
+  var l=templates();
+  popMenu(anchor,'<small>Saved replies</small>'+(l.length?l.map(function(t){return '<button data-tplins="'+esc(t.id)+'" data-tgt="'+target+'"><span class="ms">article</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(t.name)+'</span><span class="x" data-tpldel="'+esc(t.id)+'" title="Delete" role="button">×</span></button>';}).join(''):'<small style="padding-top:0">None yet. Write one, then save it here.</small>')+'<hr><button data-tplsave="'+target+'">'+ms('bookmark_add')+'Save what I wrote as a saved reply</button>');
+}
+function insertAt(el,text){var a=el.selectionStart||0,b=el.selectionEnd||0,v=el.value;el.value=v.slice(0,a)+text+v.slice(b);el.focus();el.selectionStart=el.selectionEnd=a+text.length;}
+
+/* ---------- out of office (Gmail vacation responder) ---------- */
+var OOO={acct:null};
+var OOO_SCOPE='https://www.googleapis.com/auth/gmail.settings.basic';
+function openOOO(acct){
+  OOO.acct=acct;$('ooT').textContent='Out of office · '+meta(acct).name;
+  api(acct,G+'settings/vacation').then(function(v){
+    $('ooOn').checked=!!v.enableAutoReply;$('ooSubj').value=v.responseSubject||'';$('ooMsg').value=v.responseBodyPlainText||htmlToText(v.responseBodyHtml||'');$('ooContacts').checked=!!v.restrictToContacts;
+    $('ooStart').value=v.startTime?ymd(new Date(Number(v.startTime))):ymd(new Date());$('ooEnd').value=v.endTime?ymd(new Date(Number(v.endTime))):'';$('oom').classList.add('on');
+  }).catch(function(e){if(e&&(e.status===403||e.status===401)){if(confirm('Google needs one more okay for '+meta(acct).name+' to manage its out-of-office reply. Open Google\'s screen now?'))connect(acct,OOO_SCOPE);}else toast('Could not load the out-of-office setting.');});
+}
+$('ooForm').addEventListener('submit',function(ev){ev.preventDefault();var a=OOO.acct,on=$('ooOn').checked,sv=$('ooSave');
+  var body={enableAutoReply:on,responseSubject:$('ooSubj').value.trim(),responseBodyPlainText:$('ooMsg').value,responseBodyHtml:textToHtml($('ooMsg').value)+(sigOf(a)?'<br><br>'+sigOf(a):''),restrictToContacts:$('ooContacts').checked,restrictToDomain:false};
+  if($('ooStart').value)body.startTime=String(parseDay($('ooStart').value));if($('ooEnd').value)body.endTime=String(parseDay($('ooEnd').value)+86400000-1);
+  if(on&&!body.responseBodyPlainText.trim()){toast('Write the auto-reply message first.');return;}
+  sv.disabled=true;api(a,G+'settings/vacation',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(){$('oom').classList.remove('on');toast(on?'Out of office is on for '+meta(a).name:'Out of office is off for '+meta(a).name);renderManage();}).catch(function(){toast('Could not save it. Try again.');}).then(function(){sv.disabled=false;});});
+
+/* ---------- keyboard shortcuts (like Gmail) ---------- */
+var gPending=0;
+document.addEventListener('keydown',function(ev){
+  if(locked||ev.metaKey||ev.ctrlKey||ev.altKey)return;var t=ev.target,tag=(t.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select'||t.isContentEditable)return;
+  if(document.querySelector('.modal.on')||$('pvm').classList.contains('on'))return;
+  var k=ev.key;
+  if(gPending&&Date.now()-gPending<1500){gPending=0;var map={i:'inbox',t:'today',c:'calendar',d:'drive',m:'meet',h:'chat',p:'contacts',k:'tracker'};if(map[k]){ev.preventDefault();go(map[k]);}return;}
+  if(k==='g'){gPending=Date.now();return;}
+  if(k==='?'){ev.preventDefault();$('keysHelp').classList.add('on');return;}
+  if(k==='c'){ev.preventDefault();openCompose();return;}
+  if(k==='/'){ev.preventDefault();var gs=$('gsearch');if(gs){gs.focus();}else{go('inbox');$('q').focus();}return;}
+  if(current!=='inbox')return;
+  var idx=selected?mail.indexOf(selected):-1;
+  if(k==='j'||k==='k'){ev.preventDefault();var n=mail[Math.max(0,Math.min(mail.length-1,idx+(k==='j'?1:-1)))]||mail[0];if(n)openMsg(n.id);return;}
+  if(!selected)return;
+  if(k==='r'){ev.preventDefault();doAction('reply');return;}
+  if(k==='f'){ev.preventDefault();doAction('forward');return;}
+  if(k==='e'){ev.preventDefault();doAction('archive');return;}
+  if(k==='#'){ev.preventDefault();doAction('trash');return;}
+  if(k==='s'){ev.preventDefault();doAction(selected.labels&&selected.labels.STARRED?'unstar':'star');return;}
+  if(k==='U'){ev.preventDefault();doAction('unread');return;}
+  if(k==='l'){ev.preventDefault();var lb=document.querySelector('[data-do="label"]');if(lb)labelMenu(lb,[selected]);return;}
+  if(k==='u'){ev.preventDefault();selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Choose an email to read it here.</div>';renderList();return;}
+});
+
 /* ---------- To / Cc suggestions in Compose ---------- */
 function addrSuggest(inp,list){
   var parts=inp.value.split(','),last=parts[parts.length-1].trim();if(last.length<1){$(list).classList.remove('on');return;}
@@ -1971,16 +2123,26 @@ function checkNew(){
 
 /* ---------- wiring ---------- */
 applyOrder();
+$('gateIn').addEventListener('click',function(){connect();});
+$('unlockBtn').addEventListener('click',unlock);
+$('lockNow').addEventListener('click',function(){lockNow();});
+document.addEventListener('change',function(ev){
+  if(ev.target.id==='lockOn'){if(ev.target.checked){if(LOCK.cred){LOCK.on=true;saveLock();toast('Lock is on');}else setupLock().catch(function(){ev.target.checked=false;toast('Face ID / Touch ID wasn\'t set up.');});}else{LOCK.on=false;saveLock();toast('Lock is off');}}
+  if(ev.target.id==='lockMins'){LOCK.mins=Number(ev.target.value);saveLock();}
+});
+if(locked){$('lockScr').classList.add('on');}
+$('lockNow').style.display=LOCK.on?'':'none';
 function refreshAll(){renderBanner();renderAccts();loadUnread();loadEvents();loadInbox();loadSendAs();}
 document.addEventListener('click',function(ev){
   var dm0=$('drMenu');if(dm0&&!ev.target.closest('#drMenu')&&!ev.target.closest('#drNew'))dm0.remove();
+  var pm0=$('popMenu');if(pm0&&!ev.target.closest('#popMenu')&&!ev.target.closest('#cTpl,#rTpl,#bulkLabel,[data-do="label"]'))pm0.remove();
   var col=ev.target.closest('.dcol');
   if(col&&!ev.target.closest('.ev2')){var y=ev.clientY-col.getBoundingClientRect().top,mins=Math.floor(y/HOUR*2)*30+FIRST*60,st=new Date(Number(col.dataset.dcol)+mins*60000);openEvent('','',{start:st.getTime()});return;}
   var cell=ev.target.closest('.month .cell');
   if(cell&&!ev.target.closest('button')){calAnchor=new Date(parseDay(cell.dataset.mday));calView='day';save('cc_calview',calView);loadCal();return;}
   var t=ev.target.closest('button,[data-go]');if(!t)return;
   if(t.dataset.go){go(t.dataset.go);return;}
-  if(t.dataset.act){var a=t.dataset.act;if(a==='compose')openCompose();else if(a==='manage'){renderManage();$('manage').classList.add('on');}else if(a==='event')openEvent();else if(a==='todo'){go('today');$('todoIn').focus();}else if(a==='tracker')go('tracker');return;}
+  if(t.dataset.act){var a=t.dataset.act;if(a==='compose')openCompose();else if(a==='manage'){renderManage();renderLockSet();$('manage').classList.add('on');}else if(a==='event')openEvent();else if(a==='todo'){go('today');$('todoIn').focus();}else if(a==='tracker')go('tracker');return;}
   if(t.dataset.acct){var e=t.dataset.acct;if(broken[e]){connect(e);return;}filter=e;if(folder.indexOf('L:')===0)folder='inbox';go('inbox');renderAccts();loadInbox();return;}
   if(t.dataset.filter){filter=t.dataset.filter;checked={};if(folder.indexOf('L:')===0)folder='inbox';selected=null;renderAccts();loadInbox();return;}
   if(t.dataset.folder){folder=t.dataset.folder;checked={};query='';$('q').value='';selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Choose an email to read it here.</div>';loadInbox();return;}
@@ -2000,6 +2162,16 @@ document.addEventListener('click',function(ev){
   if(t.dataset.calev){var ce=calEvents[Number(t.dataset.calev)];if(ce)openEvent(ce.acct,'',{ev:ce});return;}
   if(t.dataset.pin){togglePin(t.dataset.pin);return;}
   if(t.dataset.allowscope){var sc=t.dataset.allowscope;if(sc.indexOf('drive:')===0)connect(sc.slice(6),DRIVE_SCOPE);else if(sc==='contacts')connect(OWNER,CONTACT_SCOPES);else if(sc.indexOf('meet:')===0)connect(sc.slice(5),MEET_SCOPES);return;}
+  if(t.id==='bulkLabel'){labelMenu(t,mail.filter(function(m){return checked[rowKey(m)];}));return;}
+  if(t.dataset.lbltog){var on3=t.querySelector('.ms').textContent==='check_box';closePop();applyLabel(t.dataset.lbltog,!on3,false);return;}
+  if(t.dataset.lblmove){closePop();var L0=LBL;acctLabels(L0.acct).then(function(ls){var nm=prompt('Move to which label? Type its name:\n'+ls.map(function(l){return '• '+l.name;}).join('\n'));if(!nm)return;var l=ls.filter(function(x){return x.name.toLowerCase()===nm.trim().toLowerCase();})[0];if(!l){toast('No label named "'+nm+'".');return;}LBL=L0;applyLabel(l.id,true,true);});return;}
+  if(t.dataset.lblnew){closePop();var L1=LBL,nn=prompt('New label name');if(!nn||!nn.trim())return;api(L1.acct,G+'labels',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nn.trim(),labelListVisibility:'labelShow',messageListVisibility:'show'})}).then(function(l){(labelsBy[L1.acct]=labelsBy[L1.acct]||[]).push(l);LBL=L1;applyLabel(l.id,true,false);renderFolders();}).catch(function(){toast('Could not create that label.');});return;}
+  if(t.id==='cTpl'){tplMenu(t,'cBody');return;}
+  if(t.id==='rTpl'){tplMenu(t,'replyText');return;}
+  if(ev.target.dataset&&ev.target.dataset.tpldel){var did=ev.target.dataset.tpldel;closePop();if(confirm('Delete this saved reply?')){setTemplates(templates().filter(function(x){return x.id!==did;}));toast('Saved reply deleted');}return;}
+  if(t.dataset.tplins){var tp=templates().filter(function(x){return x.id===t.dataset.tplins;})[0],tg=$(t.dataset.tgt);closePop();if(tp&&tg){insertAt(tg,tp.body);if(tg.id==='cBody'&&tp.subject&&!$('cSubj').value)$('cSubj').value=tp.subject;}return;}
+  if(t.dataset.tplsave){var src=$(t.dataset.tplsave);closePop();if(!src||!src.value.trim()){toast('Write the reply first, then save it.');return;}var nm2=prompt('Name this saved reply');if(!nm2)return;setTemplates(templates().concat([{id:Date.now().toString(36),name:nm2.trim(),body:src.value,subject:src.id==='cBody'?$('cSubj').value:''}]));toast('Saved reply added');return;}
+  if(t.dataset.ooo){openOOO(t.dataset.ooo);return;}
   if(t.dataset.attpv){var am=selected;if(am)openPreview(mailPreviewItems(am),Number(t.dataset.attpv));return;}
   if(t.hasAttribute('data-pvclose')){closePreview();return;}
   if(t.dataset.pvnav){PV.i=(PV.i+Number(t.dataset.pvnav)+PV.items.length)%PV.items.length;showPreview();return;}
@@ -2070,15 +2242,21 @@ document.addEventListener('submit',function(ev){
     var h=m.h||{},to=m.replyTo||h['reply-to']||h.from||m.fromEmail,subj=/^re:/i.test(m.subject)?m.subject:'Re: '+m.subject,mid=h['message-id'];
     var extra=mid?['In-Reply-To: '+mid,'References: '+((h.references?h.references+' ':'')+mid)]:[];
     if(totalMB(replyFiles)>MAXMB){toast('Attachments are over Gmail\'s 25 MB limit.');return;}
-    var rb=$('rSend');rb.disabled=true;rb.textContent=replyFiles.length?'Sending…':'Send';
-    resolveFiles(replyFiles).then(function(fs){return send(m.acct,mime(m.acct,to,'',subj,txt,extra,fs,$('rSigOn')&&$('rSigOn').checked?sigOf(m.acct):''),m.threadId);}).then(function(){$('replyText').value='';setTimeout(function(){if(selected===m)openMsg(m.id);},800);replyFiles=[];renderFiles('rFiles',replyFiles,'r');toast('Reply sent from '+meta(m.acct).name);}).catch(function(){toast('Reply not sent. Try again.');}).then(function(){rb.disabled=false;rb.textContent='Send';});}
+    var rb=$('rSend');rb.disabled=true;var keepFiles=replyFiles.slice();
+    resolveFiles(replyFiles).then(function(fs){var raw=mime(m.acct,to,'',subj,txt,extra,fs,$('rSigOn')&&$('rSigOn').checked?sigOf(m.acct):'');rb.disabled=false;$('replyText').value='';replyFiles=[];renderFiles('rFiles',replyFiles,'r');
+      var back=function(){if(selected===m&&$('replyText')){$('replyText').value=txt;replyFiles=keepFiles;renderFiles('rFiles',replyFiles,'r');}};
+      delaySend('Sending reply…',function(){send(m.acct,raw,m.threadId).then(function(){toast('Reply sent from '+meta(m.acct).name);setTimeout(function(){if(selected===m)openMsg(m.id);},800);}).catch(function(){back();toast('Reply not sent. Your text is back in the box.');});},function(){back();toast('Sending undone');});
+    }).catch(function(){rb.disabled=false;toast('Could not prepare the attachments.');});}
 });
 $('cForm').addEventListener('submit',function(ev){ev.preventDefault();var from=$('cFrom').value;
   if(totalMB(composeFiles)>MAXMB){toast('Attachments are over Gmail\'s 25 MB limit.');return;}
-  var b=$('cSend');b.disabled=true;b.textContent=composeFiles.length?'Sending…':'Send';
-  var dr=composeDraft;
-  resolveFiles(composeFiles).then(function(fs){return send(from,composeRaw(fs),dr&&dr.threadId);})
-    .then(function(){$('compose').classList.remove('on');composeFiles=[];composeDraft=null;toast('Sent from '+meta(from).name);if(dr){api(from,G+'drafts/'+dr.id,{method:'DELETE'}).catch(function(){}).then(afterDraftChange);}if(folder==='sent')loadInbox();}).catch(function(e){toast(e&&e.expired?'Connect that account again first.':'Not sent. Check the address and try again.');}).then(function(){b.disabled=false;b.textContent='Send';});});
+  var b=$('cSend');b.disabled=true;b.textContent=composeFiles.length?'Preparing…':'Send';
+  var dr=composeDraft,snap={from:from,to:$('cTo').value,cc:$('cCc').value,subj:$('cSubj').value,body:$('cBody').value,files:composeFiles.slice(),draft:dr,sig:$('cSigOn').checked};
+  resolveFiles(composeFiles).then(function(fs){var raw=composeRaw(fs);b.disabled=false;b.textContent='Send';$('compose').classList.remove('on');
+    delaySend('Sending…',function(){send(from,raw,dr&&dr.threadId).then(function(){toast('Sent from '+meta(from).name);if(dr){api(from,G+'drafts/'+dr.id,{method:'DELETE'}).catch(function(){}).then(afterDraftChange);}if(folder==='sent')loadInbox();}).catch(function(e){toast(e&&e.expired?'Connect that account again first.':'Not sent. Your email is back on screen.');restoreCompose(snap);});},
+      function(){restoreCompose(snap);toast('Sending undone');});
+  }).catch(function(){b.disabled=false;b.textContent='Send';toast('Could not prepare the attachments.');});});
+function restoreCompose(sn){openCompose(sn.from,sn.to,sn.subj,sn.body,sn.files,sn.draft);$('cCc').value=sn.cc;$('cSigOn').checked=sn.sig;$('cSigBox').classList.toggle('off',!sn.sig);}
 document.addEventListener('change',function(ev){
   var c=ev.target;
   if(c.id==='chkAll'){checked={};if(c.checked)mail.forEach(function(m){checked[rowKey(m)]=1;});renderList();return;}
