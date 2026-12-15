@@ -604,11 +604,14 @@ function renderNav(){
   $('tabbar').innerHTML=NAV.map(function(n){return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+'">'+svg(n[0])+n[2]+'<span class="badge" id="tb-'+n[0]+'"></span></button>';}).join('');
   setBadge();
 }
+function preloadTracker(){if($('v-tracker').firstChild)return;var f=document.createElement('iframe');f.src='/app/';f.title='Deal Tracker';f.setAttribute('allow','clipboard-write; web-share; camera; geolocation');$('v-tracker').appendChild(f);}
+/* the Deal Tracker (a Google Apps Script app) takes a while to start, so it loads in the background right away and stays open */
+setTimeout(preloadTracker,1200);
 function go(v){
   current=v;history.replaceState(null,'','#'+v);document.body.classList.remove('reading');
   document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});
   renderNav();
-  if(v==='tracker'&&!$('v-tracker').firstChild){var f=document.createElement('iframe');f.src='/app/';f.title='Deal Tracker';f.setAttribute('allow','clipboard-write; web-share; camera; geolocation');$('v-tracker').appendChild(f);}
+  if(v==='tracker')preloadTracker();
   if(v==='inbox'&&!inboxLoaded)loadInbox();
   if(v==='calendar')loadCal();
   if(v==='chat')loadChat();
@@ -703,7 +706,7 @@ function addTodo(title,tag){todos.unshift({id:Date.now()+''+Math.random().toStri
 
 /* ---------- Inbox ---------- */
 var filter='all',tab='primary',query='',inboxLoaded=false,mail=[],pages={},selected=null;
-var NOTMAIN='-category:promotions -category:social -category:updates -category:forums';
+var NOTMAIN='';   // one inbox, like Mac's Gmail (no Promotions/Social/Updates tabs)
 var folder='inbox',folderCounts={},labelsBy={},sendAs=load('cc_sendas',{});
 var IC={inbox:'<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',starred:'<path d="M12 3l2.8 6 6.2.6-4.8 4.1 1.6 6.3L12 16.6 6.2 20l1.6-6.3L3 9.6 9.2 9z"/>',snoozed:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3 2 6M19 3l3 3"/>',important:'<path d="M4 6h11l5 6-5 6H4l4-6z"/>',sent:'<path d="M4 12 20 4l-6 16-3-7z"/>',drafts:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',scheduled:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',all:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',spam:'<path d="M12 3 21 19H3z"/><path d="M12 10v4M12 17v.01"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',label:'<path d="M3 12 12 3h9v9l-9 9z"/><circle cx="16.5" cy="7.5" r="1.3"/>'};
 var FOLDERS=[{id:'inbox',name:'Inbox',q:'in:inbox'},{id:'starred',name:'Starred',q:'is:starred'},{id:'snoozed',name:'Snoozed',q:'in:snoozed'},{id:'important',name:'Important',q:'is:important'},{id:'sent',name:'Sent',q:'in:sent'},{id:'drafts',name:'Drafts'},{id:'scheduled',name:'Scheduled',q:'in:scheduled'},{id:'all',name:'All Mail',q:''},{id:'spam',name:'Spam',q:'in:spam',st:1},{id:'trash',name:'Trash',q:'in:trash',st:1}];
@@ -720,7 +723,7 @@ function renderFolders(){
   else if(filter==='all'&&accounts.length>1)h+='<h4>Labels</h4><div style="font-size:12px;color:var(--mute);padding:0 14px">Pick one account above to see its labels.</div>';
   el.innerHTML=h;
   $('iTitle').textContent=query?'Search':curFolder().name;
-  $('itabs').style.display=folder==='inbox'&&!query?'':'none';renderTabs();
+  renderTabs();
   var note=$('fnote'),msg=folder==='trash'?'Messages in Trash are deleted forever after 30 days.':folder==='spam'?'Messages in Spam are deleted forever after 30 days.':folder==='drafts'?'Tap a draft to keep writing it.':'';
   note.hidden=!msg;note.textContent=msg;
 }
@@ -746,13 +749,12 @@ function htmlToText(h){var d=new DOMParser().parseFromString('<body>'+String(h||
 function textToHtml(t){return esc(t||'').replace(/\r?\n/g,'<br>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1">$1</a>');}
 var TABS=[{id:'primary',name:'Primary'},{id:'promotions',name:'Promotions'},{id:'social',name:'Social'},{id:'updates',name:'Updates'},{id:'forums',name:'Forums'}],catUnread={};
 function catCount(id){var t=0;(filter==='all'?accounts:[filter]).forEach(function(e){t+=id==='primary'?(unread[e]||0):((catUnread[e]&&catUnread[e][id])||0);});return t;}
-function renderTabs(){var el=$('itabs');if(!el)return;el.innerHTML=TABS.filter(function(x){return x.id!=='forums'||catCount('forums')||tab==='forums';}).map(function(x){var n=catCount(x.id);return '<button data-tab="'+x.id+'" class="'+(tab===x.id?'on':'')+'">'+x.name+(n?' <span style="display:inline-block;margin-left:4px;padding:1px 7px;border-radius:9px;font-size:11px;background:'+(x.id==='primary'?'var(--navy)':'#e2b04a')+';color:#fff">'+n+(x.id==='primary'?'':' new')+'</span>':'')+'</button>';}).join('');}
+function renderTabs(){var el=$('itabs');if(!el)return;el.style.display='none';return;el.innerHTML=TABS.filter(function(x){return x.id!=='forums'||catCount('forums')||tab==='forums';}).map(function(x){var n=catCount(x.id);return '<button data-tab="'+x.id+'" class="'+(tab===x.id?'on':'')+'">'+x.name+(n?' <span style="display:inline-block;margin-left:4px;padding:1px 7px;border-radius:9px;font-size:11px;background:'+(x.id==='primary'?'var(--navy)':'#e2b04a')+';color:#fff">'+n+(x.id==='primary'?'':' new')+'</span>':'')+'</button>';}).join('');}
 function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' '+NOTMAIN;else q+=' category:'+tab;if(folder!=='inbox')q=curFolder().q;return query?query:q;}
 function loadUnread(){   // like Gmail: the badge counts unread conversations in Primary; other tabs show "N new"
   var cnt=function(e,q){return api(e,G+'threads?maxResults=100&q='+encodeURIComponent('in:inbox is:unread '+q)).then(function(r){return (r.threads||[]).length;});};
   accounts.filter(ok).forEach(function(e){
-    cnt(e,NOTMAIN).then(function(n){unread[e]=n;renderAccts();renderFolders();renderTabs();$('sUnread').textContent=totalUnread();}).catch(function(){});
-    Promise.all(['promotions','social','updates','forums'].map(function(c){return cnt(e,'category:'+c).catch(function(){return 0;});})).then(function(r){catUnread[e]={promotions:r[0],social:r[1],updates:r[2],forums:r[3]};renderTabs();});
+    api(e,G+'labels/INBOX').then(function(l){unread[e]=l.threadsUnread||0;renderAccts();renderFolders();$('sUnread').textContent=totalUnread();}).catch(function(){});
   });
 }
 function fetchMeta(acct,id){
