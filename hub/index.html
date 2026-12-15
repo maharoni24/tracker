@@ -1928,7 +1928,7 @@ function loadDrive(){
 }
 function renderDriveSide(){
   var it=function(v,icon,label){return '<button class="it'+(DR.view===v&&!DR.q?' on':'')+'" data-drview="'+v+'">'+ms(icon)+'<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(label)+'</span></button>';};
-  var q=DR.quota,qh='';if(q&&q.limit){var pct=Math.min(100,Math.round(q.usage/q.limit*100));qh='<div class="drquota">'+ms('cloud')+' Storage<div class="bar"><i style="width:'+pct+'%"></i></div>'+fmtSize(q.usage)+' of '+fmtSize(q.limit)+' used</div>';}
+  var q=DR.quota,qh='';if(q&&q.limit&&Number(q.limit)>1e14){qh='<div class="drquota">'+ms('cloud')+' Storage<br>'+fmtSize(q.usageInDrive||q.usage)+' used in your Drive (company storage)</div>';}else if(q&&q.limit){var pct=Math.min(100,Math.round(q.usage/q.limit*100));qh='<div class="drquota">'+ms('cloud')+' Storage<div class="bar"><i style="width:'+pct+'%"></i></div>'+fmtSize(q.usage)+' of '+fmtSize(q.limit)+' used</div>';}
   $('drSide').innerHTML=drAcctBar()+'<button class="newc" id="drNew">'+ms('add')+'New</button>'+it('my','folder','My Drive')+(DR.drives.length?it('drives','folder_shared','Shared drives'):'')+it('shared','group','Shared with me')+it('recent','schedule','Recent')+it('starred','star','Starred')+it('trash','delete','Trash')+qh;
 }
 function driveQuery(){
