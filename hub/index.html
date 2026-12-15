@@ -1008,6 +1008,7 @@ if(device){keeper({action:'list'}).then(function(j){if(!j)return;if(j.error==='u
 setInterval(function(){renderToday();renderEvents();renderBanner();},60000);
 setInterval(checkNew,90000);setTimeout(checkNew,5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){renderBanner();loadUnread();}});
+window.addEventListener('hashchange',function(){var v=(location.hash||'#today').slice(1);if(ICONS[v]&&v!==current)go(v);});
 })();
 </script>
 </body>
