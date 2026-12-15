@@ -395,7 +395,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
     <div class="split">
       <nav class="card folders" id="folders" aria-label="Mail folders"></nav><div class="rsz" data-rsz="folders" title="Drag to resize · double-click to reset"></div>
       <section class="card list" aria-label="Messages">
-        <div class="tabs" id="itabs"><button data-tab="primary" class="on">Priority</button><button data-tab="other">Everything else</button><button data-tab="unread">Unread</button></div>
+        <div class="tabs" id="itabs"></div>
         <div class="ltools" id="ltools"></div><div class="fnote" id="fnote" hidden></div><div class="msgs" id="msgs"></div>
       </section><div class="rsz" data-rsz="list" title="Drag to resize · double-click to reset"></div>
       <article class="card reader" id="reader"><div class="empty">Choose an email to read it here.</div></article>
@@ -461,7 +461,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 <div class="modal" id="manage" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
     <h3 class="serif" id="mTitle">Your accounts</h3>
-    <p style="margin:0;color:#56617a;font-size:14px">Accounts stay signed in on this device until you sign out here.</p>
+    <p style="margin:0;color:#56617a;font-size:14px">Accounts stay signed in until you sign out here. Use ▲ ▼ to set the order your accounts appear in everywhere. The order carries over to your other devices.</p>
     <div id="mList"></div>
     <div class="btns"><button type="button" class="pill ghost" id="mConnect">+ Connect an account</button><button type="button" class="pill ghost" data-close>Close</button><button type="button" class="pill dark" id="mOutAll">Sign out of everything</button></div>
   </div>
@@ -482,7 +482,7 @@ var KNOWN={
  'info@nysare.com':{name:'NYSARE',ini:'NY',c:'#0891b2',t:'#e4f5f9',ring:'#4cc3de'},
  'ma@michaelaharoni.com':{name:'MichaelAharoni.com',ini:'MA',c:'#c2417f',t:'#fbeaf2',ring:'#e57fb0'}
 };
-var ORDER=Object.keys(KNOWN);
+var DEFORDER=Object.keys(KNOWN),ORDER=DEFORDER.slice();
 function meta(e){e=String(e||'');return KNOWN[e]||{name:e||'Account',ini:(e[0]||'?').toUpperCase(),c:'#56617a',t:'#eef1f7',ring:'#9aa3b8'};}
 
 /* ---------- storage ---------- */
@@ -583,7 +583,7 @@ function signOutAll(){
   $('manage').classList.remove('on');toast('Signed out of everything');refreshAll();
 }
 function renderManage(){
-  $('mList').innerHTML=accounts.length?accounts.map(function(e){var m=meta(e);return '<div class="todo"><span class="av" style="background:'+m.c+';width:36px;height:36px;font-size:11px">'+esc(m.ini)+'</span><span><b>'+esc(m.name)+'</b><small>'+esc(e)+(broken[e]?' · needs connecting again':' · signed in')+'</small></span>'+(broken[e]?'<button class="pill ghost" data-reconnect="'+esc(e)+'">Connect</button>':'')+'<button class="pill ghost" data-signout="'+esc(e)+'">Sign out</button></div>';}).join(''):'<div class="empty">No accounts connected on this device.</div>';
+  $('mList').innerHTML=accounts.length?accounts.map(function(e,i){var m=meta(e);return '<div class="todo"><span class="av" style="background:'+m.c+';width:36px;height:36px;font-size:11px">'+esc(m.ini)+'</span><span><b>'+esc(m.name)+'</b><small>'+esc(e)+(broken[e]?' · needs connecting again':' · signed in')+'</small></span>'+(broken[e]?'<button class="pill ghost" data-reconnect="'+esc(e)+'">Connect</button>':'')+'<button class="pill ghost" data-signout="'+esc(e)+'">Sign out</button><span style="display:flex;flex-direction:column;gap:2px;margin-left:4px"><button class="pill ghost" style="height:24px;padding:0 10px" data-mv="'+esc(e)+'|-1" aria-label="Move '+esc(m.name)+' up"'+(i===0?' disabled':'')+'>▲</button><button class="pill ghost" style="height:24px;padding:0 10px" data-mv="'+esc(e)+'|1" aria-label="Move '+esc(m.name)+' down"'+(i===accounts.length-1?' disabled':'')+'>▼</button></span></div>';}).join(''):'<div class="empty">No accounts connected on this device.</div>';
 }
 var G='https://gmail.googleapis.com/gmail/v1/users/me/';
 var C='https://www.googleapis.com/calendar/v3/';
@@ -670,7 +670,16 @@ function renderEvents(){
     $('sEventsSub').textContent='Next '+$('unIn').textContent;
   } else {$('unIn').textContent='';$('unTitle').textContent='Nothing else on the calendar today';$('unWhen').textContent='';$('sEventsSub').textContent='All calendars';}
 }
+function TODOS(){return todos;}
+function prefsItem(){return todos.filter(function(t){return t.prefs;})[0];}
+function applyOrder(){var p=prefsItem(),o=(p&&Array.isArray(p.order))?p.order.slice():[];DEFORDER.forEach(function(e){if(o.indexOf(e)<0)o.push(e);});accounts.forEach(function(e){if(o.indexOf(e)<0)o.push(e);});ORDER=o;sortAccts();save('cc_accounts',accounts);
+  if(typeof calList!=='undefined'&&calList.length)calList.sort(function(a,b){var i=ORDER.indexOf(a.acct)-ORDER.indexOf(b.acct);return i||(b.primary-a.primary)||a.name.localeCompare(b.name);});
+  if($('agrid'))renderAccts();if($('manage')&&$('manage').classList.contains('on'))renderManage();}
+function moveAcct(e,d){var o=accounts.slice(),i=o.indexOf(e),j=i+d;if(i<0||j<0||j>=o.length)return;o.splice(i,1);o.splice(j,0,e);
+  var p=prefsItem();if(!p){p={id:'__prefs',prefs:true,done:false,title:''};todos.push(p);}p.order=o.concat(ORDER.filter(function(x){return o.indexOf(x)<0;}));p.synced=0;saveTodos();applyOrder();
+  if(current==='calendar')loadCal();}
 function renderTodos(){
+  var todos=TODOS().filter(function(t){return !t.prefs;});
   var left=todos.filter(function(t){return !t.done;}).length;
   $('sTodos').textContent=left;
   $('tProg').style.width=todos.length?Math.round((todos.length-left)/todos.length*100)+'%':'0';
@@ -685,7 +694,7 @@ function syncTodos(){
     if(!j.todos.length&&todos.length){saveTodos();return;}
     var have={};j.todos.forEach(function(x){have[x.id]=1;});
     todos=j.todos.concat(todos.filter(function(x){return !have[x.id]&&!x.synced;}));
-    todos.forEach(function(x){x.synced=1;});
+    todos.forEach(function(x){x.synced=1;});applyOrder();
     save('cc_todos',todos);renderTodos();
     if(todos.length!==j.todos.length)saveTodos();
   }).catch(function(){});
@@ -711,7 +720,7 @@ function renderFolders(){
   else if(filter==='all'&&accounts.length>1)h+='<h4>Labels</h4><div style="font-size:12px;color:var(--mute);padding:0 14px">Pick one account above to see its labels.</div>';
   el.innerHTML=h;
   $('iTitle').textContent=query?'Search':curFolder().name;
-  $('itabs').style.display=folder==='inbox'&&!query?'':'none';
+  $('itabs').style.display=folder==='inbox'&&!query?'':'none';renderTabs();
   var note=$('fnote'),msg=folder==='trash'?'Messages in Trash are deleted forever after 30 days.':folder==='spam'?'Messages in Spam are deleted forever after 30 days.':folder==='drafts'?'Tap a draft to keep writing it.':'';
   note.hidden=!msg;note.textContent=msg;
 }
@@ -735,9 +744,16 @@ function renderSig(frameId,boxId,acct){
 }
 function htmlToText(h){var d=new DOMParser().parseFromString('<body>'+String(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|tr|li|h\d)>/gi,'\n$&')+'</body>','text/html');return (d.body.textContent||'').replace(/\n{3,}/g,'\n\n').trim();}
 function textToHtml(t){return esc(t||'').replace(/\r?\n/g,'<br>').replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1">$1</a>');}
-function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' '+NOTMAIN;else if(tab==='other')q+=' {category:promotions category:social category:updates category:forums}';else q+=' is:unread';if(folder!=='inbox')q=curFolder().q;return query?query:q;}
-function loadUnread(){
-  accounts.filter(ok).forEach(function(e){api(e,G+'labels/INBOX').then(function(l){unread[e]=l.messagesUnread||0;renderAccts();renderFolders();$('sUnread').textContent=totalUnread();}).catch(function(){});});
+var TABS=[{id:'primary',name:'Primary'},{id:'promotions',name:'Promotions'},{id:'social',name:'Social'},{id:'updates',name:'Updates'},{id:'forums',name:'Forums'}],catUnread={};
+function catCount(id){var t=0;(filter==='all'?accounts:[filter]).forEach(function(e){t+=id==='primary'?(unread[e]||0):((catUnread[e]&&catUnread[e][id])||0);});return t;}
+function renderTabs(){var el=$('itabs');if(!el)return;el.innerHTML=TABS.filter(function(x){return x.id!=='forums'||catCount('forums')||tab==='forums';}).map(function(x){var n=catCount(x.id);return '<button data-tab="'+x.id+'" class="'+(tab===x.id?'on':'')+'">'+x.name+(n?' <span style="display:inline-block;margin-left:4px;padding:1px 7px;border-radius:9px;font-size:11px;background:'+(x.id==='primary'?'var(--navy)':'#e2b04a')+';color:#fff">'+n+(x.id==='primary'?'':' new')+'</span>':'')+'</button>';}).join('');}
+function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' '+NOTMAIN;else q+=' category:'+tab;if(folder!=='inbox')q=curFolder().q;return query?query:q;}
+function loadUnread(){   // like Gmail: the badge counts unread conversations in Primary; other tabs show "N new"
+  var cnt=function(e,q){return api(e,G+'threads?maxResults=100&q='+encodeURIComponent('in:inbox is:unread '+q)).then(function(r){return (r.threads||[]).length;});};
+  accounts.filter(ok).forEach(function(e){
+    cnt(e,NOTMAIN).then(function(n){unread[e]=n;renderAccts();renderFolders();renderTabs();$('sUnread').textContent=totalUnread();}).catch(function(){});
+    Promise.all(['promotions','social','updates','forums'].map(function(c){return cnt(e,'category:'+c).catch(function(){return 0;});})).then(function(r){catUnread[e]={promotions:r[0],social:r[1],updates:r[2],forums:r[3]};renderTabs();});
+  });
 }
 function fetchMeta(acct,id){
   return api(acct,G+'messages/'+id+'?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date').then(function(m){
@@ -1187,6 +1203,7 @@ function checkNew(){
 }
 
 /* ---------- wiring ---------- */
+applyOrder();
 function refreshAll(){renderBanner();renderAccts();loadUnread();loadEvents();loadInbox();loadSendAs();}
 document.addEventListener('click',function(ev){
   var col=ev.target.closest('.dcol');
@@ -1199,7 +1216,7 @@ document.addEventListener('click',function(ev){
   if(t.dataset.acct){var e=t.dataset.acct;if(broken[e]){connect(e);return;}filter=e;if(folder.indexOf('L:')===0)folder='inbox';go('inbox');renderAccts();loadInbox();return;}
   if(t.dataset.filter){filter=t.dataset.filter;checked={};if(folder.indexOf('L:')===0)folder='inbox';selected=null;renderAccts();loadInbox();return;}
   if(t.dataset.folder){folder=t.dataset.folder;checked={};query='';$('q').value='';selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Choose an email to read it here.</div>';loadInbox();return;}
-  if(t.dataset.tab){tab=t.dataset.tab;query='';$('q').value='';document.querySelectorAll('#itabs button').forEach(function(b){b.classList.toggle('on',b===t);});loadInbox();return;}
+  if(t.dataset.tab){tab=t.dataset.tab;query='';$('q').value='';checked={};renderTabs();loadInbox();return;}
   if(t.dataset.unfile){var u=t.dataset.unfile.split(':'),arr=u[0]==='c'?composeFiles:replyFiles;arr.splice(Number(u[1]),1);renderFiles(u[0]==='c'?'cFiles':'rFiles',arr,u[0]);return;}
   if(t.dataset.bulk){runBulk(t.dataset.bulk,mail.filter(function(m){return checked[rowKey(m)];}));return;}
   if(t.dataset.rowdo){var rm=mail.filter(function(m){return rowKey(m)===t.dataset.key;})[0];if(rm)runBulk(t.dataset.rowdo,[rm]);return;}
@@ -1222,6 +1239,7 @@ document.addEventListener('click',function(ev){
   if(t.id==='moreBtn'){loadInbox(true);return;}
   if(t.id==='connectBtn'||t.id==='mConnect'){connect();return;}
   if(t.id==='mOutAll'){if(confirm('Sign out of all accounts on this device?'))signOutAll();return;}
+  if(t.dataset.mv){var mv=t.dataset.mv.split('|');moveAcct(mv[0],Number(mv[1]));return;}
   if(t.dataset.signout){if(confirm('Sign out of '+meta(t.dataset.signout).name+'?'))signOut(t.dataset.signout);return;}
   if(t.dataset.reconnect){connect(t.dataset.reconnect);return;}
   if(t.id==='clearDone'){todos=todos.filter(function(x){return !x.done;});saveTodos();renderTodos();return;}
