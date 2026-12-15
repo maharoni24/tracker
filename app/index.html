@@ -87,7 +87,9 @@
   window.addEventListener('message', function (ev) {   // the share window says it is ready
     if (ev.origin === location.origin && shareWin && ev.source === shareWin && ev.data && ev.data.type === 'dtshare-ready') { shareReady = true; shareSend(); }
   });
-  window.addEventListener('message', function (ev) {
+  // The tracker talks to the top window. When this page sits inside the Command Center (agentdealtracker.com/hub),
+  // the Command Center is the top window, so it hands those messages to dtHandle below.
+  var dtHandle = window.dtHandle = function (ev) {
     if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(ev.origin) || !ours(ev.source)) return;
     var d = ev.data || {};
     if (d.dtApp) setTimeout(hide, 300);   // the tracker is up: drop the splash
@@ -108,7 +110,8 @@
     } else if (d.dtApp === 'session') {
       put(d.token && d.user ? { token: String(d.token), user: d.user } : null);
     }
-  });
+  };
+  window.addEventListener('message', dtHandle);
   f.src = EXEC;
   f.title = 'Agent Deal Tracker';
   f.setAttribute('allow', 'clipboard-write; web-share; camera; geolocation');

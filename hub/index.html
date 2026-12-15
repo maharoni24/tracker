@@ -605,6 +605,8 @@ function renderNav(){
   setBadge();
 }
 function preloadTracker(){if($('v-tracker').firstChild)return;var f=document.createElement('iframe');f.src='/app/';f.title='Deal Tracker';f.setAttribute('allow','clipboard-write; web-share; camera; geolocation');$('v-tracker').appendChild(f);}
+/* the Deal Tracker sends its messages (saved sign-in, ready, cache) to the top window, which is this page: pass them to its app frame */
+window.addEventListener('message',function(ev){if(!/-script\.googleusercontent\.com$/.test(ev.origin))return;var fr=$('v-tracker').firstChild;try{if(fr&&fr.contentWindow&&fr.contentWindow.dtHandle)fr.contentWindow.dtHandle(ev);}catch(e){}});
 /* the Deal Tracker (a Google Apps Script app) takes a while to start, so it loads in the background right away and stays open */
 setTimeout(preloadTracker,1200);
 function go(v){
