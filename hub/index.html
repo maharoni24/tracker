@@ -682,6 +682,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.q
 /* desktop alerts: ask once, on the first tap anywhere */
 document.addEventListener('click',function ask(){document.removeEventListener('click',ask);if(window.Notification&&Notification.permission==='default'&&accounts.length){try{Notification.requestPermission();}catch(e){}}});
 
+if(!device&&accounts.length){accounts.forEach(function(e){broken[e]=1;});saveBroken();}   // connected before the lasting sign-in existed
 sortAccts();renderNav();renderToday();go(current);refreshAll();
 setInterval(function(){renderToday();renderEvents();renderBanner();},60000);
 setInterval(checkNew,90000);setTimeout(checkNew,5000);
