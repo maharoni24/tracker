@@ -1097,7 +1097,7 @@ function preloadTracker(){if($('v-tracker').firstChild)return;var f=document.cre
 window.addEventListener('message',function(ev){if(!/-script\.googleusercontent\.com$/.test(ev.origin))return;var fr=$('v-tracker').firstChild;try{if(fr&&fr.contentWindow&&fr.contentWindow.dtHandle)fr.contentWindow.dtHandle(ev,function(m,o){ev.source.postMessage(m,o);});}catch(e){}});
 /* the Deal Tracker (a Google Apps Script app) takes a while to start, so it loads in the background right away and stays open */
 setTimeout(preloadTracker,1200);
-function setFab(v){var f=$('fab');if(!f)return;var map={today:['edit','Compose'],inbox:['edit','Compose'],calendar:['add','New event'],contacts:['person_add','Create contact']},x=map[v];f.classList.toggle('hide',!x);if(x){f.querySelector('.ms').textContent=x[0];$('fabT').textContent=x[1];f.dataset.v=v;}}
+function setFab(v){var f=$('fab');if(!f)return;var map={inbox:['edit','Compose'],calendar:['add','New event'],contacts:['person_add','Create contact']},x=map[v];f.classList.toggle('hide',!x);if(x){f.querySelector('.ms').textContent=x[0];$('fabT').textContent=x[1];f.dataset.v=v;}}
 function go(v){
   current=v;setFab(v);if(v!=='chat')document.body.classList.remove('chatopen');history.replaceState(null,'','#'+v);document.body.classList.remove('reading');
   document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});
