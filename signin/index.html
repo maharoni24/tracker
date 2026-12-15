@@ -53,6 +53,10 @@
   }
 
   if (!code && !err) {
+    // Public Deal Tracker links (purchase offer signing, open house sign-in, client status, agent pages, copies)
+    // were built on this address; send them where they belong instead of showing the sign-in note.
+    if (q.get('osign')) { location.replace(SITE + '/sign.html?c=' + encodeURIComponent(q.get('osign'))); return; }
+    if (['oh', 'cs', 'agent', 'ohcopy', 'ipcopy'].some(function (k) { return q.has(k); })) { location.replace(EXEC + location.search); return; }
     $('mark').innerHTML = '&#9432;';
     $('title').textContent = 'Agent Deal Tracker sign-in';
     $('note').innerHTML = 'This page is only used while signing in with Google. <a href="' + SITE + '">Open the Deal Tracker</a>';

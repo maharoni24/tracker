@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol==="http:"&&/agentdealtracker\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Sign your purchase offer</title>
+<style>
+  body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#111827;background:#f4f5f7;-webkit-font-smoothing:antialiased}
+  .top{background:#fff;border-bottom:4px solid #012169;padding:14px;text-align:center;font-weight:800;color:#012169;letter-spacing:.02em}
+  .w{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+  .c{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;margin-top:14px}
+  small{letter-spacing:1.5px;font-weight:700;color:#6b7280;font-size:11.5px}
+  h1{font-size:21px;margin:4px 0 12px;line-height:1.3}
+  .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .g span{display:block;font-size:12.5px;color:#6b7280}.g b{font-size:15.5px}
+  label{font-weight:600;display:block;margin-bottom:8px}
+  .doc{width:100%;height:460px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;display:block}
+  .pad{width:100%;height:160px;border:1.5px dashed #93a3c4;border-radius:12px;background:#fbfcff;touch-action:none;display:block;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .lnk{background:none;border:0;color:#012169;font:inherit;font-size:14px;padding:6px 0;cursor:pointer;text-decoration:underline}
+  .ack{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14.5px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:12px;cursor:pointer}
+  .ack input{margin-top:4px;width:20px;height:20px;flex:none}
+  .b,.b2{display:block;width:100%;text-align:center;font:inherit;font-weight:700;padding:14px;border-radius:12px;cursor:pointer;margin-top:14px;text-decoration:none;box-sizing:border-box}
+  .b{background:#012169;color:#fff!important;border:0}.b2{background:#fff;color:#012169;border:1.5px solid #012169}
+  .b:disabled,.b2:disabled{opacity:.6}
+  .m{color:#6b7280;font-size:14px;margin-top:10px}
+  .err{color:#b91c1c;font-weight:600}
+  .hint{color:#6b7280;font-size:13px;margin:6px 0 0}
+  a{color:#012169}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="top" id="brand">Coldwell Banker American Homes</div>
+<div class="w" id="w"><div class="c"><h1>Loading your offer&hellip;</h1><p class="m">One moment.</p></div></div>
+<script>
+/*
+ * Agent Deal Tracker: the buyer signs a Purchase Offer Agreement online.
+ * Link: agentdealtracker.com/sign.html?c=CODE (emailed by the agent from the Deal Tracker).
+ * Talks to the Deal Tracker without the browser's Google cookies, so it works in browsers signed in to several Google accounts.
+ */
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyNwNmatH-N4N6Ii01-IjaD1Sd4O7GK4rZTNfCa_xba8zfkUSLmk7_xHsFgvLfsMPVt/exec';
+  var EXEC_TEST = 'https://script.google.com/macros/s/AKfycbyUEfapxuhvLLxPrNxCYVMfyOoit0Ym5o9LYF1lUKulGqjNXtQNTE-3OczmwhjNv54r/exec';
+  var q = new URLSearchParams(location.search);
+  var api = q.get('t') === '1' ? EXEC_TEST : EXEC;
+  var CODE = String(q.get('c') || q.get('osign') || '').replace(/[^a-f0-9]/gi, '').slice(0, 40);
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); };
+  var W = $('w');
+  function fail(msg) { W.innerHTML = '<div class="c"><h1>Purchase offer</h1><p>' + esc(msg) + '</p></div>'; }
+  if (!CODE) return fail('This signing link is missing its code. Please use the link in your agent\'s email, or ask your agent for a new one.');
+
+  var D = null, pads = [];
+
+  function pad(c) {
+    var x = c.getContext('2d'), on = false, used = false, w = 0, h = 0;
+    function style() { x.lineWidth = 2.4; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#0b2a8a'; }
+    function fit() {
+      var r = window.devicePixelRatio || 1, nw = c.clientWidth || (c.parentNode && c.parentNode.clientWidth) || 300, nh = c.clientHeight || 160;
+      if (nw === w && nh === h) return;
+      var keep = used ? c.toDataURL('image/png') : null, ow = w, oh = h;
+      w = nw; h = nh; c.width = Math.round(w * r); c.height = Math.round(h * r);
+      x.setTransform(r, 0, 0, r, 0, 0); style();
+      if (keep) { var im = new Image(); im.onload = function () { x.drawImage(im, 0, 0, ow, oh); }; im.src = keep; }
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    function pt(e) {
+      var b = c.getBoundingClientRect(), t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
+      return [t.clientX - b.left, t.clientY - b.top];
+    }
+    function down(e) { fit(); on = true; used = true; var p = pt(e); x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(p[0] + 0.1, p[1] + 0.1); x.stroke(); if (e.cancelable) e.preventDefault(); }
+    function move(e) { if (!on) return; var p = pt(e); x.lineTo(p[0], p[1]); x.stroke(); if (e.cancelable) e.preventDefault(); }
+    function up() { on = false; }
+    if (window.PointerEvent) {
+      c.addEventListener('pointerdown', function (e) { down(e); try { c.setPointerCapture(e.pointerId); } catch (z) {} });
+      c.addEventListener('pointermove', move);
+      c.addEventListener('pointerup', up);
+      c.addEventListener('pointercancel', up);
+    } else {
+      c.addEventListener('touchstart', down, { passive: false });
+      c.addEventListener('touchmove', move, { passive: false });
+      c.addEventListener('touchend', up);
+      c.addEventListener('mousedown', down);
+      window.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', up);
+    }
+    // Keep the page from scrolling while a finger signs.
+    c.addEventListener('touchstart', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    c.addEventListener('touchmove', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    return {
+      used: function () { return used; },
+      clear: function () { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.restore(); used = false; },
+      png: function () { return c.toDataURL('image/png').split(',')[1]; }
+    };
+  }
+
+  function download(r) {
+    var s = atob(r.data), a = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    return URL.createObjectURL(new Blob([a], { type: 'application/pdf' }));
+  }
+
+  function render() {
+    var a = D.agent || {}, buyers = D.buyers || [];
+    if (D.brokerage) $('brand').textContent = D.brokerage;
+    var h = '<div class="c"><small>PURCHASE OFFER AGREEMENT</small><h1>' + esc(D.premises) + '</h1>' +
+      '<div class="g"><div><span>Offer price</span><b>' + esc(D.price) + '</b></div><div><span>Purchaser' + (buyers.length > 1 ? 's' : '') + '</span><b>' + esc(buyers.join(' and ')) + '</b></div>' +
+      '<div><span>Your agent</span><b>' + esc(a.name) + '</b></div></div></div>' +
+      '<div class="c"><label>Read the offer</label><iframe class="doc" id="doc" title="Purchase Offer Agreement" sandbox=""></iframe>' +
+      '<p class="hint">Scroll inside the box to read the whole offer. The same offer is attached to your agent\'s email.</p></div>';
+    buyers.forEach(function (b, i) {
+      h += '<div class="c"><label for="pad' + i + '">' + esc(b) + ', sign below with your finger or mouse</label><canvas class="pad" id="pad' + i + '"></canvas>' +
+        '<button type="button" class="lnk" data-clear="' + i + '">Clear and sign again</button></div>';
+    });
+    h += '<div class="c"><label class="ack"><input type="checkbox" id="agree"> <span>I reviewed this Purchase Offer Agreement and agree to sign it electronically. My electronic signature means the same as my handwritten signature.</span></label>' +
+      '<button class="b" id="go" type="button">Sign the offer</button><div id="msg" class="m err"></div></div>' +
+      '<p class="m">Questions? ' + esc(a.name || 'Your agent') + (a.cell ? ' &middot; <a href="tel:' + esc(String(a.cell).replace(/[^\d+]/g, '')) + '">' + esc(a.cell) + '</a>' : '') +
+      (a.email ? ' &middot; <a href="mailto:' + esc(a.email) + '">' + esc(a.email) + '</a>' : '') + '</p>';
+    W.innerHTML = h;
+    $('doc').srcdoc = D.html || '<p style="font:15px sans-serif;padding:12px">The offer is attached to your agent\'s email.</p>';
+    for (var i = 0; i < buyers.length; i++) pads.push(pad($('pad' + i)));
+    W.addEventListener('click', function (e) {
+      var k = e.target.getAttribute && e.target.getAttribute('data-clear');
+      if (k !== null && k !== undefined && pads[+k]) pads[+k].clear();
+    });
+    var gb = $('go');
+    gb.onclick = function () {
+      var m = $('msg');
+      for (var i = 0; i < pads.length; i++) if (!pads[i].used()) { m.textContent = (buyers[i] || 'Each purchaser') + ' needs to sign in the box above.'; return; }
+      if (!$('agree').checked) { m.textContent = 'Please check the box to agree to sign electronically.'; return; }
+      gb.disabled = true; gb.textContent = 'Signing…'; m.textContent = '';
+      var body = { action: 'osignSubmit', code: CODE, sigs: pads.map(function (p) { return p.png(); }), ua: navigator.userAgent, agree: true };
+      fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), credentials: 'omit', referrerPolicy: 'no-referrer' })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r || !r.ok) throw new Error((r && r.error) || 'That didn\'t go through.');
+          var res = r.result || {}, u = res.data ? download(res) : '';
+          W.innerHTML = '<div class="c"><h1>Thank you. Your offer is signed.</h1><p class="m">Your agent has the signed copy, and a copy was emailed to you.</p>' +
+            (u ? '<a class="b" id="sv" href="' + u + '" target="_blank" rel="noopener">Open the signed offer (PDF)</a>' : '') + '</div>';
+          if (u) $('sv').setAttribute('download', res.name || 'Signed Purchase Offer.pdf');
+          window.scrollTo(0, 0);
+        })
+        .catch(function (e) {
+          var t = (e && e.message) || '';
+          m.textContent = t && !/fetch|network|load failed|json/i.test(t) ? t : 'That didn\'t go through. Please check your connection and press Sign the offer again.';
+          gb.disabled = false; gb.textContent = 'Sign the offer';
+        });
+    };
+  }
+
+  fetch(api + '?osignj=' + encodeURIComponent(CODE), { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' })
+    .then(function (r) { return r.json(); })
+    .then(function (r) { if (!r || !r.ok) return fail((r && r.error) || 'This offer could not be opened. Please ask your agent for a new link.'); D = r; render(); })
+    .catch(function () { fail('This offer could not be opened right now. Please check your connection and reload this page.'); });
+})();
+</script>
+</body>
+</html>
