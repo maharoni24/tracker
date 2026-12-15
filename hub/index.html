@@ -1974,11 +1974,21 @@ function renderDriveGrid(box){
   if(folders.length)h+='<div class="drsec">Folders</div>'+folders.map(function(i){var f=DR.files[i];return '<div style="position:relative"><button class="gfold" data-drf="'+i+'">'+ms(f.shared?'folder_shared':'folder',true)+'<span class="t">'+esc(f.name)+'</span></button>'+more(i)+'</div>';}).join('');
   if(files.length)h+='<div class="drsec">Files</div>'+files.map(function(i){var f=DR.files[i],d=new Date(f.modifiedTime),big=f.iconLink?f.iconLink.replace('/16/','/128/'):'';
     return '<div class="gcard"><div class="gtop">'+(f.iconLink?'<img src="'+esc(f.iconLink.replace('/16/','/32/'))+'" alt="">':ms('draft'))+'<span title="'+esc(f.name)+'">'+esc(f.name)+'</span></div>'+more(i)+
-      '<button class="gthumb" data-drf="'+i+'" aria-label="Open '+esc(f.name)+'">'+(f.thumbnailLink?'<img class="th" src="'+esc(f.thumbnailLink)+'" data-big="'+esc(big)+'" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="thumbFail(this)">':big?'<img class="big" src="'+esc(big)+'" alt="">':ms('draft'))+'</button>'+
+      '<button class="gthumb" data-drf="'+i+'" aria-label="Open '+esc(f.name)+'">'+(f.thumbnailLink?'<img class="th" data-th="'+esc(f.thumbnailLink)+'" data-big="'+esc(big)+'" alt="">':big?'<img class="big" src="'+esc(big)+'" alt="">':ms('draft'))+'</button>'+
       '<small>'+(f.starred?'★ ':'')+esc(sameDay(d,new Date())?'Today '+fmtTime(d):d.toLocaleDateString([], {month:'short',day:'numeric',year:d.getFullYear()===new Date().getFullYear()?undefined:'numeric'}))+(f.size?' · '+fmtSize(f.size):'')+'</small></div>';}).join('');
   if(!DR.files.length)h+='<div class="empty" style="grid-column:1/-1">'+(DR.q?'No files match.':tr?'Trash is empty.':'Nothing here yet. Drop files here to upload.')+'</div>';
   h+='</div>';if(DR.next)h+='<button class="pill ghost more" id="drMore" style="margin:12px auto;display:block">Load more</button>';
-  box.innerHTML=h;
+  box.innerHTML=h;loadThumbs(box);
+}
+var THUMBS={};
+function loadThumbs(box){   // private thumbnails: fetched with the account's pass, shown from memory
+  var acct=DR.acct,imgs=[].slice.call(box.querySelectorAll('img[data-th]')),i=0;
+  var next=function(){var img=imgs[i++];if(!img)return;var u=img.getAttribute('data-th');
+    if(THUMBS[u]){img.src=THUMBS[u];img.removeAttribute('data-th');return next();}
+    ensure(acct).then(function(t){return fetch(u+(u.indexOf('?')<0?'?':'&')+'access_token='+encodeURIComponent(t),{referrerPolicy:'no-referrer',credentials:'omit'});})
+      .then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){THUMBS[u]=URL.createObjectURL(b);img.src=THUMBS[u];img.removeAttribute('data-th');})
+      .catch(function(){thumbFail(img);}).then(next);};
+  for(var k=0;k<6;k++)next();
 }
 function renderDriveList(){
   var box=$('drList');if(!box)return;
