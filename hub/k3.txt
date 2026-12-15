@@ -275,34 +275,35 @@ function writeBig_(k, v) {
 
 /* ---------- Web Push for Apps Script: P-256 (ECDSA + ECDH), HKDF, AES-128-GCM, RFC 8291 ---------- */
 var WP = (function () {
+  var _n0 = BigInt(0), _n1 = BigInt(1), _n2 = BigInt(2), _n3 = BigInt(3), _n4 = BigInt(4), _n8 = BigInt(8);
   var P = BigInt('0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff');
   var N = BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551');
-  var A = P - 3n;
+  var A = P - _n3;
   var B = BigInt('0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b');
   var GX = BigInt('0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296');
   var GY = BigInt('0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5');
-  function mod(a, m) { var r = a % m; return r < 0n ? r + m : r; }
-  function inv(a, m) { var lm = 1n, hm = 0n, low = mod(a, m), high = m; while (low > 1n) { var r = high / low; var nm = hm - lm * r, nw = high - low * r; hm = lm; high = low; lm = nm; low = nw; } return mod(lm, m); }
+  function mod(a, m) { var r = a % m; return r < _n0 ? r + m : r; }
+  function inv(a, m) { var lm = _n1, hm = _n0, low = mod(a, m), high = m; while (low > _n1) { var r = high / low; var nm = hm - lm * r, nw = high - low * r; hm = lm; high = low; lm = nm; low = nw; } return mod(lm, m); }
   // Jacobian coordinates
-  function dbl(p) { if (!p || p[1] === 0n) return null; var X = p[0], Y = p[1], Z = p[2];
-    var d = mod(Z * Z, P), m3 = mod(3n * (X - d) * (X + d), P), y2 = mod(Y * Y, P), s = mod(4n * X * y2, P);
-    var X3 = mod(m3 * m3 - 2n * s, P), Y3 = mod(m3 * (s - X3) - 8n * y2 * y2, P), Z3 = mod(2n * Y * Z, P); return [X3, Y3, Z3]; }
+  function dbl(p) { if (!p || p[1] === _n0) return null; var X = p[0], Y = p[1], Z = p[2];
+    var d = mod(Z * Z, P), m3 = mod(_n3 * (X - d) * (X + d), P), y2 = mod(Y * Y, P), s = mod(_n4 * X * y2, P);
+    var X3 = mod(m3 * m3 - _n2 * s, P), Y3 = mod(m3 * (s - X3) - _n8 * y2 * y2, P), Z3 = mod(_n2 * Y * Z, P); return [X3, Y3, Z3]; }
   function add(p, q) { if (!p) return q; if (!q) return p;
     var Z1Z1 = mod(p[2] * p[2], P), Z2Z2 = mod(q[2] * q[2], P), U1 = mod(p[0] * Z2Z2, P), U2 = mod(q[0] * Z1Z1, P);
     var S1 = mod(p[1] * q[2] * Z2Z2, P), S2 = mod(q[1] * p[2] * Z1Z1, P);
     if (U1 === U2) { return S1 === S2 ? dbl(p) : null; }
     var H = mod(U2 - U1, P), R = mod(S2 - S1, P), H2 = mod(H * H, P), H3 = mod(H2 * H, P), U1H2 = mod(U1 * H2, P);
-    var X3 = mod(R * R - H3 - 2n * U1H2, P), Y3 = mod(R * (U1H2 - X3) - S1 * H3, P), Z3 = mod(H * p[2] * q[2], P); return [X3, Y3, Z3]; }
-  function mul(k, pt) { var r = null, q = [pt[0], pt[1], 1n]; while (k > 0n) { if (k & 1n) r = add(r, q); q = dbl(q); k >>= 1n; } return aff(r); }
+    var X3 = mod(R * R - H3 - _n2 * U1H2, P), Y3 = mod(R * (U1H2 - X3) - S1 * H3, P), Z3 = mod(H * p[2] * q[2], P); return [X3, Y3, Z3]; }
+  function mul(k, pt) { var r = null, q = [pt[0], pt[1], _n1]; while (k > _n0) { if (k & _n1) r = add(r, q); q = dbl(q); k >>= _n1; } return aff(r); }
   function aff(p) { var zi = inv(p[2], P), zi2 = mod(zi * zi, P); return [mod(p[0] * zi2, P), mod(p[1] * zi2 * zi, P)]; }
   function b2n(b) { var h = '0x'; for (var i = 0; i < b.length; i++) h += ('0' + (b[i] & 255).toString(16)).slice(-2); return BigInt(h.length > 2 ? h : '0x0'); }
   function n2b(n, len) { var h = n.toString(16); while (h.length < len * 2) h = '0' + h; var o = []; for (var i = 0; i < len; i++) o.push(parseInt(h.substr(i * 2, 2), 16)); return o; }
   function pub(d) { var q = mul(d, [GX, GY]); return [4].concat(n2b(q[0], 32), n2b(q[1], 32)); }
-  function onCurve(x, y) { return mod(y * y - (x * x * x + A * x + B), P) === 0n; }
+  function onCurve(x, y) { return mod(y * y - (x * x * x + A * x + B), P) === _n0; }
   function sign(d, hash, rnd) { // hash: 32 bytes; rnd(): 32 bytes
     var z = b2n(hash);
-    for (;;) { var k = mod(b2n(rnd()), N); if (k === 0n) continue; var R = mul(k, [GX, GY]), r = mod(R[0], N); if (r === 0n) continue;
-      var s = mod(inv(k, N) * (z + r * d), N); if (s === 0n) continue; return n2b(r, 32).concat(n2b(s, 32)); }
+    for (;;) { var k = mod(b2n(rnd()), N); if (k === _n0) continue; var R = mul(k, [GX, GY]), r = mod(R[0], N); if (r === _n0) continue;
+      var s = mod(inv(k, N) * (z + r * d), N); if (s === _n0) continue; return n2b(r, 32).concat(n2b(s, 32)); }
   }
   function ecdh(d, pubBytes) { var x = b2n(pubBytes.slice(1, 33)), y = b2n(pubBytes.slice(33, 65)); if (!onCurve(x, y)) throw new Error('bad key'); return n2b(mul(d, [x, y])[0], 32); }
   // ---- AES-128 ----
@@ -338,7 +339,7 @@ var WP = (function () {
 /* glue: H = {sha256(bytes)->bytes, hmac(keyBytes, bytes)->bytes, rnd(n)->bytes, b64u(bytes)->str, unb64u(str)->bytes, utf8(str)->bytes} */
 function wpHkdf_(H, salt, ikm, info, len) { var prk = H.hmac(salt, ikm); return H.hmac(prk, info.concat([1])).slice(0, len); }
 function wpEncrypt_(H, subP256, subAuth, payloadBytes) {
-  var asD = WP.b2n(H.rnd(32)) % WP.N; if (asD === 0n) asD = 1n;
+  var asD = WP.b2n(H.rnd(32)) % WP.N; if (asD === BigInt(0)) asD = BigInt(1);
   var asPub = WP.pub(asD), shared = WP.ecdh(asD, subP256), salt = H.rnd(16);
   var keyInfo = H.utf8('WebPush: info').concat([0], subP256, asPub);
   var ikm = wpHkdf_(H, subAuth, shared, keyInfo, 32);
