@@ -327,13 +327,13 @@ var KNOWN={
  'ma@michaelaharoni.com':{name:'MichaelAharoni.com',ini:'MA',c:'#c2417f',t:'#fbeaf2',ring:'#e57fb0'}
 };
 var ORDER=Object.keys(KNOWN);
-function meta(e){return KNOWN[e]||{name:e,ini:(e[0]||'?').toUpperCase(),c:'#56617a',t:'#eef1f7',ring:'#9aa3b8'};}
+function meta(e){e=String(e||'');return KNOWN[e]||{name:e||'Account',ini:(e[0]||'?').toUpperCase(),c:'#56617a',t:'#eef1f7',ring:'#9aa3b8'};}
 
 /* ---------- storage ---------- */
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-var accounts=load('cc_accounts',[]);           // emails the user has connected on this device
-var tokens=load('cc_tokens',{});               // {email:{t,exp}} short-lived Google access (1 hour)
+var accounts=load('cc_accounts',[]).filter(function(e){return typeof e==='string'&&e.indexOf('@')>0;});   // emails the user has connected on this device
+var tokens=load('cc_tokens',{});delete tokens['undefined'];delete tokens['null'];   // {email:{t,exp}} short-lived Google access (1 hour)
 var todos=load('cc_todos',[]);
 function saveTokens(){save('cc_tokens',tokens);}
 function live(e){var x=tokens[e];return !!(x&&x.exp>Date.now()+60000);}
@@ -373,7 +373,7 @@ function connect(hint){
       keeper({action:'exchange',code:r.code}).then(function(j){
         if(j.error==='no_refresh'){toast('Google needs one more pass for '+meta(j.email).name+'. Click it again in the bar above.');broken[j.email]=1;saveBroken();if(accounts.indexOf(j.email)<0){accounts.push(j.email);sortAccts();save('cc_accounts',accounts);}renderBanner();return;}
         if(j.error==='not_allowed'){toast(j.email+' is not one of your seven accounts.');return;}
-        if(j.error){toast('That account did not connect ('+j.error+'). Try again.');return;}
+        if(j.error||!j.email||!j.access_token){toast('That account did not connect ('+(j.error||'no reply from the key keeper')+'). Try again.');console.warn('keeper reply',JSON.stringify(j).slice(0,300));return;}
         if(j.device){device=j.device;save('cc_device',device);}
         var email=j.email;tokens[email]={t:j.access_token,exp:Date.now()+(Number(j.expires_in)||3600)*1000};saveTokens();
         delete broken[email];saveBroken();
