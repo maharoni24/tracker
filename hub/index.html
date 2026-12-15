@@ -654,6 +654,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
       </section>
       <section class="card"><div class="hd"><h2>Needs you</h2><button class="link" data-go="inbox">All mail</button></div><div id="tMail"></div></section>
       <section class="card" id="tDealsCard" style="display:none"><div class="hd"><h2>Deals</h2><button class="link" data-go="tracker">Open Deal Tracker</button></div><div id="tDeals"></div></section>
+      <section class="card" id="tLicCard" style="display:none"><div class="hd"><h2>Licenses expiring</h2><span style="font-size:12px;color:var(--mute);font-weight:700">next 90 days</span></div><div id="tLic"></div></section>
       <section class="card" id="tBdayCard" style="display:none"><div class="hd"><h2>Birthdays coming up</h2><button class="link" data-go="contacts">Contacts</button></div><div id="tBdays"></div></section>
     </div>
   </section>
@@ -2258,9 +2259,9 @@ if(ALERT.on&&'serviceWorker' in navigator&&device)setTimeout(function(){alertSyn
 
 /* ---------- Deal Tracker sheet (deals, notes, CRM) ---------- */
 var DEALSHEET='1ilmq1KVLEmaoksjN2PXffXDVGORBoA5MGbvWVa4i5VM',SHEETS='https://sheets.googleapis.com/v4/spreadsheets/'+DEALSHEET,DEALS={ok:false,rows:[],cols:{},at:0,acct:load('cc_sheet_acct','')};
-function sheetApi(path,opt){
+function sheetApi(path,opt,base){
   var tries=(DEALS.acct?[DEALS.acct]:[]).concat([OWNER,'maharoni@cbamhomes.com']).filter(function(a,i,arr){return accounts.indexOf(a)>=0&&arr.indexOf(a)===i;});
-  var go3=function(i){if(i>=tries.length)return Promise.reject({nosheet:1});return api(tries[i],SHEETS+path,opt).then(function(r){if(DEALS.acct!==tries[i]){DEALS.acct=tries[i];save('cc_sheet_acct',tries[i]);}return r;},function(e){if(e&&(e.status===403||e.status===404||e.status===401))return go3(i+1);throw e;});};
+  var go3=function(i){if(i>=tries.length)return Promise.reject({nosheet:1});return api(tries[i],(base||SHEETS)+path,opt).then(function(r){if(DEALS.acct!==tries[i]){DEALS.acct=tries[i];save('cc_sheet_acct',tries[i]);}return r;},function(e){if(e&&(e.status===403||e.status===404||e.status===401))return go3(i+1);throw e;});};
   return go3(0);
 }
 function loadDeals(force){
@@ -2283,6 +2284,19 @@ function dealAlerts(){
     if(le&&/active|coming/i.test(d.status)){var ld=Math.round((le-now)/86400000);if(ld>=0&&ld<=14)out.push({d:d,tag:'Listing expires in '+ld+' day'+(ld===1?'':'s'),cls:'gold',k:2});}
   });
   return out.sort(function(a,b){return a.k-b.k;});
+}
+var ROSTER='https://sheets.googleapis.com/v4/spreadsheets/1-Bob1r8pXD3AkgtDJXs9-IiSWHWIwTGgS5zULBgQmXI';
+function renderTodayLicenses(){   // agent licenses from the Office Sheets roster (only the columns needed: office, name, phone, email, expiration)
+  sheetApi('/values:batchGet?ranges='+encodeURIComponent('Roster!A:D')+'&ranges='+encodeURIComponent('Roster!I:I'),null,ROSTER).then(function(r){
+    var vr=r.valueRanges||[],a=(vr[0]&&vr[0].values)||[],x=(vr[1]&&vr[1].values)||[],now=sod(new Date()),out=[];
+    for(var i=1;i<a.length;i++){var row=a[i]||[],exp=((x[i]||[])[0]||'').trim(),m=/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(exp);if(!row[1]||!m)continue;
+      var y=+m[3];if(y<100)y+=2000;var d=new Date(y,+m[1]-1,+m[2]),days=Math.round((d-now)/86400000);
+      if(days<=90&&days>=-60)out.push({office:row[0]||'',name:row[1],phone:row[2]||'',email:row[3]||'',d:d,days:days});}
+    out.sort(function(p,q){return p.days-q.days;});
+    $('tLicCard').style.display='';
+    $('tLic').innerHTML=out.length?'<div class="dlist">'+out.map(function(o){var cls=o.days<=30?'red':o.days<=60?'gold':'blue',tag=o.days<0?'Expired '+(-o.days)+'d ago':o.days===0?'Expires today':o.days+' day'+(o.days===1?'':'s');
+      return '<div class="drow2" style="cursor:default"><span class="tx"><b>'+esc(o.name)+'</b><small>'+esc(o.office+' · expires '+o.d.toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}))+'</small></span><span class="dtag '+cls+'">'+esc(tag)+'</span>'+(o.email?'<button class="icb" data-ctmail="'+esc(o.email)+'" title="Email '+esc(o.name)+'" aria-label="Email '+esc(o.name)+'">'+ms('mail')+'</button>':'')+(o.phone?'<a class="icb" href="tel:'+esc(o.phone.replace(/[^\d+]/g,''))+'" title="Call" aria-label="Call '+esc(o.name)+'">'+ms('call')+'</a>':'')+'</div>';}).join('')+'</div>':'<div class="empty">No agent licenses expire in the next 90 days.</div>';
+  }).catch(function(e){$('tLicCard').style.display='';$('tLic').innerHTML='<div class="empty" style="font-size:13px">'+(e&&e.nosheet?'Allow Google Drive for Personal Gmail (Drive tab) to see licenses here.':'Could not load the roster.')+'</div>';});
 }
 function renderTodayDeals(){
   loadDeals().then(function(){var a=dealAlerts();$('tDealsCard').style.display='';
@@ -2732,7 +2746,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.q
 document.addEventListener('click',function ask(){document.removeEventListener('click',ask);if(window.Notification&&Notification.permission==='default'&&accounts.length){try{Notification.requestPermission();}catch(e){}}});
 
 if(!device&&accounts.length){accounts.forEach(function(e){broken[e]=1;});saveBroken();}   // connected before the lasting sign-in existed
-sortAccts();renderNav();renderToday();go(current);refreshAll();renderBdays();setTimeout(function(){renderTodayDeals();loadJobs();},3000);if(accounts.indexOf(OWNER)>=0)setTimeout(function(){loadContacts();},2500);
+sortAccts();renderNav();renderToday();go(current);refreshAll();renderBdays();setTimeout(function(){renderTodayDeals();renderTodayLicenses();loadJobs();},3000);if(accounts.indexOf(OWNER)>=0)setTimeout(function(){loadContacts();},2500);
 if(device){keeper({action:'list'}).then(function(j){if(!j)return;if(j.error==='unknown_device'){device='';save('cc_device','');accounts=[];save('cc_accounts',accounts);refreshAll();return;}
   if(Array.isArray(j.emails)){var changed=false;j.emails.forEach(function(e){if(accounts.indexOf(e)<0){accounts.push(e);changed=true;}});accounts=accounts.filter(function(e){var keep=j.emails.indexOf(e)>=0;if(!keep)changed=true;return keep;});if(changed){sortAccts();save('cc_accounts',accounts);calsLoaded=false;refreshAll();}}}).catch(function(){});syncTodos();}
 setInterval(function(){renderToday();renderEvents();renderBanner();},60000);
