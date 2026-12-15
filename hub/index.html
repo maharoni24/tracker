@@ -1749,7 +1749,7 @@ function saveDm(){spaces.forEach(function(x){if(x._dm)dmCache[x.name]={n:x._dm,u
 function renderHeader(){
   var sp=spaces.filter(function(x){return x.name===curSpace;})[0];if(!sp||!$('chHead'))return;var p=pins().indexOf(sp.name)>=0,dm=sp.spaceType==='DIRECT_MESSAGE';
   var n=sp.membershipCount&&sp.membershipCount.joinedDirectHumanUserCount;
-  $('chHead').innerHTML='<button class="icb chback" data-chback title="Back" aria-label="Back to chats">'+ms('arrow_back')+'</button>'+avatarHtml(sp,'av2')+'<div style="min-width:0;flex:1"><h2 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(spaceLabel(sp))+'</h2><small>'+(dm?'Direct message':(n?n+' members':'Space'))+'</small></div>'+
+  $('chHead').innerHTML='<button class="icb chback" data-chback title="Back" aria-label="Back to chats">'+ms('arrow_back')+'</button>'+avatarHtml(sp,'av2')+'<div style="min-width:0;flex:1"><h2 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(spaceLabel(sp))+'</h2><small>'+(dm?'Direct message':(n?n+(n===1?' member':' members'):'Space'))+'</small></div>'+
     '<button class="icb'+(p?' on':'')+'" data-pin="'+esc(sp.name)+'" title="'+(p?'Unpin':'Pin')+'" aria-label="'+(p?'Unpin':'Pin')+'">'+ms('push_pin',p)+'</button>'+
     '<a class="icb" href="'+esc(sp.spaceUri||('https://chat.google.com/'+(dm?'dm':'room')+'/'+spaceId(sp.name)))+'" target="_blank" rel="noopener" title="Open in Google Chat" aria-label="Open in Google Chat">'+ms('open_in_new')+'</a>';
 }
