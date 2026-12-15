@@ -1244,7 +1244,7 @@ function renderSpaces(){
 }
 function personName(uid){return people[uid]||'';}
 function resolvePeople(ids){
-  ids=ids.filter(function(x,i){return x&&(!people[x]||photos[x]===undefined)&&ids.indexOf(x)===i;});if(!ids.length)return Promise.resolve();
+  ids=ids.filter(function(x,i){return x&&(!meId||!people[x]||photos[x]===undefined)&&ids.indexOf(x)===i;});if(!ids.length)return Promise.resolve();
   var q=ids.slice(0,50).map(function(id){return 'resourceNames=people/'+encodeURIComponent(id);}).join('&');
   return api(CHAT_ACCT,PEOPLE+'people:batchGet?'+q+'&personFields=names,photos,emailAddresses&sources=READ_SOURCE_TYPE_PROFILE&sources=READ_SOURCE_TYPE_DOMAIN_CONTACT').then(function(r){
     (r.responses||[]).forEach(function(x){var p=x.person,id=(x.requestedResourceName||(p&&p.resourceName)||'').replace('people/','');if(!id)return;if(p&&p.names&&p.names[0])people[id]=p.names[0].displayName;var ph=p&&p.photos&&p.photos.filter(function(y){return !y.default;})[0];photos[id]=ph?ph.url:'';
