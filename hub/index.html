@@ -317,6 +317,66 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .chkrow{flex-direction:row!important;align-items:center;gap:8px!important;color:#101a33!important;font-size:13px!important}
 .chkrow input{width:18px!important;height:18px!important}
 .meetlink{font-size:13px;font-weight:600}
+/* contacts (like Google Contacts) */
+.ctwrap,.meetwrap{flex:1;min-height:0;display:flex;gap:0}
+.ctside{width:var(--w-ctside,250px);flex-shrink:0;padding:16px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.ctside .newc{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 16px;border-radius:16px;border:0;background:#fbefd2;color:var(--navy);font-weight:800;font-size:14px;margin:0 6px 12px;align-self:flex-start;box-shadow:0 1px 3px rgba(16,26,51,.12)}
+.ctside .it{display:flex;align-items:center;gap:14px;min-height:38px;padding:0 14px;border:0;border-radius:19px;background:none;font-size:14px;font-weight:600;color:var(--ink);text-align:left;width:100%}
+.ctside .it:hover{background:#f3f5fa}.ctside .it.on{background:#fbefd2;color:var(--navy);font-weight:800}
+.ctside .it .n{margin-left:auto;font-size:12px;color:var(--mute);font-weight:700}
+.ctside h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 14px 4px;display:flex;justify-content:space-between;align-items:center}
+.ctmain{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.cthead{display:flex;align-items:center;gap:12px;padding:16px 20px 10px;flex-wrap:wrap}
+.cthead h1{margin:0;font-size:28px}
+.cthead .chsearch{flex:1;min-width:200px;max-width:560px;margin:0}
+.ctlist{flex:1;overflow:auto}
+.ctrow,.ctth{display:grid;grid-template-columns:minmax(180px,1.3fr) minmax(160px,1.3fr) minmax(120px,1fr) minmax(120px,1fr);gap:12px;align-items:center;padding:8px 20px;border:0;background:none;width:100%;text-align:left;font-size:14px;color:var(--ink)}
+.ctth{font-size:12px;font-weight:700;color:var(--mute);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.ctrow:hover{background:#f3f5fa}
+.ctrow>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctrow .nm{display:flex;align-items:center;gap:12px;font-weight:600}
+.cav{width:36px;height:36px;border-radius:18px;flex-shrink:0;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;background-size:cover;background-position:center}
+.ctgroup{padding:14px 20px 4px;font-size:12px;font-weight:800;color:var(--mute)}
+.ctdet{flex:1;overflow:auto;padding:18px 28px 28px}
+.ctdet .top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:8px 0 18px}
+.ctdet .top .cav{width:112px;height:112px;border-radius:56px;font-size:44px}
+.ctdet h2{margin:0;font-size:30px;font-weight:700}
+.ctacts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.ctacts .act{display:inline-flex;flex-direction:column;align-items:center;gap:4px;min-width:74px;padding:10px 8px;border:0;border-radius:14px;background:#f3f5fa;color:var(--navy);font-size:12px;font-weight:700;text-decoration:none}
+.ctacts .act:hover{background:#e8ecf5}
+.ctcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-width:640px;display:flex;flex-direction:column;gap:12px}
+.ctcard .ln{display:flex;gap:14px;align-items:flex-start;font-size:14px}
+.ctcard .ln .ms{color:#56617a;margin-top:1px}
+.ctcard .ln small{display:block;color:var(--mute);font-size:12px}
+.lchip{display:inline-flex;align-items:center;gap:4px;background:#eef1f7;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700;margin:0 4px 4px 0}
+.multi{display:flex;flex-direction:column;gap:6px}
+.multi .r{display:flex;gap:6px}.multi .r input{flex:1}.multi .r select{width:110px;flex:none}
+.multi .r button{width:36px;border:0;background:none;color:#56617a;font-size:18px}
+.addlink{border:0;background:none;color:#0b57d0;font-weight:700;font-size:13px;align-self:flex-start;padding:2px 0}
+@media (max-width:900px){.ctwrap,.meetwrap{display:block}.ctside{width:auto;flex-direction:row;overflow-x:auto;margin-bottom:12px;padding:8px}.ctside .newc{margin:0 6px 0 0;height:40px}.ctside h4{display:none}.ctside .it{width:auto;flex-shrink:0}
+ .ctrow,.ctth{grid-template-columns:1fr}.ctth{display:none}.ctrow>span:not(.nm){display:none}.ctmain{min-height:70vh}.ctdet{padding:14px}}
+/* meet */
+.meetwrap{gap:16px}
+.meetl{width:min(420px,42%);flex-shrink:0;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.meetr{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.meetl .card,.meetr .card{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.meetbig{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meetbig .newm{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:24px;border:0;background:#0b57d0;color:#fff;font-weight:700;font-size:15px}
+.meetbig .code{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;height:48px;border:1px solid #c4c7c5;border-radius:12px;padding:0 12px}
+.meetbig .code input{border:0;outline:0;flex:1;font-size:15px;min-width:0}
+.meetbig .join{border:0;background:none;color:#0b57d0;font-weight:700;font-size:15px;padding:0 6px}
+.meetbig .join:disabled{color:#a8abb0}
+.newcard{border-radius:16px;background:#f3f6fc;padding:16px;display:flex;flex-direction:column;gap:10px}
+.newcard .lnk{font-size:15px;font-weight:700;word-break:break-all}
+.mrow2{display:flex;align-items:center;gap:14px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.mrow2:last-child{border-bottom:0}
+.mrow2 .when{width:96px;flex-shrink:0;font-size:13px;font-weight:700;color:var(--navy)}
+.mrow2 .when small{display:block;color:var(--mute);font-weight:600}
+.mrow2 .tt{flex:1;min-width:0}.mrow2 .tt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrow2 .tt small{color:var(--mute);font-size:12px}
+.jbtn{height:36px;padding:0 16px;border-radius:18px;border:0;background:#0b57d0;color:#fff;font-weight:700;font-size:13px;flex-shrink:0}
+.jbtn.ghost{background:#eef3fd;color:#0b57d0}
+.allowrow{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:900px){.meetl{width:auto;margin-bottom:16px}.meetwrap{display:block}}
 /* column resizers */
 .rsz{width:16px;flex-shrink:0;cursor:col-resize;position:relative;touch-action:none;align-self:stretch}
 .rsz::after{content:'';position:absolute;left:7px;top:12%;bottom:12%;width:2px;border-radius:2px;background:transparent;transition:background .15s}
@@ -391,7 +451,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
  .chatwrap{display:block}
  .spaces{width:auto;margin-bottom:12px;max-height:60vh}
  .convo{min-height:70vh}
- .tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;height:86px;background:#fff;box-shadow:0 -4px 16px rgba(16,26,51,.06);grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 6px 26px;z-index:10}
+ .tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;height:86px;background:#fff;box-shadow:0 -4px 16px rgba(16,26,51,.06);grid-template-columns:repeat(7,minmax(0,1fr));padding:10px 2px 26px;z-index:10}
  .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--mute);position:relative}
  .tabbar button svg{width:22px;height:22px}
  .tabbar button.on{color:var(--navy);font-weight:800}
@@ -487,6 +547,30 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
       <section class="card calmain" id="calMain"><div class="empty">Loading your calendars…</div></section>
     </div>
   </section>
+  <section class="view" id="v-meet">
+    <div class="ibar"><h1 class="serif">Meet</h1></div>
+    <div class="meetwrap">
+      <div class="meetl">
+        <section class="card"><h2 class="serif" style="margin:0;font-size:22px">Video calls and meetings</h2>
+          <div class="meetbig"><button class="newm" id="meetNew"><span class="ms">video_call</span>New meeting</button>
+            <label class="code"><span class="ms" style="color:#56617a">keyboard</span><input id="meetCode" placeholder="Enter a code or link" aria-label="Meeting code or link"></label><button class="join" id="meetJoin" disabled>Join</button></div>
+          <label style="font-size:12px;font-weight:700;color:var(--mute);display:flex;gap:8px;align-items:center">Start meetings from <select id="meetFrom" style="height:34px;border:1px solid #dfe4ee;border-radius:10px;padding:0 8px;font-size:13px"></select></label>
+          <div id="meetNewCard"></div>
+          <p style="margin:0;font-size:12px;color:var(--mute)">Calls open in their own Google Meet window next to the Command Center.</p>
+        </section>
+      </div>
+      <div class="meetr">
+        <section class="card"><div class="hd" style="display:flex;justify-content:space-between;align-items:center"><h2 class="serif" style="margin:0;font-size:22px">Upcoming</h2><button class="icb" id="meetRefresh" title="Refresh" aria-label="Refresh"><span class="ms">refresh</span></button></div><div id="meetUp"><div class="empty">Loading…</div></div></section>
+        <section class="card"><h2 class="serif" style="margin:0;font-size:22px">Recent meetings</h2><div id="meetPast"><div class="empty">Loading…</div></div></section>
+      </div>
+    </div>
+  </section>
+  <section class="view" id="v-contacts">
+    <div class="ctwrap">
+      <aside class="card ctside" id="ctSide"></aside><div class="rsz" data-rsz="ctside" title="Drag to resize · double-click to reset"></div>
+      <section class="card ctmain" id="ctMain"><div class="empty">Loading…</div></section>
+    </div>
+  </section>
   <section class="view" id="v-chat">
     <div class="chatwrap" id="chatWrap">
       <aside class="card spaces" id="spaces"></aside><div class="rsz" data-rsz="spaces" title="Drag to resize · double-click to reset"></div>
@@ -505,12 +589,27 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
     <div class="btns"><button type="button" class="pill ghost" data-close>Not now</button></div>
   </div>
 </div>
+<div class="modal" id="ctm" role="dialog" aria-modal="true" aria-labelledby="ctmT">
+  <form class="sheet" id="ctForm">
+    <h3 class="serif" id="ctmT">Create contact</h3>
+    <div class="row"><label>First name<input id="ctFirst"></label><label>Last name<input id="ctLast"></label></div>
+    <div class="row"><label>Company<input id="ctCo"></label><label>Job title<input id="ctJob"></label></div>
+    <div class="fld"><span>Email</span><div class="multi" id="ctEmails"></div><button type="button" class="addlink" data-addrow="email">+ Add email</button></div>
+    <div class="fld"><span>Phone</span><div class="multi" id="ctPhones"></div><button type="button" class="addlink" data-addrow="phone">+ Add phone</button></div>
+    <label>Street address<input id="ctStreet"></label>
+    <div class="row"><label>City<input id="ctCity"></label><label>State<input id="ctState"></label><label>ZIP<input id="ctZip"></label></div>
+    <div class="row"><label>Birthday<input id="ctBday" type="date"></label><label>Website<input id="ctUrl" placeholder="https://"></label></div>
+    <label>Notes<textarea id="ctNotes" style="height:80px"></textarea></label>
+    <div class="fld"><span>Labels</span><div id="ctLabels" style="display:flex;flex-wrap:wrap;gap:6px 14px"></div></div>
+    <div class="btns"><button type="button" class="pill ghost" data-close>Cancel</button><button class="pill dark" type="submit" id="ctSave">Save</button></div>
+  </form>
+</div>
 <div class="modal" id="compose" role="dialog" aria-modal="true" aria-labelledby="cTitle">
   <form class="sheet" id="cForm">
     <h3 class="serif" id="cTitle">New email</h3>
     <label>From<select id="cFrom"></select></label>
-    <label>To<input id="cTo" type="text" placeholder="name@example.com, another@example.com" required></label>
-    <label>Cc<input id="cCc" type="text"></label>
+    <label style="position:relative">To<input id="cTo" type="text" placeholder="name@example.com, another@example.com" required autocomplete="off"><div class="acl" id="cToList"></div></label>
+    <label style="position:relative">Cc<input id="cCc" type="text" autocomplete="off"><div class="acl" id="cCcList"></div></label>
     <label>Subject<input id="cSubj" type="text"></label>
     <label>Message<textarea id="cBody"></textarea></label>
     <div class="sigbox" id="cSigBox"><label class="sigtog"><input type="checkbox" id="cSigOn" checked> Add my Gmail signature</label><iframe id="cSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>
@@ -613,7 +712,7 @@ function connect(hint,extra){
         all.forEach(function(e){delete broken[e];if(accounts.indexOf(e)<0)accounts.push(e);});saveBroken();sortAccts();save('cc_accounts',accounts);
         if(extra&&/chat/.test(extra)){chatOn=true;readOk=true;save('cc_chat_on',true);}
         toast(all.length>1&&email===OWNER?'Signed in. All '+all.length+' accounts are here and will stay signed in':meta(email).name+' connected and will stay signed in');
-        calsLoaded=false;refreshAll();syncTodos();if(current==='chat')loadChat();if(current==='calendar')loadCal();
+        calsLoaded=false;refreshAll();syncTodos();if(current==='chat')loadChat();if(current==='calendar')loadCal();if(current==='contacts')loadContacts(true);if(current==='meet')loadMeet();
       }).catch(function(){toast('Could not reach the key keeper. Try again.');});
     },
     error_callback:function(e){if(e&&e.type==='popup_failed_to_open')toast('Your browser blocked the Google window. Allow pop-ups for agentdealtracker.com.');}
@@ -670,9 +769,11 @@ var ICONS={
  tracker:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
  inbox:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
- chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ meet:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
+ contacts:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
 };
-var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['inbox','Inbox','Inbox'],['calendar','Calendar','Calendar'],['chat','Google Chat','Chat']];
+var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['inbox','Inbox','Inbox'],['calendar','Calendar','Calendar'],['chat','Google Chat','Chat'],['meet','Google Meet','Meet'],['contacts','Contacts','Contacts']];
 var current=(location.hash||'#today').slice(1);if(!ICONS[current])current='today';
 function svg(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+ICONS[k]+'</svg>';}
 function renderNav(){
@@ -693,6 +794,8 @@ function go(v){
   if(v==='inbox'&&!inboxLoaded)loadInbox();
   if(v==='calendar')loadCal();
   if(v==='chat')loadChat();
+  if(v==='meet')loadMeet();
+  if(v==='contacts')loadContacts();
   if(v!=='chat')clearInterval(chatTimer);
 }
 
@@ -1304,7 +1407,180 @@ function loadMsgs(scroll){
     });
   }).catch(function(e){var box=$('cmsgs');if(box)box.innerHTML='<div class="empty">Could not load messages'+(e&&e.status?' ('+e.status+')':'')+'.</div>';});
 }
-document.addEventListener('input',function(ev){if(ev.target.id==='chq'){chatQ=ev.target.value;renderSpaces();}else if(ev.target.id==='ctext'){$('csendBtn').disabled=!ev.target.value.trim();}});
+document.addEventListener('input',function(ev){if(ev.target.id==='ctq'){CT.q=ev.target.value;renderContacts();return;}if(ev.target.id==='chq'){chatQ=ev.target.value;renderSpaces();}else if(ev.target.id==='ctext'){$('csendBtn').disabled=!ev.target.value.trim();}});
+
+/* ---------- Google Contacts (mike.aharoni@gmail.com) ---------- */
+var CONTACT_SCOPES='https://www.googleapis.com/auth/contacts https://www.googleapis.com/auth/contacts.other.readonly';
+var PF='names,emailAddresses,phoneNumbers,organizations,photos,memberships,addresses,birthdays,biographies,urls';
+var CT={list:load('cc_ct_list',[]),groups:load('cc_ct_groups',[]),other:[],loaded:false,view:'all',q:'',sel:null,editing:null,busy:false};
+function pName(p){var n=p.names&&p.names[0];return (n&&n.displayName)||(p.emailAddresses&&p.emailAddresses[0]&&p.emailAddresses[0].value)||(p.phoneNumbers&&p.phoneNumbers[0]&&p.phoneNumbers[0].value)||'(No name)';}
+function pPhoto(p){var ph=(p.photos||[]).filter(function(x){return !x.default;})[0];return ph?ph.url:'';}
+function cav(p,big){var ph=pPhoto(p),n=pName(p);return ph?'<span class="cav" style="background-image:url(\''+esc(ph)+'\')"></span>':'<span class="cav" style="background:'+colorFor(n)+'">'+esc((n.replace(/[^A-Za-z0-9]/g,'')[0]||'?').toUpperCase())+'</span>';}
+function inGroup(p,g){return (p.memberships||[]).some(function(m){return m.contactGroupMembership&&m.contactGroupMembership.contactGroupResourceName===g;});}
+function ctGate(msg){$('ctSide').innerHTML='';$('ctMain').innerHTML='<div class="empty" style="padding:40px 24px"><h2 class="serif" style="margin:0 0 8px;font-size:26px;color:#101a33">Google Contacts</h2>'+msg+'</div>';}
+function loadContacts(force){
+  if(accounts.indexOf(OWNER)<0){ctGate('Connect your Personal Gmail (mike.aharoni@gmail.com) first.');return;}
+  if(CT.list.length)renderContacts();
+  if(CT.loaded&&!force)return;
+  var all=[],page=function(tok){return api(OWNER,PEOPLE+'people/me/connections?pageSize=1000&sortOrder=FIRST_NAME_ASCENDING&personFields='+PF+(tok?'&pageToken='+tok:'')).then(function(r){all=all.concat(r.connections||[]);return r.nextPageToken?page(r.nextPageToken):all;});};
+  Promise.all([page(),api(OWNER,PEOPLE+'contactGroups?pageSize=200&groupFields=name,groupType,memberCount')]).then(function(r){
+    CT.list=r[0].sort(function(a,b){return pName(a).localeCompare(pName(b));});CT.groups=(r[1].contactGroups||[]);CT.loaded=true;
+    try{var txt=JSON.stringify(CT.list);if(txt.length<3000000){localStorage.setItem('cc_ct_list',txt);save('cc_ct_groups',CT.groups);}}catch(e){}
+    renderContacts();
+  }).catch(function(e){if(e&&(e.status===403||e.status===401))ctGate('One step: let the Command Center open your Google Contacts for mike.aharoni@gmail.com.<br><br><button class="pill dark" data-allowscope="contacts">Allow Google Contacts</button>');else if(!CT.list.length)ctGate('Could not load your contacts right now. <button class="pill ghost" id="ctRetry">Try again</button>');});
+}
+function loadOther(){api(OWNER,PEOPLE+'otherContacts?pageSize=1000&readMask=names,emailAddresses,phoneNumbers,photos').then(function(r){CT.other=(r.otherContacts||[]).sort(function(a,b){return pName(a).localeCompare(pName(b));});renderContacts();}).catch(function(){CT.other=[];toast('Could not load Other contacts.');renderContacts();});}
+function userGroups(){return CT.groups.filter(function(g){return g.groupType==='USER_CONTACT_GROUP';}).sort(function(a,b){return a.name.localeCompare(b.name);});}
+function renderContacts(){
+  if(!$('ctSide'))return;var v=CT.view;
+  var it=function(id,icon,label,n){return '<button class="it'+(v===id?' on':'')+'" data-ctview="'+esc(id)+'">'+ms(icon)+'<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(label)+'</span>'+(n!=null?'<span class="n">'+n+'</span>':'')+'</button>';};
+  $('ctSide').innerHTML='<button class="newc" id="ctNew">'+ms('person_add')+'Create contact</button>'+it('all','person','Contacts',CT.list.length)+it('contactGroups/starred','star','Favorites',CT.list.filter(function(p){return inGroup(p,'contactGroups/starred');}).length)+it('other','history','Other contacts',null)+
+    '<h4>Labels <button class="icb" id="ctNewLabel" title="Create label" aria-label="Create label" style="width:28px;height:28px">'+ms('add')+'</button></h4>'+userGroups().map(function(g){return it(g.resourceName,'label',g.name,g.memberCount||0);}).join('');
+  if(CT.sel){renderContactDetail();return;}
+  var isOther=v==='other',src=isOther?CT.other:v==='all'?CT.list:CT.list.filter(function(p){return inGroup(p,v);});
+  if(isOther&&!CT.other.length){loadOther();}
+  var q=CT.q.toLowerCase(),rows=src.filter(function(p){if(!q)return true;var hay=[pName(p)].concat((p.emailAddresses||[]).map(function(x){return x.value;}),(p.phoneNumbers||[]).map(function(x){return x.value;}),(p.organizations||[]).map(function(x){return x.name;})).join(' ').toLowerCase();return hay.indexOf(q)>=0||hay.replace(/\D/g,'').indexOf(q.replace(/\D/g,''))>=0&&/\d{3}/.test(q);});
+  var title=v==='all'?'Contacts':v==='other'?'Other contacts':v==='contactGroups/starred'?'Favorites':((CT.groups.filter(function(g){return g.resourceName===v;})[0]||{}).name||'Label');
+  var keep=document.activeElement&&document.activeElement.id==='ctq';
+  var h='<div class="cthead"><h1 class="serif">'+esc(title)+'</h1><span style="font-size:13px;color:var(--mute);font-weight:700">'+rows.length+'</span><label class="chsearch">'+ms('search')+'<input id="ctq" placeholder="Search contacts" value="'+esc(CT.q)+'" aria-label="Search contacts"></label><button class="icb" id="ctRefresh" title="Refresh" aria-label="Refresh">'+ms('refresh')+'</button></div>';
+  h+='<div class="ctlist"><div class="ctth"><span>Name</span><span>Email</span><span>Phone number</span><span>Job title &amp; company</span></div>';
+  var letter='';
+  h+=rows.slice(0,1500).map(function(p){var n=pName(p),L=(n[0]||'#').toUpperCase(),hd='';if(!q&&L!==letter){letter=L;hd='<div class="ctgroup">'+esc(/[A-Z]/.test(L)?L:'#')+'</div>';}
+    var org=(p.organizations||[])[0]||{};
+    return hd+'<button class="ctrow" data-ct="'+esc(p.resourceName)+'"><span class="nm">'+cav(p)+'<span style="min-width:0;overflow:hidden;text-overflow:ellipsis">'+esc(n)+'</span></span><span>'+esc(((p.emailAddresses||[])[0]||{}).value||'')+'</span><span>'+esc(((p.phoneNumbers||[])[0]||{}).value||'')+'</span><span>'+esc([org.title,org.name].filter(Boolean).join(', '))+'</span></button>';}).join('');
+  if(!rows.length)h+='<div class="empty">'+(isOther&&!CT.other.length?'Loading…':q?'No contacts match.':'No contacts here yet.')+'</div>';
+  $('ctMain').innerHTML=h+'</div>';
+  if(keep){var i=$('ctq');i.focus();i.setSelectionRange(i.value.length,i.value.length);}
+}
+function findContact(rn){return CT.list.filter(function(p){return p.resourceName===rn;})[0]||CT.other.filter(function(p){return p.resourceName===rn;})[0];}
+function renderContactDetail(){
+  var p=findContact(CT.sel);if(!p){CT.sel=null;renderContacts();return;}
+  var other=/^otherContacts\//.test(p.resourceName),star=inGroup(p,'contactGroups/starred'),em=((p.emailAddresses||[])[0]||{}).value,ph=((p.phoneNumbers||[])[0]||{}).value,org=(p.organizations||[])[0]||{};
+  var act=function(icon,label,attr){return '<button class="act" '+attr+'>'+ms(icon)+label+'</button>';};
+  var h='<div class="ctdet"><button class="pill ghost" data-ctback>‹ Back</button><div class="top">'+cav(p)+'<div><h2>'+esc(pName(p))+'</h2><div style="color:var(--mute);font-size:14px">'+esc([org.title,org.name].filter(Boolean).join(' · '))+'</div><div style="margin-top:6px">'+(p.memberships||[]).map(function(m){var g=m.contactGroupMembership&&CT.groups.filter(function(x){return x.resourceName===m.contactGroupMembership.contactGroupResourceName&&x.groupType==='USER_CONTACT_GROUP';})[0];return g?'<span class="lchip">'+ms('label')+esc(g.name)+'</span>':'';}).join('')+'</div></div></div>';
+  h+='<div class="ctacts">'+(em?act('mail','Email','data-ctmail="'+esc(em)+'"'):'')+(ph?'<a class="act" href="tel:'+esc(ph.replace(/[^\d+]/g,''))+'">'+ms('call')+'Call</a><a class="act" href="sms:'+esc(ph.replace(/[^\d+]/g,''))+'">'+ms('sms')+'Text</a>':'')+(em?act('video_call','Meet','data-ctmeet="'+esc(em)+'"')+act('event','Schedule','data-ctevent="'+esc(em)+'"'):'')+
+    (other?act('person_add','Add to contacts','data-ctcopy="'+esc(p.resourceName)+'"'):act(star?'star':'star_border',star?'Favorite':'Add to favorites','data-ctstar="'+esc(p.resourceName)+'"')+act('edit','Edit','data-ctedit="'+esc(p.resourceName)+'"')+act('delete','Delete','data-ctdel="'+esc(p.resourceName)+'"'))+'</div>';
+  var ln=function(icon,main,sub){return '<div class="ln">'+ms(icon)+'<div>'+main+(sub?'<small>'+esc(sub)+'</small>':'')+'</div></div>';};
+  var lines=(p.emailAddresses||[]).map(function(x){return ln('mail','<button class="addlink" style="font-size:14px;font-weight:600;padding:0" data-ctmail="'+esc(x.value)+'">'+esc(x.value)+'</button>',x.formattedType||x.type);})
+    .concat((p.phoneNumbers||[]).map(function(x){return ln('call','<a href="tel:'+esc(String(x.value).replace(/[^\d+]/g,''))+'">'+esc(x.value)+'</a>',x.formattedType||x.type);}))
+    .concat((p.addresses||[]).map(function(x){var a=x.formattedValue||[x.streetAddress,x.city,x.region,x.postalCode].filter(Boolean).join(', ');return ln('location_on','<a href="https://www.google.com/maps/search/'+encodeURIComponent(a)+'" target="_blank" rel="noopener">'+esc(a)+'</a>',x.formattedType||x.type);}))
+    .concat((p.birthdays||[]).filter(function(x){return x.date;}).map(function(x){var d=x.date;return ln('cake',esc(new Date(d.year||2000,(d.month||1)-1,d.day||1).toLocaleDateString([], d.year?{month:'long',day:'numeric',year:'numeric'}:{month:'long',day:'numeric'})),'Birthday');}))
+    .concat((p.urls||[]).map(function(x){return ln('link','<a href="'+esc(/^https?:/i.test(x.value)?x.value:'https://'+x.value)+'" target="_blank" rel="noopener">'+esc(x.value)+'</a>','');}))
+    .concat((p.biographies||[]).filter(function(x){return x.value;}).map(function(x){return ln('notes','<span style="white-space:pre-wrap">'+esc(x.value)+'</span>','Notes');}));
+  h+='<div class="ctcard"><b style="font-size:15px">Contact details</b>'+(lines.join('')||'<div style="color:var(--mute);font-size:14px">No details yet.</div>')+'</div></div>';
+  $('ctMain').innerHTML=h;
+}
+function multiRow(kind,val,type){var opts=kind==='email'?['home','work','other']:['mobile','work','home','main','other'];return '<div class="r"><input data-'+kind+'v value="'+esc(val||'')+'" '+(kind==='email'?'type="email" placeholder="Email"':'type="tel" placeholder="Phone"')+'><select data-'+kind+'t>'+opts.map(function(o){return '<option'+(o===(type||opts[0])?' selected':'')+'>'+o+'</option>';}).join('')+'</select><button type="button" data-delrow aria-label="Remove">×</button></div>';}
+function openContactForm(p){
+  CT.editing=p||null;$('ctmT').textContent=p?'Edit contact':'Create contact';
+  var n=(p&&p.names&&p.names[0])||{},o=(p&&p.organizations&&p.organizations[0])||{},a=(p&&p.addresses&&p.addresses[0])||{},b=(p&&p.birthdays||[]).filter(function(x){return x.date;})[0],bio=(p&&p.biographies&&p.biographies[0])||{},u=(p&&p.urls&&p.urls[0])||{};
+  $('ctFirst').value=n.givenName||'';$('ctLast').value=n.familyName||'';$('ctCo').value=o.name||'';$('ctJob').value=o.title||'';
+  $('ctEmails').innerHTML=((p&&p.emailAddresses)||[{}]).map(function(x){return multiRow('email',x.value,x.type);}).join('');
+  $('ctPhones').innerHTML=((p&&p.phoneNumbers)||[{}]).map(function(x){return multiRow('phone',x.value,x.type);}).join('');
+  $('ctStreet').value=a.streetAddress||'';$('ctCity').value=a.city||'';$('ctState').value=a.region||'';$('ctZip').value=a.postalCode||'';
+  $('ctBday').value=b&&b.date&&b.date.year?b.date.year+'-'+String(b.date.month).padStart(2,'0')+'-'+String(b.date.day).padStart(2,'0'):'';
+  $('ctUrl').value=u.value||'';$('ctNotes').value=bio.value||'';
+  $('ctLabels').innerHTML=userGroups().map(function(g){return '<label class="chkrow"><input type="checkbox" data-ctlabel="'+esc(g.resourceName)+'"'+(p&&inGroup(p,g.resourceName)?' checked':'')+'> '+esc(g.name)+'</label>';}).join('')||'<span style="font-size:13px;color:var(--mute);font-weight:500">No labels yet.</span>';
+  $('ctm').classList.add('on');setTimeout(function(){$('ctFirst').focus();},50);
+}
+function ctBody(){
+  var b={names:[{givenName:$('ctFirst').value.trim(),familyName:$('ctLast').value.trim()}],
+    organizations:($('ctCo').value.trim()||$('ctJob').value.trim())?[{name:$('ctCo').value.trim(),title:$('ctJob').value.trim()}]:[],
+    emailAddresses:[].slice.call(document.querySelectorAll('#ctEmails .r')).map(function(r){return {value:r.querySelector('[data-emailv]').value.trim(),type:r.querySelector('[data-emailt]').value};}).filter(function(x){return x.value;}),
+    phoneNumbers:[].slice.call(document.querySelectorAll('#ctPhones .r')).map(function(r){return {value:r.querySelector('[data-phonev]').value.trim(),type:r.querySelector('[data-phonet]').value};}).filter(function(x){return x.value;}),
+    addresses:($('ctStreet').value+$('ctCity').value+$('ctState').value+$('ctZip').value).trim()?[{streetAddress:$('ctStreet').value.trim(),city:$('ctCity').value.trim(),region:$('ctState').value.trim(),postalCode:$('ctZip').value.trim(),type:'home'}]:[],
+    birthdays:$('ctBday').value?[{date:{year:+$('ctBday').value.slice(0,4),month:+$('ctBday').value.slice(5,7),day:+$('ctBday').value.slice(8,10)}}]:[],
+    urls:$('ctUrl').value.trim()?[{value:$('ctUrl').value.trim()}]:[],
+    biographies:$('ctNotes').value.trim()?[{value:$('ctNotes').value.trim(),contentType:'TEXT_PLAIN'}]:[]};
+  return b;
+}
+function setLabels(rn,want){
+  var p=findContact(rn)||{},jobs=userGroups().map(function(g){var has=inGroup(p,g.resourceName),w=want.indexOf(g.resourceName)>=0;if(has===w)return null;
+    return api(OWNER,PEOPLE+g.resourceName+'/members:modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(w?{resourceNamesToAdd:[rn]}:{resourceNamesToRemove:[rn]})});}).filter(Boolean);
+  return Promise.all(jobs);
+}
+function refreshOne(rn){return api(OWNER,PEOPLE+rn+'?personFields='+PF).then(function(p){var i=CT.list.findIndex(function(x){return x.resourceName===rn;});if(i>=0)CT.list[i]=p;else{CT.list.push(p);CT.list.sort(function(a,b){return pName(a).localeCompare(pName(b));});}return p;});}
+$('ctForm').addEventListener('submit',function(ev){ev.preventDefault();
+  var b=ctBody();if(!b.names[0].givenName&&!b.names[0].familyName&&!b.emailAddresses.length&&!b.phoneNumbers.length){toast('Add a name, email or phone.');return;}
+  var want=[].slice.call(document.querySelectorAll('[data-ctlabel]')).filter(function(x){return x.checked;}).map(function(x){return x.dataset.ctlabel;});
+  var ed=CT.editing,sv=$('ctSave');sv.disabled=true;
+  var p=ed?api(OWNER,PEOPLE+ed.resourceName+':updateContact?updatePersonFields=names,organizations,emailAddresses,phoneNumbers,addresses,birthdays,urls,biographies&personFields='+PF,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({etag:ed.etag},b))})
+    :api(OWNER,PEOPLE+'people:createContact?personFields='+PF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+  p.then(function(r){return setLabels(r.resourceName,want).then(function(){return refreshOne(r.resourceName);});})
+   .then(function(r){$('ctm').classList.remove('on');CT.sel=r.resourceName;toast(ed?'Contact saved':'Contact created');api(OWNER,PEOPLE+'contactGroups?pageSize=200&groupFields=name,groupType,memberCount').then(function(g){CT.groups=g.contactGroups||[];renderContacts();});renderContacts();})
+   .catch(function(e){toast(e&&e.status===400&&/etag/i.test(e.text||'')?'This contact changed somewhere else. Refresh and try again.':'Contact not saved. Try again.');}).then(function(){sv.disabled=false;});
+});
+
+/* ---------- Google Meet ---------- */
+var MEET_SCOPES='https://www.googleapis.com/auth/meetings.space.created https://www.googleapis.com/auth/meetings.space.readonly',MEETAPI='https://meet.googleapis.com/v2/';
+var meetNeed={},meetFrom=load('cc_meet_from','');
+function meetCodeOf(link){var m=/meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i.exec(link||'');return m?m[1].toLowerCase():'';}
+function openMeetWin(url){var w=window.open(url,'_blank','noopener');if(!w)location.href=url;}
+function loadMeet(){
+  if(!accounts.length){$('meetUp').innerHTML='<div class="empty">Connect an account first.</div>';return;}
+  $('meetFrom').innerHTML=accounts.map(function(e){return '<option value="'+esc(e)+'"'+(e===(meetFrom||OWNER)?' selected':'')+'>'+esc(meta(e).name)+'</option>';}).join('');
+  (calsLoaded?Promise.resolve():loadCalList()).then(function(){
+    var now=new Date(),end=addDays(now,8),past=addDays(now,-30);
+    return Promise.all(calList.filter(function(c){return !calOff[calKey(c)];}).map(function(c){
+      return api(c.acct,C+'calendars/'+encodeURIComponent(c.id)+'/events?singleEvents=true&orderBy=startTime&maxResults=100&timeMin='+encodeURIComponent(past.toISOString())+'&timeMax='+encodeURIComponent(end.toISOString()))
+        .then(function(x){return (x.items||[]).filter(function(e){return e.status!=='cancelled'&&e.hangoutLink;}).map(function(e){return {cal:c,acct:c.acct,title:e.summary||'(No title)',start:Date.parse(e.start.dateTime||e.start.date),end:Date.parse(e.end.dateTime||e.end.date),allDay:!e.start.dateTime,link:e.hangoutLink,code:meetCodeOf(e.hangoutLink)};});}).catch(function(){return [];});
+    }));
+  }).then(function(ls){
+    var seen={},all=[].concat.apply([],ls||[]).filter(function(e){var k=e.code+'|'+e.start;if(seen[k])return false;seen[k]=1;return true;}).sort(function(a,b){return a.start-b.start;});
+    meetEvents=all;var now=Date.now(),up=all.filter(function(e){return e.end>now;});
+    $('meetUp').innerHTML=up.length?up.slice(0,25).map(function(e){var d=new Date(e.start),live=e.start<=now+10*60000;var m=calColor(e.cal);
+      return '<div class="mrow2"><div class="when">'+(sameDay(d,new Date())?'Today':d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))+'<small>'+(e.allDay?'All day':esc(fmtTime(d)))+'</small></div><span class="dot" style="width:10px;height:10px;border-radius:5px;background:'+m.dot+';flex-shrink:0"></span><div class="tt"><b>'+esc(e.title)+'</b><small>'+esc((e.cal.primary?meta(e.acct).name:e.cal.name)+' · '+e.code)+'</small></div><button class="jbtn'+(live?'':' ghost')+'" data-meetopen="'+esc(e.link)+'">Join</button></div>';}).join(''):'<div class="empty">No video meetings on your calendars in the next week.</div>';
+    loadPastMeetings();
+  });
+}
+var meetEvents=[];
+function loadPastMeetings(){
+  var box=$('meetPast');box.innerHTML='<div class="empty">Loading…</div>';
+  var need=[];
+  Promise.all(accounts.filter(ok).map(function(acct){
+    return api(acct,MEETAPI+'conferenceRecords?pageSize=8').then(function(r){return (r.conferenceRecords||[]).map(function(c){c.acct=acct;return c;});}).catch(function(e){if(e&&(e.status===403||e.status===401))need.push(acct);return [];});
+  })).then(function(ls){
+    var recs=[].concat.apply([],ls).sort(function(a,b){return String(b.startTime).localeCompare(String(a.startTime));}).slice(0,12);
+    var h=recs.length?recs.map(function(c,i){var st=new Date(c.startTime),en=c.endTime?new Date(c.endTime):null,mins=en?Math.max(1,Math.round((en-st)/60000)):null;
+      return '<div class="mrow2" id="mr'+i+'"><div class="when">'+esc(st.toLocaleDateString([], {month:'short',day:'numeric'}))+'<small>'+esc(fmtTime(st))+'</small></div><div class="tt"><b data-mtitle>'+esc(meta(c.acct).name)+' meeting</b><small data-mmeta>'+(mins?mins+' min':'In progress')+' · loading…</small></div><span data-mlinks style="display:flex;gap:6px"></span></div>';}).join(''):'<div class="empty">'+(need.length===accounts.length?'Allow Meet history below to see past meetings.':'No recent meetings found.')+'</div>';
+    if(need.length)h+='<div style="font-size:12px;color:var(--mute);margin-top:6px">See past meetings, attendees, recordings and transcripts for:</div><div class="allowrow">'+need.map(function(a){return '<button class="pill ghost" style="height:32px;font-size:12px" data-allowscope="meet:'+esc(a)+'">Allow '+esc(meta(a).name)+'</button>';}).join('')+'</div>';
+    box.innerHTML=h;
+    recs.forEach(function(c,i){var row=$('mr'+i);
+      Promise.all([api(c.acct,MEETAPI+c.name+'/participants?pageSize=50').catch(function(){return {};}),api(c.acct,MEETAPI+c.name+'/recordings').catch(function(){return {};}),api(c.acct,MEETAPI+c.name+'/transcripts').catch(function(){return {};}),api(c.acct,MEETAPI+c.space).catch(function(){return {};})]).then(function(r){
+        var ppl=(r[0].participants||[]).map(function(p){return (p.signedinUser&&p.signedinUser.displayName)||(p.anonymousUser&&p.anonymousUser.displayName)||(p.phoneUser&&p.phoneUser.displayName)||'';}).filter(Boolean);
+        var code=r[3].meetingCode||'',ev=meetEvents.filter(function(e){return e.code&&e.code===code;})[0];
+        if(ev)row.querySelector('[data-mtitle]').textContent=ev.title;
+        var st=new Date(c.startTime),en=c.endTime?new Date(c.endTime):null,mins=en?Math.max(1,Math.round((en-st)/60000)):null;
+        row.querySelector('[data-mmeta]').textContent=(mins?mins+' min':'In progress')+' · '+(ppl.length?ppl.length+' joined: '+ppl.slice(0,4).join(', ')+(ppl.length>4?'…':''):'no attendee list')+(code?' · '+code:'');
+        var links='';(r[1].recordings||[]).forEach(function(x){if(x.driveDestination&&x.driveDestination.exportUri)links+='<a class="jbtn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="'+esc(x.driveDestination.exportUri)+'" target="_blank" rel="noopener">Recording</a>';});
+        (r[2].transcripts||[]).forEach(function(x){if(x.docsDestination&&x.docsDestination.exportUri)links+='<a class="jbtn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="'+esc(x.docsDestination.exportUri)+'" target="_blank" rel="noopener">Transcript</a>';});
+        row.querySelector('[data-mlinks]').innerHTML=links;
+      });
+    });
+  });
+}
+function newMeeting(){
+  var acct=$('meetFrom').value||OWNER,b=$('meetNew');b.disabled=true;
+  api(acct,MEETAPI+'spaces',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(sp){
+    var url=sp.meetingUri;
+    $('meetNewCard').innerHTML='<div class="newcard"><div style="font-size:13px;color:var(--mute);font-weight:700">Here\'s your meeting link · '+esc(meta(acct).name)+'</div><div class="lnk">'+esc(url.replace('https://',''))+'</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="jbtn" data-meetopen="'+esc(url)+'">Join now</button><button class="jbtn ghost" data-meetcopy="'+esc(url)+'">Copy link</button><button class="jbtn ghost" data-meetmail="'+esc(url)+'">Email it</button><button class="jbtn ghost" data-meetcal="'+esc(url)+'">Put on calendar</button></div></div>';
+  }).catch(function(e){if(e&&(e.status===403||e.status===401))$('meetNewCard').innerHTML='<div class="newcard"><div style="font-size:14px">One step: let the Command Center start Meet calls from '+esc(meta(acct).name)+'.</div><button class="pill dark" data-allowscope="meet:'+esc(acct)+'">Allow Google Meet</button></div>';else toast('Could not create a meeting. Try again.');}).then(function(){b.disabled=false;});
+}
+$('meetFrom').addEventListener('change',function(){meetFrom=this.value;save('cc_meet_from',meetFrom);});
+$('meetCode').addEventListener('input',function(){$('meetJoin').disabled=!this.value.trim();});
+$('meetCode').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();$('meetJoin').click();}});
+function joinCode(){var v=$('meetCode').value.trim();if(!v)return;var url=/^https?:\/\//i.test(v)?v:/meet\.google\.com/i.test(v)?'https://'+v:'https://meet.google.com/'+v.replace(/\s+/g,'').toLowerCase();openMeetWin(url);}
+
+/* ---------- To / Cc suggestions in Compose ---------- */
+function addrSuggest(inp,list){
+  var parts=inp.value.split(','),last=parts[parts.length-1].trim();if(last.length<1){$(list).classList.remove('on');return;}
+  var rows=guestMatches(last).filter(function(x){return inp.value.toLowerCase().indexOf(x.e)<0;}).slice(0,6);
+  if(!rows.length){$(list).classList.remove('on');return;}
+  $(list).innerHTML=rows.map(function(x){return '<button type="button" data-addr="'+esc(x.e)+'" data-addrname="'+esc(x.n||'')+'" data-for="'+inp.id+'"><span class="pin">'+esc(initials(x.n||x.e))+'</span><span>'+esc(x.n||x.e)+'<small>'+esc(x.n?x.e:'')+'</small></span></button>';}).join('');$(list).classList.add('on');
+}
+['cTo','cCc'].forEach(function(id){var inp=$(id),list=id+'List';inp.addEventListener('input',function(){addrSuggest(inp,list);});inp.addEventListener('blur',function(){setTimeout(function(){$(list).classList.remove('on');},180);});
+  inp.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key==='Tab')&&$(list).classList.contains('on')){var f=$(list).querySelector('button');if(f){ev.preventDefault();f.click();}}});});
+$('compose').addEventListener('mousedown',function(ev){var b=ev.target.closest('[data-addr]');if(!b)return;ev.preventDefault();var inp=$(b.dataset.for),parts=inp.value.split(',');parts[parts.length-1]=' '+(b.dataset.addrname?'"'+b.dataset.addrname.replace(/"/g,'')+'" <'+b.dataset.addr+'>':b.dataset.addr);inp.value=parts.join(',').replace(/^\s+/,'')+', ';$(inp.id+'List').classList.remove('on');inp.focus();});
 
 /* ---------- compose + event ---------- */
 function acctOptions(sel,chosen){sel.innerHTML=accounts.map(function(e){return '<option value="'+esc(e)+'"'+(e===chosen?' selected':'')+'>'+esc(meta(e).name+' — '+e)+'</option>';}).join('');}
@@ -1346,7 +1622,7 @@ function openEvent(acct,title,o){
     $('eTitle').textContent=e?'Edit event':'New event';$('eSave').textContent=e?'Save changes':'Add to calendar';$('eDel').style.display=e?'':'none';
     var ro=e&&!e.editable;['eName','eDate','eStart','eEnd','eWhere','eNotes','eAll'].forEach(function(id){$(id).disabled=ro;});$('eSave').style.display=ro?'none':'';$('eDel').style.display=e&&!ro?'':'none';
     if(ro)$('eTitle').textContent='Event (view only)';
-    guests=e?e.attendees.filter(function(a){return !a.resource&&!a.self;}).map(function(a){return {email:a.email,name:a.displayName||'',st:a.responseStatus||'',orig:a};}):[];renderGuests();
+    guests=e?e.attendees.filter(function(a){return !a.resource&&!a.self;}).map(function(a){return {email:a.email,name:a.displayName||'',st:a.responseStatus||'',orig:a};}):(o.guests||[]).slice();renderGuests();
     $('eGuestIn').disabled=!!ro;$('eGuestIn').value='';$('eInvite').checked=true;$('eMeet').checked=false;
     $('eMeetRow').style.display=e&&e.link||ro?'none':'';$('eMeetLink').style.display=e&&e.link?'':'none';$('eMeetLink').innerHTML=e&&e.link?'Google Meet: <a href="'+esc(e.link)+'" target="_blank" rel="noopener">'+esc(e.link.replace('https://',''))+'</a>':'';
     $('eInviteRow').style.display=ro?'none':'';hideAcl();harvestContacts();
@@ -1402,6 +1678,29 @@ document.addEventListener('click',function(ev){
   if(t.dataset.calday){calAnchor=new Date(parseDay(t.dataset.calday));loadCal();return;}
   if(t.dataset.calev){var ce=calEvents[Number(t.dataset.calev)];if(ce)openEvent(ce.acct,'',{ev:ce});return;}
   if(t.dataset.pin){togglePin(t.dataset.pin);return;}
+  if(t.dataset.allowscope){var sc=t.dataset.allowscope;if(sc==='contacts')connect(OWNER,CONTACT_SCOPES);else if(sc.indexOf('meet:')===0)connect(sc.slice(5),MEET_SCOPES);return;}
+  if(t.dataset.ctview){CT.view=t.dataset.ctview;CT.sel=null;renderContacts();return;}
+  if(t.dataset.ct){CT.sel=t.dataset.ct;renderContacts();$('ctMain').scrollIntoView({block:'start'});return;}
+  if(t.hasAttribute('data-ctback')){CT.sel=null;renderContacts();return;}
+  if(t.id==='ctNew'){openContactForm(null);return;}
+  if(t.id==='ctRefresh'||t.id==='ctRetry'){loadContacts(true);return;}
+  if(t.id==='ctNewLabel'){var ln=prompt('New label name');if(ln&&ln.trim())api(OWNER,PEOPLE+'contactGroups',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contactGroup:{name:ln.trim()}})}).then(function(g){CT.groups.push(g);renderContacts();toast('Label created');}).catch(function(){toast('Could not create that label.');});return;}
+  if(t.dataset.ctedit){openContactForm(findContact(t.dataset.ctedit));return;}
+  if(t.dataset.ctdel){var dp=findContact(t.dataset.ctdel);if(dp&&confirm('Delete '+pName(dp)+' from your contacts?'))api(OWNER,PEOPLE+dp.resourceName+':deleteContact',{method:'DELETE'}).then(function(){CT.list=CT.list.filter(function(x){return x!==dp;});CT.sel=null;renderContacts();toast('Contact deleted');}).catch(function(){toast('Could not delete that contact.');});return;}
+  if(t.dataset.ctstar){var sp2=findContact(t.dataset.ctstar),on2=inGroup(sp2,'contactGroups/starred');api(OWNER,PEOPLE+'contactGroups/starred/members:modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(on2?{resourceNamesToRemove:[sp2.resourceName]}:{resourceNamesToAdd:[sp2.resourceName]})}).then(function(){return refreshOne(sp2.resourceName);}).then(function(){renderContacts();toast(on2?'Removed from favorites':'Added to favorites');}).catch(function(){toast('That didn\'t go through.');});return;}
+  if(t.dataset.ctcopy){api(OWNER,PEOPLE+t.dataset.ctcopy+':copyOtherContactToMyContactsGroup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({copyMask:'names,emailAddresses,phoneNumbers'})}).then(function(p){return refreshOne(p.resourceName);}).then(function(p){CT.view='all';CT.sel=p.resourceName;renderContacts();toast('Added to your contacts');}).catch(function(){toast('Could not add that contact.');});return;}
+  if(t.dataset.ctmail){ev.preventDefault();openCompose(OWNER,t.dataset.ctmail);return;}
+  if(t.dataset.ctevent){var cp=findContact(CT.sel);openEvent(OWNER,'',{guests:[{email:t.dataset.ctevent,name:cp?pName(cp):''}]});return;}
+  if(t.dataset.ctmeet){var mp=findContact(CT.sel);api(OWNER,MEETAPI+'spaces',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(sp){openCompose(OWNER,t.dataset.ctmeet,'Google Meet','Join me on Google Meet: '+sp.meetingUri+'\n');openMeetWin(sp.meetingUri);}).catch(function(e){if(e&&(e.status===403||e.status===401)){go('meet');toast('Allow Google Meet first, then try again.');}else toast('Could not start a meeting.');});return;}
+  if(t.hasAttribute('data-delrow')){t.closest('.r').remove();return;}
+  if(t.dataset.addrow){$(t.dataset.addrow==='email'?'ctEmails':'ctPhones').insertAdjacentHTML('beforeend',multiRow(t.dataset.addrow,'',''));return;}
+  if(t.id==='meetNew'){newMeeting();return;}
+  if(t.id==='meetJoin'){joinCode();return;}
+  if(t.id==='meetRefresh'){loadMeet();return;}
+  if(t.dataset.meetopen){openMeetWin(t.dataset.meetopen);return;}
+  if(t.dataset.meetcopy){var u=t.dataset.meetcopy;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Link copied');}).catch(function(){prompt('Copy this link',u);});return;}
+  if(t.dataset.meetmail){openCompose($('meetFrom').value||OWNER,'','Google Meet','Join me on Google Meet: '+t.dataset.meetmail+'\n');return;}
+  if(t.dataset.meetcal){openEvent($('meetFrom').value||OWNER,'Google Meet');setTimeout(function(){if(!$('eNotes').value)$('eNotes').value='Google Meet: '+t.dataset.meetcal;},400);return;}
   if(t.dataset.sec){var k=t.dataset.sec;secClosed[k]=!secClosed[k];save('cc_chat_sec',secClosed);renderSpaces();return;}
   if(t.dataset.secall){secClosed[t.dataset.secall+'_all']=1;renderSpaces();return;}
   if(t.dataset.space){openSpace(t.dataset.space);document.getElementById('convo').scrollIntoView({block:'start'});return;}
@@ -1447,7 +1746,7 @@ document.addEventListener('change',function(ev){
   if(c.dataset&&c.dataset.chk){if(c.checked)checked[c.dataset.chk]=1;else delete checked[c.dataset.chk];c.closest('.mrow').classList.toggle('chk',c.checked);renderTools();}
 });
 /* drag-to-resize columns, remembered on this device */
-var COLW=load('cc_cols',{}),COLLIM={side:[190,420],folders:[140,380],list:[260,900],calside:[180,460],spaces:[220,620]};
+var COLW=load('cc_cols',{}),COLLIM={side:[190,420],folders:[140,380],list:[260,900],calside:[180,460],spaces:[220,620],ctside:[180,420]};
 function applyCols(){Object.keys(COLLIM).forEach(function(k){if(COLW[k])document.documentElement.style.setProperty('--w-'+k,COLW[k]+'px');else document.documentElement.style.removeProperty('--w-'+k);});}
 applyCols();
 document.addEventListener('pointerdown',function(ev){
@@ -1532,7 +1831,7 @@ function harvestContacts(){
 }
 function guestMatches(v){v=v.toLowerCase();var have={};guests.forEach(function(g){have[g.email]=1;});
   var extra={};accounts.forEach(function(e){extra[e]={e:e,n:meta(e).name,c:0};});mail.forEach(function(m){if(m.fromEmail)extra[m.fromEmail.toLowerCase()]=extra[m.fromEmail.toLowerCase()]||{e:m.fromEmail.toLowerCase(),n:m.fromName,c:0};});
-  var pool=contacts.l.slice();Object.keys(extra).forEach(function(k){if(!pool.some(function(x){return x.e===k;}))pool.push(extra[k]);});
+  var pool=contacts.l.slice();CT.list.forEach(function(p){var n=pName(p);(p.emailAddresses||[]).forEach(function(x){var e=String(x.value||'').toLowerCase();if(e&&!pool.some(function(y){return y.e===e;}))pool.unshift({e:e,n:n,c:9});});});Object.keys(extra).forEach(function(k){if(!pool.some(function(x){return x.e===k;}))pool.push(extra[k]);});
   return pool.filter(function(x){return !have[x.e]&&(x.e.indexOf(v)>=0||(x.n||'').toLowerCase().indexOf(v)>=0);}).slice(0,7);}
 function renderGuests(){$('eGuests').innerHTML=guests.map(function(g,i){var st={accepted:'✓ Going',declined:'✗ Not going',tentative:'Maybe'}[g.st]||'';return '<span class="gchip" title="'+esc(g.email)+'">'+esc(g.name||g.email)+(st?' <span class="st">'+st+'</span>':'')+'<button type="button" data-ungst="'+i+'" aria-label="Remove '+esc(g.name||g.email)+'">×</button></span>';}).join('');}
 function addGuest(email,name){email=String(email).trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return false;if(!guests.some(function(g){return g.email===email;}))guests.push({email:email,name:name||''});renderGuests();$('eGuestIn').value='';hideAcl();return true;}
