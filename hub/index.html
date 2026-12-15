@@ -519,7 +519,8 @@ function addTodo(title,tag){todos.unshift({id:Date.now()+''+Math.random().toStri
 
 /* ---------- Inbox ---------- */
 var filter='all',tab='primary',query='',inboxLoaded=false,mail=[],pages={},selected=null;
-function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' category:primary';else if(tab==='other')q+=' -category:primary';else q+=' is:unread';return query?query:q;}
+var NOTMAIN='-category:promotions -category:social -category:updates -category:forums';
+function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' '+NOTMAIN;else if(tab==='other')q+=' {category:promotions category:social category:updates category:forums}';else q+=' is:unread';return query?query:q;}
 function loadUnread(){
   accounts.filter(ok).forEach(function(e){api(e,G+'labels/INBOX').then(function(l){unread[e]=l.messagesUnread||0;renderAccts();$('sUnread').textContent=totalUnread();}).catch(function(){});});
 }
@@ -623,7 +624,7 @@ function openEvent(acct,title){
 var seen=load('cc_seen',{}),firstPass={};
 function checkNew(){
   accounts.filter(ok).forEach(function(acct){
-    api(acct,G+'messages?maxResults=5&q='+encodeURIComponent('in:inbox is:unread category:primary')).then(function(r){
+    api(acct,G+'messages?maxResults=5&q='+encodeURIComponent('in:inbox is:unread '+NOTMAIN)).then(function(r){
       var ids=(r.messages||[]).map(function(x){return x.id;}),old=seen[acct]||[];
       var fresh=ids.filter(function(id){return old.indexOf(id)<0;});
       seen[acct]=ids.concat(old).slice(0,60);save('cc_seen',seen);
