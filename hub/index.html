@@ -1413,9 +1413,9 @@ $('eWhere').addEventListener('input',function(){
   var v=this.value.trim(),my=++acSeq;clearTimeout(acTimer);if(v.length<3){hideAcl();return;}
   var past=[];calEvents.forEach(function(e){if(e.where&&e.where.toLowerCase().indexOf(v.toLowerCase())>=0&&past.indexOf(e.where)<0)past.push(e.where);});
   acTimer=setTimeout(function(){
-    fetch('https://photon.komoot.io/api/?limit=6&lang=en&lat=40.8&lon=-73.3&q='+encodeURIComponent(v)).then(function(r){return r.json();}).then(function(j){
+    fetch('https://photon.komoot.io/api/?limit=10&lang=en&lat=40.8&lon=-73.3&q='+encodeURIComponent(v)).then(function(r){return r.json();}).then(function(j){
       if(my!==acSeq)return;var seen={},rows=past.slice(0,3).map(function(x){seen[x]=1;return {title:x,sub:'Used before',full:x};});
-      (j.features||[]).forEach(function(f){var pl=placeLine(f.properties||{});if(pl.full&&!seen[pl.full]){seen[pl.full]=1;rows.push(pl);}});
+      var fs=(j.features||[]),us=fs.filter(function(f){return (f.properties||{}).countrycode==='US';});(us.length?us:fs).forEach(function(f){var pl=placeLine(f.properties||{});if(pl.full&&!seen[pl.full]){seen[pl.full]=1;rows.push(pl);}});
       var el=$('eWhereList');if(!rows.length){hideAcl();return;}
       el.innerHTML=rows.slice(0,7).map(function(x,i){return '<button type="button" role="option" data-place="'+esc(x.full)+'"><span class="pin">'+svgPin()+'</span><span>'+esc(x.title)+'<small>'+esc(x.sub)+'</small></span></button>';}).join('')+'<div class="src">Map data © OpenStreetMap</div>';el.classList.add('on');
     }).catch(function(){});
