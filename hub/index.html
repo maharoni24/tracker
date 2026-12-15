@@ -563,6 +563,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 .sr{position:absolute;left:-9999px}
 /* phone */
 .tabbar{display:none}
+.mtop{display:none}
 @media (max-width:900px){
  body{overflow:auto}
  .app{flex-direction:column;height:auto;min-height:100%}
@@ -570,8 +571,18 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
  .rsz{display:none}
  main{overflow:visible;padding-bottom:90px}
  .view{padding:16px;overflow:visible}
- #v-tracker{position:fixed;inset:0 0 86px 0}
- .hero{flex-direction:column;padding:56px 20px 20px;border-radius:0 0 24px 24px;margin:-16px -16px 0}
+ .mtop{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:12;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px 16px}
+ .mtop .mk{width:32px;height:32px;border-radius:10px;background:#e2b04a;color:#0b1f4d;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+ .mtop b{font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mtop button{width:40px;height:40px;border:0;border-radius:20px;background:rgba(255,255,255,.1);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+ .mtop button .n{position:absolute;top:2px;right:2px;min-width:16px;height:16px;border-radius:8px;background:var(--red);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 3px}
+ .mtop button .n:empty{display:none}
+ #v-tracker{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 56px) 0 calc(70px + env(safe-area-inset-bottom,0px)) 0}
+ .hero{flex-direction:column;padding:20px 20px 20px;border-radius:0 0 24px 24px;margin:-16px -16px 0}
+ body.reading .reader{padding-top:calc(env(safe-area-inset-top,0px) + 16px)!important}
+ .modal{padding-top:calc(env(safe-area-inset-top,0px) + 12px)!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important}
+ #pvm .pvbar{padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+ #undoBar{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .hero h1{font-size:32px}
  .upnext{width:auto}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -588,7 +599,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
  .chatwrap{display:block}
  .spaces{width:auto;margin-bottom:12px;max-height:60vh}
  .convo{min-height:70vh}
- .tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;height:86px;background:#fff;box-shadow:0 -4px 16px rgba(16,26,51,.06);grid-template-columns:repeat(8,minmax(0,1fr));padding:10px 2px 26px;z-index:10}
+ .tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;height:auto;min-height:70px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;background:#fff;box-shadow:0 -4px 16px rgba(16,26,51,.06);grid-template-columns:repeat(8,minmax(0,1fr));padding:10px 2px 26px;z-index:10}
  .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--mute);position:relative}
  .tabbar button svg{width:22px;height:22px}
  .tabbar button.on{color:var(--navy);font-weight:800}
@@ -614,6 +625,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 </aside>
 <div class="rsz thin" data-rsz="side" title="Drag to resize · double-click to reset"></div>
 <main>
+  <div class="mtop" id="mtop"><span class="mk">MA</span><b>Command Center</b><button id="mtSearch" title="Search everything" aria-label="Search everything"><span class="ms">search</span></button><button id="mtLock" title="Lock now" aria-label="Lock now" style="display:none"><span class="ms">lock</span></button><button data-act="manage" title="Accounts, settings and sign out" aria-label="Accounts, settings and sign out"><span class="ms">manage_accounts</span><span class="n" id="mtBroken"></span></button></div>
   <div class="banner" id="banner"><span id="bannerText"></span></div>
 
   <section class="view" id="v-today">
@@ -825,7 +837,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 </div>
 <div class="modal" id="manage" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
-    <h3 class="serif" id="mTitle">Your accounts</h3>
+    <h3 class="serif" id="mTitle">Accounts &amp; settings</h3>
     <p style="margin:0;color:#56617a;font-size:14px">Accounts stay signed in until you sign out here. Use ▲ ▼ to set the order your accounts appear in everywhere. The order carries over to your other devices.</p>
     <div id="mList"></div>
     <div class="lockset" id="lockSet"></div>
@@ -983,7 +995,7 @@ function renderLockSet(){
   if(!lockSupported()){el.innerHTML='<b>Face ID / Touch ID lock</b><div style="font-size:13px;color:var(--mute)">This browser can\'t use Face ID or Touch ID.</div>';return;}
   el.innerHTML='<b style="display:flex;align-items:center;gap:8px"><span class="ms">fingerprint</span>Face ID / Touch ID lock on this device</b><div class="rowx"><label class="chkrow"><input type="checkbox" id="lockOn"'+(LOCK.on?' checked':'')+'> Lock the Command Center</label><span>after</span><select id="lockMins" style="height:34px;border:1px solid #dfe4ee;border-radius:10px">'+[[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes'],[60,'1 hour'],[240,'4 hours']].map(function(o){return '<option value="'+o[0]+'"'+(LOCK.mins===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select><span>away, and every time it opens.</span></div>';
 }
-function saveLock(){save('cc_lock',LOCK);$('lockNow').style.display=LOCK.on?'':'none';}
+function saveLock(){save('cc_lock',LOCK);$('lockNow').style.display=LOCK.on?'':'none';$('mtLock').style.display=LOCK.on?'':'none';}
 function setupLock(){
   return navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Command Center',id:location.hostname},user:{id:rnd(16),name:'command-center',displayName:'Command Center'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}})
     .then(function(c){LOCK.cred=b64e(c.rawId);LOCK.on=true;saveLock();toast('Lock is on. Face ID or Touch ID will open it.');});
@@ -2479,7 +2491,9 @@ document.addEventListener('change',function(ev){
   if(ev.target.id==='lockMins'){LOCK.mins=Number(ev.target.value);saveLock();}
 });
 if(locked){$('lockScr').classList.add('on');}
-$('lockNow').style.display=LOCK.on?'':'none';
+$('lockNow').style.display=LOCK.on?'':'none';$('mtLock').style.display=LOCK.on?'':'none';
+$('mtLock').addEventListener('click',function(){lockNow();});
+$('mtSearch').addEventListener('click',function(){go('search');setTimeout(function(){$('gsearch3').focus();},50);});
 function refreshAll(){renderBanner();renderAccts();loadUnread();loadEvents();loadInbox();loadSendAs();}
 document.addEventListener('click',function(ev){
   var dm0=$('drMenu');if(dm0&&!ev.target.closest('#drMenu')&&!ev.target.closest('#drNew'))dm0.remove();
