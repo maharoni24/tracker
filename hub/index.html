@@ -85,7 +85,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .stat{background:#fff;border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow)}
 .stat .num{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
 .stat b{display:block;font-size:15px}.stat small{font-size:12px;color:var(--mute)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
 .cols .card{padding:20px;display:flex;flex-direction:column;gap:10px}
 .hd{display:flex;justify-content:space-between;align-items:center}
 .hd h2{margin:0;font-size:17px;font-weight:800}
@@ -468,6 +468,20 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .chip2.task,.ev2.task{border:1px dashed currentColor}
 .sev .tk,.chip2 .tk{font-family:'Material Symbols Outlined';font-size:14px;vertical-align:-2px;margin-right:3px}
 .chip2.done,.sev.done .ti{text-decoration:line-through;opacity:.6}
+/* global search */
+.gsearch{display:flex;align-items:center;gap:8px;height:42px;border-radius:21px;background:rgba(255,255,255,.1);padding:0 14px;color:#c9d2e6}
+.gsearch input{border:0;background:none;outline:0;color:#fff;font-size:14px;flex:1;min-width:0}.gsearch input::placeholder{color:#9fb0d3}
+.gsearch.light{background:#fff;color:#56617a;box-shadow:0 1px 4px rgba(16,26,51,.08);height:48px;border-radius:24px}.gsearch.light input{color:var(--ink)}.gsearch.light input::placeholder{color:#8a94ab}
+.sres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.sres .card{padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.sres h2{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:8px}
+.sitem{display:flex;align-items:center;gap:12px;border:0;background:none;padding:8px 6px;border-radius:10px;text-align:left;width:100%;color:var(--ink)}
+.sitem:hover{background:#f3f5fa}.sitem .tx{min-width:0;flex:1}.sitem b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sitem small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sitem img{width:20px;height:20px}
+@media (max-width:900px){.sres{grid-template-columns:1fr}}
+.ev .b .jn{margin-top:6px;height:30px;padding:0 14px;border-radius:15px;border:0;background:#0b57d0;color:#fff;font-weight:700;font-size:12px;align-self:flex-start}
+.upnext .jn{margin-top:10px;height:36px;padding:0 18px;border-radius:18px;border:0;background:#e2b04a;color:#0b1f4d;font-weight:800;font-size:13px}
+.bday{display:flex;align-items:center;gap:12px;padding:6px 0}.bday b{display:block;font-size:14px}.bday small{color:var(--mute);font-size:12px}
 /* column resizers */
 .rsz{width:16px;flex-shrink:0;cursor:col-resize;position:relative;touch-action:none;align-self:stretch}
 .rsz::after{content:'';position:absolute;left:7px;top:12%;bottom:12%;width:2px;border-radius:2px;background:transparent;transition:background .15s}
@@ -556,6 +570,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 <div class="app">
 <aside class="side" aria-label="Command Center">
   <div class="brand"><span class="mark">MA</span><div><b>Command Center</b><small>Good to see you, Mac</small></div></div>
+  <label class="gsearch"><span class="ms">search</span><input id="gsearch" placeholder="Search everything" aria-label="Search everything"></label>
   <nav class="nav" id="nav"></nav>
   <div class="accts">
     <span class="lbl">YOUR INBOXES</span>
@@ -576,6 +591,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
         <span class="date" id="tDate"></span>
         <h1 class="serif" id="tHello">Good morning, Mac.</h1>
         <p>Give Hope. Inspire. Change Lives.</p>
+        <label class="gsearch light" style="max-width:560px;margin:10px 0 4px"><span class="ms">search</span><input id="gsearch2" placeholder="Search email, Drive, contacts, calendar and deals" aria-label="Search everything"></label>
         <div class="acts">
           <button class="pill gold" data-act="compose">Compose</button>
           <button class="pill alt" data-act="event">New event</button>
@@ -587,6 +603,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
         <div class="k">UP NEXT <span id="unIn"></span></div>
         <b id="unTitle">Nothing else on the calendar today</b>
         <small id="unWhen"></small>
+        <div id="unJoin"></div>
       </div>
     </div>
     <div class="stats">
@@ -604,10 +621,16 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
         <form class="addtodo" id="todoForm"><label class="sr" for="todoIn">New follow-up</label><input id="todoIn" placeholder="Add a follow-up…"><button class="pill dark" type="submit">Add</button></form>
       </section>
       <section class="card"><div class="hd"><h2>Needs you</h2><button class="link" data-go="inbox">All mail</button></div><div id="tMail"></div></section>
+      <section class="card" id="tDealsCard" style="display:none"><div class="hd"><h2>Deals</h2><button class="link" data-go="tracker">Open Deal Tracker</button></div><div id="tDeals"></div></section>
+      <section class="card" id="tBdayCard" style="display:none"><div class="hd"><h2>Birthdays coming up</h2><button class="link" data-go="contacts">Contacts</button></div><div id="tBdays"></div></section>
     </div>
   </section>
 
   <section class="view" id="v-tracker"></section>
+  <section class="view" id="v-search">
+    <div class="ibar"><h1 class="serif" id="sTitle">Search</h1><label class="gsearch light" style="flex:1;max-width:620px"><span class="ms">search</span><input id="gsearch3" placeholder="Search everything" aria-label="Search everything"></label></div>
+    <div class="sres" id="sRes"></div>
+  </section>
 
   <section class="view" id="v-inbox">
     <div class="ibar">
@@ -943,6 +966,7 @@ var ICONS={
  inbox:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
  drive:'<path d="M8 3h8l6 11-4 7H6l-4-7z"/><path d="M8 3l6 11h8M2 14h12l-4 7"/>',
  meet:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
  contacts:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
@@ -1007,12 +1031,12 @@ function renderToday(){
 var events=[];
 function loadEvents(){
   var s=new Date();s.setHours(0,0,0,0);var e=new Date(s);e.setDate(s.getDate()+1);
-  var jobs=accounts.filter(ok).map(function(acct){
-    return api(acct,C+'calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=50&timeMin='+encodeURIComponent(s.toISOString())+'&timeMax='+encodeURIComponent(e.toISOString()))
-      .then(function(r){return (r.items||[]).filter(function(x){return x.status!=='cancelled';}).map(function(x){var allDay=!x.start.dateTime;return {acct:acct,title:x.summary||'(No title)',start:allDay?s.getTime():Date.parse(x.start.dateTime),end:allDay?e.getTime():Date.parse(x.end.dateTime),allDay:allDay,where:x.location||'',link:x.hangoutLink||''};});})
+  var jobs=(calsLoaded?Promise.resolve():loadCalList()).then(function(){return Promise.all(calList.filter(function(c){return !calOff[calKey(c)];}).map(function(c){
+    return api(c.acct,C+'calendars/'+encodeURIComponent(c.id)+'/events?singleEvents=true&orderBy=startTime&maxResults=50&timeMin='+encodeURIComponent(s.toISOString())+'&timeMax='+encodeURIComponent(e.toISOString()))
+      .then(function(r){return (r.items||[]).filter(function(x){return x.status!=='cancelled';}).map(function(x){var allDay=!x.start.dateTime;return {acct:c.acct,cal:c,title:x.summary||'(No title)',start:allDay?s.getTime():Date.parse(x.start.dateTime),end:allDay?e.getTime():Date.parse(x.end.dateTime),allDay:allDay,where:x.location||'',link:x.hangoutLink||''};});})
       .catch(function(){return [];});
-  });
-  return Promise.all(jobs).then(function(lists){
+  })).then(function(ls){return loadTasksRange(s,e).then(function(tk){return ls.concat([tk.filter(function(t){return !t.done;}).map(function(t){t.title='Task: '+t.title;return t;})]);});});});
+  return jobs.then(function(lists){
     var seen={};events=[].concat.apply([],lists).filter(function(x){var k=x.title+'|'+x.start;if(seen[k])return false;seen[k]=1;return true;}).sort(function(a,b){return a.start-b.start;});
     renderEvents();
   });
@@ -1020,16 +1044,52 @@ function loadEvents(){
 function renderEvents(){
   $('sEvents').textContent=events.length;
   var now=Date.now();
-  $('tEvents').innerHTML=events.length?events.map(function(x){var m=meta(x.acct);return '<div class="ev"><span class="t">'+(x.allDay?'All day':fmtTime(new Date(x.start)))+'</span><div class="b" style="background:'+m.t+';border-left:4px solid '+m.c+';opacity:'+(x.end<now?.55:1)+'"><b>'+esc(x.title)+'</b><small>'+esc(m.name)+(x.where?' · '+esc(x.where):'')+'</small></div></div>';}).join(''):'<div class="empty">'+(accounts.length?'Nothing on your calendars today.':'Connect an account to see your day.')+'</div>';
+  $('tEvents').innerHTML=events.length?events.map(function(x){var m=x.cal?calColor(x.cal):meta(x.acct),soon=x.link&&x.start-now<15*60000&&x.end>now;return '<div class="ev"><span class="t">'+(x.allDay?'All day':fmtTime(new Date(x.start)))+'</span><div class="b" style="background:'+m.t+';border-left:4px solid '+(m.dot||m.c)+';opacity:'+(x.end<now?.55:1)+';display:flex;flex-direction:column"><b>'+esc(x.title)+'</b><small>'+esc(x.cal&&!x.cal.primary?x.cal.name:meta(x.acct).name)+(x.where?' · '+esc(x.where):'')+'</small>'+(x.link&&x.end>now?'<button class="jn" data-meetopen="'+esc(x.link)+'"'+(soon?'':' style="background:#eef3fd;color:#0b57d0"')+'>Join Meet</button>':'')+'</div></div>';}).join(''):'<div class="empty">'+(accounts.length?'Nothing on your calendars today.':'Connect an account to see your day.')+'</div>';
   var next=events.filter(function(x){return !x.allDay&&x.end>now;})[0];
   if(next){
     var mins=Math.round((next.start-now)/60000);
     $('unIn').textContent=mins<=0?'now':mins<60?'in '+mins+' min':'in '+Math.floor(mins/60)+' h '+(mins%60)+' min';
     $('unTitle').textContent=next.title;
     $('unWhen').textContent=fmtTime(new Date(next.start))+' – '+fmtTime(new Date(next.end))+(next.where?' · '+next.where:'');
-    $('sEventsSub').textContent='Next '+$('unIn').textContent;
-  } else {$('unIn').textContent='';$('unTitle').textContent='Nothing else on the calendar today';$('unWhen').textContent='';$('sEventsSub').textContent='All calendars';}
+    $('sEventsSub').textContent='Next '+$('unIn').textContent;$('unJoin').innerHTML=next.link?'<button class="jn" data-meetopen="'+esc(next.link)+'">Join Meet</button>':'';
+  } else {$('unIn').textContent='';$('unTitle').textContent='Nothing else on the calendar today';$('unWhen').textContent='';$('sEventsSub').textContent='All calendars';$('unJoin').innerHTML='';}
 }
+function renderBdays(){
+  var list=[],now=sod(new Date());
+  CT.list.forEach(function(p){(p.birthdays||[]).forEach(function(b){var d=b.date;if(!d||!d.month||!d.day)return;var n=new Date(now.getFullYear(),d.month-1,d.day);if(n<now)n=new Date(now.getFullYear()+1,d.month-1,d.day);var days=Math.round((n-now)/86400000);if(days<=14)list.push({p:p,n:n,days:days,age:d.year?n.getFullYear()-d.year:null});});});
+  list.sort(function(a,b){return a.days-b.days;});
+  $('tBdayCard').style.display=list.length?'':'none';
+  $('tBdays').innerHTML=list.slice(0,8).map(function(x){var em=((x.p.emailAddresses||[])[0]||{}).value;return '<div class="bday">'+cav(x.p)+'<div style="flex:1;min-width:0"><b>'+esc(pName(x.p))+'</b><small>'+(x.days===0?'Today':x.days===1?'Tomorrow':x.n.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))+(x.age?' · turns '+x.age:'')+'</small></div>'+(em?'<button class="icb" data-ctmail="'+esc(em)+'" title="Email" aria-label="Email '+esc(pName(x.p))+'">'+ms('mail')+'</button>':'')+'</div>';}).join('');
+}
+/* ---------- one search for everything ---------- */
+var SRCH={q:'',n:0};
+function runSearch(q){
+  q=String(q||'').trim();if(!q)return;SRCH.q=q;var my=++SRCH.n;go('search');$('gsearch3').value=q;$('sTitle').textContent='Results for "'+q+'"';
+  var card=function(id,icon,title){return '<section class="card" id="'+id+'"><h2 class="serif">'+ms(icon)+title+'</h2><div class="empty" style="padding:12px">Searching…</div></section>';};
+  $('sRes').innerHTML=card('srMail','mail','Email')+card('srEv','event','Calendar')+card('srDrive','folder','Drive')+card('srCt','person','Contacts')+card('srDeal','home_work','Deals');
+  var fill=function(id,rows,empty){if(my!==SRCH.n)return;var el=$(id);if(!el)return;el.querySelector('.empty,.list')&&el.querySelectorAll('.empty,.list').forEach(function(x){x.remove();});el.insertAdjacentHTML('beforeend',rows.length?'<div class="list">'+rows.join('')+'</div>':'<div class="empty" style="padding:12px">'+empty+'</div>');};
+  // email
+  Promise.all(accounts.filter(ok).map(function(acct){return api(acct,G+'threads?maxResults=6&q='+encodeURIComponent(q)).then(function(r){return Promise.all((r.threads||[]).map(function(x){return fetchThread(acct,x.id).catch(function(){return null;});}));}).catch(function(){return [];});}))
+    .then(function(ls){var res=[].concat.apply([],ls).filter(Boolean).sort(function(a,b){return b.date-a.date;}).slice(0,12);SRCH.mail=res;
+      fill('srMail',res.map(function(m,i){var a=meta(m.acct);return '<button class="sitem" data-srmail="'+i+'"><span class="cav" style="width:32px;height:32px;font-size:12px;background:'+a.c+'">'+esc(a.ini)+'</span><span class="tx"><b>'+esc(m.subject)+'</b><small>'+esc(m.people)+' · '+esc(fmtWhen(m.date))+'</small></span></button>';}),'No emails match.');});
+  // calendar (a year back and a year ahead)
+  (calsLoaded?Promise.resolve():loadCalList()).then(function(){var a0=new Date(Date.now()-365*86400000).toISOString(),a1=new Date(Date.now()+365*86400000).toISOString();
+    return Promise.all(calList.map(function(c){return api(c.acct,C+'calendars/'+encodeURIComponent(c.id)+'/events?singleEvents=true&orderBy=startTime&maxResults=10&q='+encodeURIComponent(q)+'&timeMin='+encodeURIComponent(a0)+'&timeMax='+encodeURIComponent(a1)).then(function(x){return (x.items||[]).filter(function(e){return e.status!=='cancelled';}).map(function(e){var all=!e.start.dateTime;return {id:e.id,cal:c,acct:c.acct,title:e.summary||'(No title)',start:all?parseDay(e.start.date):Date.parse(e.start.dateTime),end:all?parseDay(e.end.date):Date.parse(e.end.dateTime),allDay:all,where:e.location||'',notes:e.description||'',link:e.hangoutLink||'',attendees:e.attendees||[],self:!e.organizer||!!e.organizer.self,editable:c.role==='owner'||c.role==='writer'};});}).catch(function(){return [];});}));})
+    .then(function(ls){var now=Date.now(),res=[].concat.apply([],ls).sort(function(a,b){return Math.abs(a.start-now)-Math.abs(b.start-now);}).slice(0,12);SRCH.ev=res;
+      fill('srEv',res.map(function(e,i){var m=calColor(e.cal),d=new Date(e.start);return '<button class="sitem" data-srev="'+i+'"><span style="width:12px;height:12px;border-radius:6px;background:'+m.dot+';flex-shrink:0;margin:0 10px"></span><span class="tx"><b>'+esc(e.title)+'</b><small>'+esc(d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric',year:'numeric'})+(e.allDay?'':' · '+fmtTime(d))+(e.where?' · '+e.where:''))+'</small></span></button>';}),'No events match.');});
+  // drive
+  var qq=q.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  Promise.all(DRIVE_ACCTS.filter(function(a){return accounts.indexOf(a)>=0&&ok(a);}).map(function(a){return api(a,DAPI+'files?pageSize=8&fields=files('+GFIELDS+')&q='+encodeURIComponent("(name contains '"+qq+"' or fullText contains '"+qq+"') and trashed=false")+drAllParams()+'&corpora=user').then(function(r){return (r.files||[]).map(function(f){f._acct=a;return f;});}).catch(function(){return [];});}))
+    .then(function(ls){var res=[].concat.apply([],ls).slice(0,12);SRCH.drive=res;fill('srDrive',res.map(function(f,i){return '<button class="sitem" data-srdrive="'+i+'">'+fileIcon(f)+'<span class="tx"><b>'+esc(f.name)+'</b><small>'+esc(meta(f._acct).name)+' Drive · '+esc(new Date(f.modifiedTime).toLocaleDateString())+'</small></span></button>';}),'No Drive files match (or Drive isn\'t allowed yet).');});
+  // contacts
+  var ql=q.toLowerCase(),cts=CT.list.filter(function(p){return [pName(p)].concat((p.emailAddresses||[]).map(function(x){return x.value;}),(p.phoneNumbers||[]).map(function(x){return x.value;}),(p.organizations||[]).map(function(x){return x.name;})).join(' ').toLowerCase().indexOf(ql)>=0;}).slice(0,10);
+  fill('srCt',cts.map(function(p){return '<button class="sitem" data-srct="'+esc(p.resourceName)+'">'+cav(p)+'<span class="tx"><b>'+esc(pName(p))+'</b><small>'+esc((((p.emailAddresses||[])[0]||{}).value||'')+' '+(((p.phoneNumbers||[])[0]||{}).value||''))+'</small></span></button>';}),CT.list.length?'No contacts match.':'Open Contacts once (and allow it) to search them here.');
+  // deals
+  dealSearch(q).then(function(rows){fill('srDeal',rows,DEALS.ok?'No deals match.':'Deals show here once the Deal Tracker link is set up.');});
+}
+var DEALS={ok:false,rows:[]};
+function dealSearch(q){return Promise.resolve([]);}
+['gsearch','gsearch2','gsearch3'].forEach(function(id){var el=$(id);if(el)el.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();runSearch(el.value);if(id!=='gsearch3')el.value='';el.blur();}});});
 function TODOS(){return todos;}
 function prefsItem(){return todos.filter(function(t){return t.prefs;})[0];}
 function applyOrder(){var p=prefsItem(),o=(p&&Array.isArray(p.order))?p.order.slice():[];DEFORDER.forEach(function(e){if(o.indexOf(e)<0)o.push(e);});accounts.forEach(function(e){if(o.indexOf(e)<0)o.push(e);});ORDER=o;sortAccts();save('cc_accounts',accounts);
@@ -1604,7 +1664,7 @@ function loadContacts(force){
   Promise.all([page(),api(OWNER,PEOPLE+'contactGroups?pageSize=200&groupFields=name,groupType,memberCount')]).then(function(r){
     CT.list=r[0].sort(function(a,b){return pName(a).localeCompare(pName(b));});CT.groups=(r[1].contactGroups||[]);CT.loaded=true;
     try{var txt=JSON.stringify(CT.list);if(txt.length<3000000){localStorage.setItem('cc_ct_list',txt);save('cc_ct_groups',CT.groups);}}catch(e){}
-    renderContacts();
+    renderContacts();renderBdays();
   }).catch(function(e){if(e&&(e.status===403||e.status===401))ctGate('One step: let the Command Center open your Google Contacts for mike.aharoni@gmail.com.<br><br><button class="pill dark" data-allowscope="contacts">Allow Google Contacts</button>');else if(!CT.list.length)ctGate('Could not load your contacts right now. <button class="pill ghost" id="ctRetry">Try again</button>');});
 }
 function loadOther(){api(OWNER,PEOPLE+'otherContacts?pageSize=1000&readMask=names,emailAddresses,phoneNumbers,photos').then(function(r){CT.other=(r.otherContacts||[]).sort(function(a,b){return pName(a).localeCompare(pName(b));});renderContacts();}).catch(function(){CT.other=[];toast('Could not load Other contacts.');renderContacts();});}
@@ -2250,6 +2310,10 @@ document.addEventListener('click',function(ev){
   if(t.dataset.tplins){var tp=templates().filter(function(x){return x.id===t.dataset.tplins;})[0],tg=$(t.dataset.tgt);closePop();if(tp&&tg){insertAt(tg,tp.body);if(tg.id==='cBody'&&tp.subject&&!$('cSubj').value)$('cSubj').value=tp.subject;}return;}
   if(t.dataset.tplsave){var src=$(t.dataset.tplsave);closePop();if(!src||!src.value.trim()){toast('Write the reply first, then save it.');return;}var nm2=prompt('Name this saved reply');if(!nm2)return;setTemplates(templates().concat([{id:Date.now().toString(36),name:nm2.trim(),body:src.value,subject:src.id==='cBody'?$('cSubj').value:''}]));toast('Saved reply added');return;}
   if(t.dataset.ooo){openOOO(t.dataset.ooo);return;}
+  if(t.dataset.srmail){var sm=SRCH.mail[Number(t.dataset.srmail)];if(sm){go('inbox');if(!mail.some(function(x){return x.id===sm.id;}))mail.unshift(sm);openMsg(sm.id);}return;}
+  if(t.dataset.srev){var se=SRCH.ev[Number(t.dataset.srev)];if(se)openEvent(se.acct,'',{ev:se});return;}
+  if(t.dataset.srdrive){var sf=SRCH.drive[Number(t.dataset.srdrive)];if(sf){DR.acct=sf._acct;var it0={name:sf.name,mime:sf.mimeType,size:sf.size,sub:meta(sf._acct).name+' Drive',open:sf.webViewLink?sf.webViewLink+(sf.webViewLink.indexOf('?')<0?'?':'&')+'authuser='+encodeURIComponent(sf._acct):'',get:function(){return driveGet(sf._acct,sf);}};if(sf.mimeType===FOLDER){go('drive');DR.view='my';DR.q='';DR.stack=[{id:'root',name:'My Drive'},{id:sf.id,name:sf.name}];loadDrive();}else openPreview([it0],0);}return;}
+  if(t.dataset.srct){go('contacts');CT.sel=t.dataset.srct;renderContacts();return;}
   if(t.dataset.attpv){var am=selected;if(am)openPreview(mailPreviewItems(am),Number(t.dataset.attpv));return;}
   if(t.hasAttribute('data-pvclose')){closePreview();return;}
   if(t.dataset.pvnav){PV.i=(PV.i+Number(t.dataset.pvnav)+PV.items.length)%PV.items.length;showPreview();return;}
@@ -2461,7 +2525,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.q
 document.addEventListener('click',function ask(){document.removeEventListener('click',ask);if(window.Notification&&Notification.permission==='default'&&accounts.length){try{Notification.requestPermission();}catch(e){}}});
 
 if(!device&&accounts.length){accounts.forEach(function(e){broken[e]=1;});saveBroken();}   // connected before the lasting sign-in existed
-sortAccts();renderNav();renderToday();go(current);refreshAll();
+sortAccts();renderNav();renderToday();go(current);refreshAll();renderBdays();if(accounts.indexOf(OWNER)>=0)setTimeout(function(){loadContacts();},2500);
 if(device){keeper({action:'list'}).then(function(j){if(!j)return;if(j.error==='unknown_device'){device='';save('cc_device','');accounts=[];save('cc_accounts',accounts);refreshAll();return;}
   if(Array.isArray(j.emails)){var changed=false;j.emails.forEach(function(e){if(accounts.indexOf(e)<0){accounts.push(e);changed=true;}});accounts=accounts.filter(function(e){var keep=j.emails.indexOf(e)>=0;if(!keep)changed=true;return keep;});if(changed){sortAccts();save('cc_accounts',accounts);calsLoaded=false;refreshAll();}}}).catch(function(){});syncTodos();}
 setInterval(function(){renderToday();renderEvents();renderBanner();},60000);
