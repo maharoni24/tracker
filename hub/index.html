@@ -593,6 +593,9 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 /* phone */
 .tabbar{display:none}
 .mtop{display:none}
+.fab{display:none;position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:12;height:56px;padding:0 22px 0 18px;border-radius:18px;border:0;background:#e2b04a;color:#0b1f4d;font-weight:800;font-size:15px;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(11,31,77,.3)}
+.fab.hide{display:none!important}
+.chback{display:none}
 @media (max-width:900px){
  body{overflow:auto}
  .app{flex-direction:column;height:auto;min-height:100%}
@@ -624,6 +627,23 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
  .reader{display:none}
  body.reading .reader{display:flex;position:fixed;inset:0;z-index:15;border-radius:0;padding:56px 16px 24px}
  body.reading .ractions .back{display:inline-block}
+ .ractions{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+ .ractions::-webkit-scrollbar{display:none}
+ .ractions button{flex-shrink:0}.ractions .sp{display:none}
+ .ibar{flex-wrap:wrap;gap:10px}.ibar h1{flex:1}.ibar .search{order:3;flex:1 1 100%}.ibar>[data-act="compose"]{display:none}
+ .folders{height:auto!important;align-items:center}.folders button{white-space:nowrap;min-height:34px}
+ .calbar{flex-wrap:wrap;gap:8px}.calbar h1{flex:1 1 100%;font-size:22px!important}.calbar>span{display:none}.calbar [data-act="event"]{display:none}.calbar .seg{margin-left:auto}
+ .fab{display:flex!important}
+ body.chatopen #spaces{display:none}
+ body:not(.chatopen) #convo{display:none}
+ body.chatopen #convo{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 56px) 0 calc(70px + env(safe-area-inset-bottom,0px)) 0;z-index:11;border-radius:0;min-height:0}
+ .chback{display:inline-flex!important}
+ .spaces{max-height:none}
+ .drgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:6px 12px 14px}.gcard .gthumb{height:110px}
+ .drside .acs button{white-space:nowrap}
+ .sheet{max-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px)}
+ .sheet .row{flex-wrap:wrap}.sheet .row>*{min-width:140px}
+ .meetl,.meetr{gap:12px}
  .banner{margin:10px 16px 0}
  .calside{display:none}
  .calbar h1{font-size:24px}
@@ -778,6 +798,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 </main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Command Center"></nav>
+<button class="fab hide" id="fab"><span class="ms">edit</span><span id="fabT">Compose</span></button>
 
 <div class="modal" id="permm" role="dialog" aria-modal="true" aria-labelledby="permT">
   <div class="sheet" style="width:min(480px,100%)">
@@ -869,7 +890,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 <div class="modal" id="manage" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
     <h3 class="serif" id="mTitle">Accounts &amp; settings</h3>
-    <p style="margin:0;color:#56617a;font-size:14px">Accounts stay signed in until you sign out here. Use ▲ ▼ to set the order your accounts appear in everywhere. The order carries over to your other devices.</p>
+    <p style="margin:0;color:#56617a;font-size:14px">Accounts stay signed in until you sign out here. Use the arrows to set the order your accounts appear in everywhere. The order carries over to your other devices.</p>
     <div id="mList"></div>
     <div class="lockset" id="lockSet"></div>
     <div class="alertset" id="alertSet"></div>
@@ -1072,8 +1093,9 @@ function preloadTracker(){if($('v-tracker').firstChild)return;var f=document.cre
 window.addEventListener('message',function(ev){if(!/-script\.googleusercontent\.com$/.test(ev.origin))return;var fr=$('v-tracker').firstChild;try{if(fr&&fr.contentWindow&&fr.contentWindow.dtHandle)fr.contentWindow.dtHandle(ev,function(m,o){ev.source.postMessage(m,o);});}catch(e){}});
 /* the Deal Tracker (a Google Apps Script app) takes a while to start, so it loads in the background right away and stays open */
 setTimeout(preloadTracker,1200);
+function setFab(v){var f=$('fab');if(!f)return;var map={today:['edit','Compose'],inbox:['edit','Compose'],calendar:['add','New event'],contacts:['person_add','Create contact']},x=map[v];f.classList.toggle('hide',!x);if(x){f.querySelector('.ms').textContent=x[0];$('fabT').textContent=x[1];f.dataset.v=v;}}
 function go(v){
-  current=v;history.replaceState(null,'','#'+v);document.body.classList.remove('reading');
+  current=v;setFab(v);if(v!=='chat')document.body.classList.remove('chatopen');history.replaceState(null,'','#'+v);document.body.classList.remove('reading');
   document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});
   renderNav();
   if(v==='tracker')preloadTracker();
@@ -1522,7 +1544,7 @@ function doAction(kind){
 
 /* ---------- Calendar ---------- */
 var HOUR=48,FIRST=6,LAST=23;
-var calView=load('cc_calview','week'),calAnchor=new Date(),calList=[],calOff=load('cc_caloff',{}),calEvents=[],calsLoaded=false,calBusy=0;
+var PHONE=window.matchMedia&&matchMedia('(max-width:900px)').matches,CALKEY=PHONE?'cc_calview_m':'cc_calview';var calView=load(CALKEY,PHONE?'schedule':'week'),calAnchor=new Date(),calList=[],calOff=load('cc_caloff',{}),calEvents=[],calsLoaded=false,calBusy=0;
 function sod(d){var x=new Date(d);x.setHours(0,0,0,0);return x;}
 function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
 function sameDay(a,b){return new Date(a).toDateString()===new Date(b).toDateString();}
@@ -1666,7 +1688,7 @@ function loadChat(){
     spaces=list.map(function(x){var o=old[x.name]||{},c=dmCache[x.name]||{};x._dm=o._dm||c.n;x._uid=o._uid||c.u;return x;}).sort(function(a,b){return String(b.lastActiveTime||b.createTime||'').localeCompare(String(a.lastActiveTime||a.createTime||''));});
     renderSpaces();
     
-    if(!curSpace){var pl=pins(),first=spaces.filter(function(x){return pl.indexOf(x.name)>=0;})[0]||spaces[0];if(first)openSpace(first.name);}
+    if(!curSpace&&!PHONE){var pl=pins(),first=spaces.filter(function(x){return pl.indexOf(x.name)>=0;})[0]||spaces[0];if(first)openSpace(first.name);}
     spaces.filter(function(x){return x.spaceType==='DIRECT_MESSAGE'&&!x._dm;}).slice(0,60).forEach(dmName);
     loadReadStates();
     clearInterval(listTimer);listTimer=setInterval(function(){if(current==='chat'&&!document.hidden)loadChat();},60000);
@@ -1727,11 +1749,12 @@ function saveDm(){spaces.forEach(function(x){if(x._dm)dmCache[x.name]={n:x._dm,u
 function renderHeader(){
   var sp=spaces.filter(function(x){return x.name===curSpace;})[0];if(!sp||!$('chHead'))return;var p=pins().indexOf(sp.name)>=0,dm=sp.spaceType==='DIRECT_MESSAGE';
   var n=sp.membershipCount&&sp.membershipCount.joinedDirectHumanUserCount;
-  $('chHead').innerHTML=avatarHtml(sp,'av2')+'<div style="min-width:0;flex:1"><h2 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(spaceLabel(sp))+'</h2><small>'+(dm?'Direct message':(n?n+' members':'Space'))+'</small></div>'+
+  $('chHead').innerHTML='<button class="icb chback" data-chback title="Back" aria-label="Back to chats">'+ms('arrow_back')+'</button>'+avatarHtml(sp,'av2')+'<div style="min-width:0;flex:1"><h2 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(spaceLabel(sp))+'</h2><small>'+(dm?'Direct message':(n?n+' members':'Space'))+'</small></div>'+
     '<button class="icb'+(p?' on':'')+'" data-pin="'+esc(sp.name)+'" title="'+(p?'Unpin':'Pin')+'" aria-label="'+(p?'Unpin':'Pin')+'">'+ms('push_pin',p)+'</button>'+
     '<a class="icb" href="'+esc(sp.spaceUri||('https://chat.google.com/'+(dm?'dm':'room')+'/'+spaceId(sp.name)))+'" target="_blank" rel="noopener" title="Open in Google Chat" aria-label="Open in Google Chat">'+ms('open_in_new')+'</a>';
 }
 function openSpace(name){
+  document.body.classList.add('chatopen');
   curSpace=name;var sp=spaces.filter(function(x){return x.name===name;})[0];if(!sp)return;renderSpaces();
   var nm=spaceLabel(sp);
   $('convo').innerHTML='<header id="chHead"></header><div class="cmsgs" id="cmsgs"><div class="empty">Loading…</div></div><form class="csend" id="csend"><div class="box"><label class="sr" for="ctext">Message</label><input id="ctext" placeholder="'+(sp.spaceType==='DIRECT_MESSAGE'?'Message '+esc(nm):'History is on')+'" autocomplete="off"><button class="sendb" type="submit" id="csendBtn" title="Send" aria-label="Send" disabled>'+ms('send',true)+'</button></div></form>';
@@ -2556,6 +2579,7 @@ if(locked){$('lockScr').classList.add('on');}
 $('lockNow').style.display=LOCK.on?'':'none';$('mtLock').style.display=LOCK.on?'':'none';
 $('mtLock').addEventListener('click',function(){lockNow();});
 $('mtSearch').addEventListener('click',function(){go('search');setTimeout(function(){$('gsearch3').focus();},50);});
+$('fab').addEventListener('click',function(){var v=this.dataset.v;if(v==='calendar')openEvent();else if(v==='contacts')openContactForm(null);else openCompose();});
 function refreshAll(){renderBanner();renderAccts();loadUnread();loadEvents();loadInbox();loadSendAs();}
 document.addEventListener('click',function(ev){
   var dm0=$('drMenu');if(dm0&&!ev.target.closest('#drMenu')&&!ev.target.closest('#drNew'))dm0.remove();
@@ -2563,7 +2587,7 @@ document.addEventListener('click',function(ev){
   var col=ev.target.closest('.dcol');
   if(col&&!ev.target.closest('.ev2')){var y=ev.clientY-col.getBoundingClientRect().top,mins=Math.floor(y/HOUR*2)*30+FIRST*60,st=new Date(Number(col.dataset.dcol)+mins*60000);openEvent('','',{start:st.getTime()});return;}
   var cell=ev.target.closest('.month .cell');
-  if(cell&&!ev.target.closest('button')){calAnchor=new Date(parseDay(cell.dataset.mday));calView='day';save('cc_calview',calView);loadCal();return;}
+  if(cell&&!ev.target.closest('button')){calAnchor=new Date(parseDay(cell.dataset.mday));calView='day';save(CALKEY,calView);loadCal();return;}
   var hd=ev.target.closest('[data-togd]');if(hd&&!ev.target.closest('button,a')){var ti=hd.getAttribute('data-togd'),tb=$('tb'+ti);if(tb&&selected){var show=tb.style.display==='none';if(show){tb.style.display='block';fillFrame(selected,Number(ti));}else{tb.style.display='none';}}return;}
   var t=ev.target.closest('button,[data-go]');if(!t)return;
   if(t.dataset.mdet){var md=$('md'+t.dataset.mdet);if(md)md.style.display=md.style.display==='none'?'grid':'none';return;}
@@ -2586,13 +2610,14 @@ document.addEventListener('click',function(ev){
   if(t.dataset.fullperm){$('permm').classList.remove('on');connect(t.dataset.fullperm,FULL);return;}
   if(t.dataset.msg){openMsg(t.dataset.msg);return;}
   if(t.dataset.tog){var tb=$('tb'+t.dataset.tog);if(tb){var show=tb.style.display==='none';tb.style.display=show?'block':'none';if(show&&selected)fillFrame(selected,Number(t.dataset.tog));}return;}
-  if(t.dataset.calview){calView=t.dataset.calview;save('cc_calview',calView);loadCal();return;}
+  if(t.dataset.calview){calView=t.dataset.calview;save(CALKEY,calView);loadCal();return;}
   if(t.dataset.calnav){var n=Number(t.dataset.calnav);if(!n)calAnchor=new Date();else calAnchor=calView==='month'?new Date(calAnchor.getFullYear(),calAnchor.getMonth()+n,1):addDays(calAnchor,n*(calView==='week'?7:calView==='schedule'?31:1));loadCal();return;}
   if(t.dataset.minav){calAnchor=new Date(calAnchor.getFullYear(),calAnchor.getMonth()+Number(t.dataset.minav),1);renderMini();return;}
   if(t.dataset.calday){calAnchor=new Date(parseDay(t.dataset.calday));loadCal();return;}
   if(t.dataset.calev){var ce=calEvents[Number(t.dataset.calev)];if(ce){if(ce.isTask)openTask(ce);else openEvent(ce.acct,'',{ev:ce});}return;}
   if(t.dataset.ekind){setKind(t.dataset.ekind);return;}
   if(t.dataset.rsvp){var R=RSVP,stt=t.dataset.rsvp;if(!R)return;sendRsvp(R.acct,R.cal,R.ev,stt).then(function(){t.parentNode.querySelectorAll('[data-rsvp]').forEach(function(b){b.classList.toggle('on',b===t);});R.ev.attendees.forEach(function(a){if(a.self)a.responseStatus=stt;});toast({accepted:'You said yes',declined:'You said no',tentative:'You said maybe'}[stt]+' · the organizer was told');if(current==='calendar')loadCal();}).catch(function(){toast('Could not send your reply.');});return;}
+  if(t.hasAttribute('data-chback')){document.body.classList.remove('chatopen');curSpace=PHONE?null:curSpace;renderSpaces();return;}
   if(t.dataset.pin){togglePin(t.dataset.pin);return;}
   if(t.dataset.allowscope){var sc=t.dataset.allowscope;if(sc.indexOf('drive:')===0)connect(sc.slice(6),DRIVE_SCOPE);else if(sc.indexOf('tasks:')===0){taskOk[sc.slice(6)]=1;save('cc_tasks_ok',taskOk);delete taskLists[sc.slice(6)];connect(sc.slice(6),TASKS_SCOPE);}else if(sc==='contacts')connect(OWNER,CONTACT_SCOPES);else if(sc.indexOf('meet:')===0)connect(sc.slice(5),MEET_SCOPES);return;}
   if(t.id==='cSchedule'){whenMenu(t,'send');return;}
