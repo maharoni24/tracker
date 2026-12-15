@@ -1417,7 +1417,7 @@ function pName(p){var n=p.names&&p.names[0];return (n&&n.displayName)||(p.emailA
 function pPhoto(p){var ph=(p.photos||[]).filter(function(x){return !x.default;})[0];return ph?ph.url:'';}
 function cav(p,big){var ph=pPhoto(p),n=pName(p);return ph?'<span class="cav" style="background-image:url(\''+esc(ph)+'\')"></span>':'<span class="cav" style="background:'+colorFor(n)+'">'+esc((n.replace(/[^A-Za-z0-9]/g,'')[0]||'?').toUpperCase())+'</span>';}
 function inGroup(p,g){return (p.memberships||[]).some(function(m){return m.contactGroupMembership&&m.contactGroupMembership.contactGroupResourceName===g;});}
-function ctGate(msg){$('ctSide').innerHTML='';$('ctMain').innerHTML='<div class="empty" style="padding:40px 24px"><h2 class="serif" style="margin:0 0 8px;font-size:26px;color:#101a33">Google Contacts</h2>'+msg+'</div>';}
+function ctGate(msg){$('ctSide').innerHTML='';$('ctSide').style.display='none';$('ctMain').innerHTML='<div class="empty" style="padding:40px 24px"><h2 class="serif" style="margin:0 0 8px;font-size:26px;color:#101a33">Google Contacts</h2>'+msg+'</div>';}
 function loadContacts(force){
   if(accounts.indexOf(OWNER)<0){ctGate('Connect your Personal Gmail (mike.aharoni@gmail.com) first.');return;}
   if(CT.list.length)renderContacts();
@@ -1432,7 +1432,7 @@ function loadContacts(force){
 function loadOther(){api(OWNER,PEOPLE+'otherContacts?pageSize=1000&readMask=names,emailAddresses,phoneNumbers,photos').then(function(r){CT.other=(r.otherContacts||[]).sort(function(a,b){return pName(a).localeCompare(pName(b));});renderContacts();}).catch(function(){CT.other=[];toast('Could not load Other contacts.');renderContacts();});}
 function userGroups(){return CT.groups.filter(function(g){return g.groupType==='USER_CONTACT_GROUP';}).sort(function(a,b){return a.name.localeCompare(b.name);});}
 function renderContacts(){
-  if(!$('ctSide'))return;var v=CT.view;
+  if(!$('ctSide'))return;$('ctSide').style.display='';var v=CT.view;
   var it=function(id,icon,label,n){return '<button class="it'+(v===id?' on':'')+'" data-ctview="'+esc(id)+'">'+ms(icon)+'<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(label)+'</span>'+(n!=null?'<span class="n">'+n+'</span>':'')+'</button>';};
   $('ctSide').innerHTML='<button class="newc" id="ctNew">'+ms('person_add')+'Create contact</button>'+it('all','person','Contacts',CT.list.length)+it('contactGroups/starred','star','Favorites',CT.list.filter(function(p){return inGroup(p,'contactGroups/starred');}).length)+it('other','history','Other contacts',null)+
     '<h4>Labels <button class="icb" id="ctNewLabel" title="Create label" aria-label="Create label" style="width:28px;height:28px">'+ms('add')+'</button></h4>'+userGroups().map(function(g){return it(g.resourceName,'label',g.name,g.memberCount||0);}).join('');
