@@ -265,6 +265,8 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .cm .reacts button{border:1px solid #c4c7c5;background:#fff;border-radius:14px;padding:2px 9px;font-size:13px;color:#444746;cursor:pointer;font-family:inherit}.cm .reacts button:hover{background:#e9eef6;border-color:#a8c7fa}
 .cm .reacts .radd{border-color:transparent;color:#5e5e5e;padding:2px 6px;display:inline-flex;opacity:0;transition:opacity .15s}.cm .reacts .radd .ms{font-size:18px}.cm:hover .radd,.cm.act .radd,.cm .reacts button:not(.radd)~.radd{opacity:1}
 .cm .reacts:has(button:not(.radd)) .radd{opacity:1}
+.mreacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.mreacts button{border:1px solid #c4c7c5;background:#fff;border-radius:14px;padding:2px 10px;font-size:14px;cursor:pointer;font-family:inherit}.mreacts button.mine{background:#e8f0fd;border-color:#a8c7fa}.mreacts .radd{border-color:transparent;color:#5e5e5e;display:inline-flex;padding:2px 6px}.mreacts .radd .ms{font-size:19px}
+.emoins{border:0;background:none;width:36px;height:36px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;color:#56617a;cursor:pointer;flex-shrink:0}.emoins:hover{background:#eef2f8;color:var(--navy)}
 .emopick{position:fixed;z-index:70;background:#fff;border-radius:16px;box-shadow:0 10px 36px rgba(16,26,51,.25);padding:8px;display:flex;flex-wrap:wrap;gap:2px;max-width:300px}.emopick button{border:0;background:none;font-size:24px;width:40px;height:40px;border-radius:10px;cursor:pointer}.emopick button:hover{background:#eef2f8}.emopick #emoMore{font-size:14px;color:#5e5e5e}.emopick input{flex:1 1 100%;margin-top:6px;border:1px solid #dfe4ee;border-radius:10px;padding:8px 10px;font-size:16px}
 .ccard{margin-top:6px;border:1px solid #e3e3e3;border-radius:14px;overflow:hidden;max-width:420px;background:#fff}.cch{display:flex;gap:10px;align-items:center;padding:10px 12px}.cch img{width:36px;height:36px;border-radius:8px}.cch small{display:block;color:#5e5e5e;font-size:12px}
 .ccsh{padding:8px 12px 0;font-weight:600;font-size:13px}.ccimg{display:block;border:0;padding:0;background:none;width:100%;cursor:zoom-in}.ccimg img{display:block;width:100%;height:auto}.cct,.ccd{padding:8px 12px;font-size:14px;line-height:1.5;white-space:pre-wrap}.ccd small{display:block;color:#5e5e5e;font-size:12px}.ccb{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px}.ccb a{border:1px solid #c4c7c5;border-radius:16px;padding:5px 14px;font-size:13px;font-weight:600;color:#0b57d0;text-decoration:none}
@@ -935,7 +937,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
     <label>Message<textarea id="cBody"></textarea></label>
     <div class="sigbox" id="cSigBox"><label class="sigtog"><input type="checkbox" id="cSigOn" checked> Add my Gmail signature</label><iframe id="cSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>
     <div class="files" id="cFiles"></div>
-    <div class="btns"><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach files<input type="file" id="cPick" multiple class="sr"></label><button type="button" class="attach" id="cTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button type="button" class="attach" id="cDrive" style="margin-right:auto"><span class="ms" style="font-size:18px">add_to_drive</span>Drive</button><button type="button" class="pill ghost" id="cDiscard">Discard</button><button type="button" class="pill ghost" id="cDraft">Save draft</button><button type="button" class="pill ghost" id="cSchedule" title="Schedule send"><span class="ms" style="font-size:18px;vertical-align:-4px">schedule_send</span></button><button class="pill dark" type="submit" id="cSend">Send</button></div>
+    <div class="btns"><button type="button" class="emoins" data-emoins="cBody" title="Insert emoji" aria-label="Insert emoji"><span class="ms">mood</span></button><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach files<input type="file" id="cPick" multiple class="sr"></label><button type="button" class="attach" id="cTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button type="button" class="attach" id="cDrive" style="margin-right:auto"><span class="ms" style="font-size:18px">add_to_drive</span>Drive</button><button type="button" class="pill ghost" id="cDiscard">Discard</button><button type="button" class="pill ghost" id="cDraft">Save draft</button><button type="button" class="pill ghost" id="cSchedule" title="Schedule send"><span class="ms" style="font-size:18px;vertical-align:-4px">schedule_send</span></button><button class="pill dark" type="submit" id="cSend">Send</button></div>
   </form>
 </div>
 <div class="modal" id="evm" role="dialog" aria-modal="true" aria-labelledby="eTitle">
@@ -1591,10 +1593,12 @@ function openMsg(id){
   selected=m;renderList();document.body.classList.add('reading');
   var r=$('reader');r.innerHTML='<div class="empty">Opening…</div>';
   api(m.acct,G+'threads/'+id+'?format=full').then(function(t){
-    var msgs=(t.messages||[]).filter(function(x){return (x.labelIds||[]).indexOf('DRAFT')<0;}),a=meta(m.acct);m.atts=[];m.parts=[];m.labels={};
+    var msgs=(t.messages||[]).filter(function(x){return (x.labelIds||[]).indexOf('DRAFT')<0;}),a=meta(m.acct);m.atts=[];m.parts=[];m.labels={};m.reacts=[];
     (t.messages||[]).forEach(function(x){(x.labelIds||[]).forEach(function(l){m.labels[l]=1;});});if(!msgs.length)msgs=t.messages||[];m.lastId=msgs[msgs.length-1].id;
     msgs.forEach(function(x,i){
       var h=hdrs(x),f=parseFrom(h.from),html=findPart(x.payload,'text/html'),txt=findPart(x.payload,'text/plain');
+      var rp=msgs.length>1&&findPartAny(x.payload,'text/vnd.google.email-reaction+json');
+      if(rp&&rp.body&&rp.body.data){var rj={};try{rj=JSON.parse(b64urlDecode(rp.body.data));}catch(e){}if(rj.emoji){m.reacts.push({emo:rj.emoji,who:f.name||f.email,email:(f.email||'').toLowerCase(),to:h['in-reply-to']||''});return;}}
       var text=txt?b64urlDecode(txt.body.data):(x.snippet||'');
       var atts=collectAtts(x.payload,[],x.id),base=m.atts.length;m.atts=m.atts.concat(atts);
       m.parts.push({to:h.to||'',cc:h.cc||'',bcc:h.bcc||'',h:h,f:f,text:text,html:html?b64urlDecode(html.body.data):'',date:Number(x.internalDate)||0,id:x.id,atts:atts,base:base,snippet:x.snippet||''});
@@ -1611,9 +1615,12 @@ function openMsg(id){
           msgHead(m,pt,i,open,a)+
           '<div id="tb'+i+'" style="display:'+(open?'block':'none')+'"><iframe class="body" data-fr="'+i+'" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin" title="Email"></iframe>'+
           (pt.atts.length?'<div class="atts">'+pt.atts.map(function(x,k){return '<span class="attw"><button class="att" data-attpv="'+(pt.base+k)+'" title="Preview"><span class="ic">'+esc((x.name.split('.').pop()||'FILE').slice(0,4).toUpperCase())+'</span><span><b>'+esc(x.name)+'</b><small>'+(x.size>1048576?(x.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(x.size/1024))+' KB')+' · <span class="pv">Preview</span></small></span></button><button class="attdl" data-att="'+(pt.base+k)+'" title="Download" aria-label="Download '+esc(x.name)+'">'+ms('download')+'</button></span>';}).join('')+'</div>':'')+(L.TRASH||L.SPAM?'':'<div class="msgfoot"><button data-mreply="'+i+'">'+ms('reply')+'Reply</button>'+(recipCount(m,pt)>1?'<button data-mreplyall="'+i+'">'+ms('reply_all')+'Reply all</button>':'')+'<button data-mfwd="'+i+'">'+ms('forward')+'Forward</button></div>')+'</div></div>';}).join('')+
-      '<form class="replybox" id="replyBox"><div class="row"><span id="rMode">Reply from <b style="color:'+a.c+'">'+esc(m.acct)+'</b></span><button type="button" class="addlink" id="rShowCc" style="font-size:12px">Cc / Bcc</button></div><div class="rrow"><label for="rTo">To</label><input id="rTo" autocomplete="off"></div><div class="rrow" id="rCcRow" style="display:none"><label for="rCc">Cc</label><input id="rCc" autocomplete="off"></div><div class="rrow" id="rBccRow" style="display:none"><label for="rBcc">Bcc</label><input id="rBcc" autocomplete="off"></div><label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea><div class="sigbox" id="rSigBox"><label class="sigtog" style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:#56617a"><input type="checkbox" id="rSigOn" checked> Add my Gmail signature</label><iframe id="rSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div><div class="files" id="rFiles"></div><div class="row"><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach<input type="file" id="rPick" multiple class="sr"></label><span style="display:flex;gap:8px"><button type="button" class="attach" id="rTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button class="pill dark" type="submit" id="rSend">Send</button></span></div></form>';replyFiles=[];renderSig('rSig','rSigBox',m.acct);
+      '<form class="replybox" id="replyBox"><div class="row"><span id="rMode">Reply from <b style="color:'+a.c+'">'+esc(m.acct)+'</b></span><button type="button" class="addlink" id="rShowCc" style="font-size:12px">Cc / Bcc</button></div><div class="rrow"><label for="rTo">To</label><input id="rTo" autocomplete="off"></div><div class="rrow" id="rCcRow" style="display:none"><label for="rCc">Cc</label><input id="rCc" autocomplete="off"></div><div class="rrow" id="rBccRow" style="display:none"><label for="rBcc">Bcc</label><input id="rBcc" autocomplete="off"></div><label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea><div class="sigbox" id="rSigBox"><label class="sigtog" style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:#56617a"><input type="checkbox" id="rSigOn" checked> Add my Gmail signature</label><iframe id="rSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div><div class="files" id="rFiles"></div><div class="row"><button type="button" class="emoins" data-emoins="replyText" title="Insert emoji" aria-label="Insert emoji"><span class="ms">mood</span></button><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach<input type="file" id="rPick" multiple class="sr"></label><span style="display:flex;gap:8px"><button type="button" class="attach" id="rTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button class="pill dark" type="submit" id="rSend">Send</button></span></div></form>';replyFiles=[];renderSig('rSig','rSigBox',m.acct);
     if(L.TRASH||L.SPAM)$('replyBox').style.display='none';else{setReply(m,m.parts.length-1,false,true);loadThreadDraft(m,t);}
     m.parts.forEach(function(pt,i){if($('tb'+i).style.display!=='none')fillFrame(m,i);});
+    m.parts.forEach(function(pt,i){pt.reacts=m.reacts.filter(function(r){var id=pt.h['message-id']||'';return id&&r.to.indexOf(id)>=0;});});
+    m.reacts.forEach(function(r){if(!m.parts.some(function(pt){return pt.reacts.indexOf(r)>=0;})&&m.parts.length)m.parts[m.parts.length-1].reacts.push(r);});
+    m.parts.forEach(function(pt,i){renderMailReacts(m,i);});
     inviteBar(m,msgs);
     var lastFrame=r.querySelector('.tmsg:last-of-type');if(lastFrame&&m.parts.length>2)setTimeout(function(){lastFrame.scrollIntoView({block:'start'});},50);
     if(m.unread){api(m.acct,G+'threads/'+id+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({removeLabelIds:['UNREAD']})}).then(function(){m.unread=false;loadUnread();renderList();}).catch(function(){});}
@@ -1624,6 +1631,34 @@ function addrList(s){return String(s||'').split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).
 function addrEmail(x){return (parseFrom(x).email||x).toLowerCase();}
 function shortNames(s){return addrList(s).map(function(x){var f=parseFrom(x),e=(f.email||'').toLowerCase();return accounts.indexOf(e)>=0?'me':(f.name&&f.name!==f.email?f.name.split(' ')[0]:f.email);}).join(', ');}
 function recipCount(m,pt){var all=addrList(pt.to).concat(addrList(pt.cc),[pt.h.from||'']).map(addrEmail).filter(function(e,i,arr){return e&&arr.indexOf(e)===i&&e!==m.acct.toLowerCase();});return all.length;}
+/* emoji reactions on emails, the same way Gmail sends them */
+function renderMailReacts(m,i){
+  var tb=$('tb'+i),pt=m.parts[i];if(!tb||!pt)return;var old=tb.querySelector('.mreacts');if(old)old.remove();
+  var by={};(pt.reacts||[]).forEach(function(r){(by[r.emo]=by[r.emo]||[]).push(r);});
+  var el=document.createElement('div');el.className='mreacts';
+  el.innerHTML=Object.keys(by).map(function(e){var mine=by[e].some(function(r){return r.email===m.acct.toLowerCase();});return '<button class="'+(mine?'mine':'')+'" data-mrx="'+i+'" data-emo="'+esc(e)+'" title="'+esc(by[e].map(function(r){return r.who;}).join(', '))+'">'+esc(e)+' '+by[e].length+'</button>';}).join('')+
+    '<button class="radd" data-mrpick="'+i+'" title="Add emoji reaction" aria-label="Add emoji reaction">'+ms('add_reaction')+'</button>';
+  tb.appendChild(el);
+}
+function sendMailReact(m,i,emo){
+  var pt=m.parts[i];if(!pt)return;var me=m.acct.toLowerCase();
+  if((pt.reacts||[]).some(function(r){return r.emo===emo&&r.email===me;})){toast('You already reacted with '+emo);return;}
+  var seen={},list=[pt.h.from||''].concat(addrList(pt.to),addrList(pt.cc)).filter(function(x){var e=addrEmail(x);if(!e||e===me||seen[e])return false;seen[e]=1;return true;});
+  if(!list.length){toast('There\'s no one else on this email to react to.');return;}
+  if(list.length>20){toast('Gmail doesn\'t allow reactions on emails sent to more than 20 people.');return;}
+  var mid=pt.h['message-id']||'',refs=((pt.h.references||'')+' '+mid).trim(),subj=String(pt.h.subject||m.subject||'').replace(/^((re|fwd?):\s*)+/i,''),bd='cc'+Date.now().toString(36);
+  var part=function(type,body){return '--'+bd+'\r\nContent-Type: '+type+'; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n'+utf8b64(body).replace(/.{76}/g,'$&\r\n')+'\r\n';};
+  var raw='From: '+fromHdr(m.acct)+'\r\nTo: '+list.join(', ')+'\r\nSubject: '+encHeader('Re: '+subj)+'\r\n'+(mid?'In-Reply-To: '+mid+'\r\nReferences: '+refs+'\r\n':'')+'MIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary="'+bd+'"\r\n\r\n'+
+    part('text/plain',emo)+part('text/vnd.google.email-reaction+json',JSON.stringify({emoji:emo,version:1}))+part('text/html','<p style="font-size:32px;margin:0">'+emo+'</p>')+'--'+bd+'--';
+  pt.reacts=(pt.reacts||[]).concat([{emo:emo,who:'You',email:me,to:mid}]);renderMailReacts(m,i);emoUse(emo);
+  send(m.acct,raw,m.threadId).then(function(){toast('Reacted '+emo);}).catch(function(){pt.reacts=pt.reacts.filter(function(r){return !(r.email===me&&r.emo===emo);});renderMailReacts(m,i);toast('That reaction didn\'t send.');});
+}
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-mrx],[data-mrpick],[data-emoins]');if(!t)return;
+  if(t.hasAttribute('data-mrx')){if(selected)sendMailReact(selected,+t.getAttribute('data-mrx'),t.getAttribute('data-emo'));return;}
+  if(t.hasAttribute('data-mrpick')){ev.stopPropagation();var i=+t.getAttribute('data-mrpick'),m=selected;openEmoPick(t,function(e){if(m)sendMailReact(m,i,e);});return;}
+  if(t.hasAttribute('data-emoins')){ev.stopPropagation();var ta=$(t.getAttribute('data-emoins'));if(!ta)return;var st=ta.selectionStart!=null?ta.selectionStart:ta.value.length,en=ta.selectionEnd!=null?ta.selectionEnd:st;
+    openEmoPick(t,function(e){ta.value=ta.value.slice(0,st)+e+ta.value.slice(en);st=en=st+e.length;ta.focus();try{ta.setSelectionRange(st,st);}catch(x){}ta.dispatchEvent(new Event('input',{bubbles:true}));},true);}
+});
 function msgHead(m,pt,i,open,a){
   var d=new Date(pt.date),when=d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   var rc='to '+esc(shortNames(pt.to)||'(no one)')+(pt.cc?', cc '+esc(shortNames(pt.cc)):'')+(pt.bcc?', bcc '+esc(shortNames(pt.bcc)):'');
@@ -1984,7 +2019,15 @@ function loadChatImgs(box,stick){
     (CHATIMG[key]?Promise.resolve(CHATIMG[key]):chatAttGet(a).then(function(b){CHATIMG[key]=URL.createObjectURL(b);return CHATIMG[key];})).then(function(u){img.src=u;img.removeAttribute('data-cimg');if(stick)img.addEventListener('load',function(){box.scrollTop=box.scrollHeight;},{once:true});}).catch(function(){var b=img.closest('button');if(b)b.innerHTML=ms('image')+'<span>'+esc(a.contentName||'Picture')+'</span>',b.className='att';});});
 }
 /* reactions */
-var QUICK_EMO=['👍','❤️','😂','🎉','🙏','👏','🔥','💯','🙌','😮','😢','✅'];
+var QUICK_EMO=['👍','❤️','😂','🎉','🙏','👏','🔥','💯','🙌','😮','😢','✅'],EMOCB=null,EMOKEEP=false;
+function emoCounts(){var p=prefsItem();return (p&&p.emo)||load('cc_emo',{});}
+function emoUse(e){var p=prefsItem();if(!p){p={id:'__prefs',prefs:true,done:false,title:''};todos.push(p);}var c=Object.assign({},load('cc_emo',{}),p.emo||{});c[e]=(c[e]||0)+1;p.emo=c;p.synced=0;save('cc_emo',c);try{saveTodos();}catch(x){}}
+function emoList(){var c=emoCounts(),used=Object.keys(c).sort(function(a,b){return c[b]-c[a];});return used.concat(QUICK_EMO.filter(function(e){return used.indexOf(e)<0;})).slice(0,16);}
+function openEmoPick(anchor,cb,keep){
+  closeEmoPick();EMOCB=cb;EMOKEEP=!!keep;var r=anchor.getBoundingClientRect(),p=document.createElement('div');p.id='emoPick';p.className='emopick';
+  p.innerHTML=emoList().map(function(e){return '<button type="button" data-emopick="'+e+'" aria-label="'+e+'">'+e+'</button>';}).join('')+'<button type="button" id="emoMore" title="Any emoji" aria-label="Pick any emoji">'+ms('more_horiz')+'</button><input id="emoAny" placeholder="Type or pick any emoji, then Enter" aria-label="Any emoji" style="display:none">';
+  document.body.appendChild(p);var w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';p.style.top=(r.top-h-6<60?r.bottom+6:r.top-h-6)+'px';
+}
 function reactToggle(msg,emo){
   var who=meId?'users/'+meId:'users/me';
   return api(CHAT_ACCT,CHATAPI+msg+'/reactions?pageSize=200').catch(function(){return {};}).then(function(r){
@@ -1995,19 +2038,17 @@ function reactToggle(msg,emo){
 function closeEmoPick(){var p=$('emoPick');if(p)p.remove();}
 document.addEventListener('click',function(ev){
   var t=ev.target.closest&&ev.target.closest('[data-creact],[data-cpick],[data-emopick],[data-catt],[data-cimgurl],#emoMore');
-  if(!t){if($('emoPick')&&!(ev.target.closest&&ev.target.closest('#emoPick')))closeEmoPick();
+  if(!t){if($('emoPick')&&!(ev.target.closest&&ev.target.closest('#emoPick,[data-emoins],[data-mrpick]')))closeEmoPick();
     var cm=ev.target.closest&&ev.target.closest('.cm');if(cm&&!ev.target.closest('a,button')){document.querySelectorAll('.cm.act').forEach(function(x){if(x!==cm)x.classList.remove('act');});cm.classList.toggle('act');}return;}
-  if(t.hasAttribute('data-creact')){reactToggle(t.getAttribute('data-creact'),t.getAttribute('data-emo'));return;}
-  if(t.hasAttribute('data-emopick')){var pk=$('emoPick'),msg=pk&&pk.dataset.msg;closeEmoPick();if(msg)reactToggle(msg,t.getAttribute('data-emopick'));return;}
+  if(t.hasAttribute('data-creact')){emoUse(t.getAttribute('data-emo'));reactToggle(t.getAttribute('data-creact'),t.getAttribute('data-emo'));return;}
+  if(t.hasAttribute('data-emopick')){var e0=t.getAttribute('data-emopick'),cb=EMOCB;if(!EMOKEEP)closeEmoPick();if(cb){emoUse(e0);cb(e0);}return;}
   if(t.id==='emoMore'){var pk2=$('emoPick'),inp=pk2.querySelector('input');inp.style.display='';inp.focus();return;}
-  if(t.hasAttribute('data-cpick')){ev.stopPropagation();closeEmoPick();var r=t.getBoundingClientRect(),p=document.createElement('div');p.id='emoPick';p.className='emopick';p.dataset.msg=t.getAttribute('data-cpick');
-    p.innerHTML=QUICK_EMO.map(function(e){return '<button data-emopick="'+e+'" aria-label="React with '+e+'">'+e+'</button>';}).join('')+'<button id="emoMore" title="Any emoji" aria-label="Pick any emoji">'+ms('more_horiz')+'</button><input id="emoAny" placeholder="Type or pick any emoji, then Enter" aria-label="Any emoji" style="display:none">';
-    document.body.appendChild(p);var w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';p.style.top=(r.top-h-6<60?r.bottom+6:r.top-h-6)+'px';return;}
+  if(t.hasAttribute('data-cpick')){ev.stopPropagation();var msg0=t.getAttribute('data-cpick');openEmoPick(t,function(e){reactToggle(msg0,e);});return;}
   if(t.hasAttribute('data-catt')){var m=CHATMSG[t.getAttribute('data-catt')];if(!m)return;var all=(m.attachment||[]),i=+t.getAttribute('data-ai');
     var items=all.map(function(a){return {name:a.contentName||'Attachment',mime:a.contentType,sub:'Google Chat',get:function(){return chatAttGet(a);},actions:[]};});openPreview(items,i);return;}
   if(t.hasAttribute('data-cimgurl')){var u=t.getAttribute('data-cimgurl');openPreview([{name:(t.querySelector('img')||{}).alt||'Picture',mime:'image/png',sub:'Google Chat',open:u,src:u,get:function(){return Promise.reject({status:0});},actions:[]}],0);return;}
 });
-document.addEventListener('keydown',function(ev){if(ev.target.id!=='emoAny'||ev.key!=='Enter')return;ev.preventDefault();var v=ev.target.value.trim(),pk=$('emoPick'),msg=pk&&pk.dataset.msg;var m=v.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/u);closeEmoPick();if(m&&msg)reactToggle(msg,m[0]);else if(v)toast('That isn\'t an emoji.');});
+document.addEventListener('keydown',function(ev){if(ev.target.id!=='emoAny'||ev.key!=='Enter')return;ev.preventDefault();var v=ev.target.value.trim(),cb=EMOCB;var m=v.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/u);closeEmoPick();if(m&&cb){emoUse(m[0]);cb(m[0]);}else if(v)toast('That isn\'t an emoji.');});
 function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
 function loadMsgs(scroll){
   var name=curSpace;if(!name)return;
