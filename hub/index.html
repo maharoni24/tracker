@@ -2647,7 +2647,7 @@ function docModelFromDom(){
     if(ch.nodeType===3){if(ch.textContent.trim())blocks.push({el:ch,tag:'p'});return;}
     if(ch.nodeType!==1)return;var tg=ch.tagName.toLowerCase();
     if(tg==='ul'||tg==='ol'){[].forEach.call(ch.children,function(li){blocks.push({el:li,tag:'li',bl:tg});});return;}
-    if(/^(p|h[1-6]|li|blockquote|pre)$/.test(tg)){blocks.push({el:ch,tag:tg,cls:ch.className});return;}
+    if(/^(p|h[1-6]|li|blockquote|pre)$/.test(tg)){if([].some.call(ch.children,function(c){return /^(UL|OL|P|DIV|H[1-6])$/.test(c.tagName);}))walkBlocks(ch);else blocks.push({el:ch,tag:tg,cls:ch.className});return;}
     if(tg==='div'){if([].some.call(ch.children,function(c){return /^(p|h[1-6]|ul|ol|div)$/i.test(c.tagName);}))walkBlocks(ch);else blocks.push({el:ch,tag:'p'});return;}
     if(tg==='table'){return;}
     blocks.push({el:ch,tag:'p'});});};
