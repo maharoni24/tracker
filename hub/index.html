@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Command Center</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/ https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; img-src * data: blob:; media-src 'self' data: blob: https://*.googleusercontent.com https://*.google.com https://*.googleapis.com; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://accounts.google.com https://oauth2.googleapis.com https://photon.komoot.io https://cdnjs.cloudflare.com; frame-src 'self' blob: data: https://accounts.google.com https://script.google.com https://*.googleusercontent.com https://docs.google.com https://drive.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b1f4d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -442,6 +444,8 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 #gate.on,#lockScr.on{display:flex}
 .gbox2{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:420px}
 .gbox2 .mk{width:72px;height:72px;border-radius:20px;background:#e2b04a;color:#0b1f4d;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px}
+.gbox2 .gsec{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+.devrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #eef1f6}.devrow .ms{color:#56617a}.devrow .nm{flex:1;min-width:0}.devrow .nm b{display:block}.devrow small{display:block;color:var(--mute);font-size:12px}.devrow .pend{color:#8a5a00;font-weight:700}
 .gbox2 h1{margin:0;font-size:34px}.gbox2 p{margin:0;color:#c9d2e6;font-size:15px;line-height:1.5}
 .gbox2 button{height:50px;padding:0 26px;border-radius:25px;border:0;background:#e2b04a;color:#0b1f4d;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:10px}
 .lockset{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
@@ -669,7 +673,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 <body>
 <div class="app">
 <aside class="side" aria-label="Command Center">
-  <div class="brand"><span class="mark">MA</span><div style="flex:1;min-width:0"><b>Command Center</b><small>Good to see you, Mac</small></div><button class="ccref sbref" title="Refresh" aria-label="Refresh"><span class="ms">refresh</span></button></div>
+  <div class="brand"><span class="mark">MA</span><div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>Command Center</b><small>Good to see you, Mac</small></div><button class="ccref sbref" title="Refresh" aria-label="Refresh"><span class="ms">refresh</span></button></div>
   <label class="gsearch"><span class="ms">search</span><input id="gsearch" placeholder="Search everything" aria-label="Search everything"></label>
   <nav class="nav" id="nav"></nav>
   <div class="accts">
@@ -898,6 +902,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
     <h3 class="serif" id="mTitle">Accounts &amp; settings</h3>
     <p style="margin:0;color:#56617a;font-size:14px">Accounts stay signed in until you sign out here. Use the arrows to set the order your accounts appear in everywhere. The order carries over to your other devices.</p>
     <div id="mList"></div>
+    <div class="lockset" id="devSet"></div>
     <div class="lockset" id="lockSet"></div>
     <div class="alertset" id="alertSet"></div>
     <div class="btns"><button type="button" class="pill ghost" id="mConnect">+ Connect an account</button><button type="button" class="pill ghost" data-close>Close</button><button type="button" class="pill dark" id="mOutAll">Sign out of everything</button></div>
@@ -924,8 +929,8 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 <label>Message<textarea id="ooMsg" style="height:140px"></textarea></label>
 <label class="chkrow"><input type="checkbox" id="ooContacts"> Only send a reply to people in my contacts</label>
 <div class="btns"><button type="button" class="pill ghost" data-close>Cancel</button><button class="pill dark" type="submit" id="ooSave">Save</button></div></form></div>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="gbox2"><div class="mk">CC</div><h1 class="serif" id="gateT">Private</h1><p>This Command Center is private. Sign in with an account that belongs to it.</p><button id="gateIn"><span class="ms">login</span>Sign in with Google</button></div></div>
-<div id="lockScr" role="dialog" aria-modal="true" aria-labelledby="lockT"><div class="gbox2"><div class="mk">MA</div><h1 class="serif" id="lockT">Locked</h1><p>Your Command Center locked itself to keep your accounts private.</p><button id="unlockBtn"><span class="ms">fingerprint</span>Unlock with Face ID or Touch ID</button><p style="font-size:12px" id="lockErr"></p></div></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="gbox2"><div class="mk">CC</div><h1 class="serif" id="gateT">Private</h1><p id="gateP">This Command Center is private. Sign in with an account that belongs to it.</p><button id="gateIn"><span class="ms">login</span>Sign in with Google</button><button id="gateCancel" class="gsec" style="display:none">Cancel</button></div></div>
+<div id="lockScr" role="dialog" aria-modal="true" aria-labelledby="lockT"><div class="gbox2"><div class="mk">MA</div><h1 class="serif" id="lockT">Locked</h1><p>Your Command Center locked itself to keep your accounts private.</p><button id="unlockBtn"><span class="ms">fingerprint</span><span id="unlockTxt">Unlock</span></button><button id="unlockG" class="gsec" style="display:none"><span class="ms">login</span>Unlock with Google</button><p style="font-size:12px" id="lockErr"></p></div></div>
 
 <script>
 (function(){
@@ -978,6 +983,20 @@ function keeper(body){
   if(device&&!body.device)body.device=device;
   return fetch(KEEPER,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json();});
 }
+function devName(){var u=navigator.userAgent,d=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows PC':/Macintosh/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':'Computer';
+  var b=/Edg\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Safari/.test(u)?'Safari':'browser';var app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;return d+' · '+(app?'Home Screen app':b);}
+var PENDING=false,pendT=null;
+function renderGate(){
+  var on=PENDING||!accounts.length;$('gate').classList.toggle('on',on);if(!on)return;
+  $('gateT').textContent=PENDING?'Waiting for approval':'Private';
+  $('gateP').innerHTML=PENDING?'This device is new. To let it in, open your Command Center on a device you already use, go to <b>Accounts &amp; settings › Devices</b> and tap <b>Approve</b>. You were sent an alert and an email. This screen opens by itself once approved.':'This Command Center is private. Sign in with an account that belongs to it.';
+  $('gateIn').style.display=PENDING?'none':'';$('gateCancel').style.display=PENDING?'':'none';
+}
+function pollPending(){clearTimeout(pendT);if(!PENDING)return;pendT=setTimeout(function(){keeper({action:'status'}).then(function(j){
+  if(j.pending){pollPending();return;}
+  if(j.ok){PENDING=false;keeper({action:'list'}).then(function(l){(l.emails||[]).forEach(function(e){if(accounts.indexOf(e)<0)accounts.push(e);});sortAccts();save('cc_accounts',accounts);renderGate();toast('Approved. All your accounts are here.');calsLoaded=false;refreshAll();syncTodos();setTimeout(askLock,1500);});return;}
+  PENDING=false;device='';save('cc_device','');renderGate();toast('This device was not approved.');
+}).catch(function(){pollPending();});},8000);}
 function gisReady(){return !!(window.google&&google.accounts&&google.accounts.oauth2);}
 function connect(hint,extra){
   if(!gisReady()){toast('Google sign-in is still loading. Try again in a moment.');return;}
@@ -986,7 +1005,9 @@ function connect(hint,extra){
       if(r.error){toast('Google did not connect the account ('+r.error+').');return;}
       if(!google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/gmail.modify','https://www.googleapis.com/auth/calendar.events')){toast('Please tick every box on Google\'s screen so the Command Center can show that inbox and calendar.');return;}
       toast('Connecting…');
-      keeper({action:'exchange',code:r.code}).then(function(j){
+      keeper({action:'exchange',code:r.code,name:devName()}).then(function(j){
+        if(j.pending){device=j.device;save('cc_device',device);PENDING=true;renderGate();pollPending();return;}
+        if(j.error==='slow_down'){toast('Too many sign-in attempts right now. Wait a little and try again.');return;}
         if(j.error==='no_refresh'){toast('Google needs one more pass for '+meta(j.email).name+'. Click it again in the bar above.');broken[j.email]=1;saveBroken();if(accounts.indexOf(j.email)<0){accounts.push(j.email);sortAccts();save('cc_accounts',accounts);}renderBanner();return;}
         if(j.error==='not_allowed'){toast(j.email+' is not one of your seven accounts.');return;}
         if(j.error||!j.email||!j.access_token){toast('That account did not connect ('+(j.error||'no reply from the key keeper')+'). Try again.');console.warn('keeper reply',JSON.stringify(j).slice(0,300));return;}
@@ -1011,6 +1032,7 @@ function ensure(email){
   inflight[email]=keeper({action:'token',email:email}).then(function(j){
     delete inflight[email];
     if(j.access_token){tokens[email]={t:j.access_token,exp:Date.now()+(Number(j.expires_in)||3600)*1000};saveTokens();return j.access_token;}
+    if(j.error==='pending'){PENDING=true;renderGate();pollPending();throw {offline:email};}
     if(j.error==='reconnect'||j.error==='unknown_device'){broken[email]=1;saveBroken();renderBanner();}
     throw {expired:email};
   },function(e){delete inflight[email];throw {offline:email};});
@@ -1043,22 +1065,54 @@ function signOutAll(){
   $('manage').classList.remove('on');toast('Signed out of everything');refreshAll();
 }
 /* ---------- Face ID / Touch ID lock (a privacy screen for this device) ---------- */
-var LOCK=load('cc_lock',{on:false,cred:'',mins:15}),lastAct=Date.now(),locked=false;
+var LOCK=load('cc_lock',{on:false,cred:'',mins:15}),lastAct=Date.now(),locked=false;   // LOCK.kind: 'key' (Face ID/Touch ID/PIN/phone) or 'google'
+if(LOCK.on&&!LOCK.kind)LOCK.kind=LOCK.cred?'key':'google';
 function b64e(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a;}
 function lockSupported(){return !!(window.PublicKeyCredential&&navigator.credentials);}
 function renderLockSet(){
   var el=$('lockSet');if(!el)return;
-  if(!lockSupported()){el.innerHTML='<b>Face ID / Touch ID lock</b><div style="font-size:13px;color:var(--mute)">This browser can\'t use Face ID or Touch ID.</div>';return;}
-  el.innerHTML='<b style="display:flex;align-items:center;gap:8px"><span class="ms">fingerprint</span>Face ID / Touch ID lock on this device</b><div class="rowx"><label class="chkrow"><input type="checkbox" id="lockOn"'+(LOCK.on?' checked':'')+'> Lock the Command Center</label><span>after</span><select id="lockMins" style="height:34px;border:1px solid #dfe4ee;border-radius:10px">'+[[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes'],[60,'1 hour'],[240,'4 hours']].map(function(o){return '<option value="'+o[0]+'"'+(LOCK.mins===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select><span>away, and every time it opens.</span></div>';
+  var how=LOCK.on?(LOCK.kind==='google'?'Opens with: Google sign-in (Personal Gmail)':LOCK.plat===false?'Opens with: your phone or security key':'Opens with: '+lockWord()):'';
+  el.innerHTML='<b style="display:flex;align-items:center;gap:8px"><span class="ms">shield_lock</span>Auto-lock on this device</b>'+(how?'<div style="font-size:13px;color:var(--mute)">'+esc(how)+' · <button type="button" class="addlink" id="lockRedo" style="font-size:13px">Change</button></div>':'')+'<div class="rowx"><label class="chkrow"><input type="checkbox" id="lockOn"'+(LOCK.on?' checked':'')+'> Lock the Command Center</label><span>after</span><select id="lockMins" style="height:34px;border:1px solid #dfe4ee;border-radius:10px">'+[[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes'],[60,'1 hour'],[240,'4 hours']].map(function(o){return '<option value="'+o[0]+'"'+(LOCK.mins===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select><span>away, and every time it opens.</span></div>';
 }
 function saveLock(){save('cc_lock',LOCK);$('lockNow').style.display=LOCK.on?'':'none';$('mtLock').style.display=LOCK.on?'':'none';}
+function platformOk(){return lockSupported()&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function(){return false;}):Promise.resolve(false);}
+function lockWord(){var u=navigator.userAgent;return /iPhone|iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'Face ID or Touch ID':/Macintosh/.test(u)?'Touch ID or your Mac password':/Windows/.test(u)?'Windows Hello (face, fingerprint or PIN)':/Android/.test(u)?'your fingerprint, face or screen lock':'this device\'s lock';}
 function setupLock(){
-  return navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Command Center',id:location.hostname},user:{id:rnd(16),name:'command-center',displayName:'Command Center'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}})
-    .then(function(c){LOCK.cred=b64e(c.rawId);LOCK.on=true;saveLock();toast('Lock is on. Face ID or Touch ID will open it.');});
+  return platformOk().then(function(plat){
+    var sel={userVerification:'required',residentKey:'discouraged'};if(plat)sel.authenticatorAttachment='platform';
+    return navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Command Center',id:location.hostname},user:{id:rnd(16),name:'command-center',displayName:'Command Center'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:sel,timeout:90000}})
+      .then(function(c){LOCK.cred=b64e(c.rawId);LOCK.kind='key';LOCK.plat=plat;LOCK.on=true;saveLock();renderLockSet();toast('Lock is on. '+(plat?lockWord():'Your phone or security key')+' will open it.');});
+  });
 }
-function lockNow(){if(!LOCK.on||!LOCK.cred||locked)return;locked=true;$('lockErr').textContent='';$('lockScr').classList.add('on');document.querySelectorAll('.modal.on').forEach(function(m){if(m.id!=='lockScr')m.classList.remove('on');});}
+function setupGoogleLock(){LOCK.kind='google';LOCK.cred='';LOCK.on=true;saveLock();renderLockSet();toast('Lock is on. Signing in with your Personal Gmail will open it.');}
+var asked=false;
+function askLock(){
+  if(asked||LOCK.on||!accounts.length||PENDING)return;asked=true;
+  platformOk().then(function(plat){
+    var m=document.createElement('div');m.className='modal on';m.id='lockAsk';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+    m.innerHTML='<div class="sheet" style="max-width:460px"><h3 class="serif" style="display:flex;align-items:center;gap:10px"><span class="ms">shield_lock</span>Protect this device</h3><p style="margin:0;color:#56617a;font-size:14px;line-height:1.55">Your Command Center locks itself when you step away, so nobody who picks up this device can see your email, calendar or deals. '+(plat?'You\'ll open it with <b>'+lockWord()+'</b>.':'This device has no built-in lock, so you can use your phone (scan a code) or a security key, or sign in with your Personal Gmail.')+'</p><div class="btns" style="flex-wrap:wrap"><button class="pill ghost" data-later>Remind me next time</button>'+(plat?'':'<button class="pill ghost" data-glock>Use Google sign-in</button>')+'<button class="pill dark" data-setlock>'+(plat?'Turn on lock':'Use my phone or key')+'</button></div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click',function(ev){var t=ev.target.closest('button');if(!t)return;
+      if(t.hasAttribute('data-later'))m.remove();
+      if(t.hasAttribute('data-glock')){setupGoogleLock();m.remove();}
+      if(t.hasAttribute('data-setlock'))setupLock().then(function(){m.remove();}).catch(function(){toast(plat?'The lock wasn\'t set up. Try again, or use Google sign-in.':'That didn\'t work. You can use Google sign-in instead.');if(!m.querySelector('[data-glock]')){var g=document.createElement('button');g.className='pill ghost';g.setAttribute('data-glock','');g.textContent='Use Google sign-in';m.querySelector('.btns').insertBefore(g,t);}});
+    });
+  });
+}
+function lockNow(){if(!LOCK.on||(LOCK.kind==='key'&&!LOCK.cred)||locked)return;locked=true;$('lockErr').textContent='';lockBtns();$('lockScr').classList.add('on');document.querySelectorAll('.modal.on').forEach(function(m){if(m.id!=='lockScr')m.classList.remove('on');});}
+function lockBtns(){var k=LOCK.kind==='key';$('unlockBtn').style.display=k?'':'none';$('unlockTxt').textContent=LOCK.plat===false?'Unlock with my phone or key':'Unlock with '+lockWord();$('unlockG').style.display=k?'none':'';}
+function unlockGoogle(){
+  if(!gisReady()){$('lockErr').textContent='Google sign-in is still loading. Try again in a moment.';return;}
+  google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:'openid email',hint:OWNER,prompt:'consent',callback:function(r){
+    if(!r.access_token){$('lockErr').textContent='Not unlocked. Try again.';return;}
+    fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+r.access_token}}).then(function(x){return x.json();}).then(function(u){
+      fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(r.access_token),{method:'POST'}).catch(function(){});
+      if(String(u.email||'').toLowerCase()===OWNER&&u.email_verified!==false){locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');}else $('lockErr').textContent='Only your Personal Gmail can unlock this.';
+    }).catch(function(){$('lockErr').textContent='Not unlocked. Try again.';});
+  }}).requestAccessToken();
+}
 function unlock(){
   navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:b64d(LOCK.cred),transports:['internal','hybrid']}],userVerification:'required',timeout:60000}})
     .then(function(){locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');})
@@ -1067,8 +1121,22 @@ function unlock(){
 ['mousemove','keydown','touchstart','scroll','click'].forEach(function(n){document.addEventListener(n,function(){if(!locked)lastAct=Date.now();},{passive:true,capture:true});});
 setInterval(function(){if(LOCK.on&&!locked&&Date.now()-lastAct>LOCK.mins*60000)lockNow();},15000);
 document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(LOCK.on&&!locked&&Date.now()-lastAct>LOCK.mins*60000)lockNow();});
-if(LOCK.on&&LOCK.cred){locked=true;}
-function renderManage(){
+if(LOCK.on&&(LOCK.cred||LOCK.kind==='google')){locked=true;}
+function ago(t){var s=(Date.now()-t)/1000;return s<900?'Active now':s<3600*20?Math.round(s/3600)+' h ago':s<86400*45?Math.round(s/86400)+' days ago':new Date(t).toLocaleDateString();}
+function renderDevices(){
+  var el=$('devSet');if(!el)return;if(!device){el.innerHTML='';return;}
+  el.innerHTML='<b style="display:flex;align-items:center;gap:8px"><span class="ms">devices</span>Devices</b><div style="font-size:13px;color:var(--mute)">Every device signed in to your Command Center. New ones wait for your approval. Remove any you don\'t recognise.</div><div id="devList"><div class="empty" style="padding:10px 0">Loading…</div></div>';
+  keeper({action:'devices'}).then(function(j){var l=$('devList');if(!l)return;if(!j.devices){l.innerHTML='<div class="empty" style="padding:10px 0">Devices will show after the key keeper update.</div>';return;}
+    l.innerHTML=j.devices.map(function(d){var ic=/iPhone|Android/.test(d.name)?'smartphone':/iPad/.test(d.name)?'tablet_mac':'computer';
+      return '<div class="devrow"><span class="ms">'+ic+'</span><div class="nm"><b>'+esc(d.name)+(d.me?' <span class="tag" style="font-size:11px">This device</span>':'')+'</b><small'+(d.status==='pending'?' class="pend"':'')+'>'+(d.status==='pending'?'Waiting for your approval · tried '+esc(ago(d.created)):'Last used: '+esc(ago(d.lastUsed))+' · added '+esc(new Date(d.created).toLocaleDateString()))+'</small></div>'+(d.status==='pending'?'<button class="pill dark" data-devok="'+esc(d.id)+'">Approve</button><button class="pill ghost" data-devrm="'+esc(d.id)+'">Deny</button>':(d.me?'':'<button class="pill ghost" data-devrm="'+esc(d.id)+'">'+ms('logout')+'Remove</button>'))+'</div>';}).join('');
+  }).catch(function(){var l=$('devList');if(l)l.innerHTML='<div class="empty" style="padding:10px 0">Could not load devices.</div>';});
+}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-devok],[data-devrm]');if(!b)return;
+  if(b.hasAttribute('data-devok')){b.disabled=true;keeper({action:'device_approve',id:b.getAttribute('data-devok')}).then(function(j){toast(j.ok?'Device approved':'Could not approve it');renderDevices();});}
+  else{var row=b.closest('.devrow'),nm=row?row.querySelector('b').textContent:'this device';if(!confirmBox(b,'Remove '+nm+'? It will be signed out of everything right away.'))return;keeper({action:'device_remove',id:b.getAttribute('data-devrm')}).then(function(j){toast(j.ok?'Device removed and signed out':'Could not remove it');renderDevices();});}
+});
+function confirmBox(b,msg){if(b.dataset.sure){return true;}b.dataset.sure=1;var t=b.innerHTML;b.innerHTML='Tap again to confirm';b.title=msg;setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.innerHTML=t;}},4000);return false;}
+function renderManage(){renderDevices();
   $('mList').innerHTML=accounts.length?accounts.map(function(e,i){var m=meta(e);return '<div class="acrow"><span class="av" style="background:'+m.c+'">'+esc(m.ini)+'</span><div class="nm"><b>'+esc(m.name)+'</b><small>'+esc(e)+'</small><small class="'+(broken[e]?'bad':'good')+'">'+(broken[e]?'Needs connecting again':'Signed in')+'</small></div><div class="ord"><button class="icb" data-mv="'+esc(e)+'|-1" aria-label="Move '+esc(m.name)+' up"'+(i===0?' disabled':'')+'>'+ms('keyboard_arrow_up')+'</button><button class="icb" data-mv="'+esc(e)+'|1" aria-label="Move '+esc(m.name)+' down"'+(i===accounts.length-1?' disabled':'')+'>'+ms('keyboard_arrow_down')+'</button></div><div class="acts">'+(broken[e]?'<button class="pill dark" data-reconnect="'+esc(e)+'">Connect</button>':'')+'<button class="pill ghost" data-ooo="'+esc(e)+'">'+ms('flight_takeoff')+'Out of office</button><button class="pill ghost" data-signout="'+esc(e)+'">'+ms('logout')+'Sign out</button></div></div>';}).join(''):'<div class="empty">No accounts connected on this device.</div>';
 }
 var G='https://gmail.googleapis.com/gmail/v1/users/me/';
@@ -1128,7 +1196,7 @@ function renderAccts(){
 function renderBanner(){
   var b=$('banner'),t=$('bannerText');
   b.querySelectorAll('.chip').forEach(function(x){x.remove();});
-  $('gate').classList.toggle('on',!accounts.length);
+  renderGate();
   if(!accounts.length){b.classList.remove('on');return;}
   var exp=accounts.filter(function(e){return broken[e];});
   if(!exp.length){b.classList.remove('on');renderAccts();return;}
@@ -1990,7 +2058,8 @@ function saveBlob(blob,name){var u=URL.createObjectURL(blob),a=document.createEl
 
 /* ---------- file preview (email attachments + Drive) ---------- */
 var PV={items:[],i:0,url:null,blob:null};
-var LIBS={};function lib(url,name){if(window[name])return Promise.resolve(window[name]);if(LIBS[url])return LIBS[url];LIBS[url]=new Promise(function(res,rej){var sc=document.createElement('script');sc.src=url;sc.onload=function(){res(window[name]);};sc.onerror=rej;document.head.appendChild(sc);});return LIBS[url];}
+var SRI={'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js':'sha384-nFoSjZIoH3CCp8W639jJyQkuPHinJ2NHe7on1xvlUA7SuGfJAfvMldrsoAVm6ECz','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js':'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'};
+var LIBS={};function lib(url,name){if(window[name])return Promise.resolve(window[name]);if(LIBS[url])return LIBS[url];LIBS[url]=new Promise(function(res,rej){var sc=document.createElement('script');sc.src=url;if(SRI[url]){sc.integrity=SRI[url];sc.crossOrigin='anonymous';}sc.onload=function(){res(window[name]);};sc.onerror=rej;document.head.appendChild(sc);});return LIBS[url];}
 function extOf(n){return (String(n||'').split('.').pop()||'').toLowerCase();}
 function openPreview(items,i){PV.items=items;PV.i=i||0;$('pvm').classList.add('on');showPreview();}
 function closePreview(){$('pvm').classList.remove('on');$('pvBody').innerHTML='';if(PV.url){URL.revokeObjectURL(PV.url);PV.url=null;}PV.blob=null;}
@@ -2590,13 +2659,15 @@ function checkNew(){
 /* ---------- wiring ---------- */
 applyOrder();
 $('gateIn').addEventListener('click',function(){connect();});
-$('unlockBtn').addEventListener('click',unlock);
+$('unlockBtn').addEventListener('click',unlock);$('unlockG').addEventListener('click',unlockGoogle);
+$('gateCancel').addEventListener('click',function(){keeper({action:'signout_all'}).catch(function(){});clearTimeout(pendT);PENDING=false;device='';save('cc_device','');renderGate();});
+document.addEventListener('click',function(ev){if(ev.target.id==='lockRedo'){LOCK={on:false,cred:'',mins:LOCK.mins||15};saveLock();asked=false;$('manage').classList.remove('on');askLock();}});
 $('lockNow').addEventListener('click',function(){lockNow();});
 document.addEventListener('change',function(ev){
   var at2=ev.target;if(at2.id==='alOn'||at2.id==='alChat'||at2.id==='alMeet'||(at2.dataset&&at2.dataset.almail)){
     if(at2.id==='alOn'){ALERT.on=at2.checked;if(ALERT.on&&!ALERT.mail.length)ALERT.mail=accounts.slice();}else if(at2.id==='alChat')ALERT.chat=at2.checked;else if(at2.id==='alMeet')ALERT.meet=at2.checked;else{var e3=at2.dataset.almail;ALERT.mail=ALERT.mail.filter(function(x){return x!==e3;});if(at2.checked)ALERT.mail.push(e3);}
     save('cc_alert',ALERT);alertSync().then(function(){toast(ALERT.on?'Alerts are on for this device':'Alerts are off for this device');renderAlertSet();}).catch(function(e){if(e&&e.perm){ALERT.on=false;save('cc_alert',ALERT);toast('Allow notifications for this site in your browser settings, then try again.');}else toast('Could not turn on alerts. Try again.');renderAlertSet();});return;}
-  if(ev.target.id==='lockOn'){if(ev.target.checked){if(LOCK.cred){LOCK.on=true;saveLock();toast('Lock is on');}else setupLock().catch(function(){ev.target.checked=false;toast('Face ID / Touch ID wasn\'t set up.');});}else{LOCK.on=false;saveLock();toast('Lock is off');}}
+  if(ev.target.id==='lockOn'){if(ev.target.checked){if(LOCK.cred||LOCK.kind==='google'){LOCK.on=true;saveLock();renderLockSet();toast('Lock is on');}else{ev.target.checked=false;asked=false;$('manage').classList.remove('on');askLock();}}else{LOCK.on=false;saveLock();renderLockSet();toast('Lock is off');}}
   if(ev.target.id==='lockMins'){LOCK.mins=Number(ev.target.value);saveLock();}
 });
 if(locked){$('lockScr').classList.add('on');}
@@ -2881,7 +2952,10 @@ document.addEventListener('click',function ask(){document.removeEventListener('c
 
 if(!device&&accounts.length){accounts.forEach(function(e){broken[e]=1;});saveBroken();}   // connected before the lasting sign-in existed
 sortAccts();renderNav();renderToday();go(current);refreshAll();renderBdays();setTimeout(function(){renderTodayDeals();renderTodayLicenses();loadJobs();},3000);if(accounts.indexOf(OWNER)>=0)setTimeout(function(){loadContacts();},2500);
-if(device){keeper({action:'list'}).then(function(j){if(!j)return;if(j.error==='unknown_device'){device='';save('cc_device','');accounts=[];save('cc_accounts',accounts);refreshAll();return;}
+if(device){keeper({action:'list'}).then(function(j){if(!j)return;if(j.error==='pending'){PENDING=true;renderGate();pollPending();return;}
+  if(!load('cc_devnamed',false)&&!j.error){keeper({action:'device_name',name:devName()}).then(function(r){if(r&&r.ok)save('cc_devnamed',true);}).catch(function(){});}
+  if(!j.error)setTimeout(askLock,2500);
+  if(j.error==='unknown_device'){device='';save('cc_device','');accounts=[];save('cc_accounts',accounts);refreshAll();return;}
   if(Array.isArray(j.emails)){var changed=false;j.emails.forEach(function(e){if(accounts.indexOf(e)<0){accounts.push(e);changed=true;}});accounts=accounts.filter(function(e){var keep=j.emails.indexOf(e)>=0;if(!keep)changed=true;return keep;});if(changed){sortAccts();save('cc_accounts',accounts);calsLoaded=false;refreshAll();}}}).catch(function(){});syncTodos();}
 setInterval(function(){renderToday();renderEvents();renderBanner();},60000);
 setInterval(checkNew,90000);setTimeout(checkNew,5000);
