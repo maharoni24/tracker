@@ -3706,6 +3706,11 @@ if(device){keeper({action:'list'}).then(function(j){if(!j)return;if(j.error==='p
   if(j.error==='unknown_device'){device='';save('cc_device','');accounts=[];save('cc_accounts',accounts);refreshAll();return;}
   if(Array.isArray(j.emails)){var changed=false;j.emails.forEach(function(e){if(accounts.indexOf(e)<0){accounts.push(e);changed=true;}});accounts=accounts.filter(function(e){var keep=j.emails.indexOf(e)>=0;if(!keep)changed=true;return keep;});if(changed){sortAccts();save('cc_accounts',accounts);calsLoaded=false;refreshAll();}}}).catch(function(){});syncTodos();}
 setInterval(function(){renderToday();renderEvents();renderBanner();},60000);
+/* coming back to the app (phone unlocked, tab switched back): bring chat and mail up to date right away */
+var lastWake=0;function wakeRefresh(){if(document.hidden||Date.now()-lastWake<3000)return;lastWake=Date.now();
+  try{if(current==='chat'){if(typeof loadChat==='function')loadChat();if(curSpace&&typeof loadMsgs==='function')loadMsgs(false);}}catch(e){}
+  try{if(current==='inbox'&&typeof loadInbox==='function')loadInbox();}catch(e){}try{if(typeof checkNew==='function')checkNew();}catch(e){}}
+document.addEventListener('visibilitychange',wakeRefresh);window.addEventListener('focus',wakeRefresh);window.addEventListener('pageshow',function(e){if(e.persisted)wakeRefresh();});
 setInterval(checkNew,90000);setTimeout(checkNew,5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){renderBanner();loadUnread();}});
 window.addEventListener('hashchange',function(){var v=(location.hash||'#today').slice(1);if(ICONS[v]&&v!==current)go(v);});
