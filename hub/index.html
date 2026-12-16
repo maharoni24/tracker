@@ -1320,7 +1320,7 @@ function renderEvents(){
   $('sEvents').textContent=events.length;
   var now=Date.now();
   $('tEvents').innerHTML=events.length?events.map(function(x){var m=x.cal?calColor(x.cal):meta(x.acct),soon=x.link&&x.start-now<15*60000&&x.end>now;return '<div class="ev"><span class="t">'+(x.allDay?'All day':fmtTime(new Date(x.start)))+'</span><div class="b" style="background:'+m.t+';border-left:4px solid '+(m.dot||m.c)+';opacity:'+(x.end<now?.55:1)+';display:flex;flex-direction:column"><b>'+esc(x.title)+'</b><small>'+esc(x.cal&&!x.cal.primary?x.cal.name:meta(x.acct).name)+(x.where?' · '+esc(x.where):'')+'</small>'+(x.link&&x.end>now?'<button class="jn" data-meetopen="'+esc(x.link)+'"'+(soon?'':' style="background:#eef3fd;color:#0b57d0"')+'>Join Meet</button>':'')+'</div></div>';}).join(''):'<div class="empty">'+(accounts.length?'Nothing on your calendars today.':'Connect an account to see your day.')+'</div>';
-  var next=events.filter(function(x){return !x.allDay&&x.end>now;})[0];
+  var next=events.filter(function(x){var cn=x.cal&&(x.cal.summaryOverride||x.cal.summary||x.cal.name)||'';return !x.allDay&&x.end>now&&!/admin/i.test(cn);})[0];   // Up next skips the Admin calendar
   if(next){
     var mins=Math.round((next.start-now)/60000);
     $('unIn').textContent=mins<=0?'now':mins<60?'in '+mins+' min':'in '+Math.floor(mins/60)+' h '+(mins%60)+' min';
