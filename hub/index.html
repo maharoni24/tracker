@@ -652,7 +652,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
  .calside{display:none}
  .calbar h1{font-size:24px}
  .chatwrap{display:block}
- .spaces{width:auto;margin-bottom:12px;max-height:60vh}
+ .spaces{width:auto;margin-bottom:0;max-height:none;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 56px - 76px - 28px);min-height:320px}
  .convo{min-height:70vh}
  .tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;height:auto;min-height:70px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;background:#fff;box-shadow:0 -4px 16px rgba(16,26,51,.06);grid-template-columns:repeat(8,minmax(0,1fr));padding:10px 2px 26px;z-index:10}
  .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--mute);position:relative}
@@ -1721,7 +1721,7 @@ function loadChat(){
 }
 function loadReadStates(){
   if(!readOk)return;
-  spaces.slice(0,60).forEach(function(sp){
+  spaces.slice().sort(function(a,b){return String(b.lastActiveTime||'')>String(a.lastActiveTime||'')?1:-1;}).slice(0,150).forEach(function(sp){
     api(CHAT_ACCT,CHATAPI+'users/me/'+sp.name+'/spaceReadState').then(function(r){readState[sp.name]=r.lastReadTime||'';renderSpacesSoon();}).catch(function(e){if(e&&(e.status===403||e.status===401)){if(readOk){readOk=false;renderSpaces();}}});
   });
 }
