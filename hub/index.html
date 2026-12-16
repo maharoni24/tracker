@@ -1736,8 +1736,9 @@ function avatarHtml(sp,cls){
 function renderSpaces(){
   if(!$('spaces'))return;var pl=pins(),q=chatQ.toLowerCase();
   var match=function(x){return !q||spaceLabel(x).toLowerCase().indexOf(q)>=0;};
-  var pinned=pl.map(function(n){return spaces.filter(function(x){return x.name===n;})[0];}).filter(Boolean).filter(match);
-  var dms=spaces.filter(function(x){return x.spaceType==='DIRECT_MESSAGE'&&pl.indexOf(x.name)<0&&match(x);}),grp=spaces.filter(function(x){return x.spaceType!=='DIRECT_MESSAGE'&&pl.indexOf(x.name)<0&&match(x);});
+  var unread=spaces.filter(function(x){return isUnread(x)&&match(x);}).sort(function(a,b){return String(b.lastActiveTime||'')<String(a.lastActiveTime||'')?-1:1;}),notU=function(x){return unread.indexOf(x)<0;};
+  var pinned=pl.map(function(n){return spaces.filter(function(x){return x.name===n;})[0];}).filter(Boolean).filter(match).filter(notU);
+  var dms=spaces.filter(function(x){return x.spaceType==='DIRECT_MESSAGE'&&pl.indexOf(x.name)<0&&match(x)&&notU(x);}),grp=spaces.filter(function(x){return x.spaceType!=='DIRECT_MESSAGE'&&pl.indexOf(x.name)<0&&match(x)&&notU(x);});
   function row(sp){var p=pl.indexOf(sp.name)>=0,u=isUnread(sp);return '<div class="srow"><button class="sp'+(curSpace===sp.name?' on':'')+(u?' unread':'')+'" data-space="'+esc(sp.name)+'" title="'+esc(spaceLabel(sp))+'">'+avatarHtml(sp,'av2')+'<span class="nm">'+esc(spaceLabel(sp))+'</span><span class="ud"></span></button><button class="icb pinb'+(p?' on':'')+'" data-pin="'+esc(sp.name)+'" title="'+(p?'Unpin':'Pin')+'" aria-label="'+(p?'Unpin ':'Pin ')+esc(spaceLabel(sp))+'">'+ms('push_pin',p)+'</button></div>';}
   function sec(key,label,list,limit){if(!list.length)return '';var cl=!q&&secClosed[key],un=list.filter(isUnread).length;
     var shown=cl?list.filter(function(x){return isUnread(x)||curSpace===x.name;}):(limit&&!q&&!secClosed[key+'_all']?list.slice(0,limit):list);
@@ -1746,7 +1747,7 @@ function renderSpaces(){
   $('spaces').innerHTML='<div class="chhead"><h1 class="serif">Chat</h1><span><button class="icb" id="chatRefresh" title="Refresh" aria-label="Refresh">'+ms('refresh')+'</button><a class="icb" href="https://mail.google.com/chat/u/'+esc(CHAT_ACCT)+'/#chat/home" target="_blank" rel="noopener" title="Open Google Chat" aria-label="Open Google Chat">'+ms('open_in_new')+'</a></span></div>'+
     '<label class="chsearch">'+ms('search')+'<input id="chq" placeholder="Search chats" value="'+esc(chatQ)+'" aria-label="Search chats"></label>'+
     (readOk?'':'<div class="chnote">'+ms('mark_chat_unread')+'<span>Show people\'s names, photos and unread chats</span><button id="chatOnBtn">Turn on</button></div>')+
-    '<div class="chlist">'+sec('pin','Pinned',pinned)+sec('dm','Direct messages',dms,15)+sec('sp','Spaces',grp,20)+(spaces.length?'':'<div class="empty">No chats found.</div>')+'</div>';
+    '<div class="chlist">'+sec('un','Unread',unread)+sec('pin','Pinned',pinned)+sec('dm','Direct messages',dms,15)+sec('sp','Spaces',grp,20)+(spaces.length?'':'<div class="empty">No chats found.</div>')+'</div>';
   if(keep){var i=$('chq');i.focus();i.setSelectionRange(i.value.length,i.value.length);}
 }
 function personName(uid){return people[uid]||'';}
