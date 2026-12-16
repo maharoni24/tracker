@@ -71,7 +71,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .hero{position:relative;min-height:220px;flex-shrink:0;border-radius:24px;background:var(--navy);color:#fff;padding:24px 32px;display:flex;flex-wrap:wrap;gap:28px;overflow:hidden}.wx{position:relative;flex:1 1 100%;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .wxmsg{color:#c9d4ee;font-size:14px}.wxmsg .addlink{color:var(--gold)}
 .wxnow{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.wxbig{display:flex;align-items:center;gap:14px;min-width:260px}.wxbig>.ms{font-size:56px;color:var(--gold)}
-.wxt{font-family:Fraunces,Georgia,serif;font-size:52px;line-height:1;font-weight:600}.wxc{display:flex;flex-direction:column;gap:3px}.wxc b{font-size:16px}.wxc small{color:#c9d4ee;font-size:13px}.wxloc{display:flex;align-items:center;gap:3px}.wxloc .ms{font-size:15px}
+.wxt{font-family:Fraunces,Georgia,serif;font-size:52px;line-height:1;font-weight:600}.wxc{display:flex;flex-direction:column;gap:3px}.wxc b{font-size:16px}.wxc small{color:#c9d4ee;font-size:13px}.wxloc{display:inline-flex;align-items:center;gap:3px;border:0;background:none;color:#c9d4ee;font:inherit;font-size:13px;padding:2px 0;cursor:pointer;text-align:left}.wxloc:hover{color:#fff}.wxloc .ms{font-size:15px}
 .wxstats{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;min-width:300px}.wxs{display:flex;align-items:center;gap:9px}.wxs .ms{font-size:22px;color:#8fb0f2}.wxs span{display:flex;flex-direction:column;min-width:0}.wxs small{font-size:11px;color:#9fb0d6;text-transform:uppercase;letter-spacing:.5px;font-weight:700}.wxs b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wxdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.wxd{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;font:inherit;cursor:pointer}.wxd:hover,.wxd.on{background:rgba(255,255,255,.14);border-color:var(--gold)}
 .wxd .dn{font-size:12px;font-weight:700;color:#c9d4ee}.wxd>.ms{font-size:28px;color:var(--gold)}.wxd .hl{font-size:13px;color:#9fb0d6}.wxd .hl b{color:#fff;font-size:15px}.wxd .pp{display:flex;align-items:center;gap:2px;font-size:11.5px;color:#8fd0ff}.wxd .pp .ms{font-size:13px}
@@ -2339,7 +2339,14 @@ function driveNew(kind){
   api(DR.acct,DAPI+'files?supportsAllDrives=true&fields=id,webViewLink',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,mimeType:types[kind],parents:[curParent()]})}).then(function(f){if(w)w.location=drAuth(f.webViewLink);toast(kind==='folder'?'Folder created':'Created');driveList();}).catch(function(){if(w)w.close();toast('Could not create it.');});
 }
 /* ---------- weather (National Weather Service + EPA UV), Commack 11725 ---------- */
-var WX={lat:40.8429,lon:-73.2929,zip:'11725',place:'Commack',data:load('cc_wx',null),open:-1,busy:false};
+var WXHOME={lat:40.8429,lon:-73.2929,zip:'11725',city:'Commack',st:'NY'};
+var WX={lat:WXHOME.lat,lon:WXHOME.lon,zip:WXHOME.zip,place:'Commack 11725',mode:load('cc_wx_mode','here'),here:false,data:load('cc_wx',null),open:-1,busy:false};
+function wxWhere(){   // your current location (rounded to about half a mile), or Commack when location is off
+  if(WX.mode!=='here'||!navigator.geolocation)return Promise.resolve(null);
+  return new Promise(function(res){var done=false,fin=function(v){if(!done){done=true;res(v);}};
+    navigator.geolocation.getCurrentPosition(function(p){fin({lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100});},function(e){WX.locErr=e&&e.code===1?'denied':'unavailable';fin(null);},{enableHighAccuracy:false,maximumAge:20*60000,timeout:12000});
+    setTimeout(function(){fin(null);},14000);});
+}
 function wxF(c){return c==null?null:Math.round(c*9/5+32);}
 function wxIcon(t,night){t=String(t||'').toLowerCase();
   if(/thunder|t-storm/.test(t))return 'thunderstorm';if(/snow|flurr|sleet|ice|wintry/.test(t))return 'weather_snowy';if(/rain|shower|drizzle/.test(t))return 'rainy';
@@ -2356,16 +2363,25 @@ function wxSun(date,lat,lon,rise){   // NOAA sunrise/sunset, returns a Date
   return new Date((jt+(rise?-1:1)*w/360-2440587.5)*86400000);}
 function wxGet(u){return fetch(u,{headers:{Accept:'application/geo+json'}}).then(function(r){if(!r.ok)throw r.status;return r.json();});}
 function loadWeather(force){
-  if(WX.busy)return;if(!force&&WX.data&&Date.now()-WX.data.at<14*60000){renderWeather();return;}
-  WX.busy=true;var pt=load('cc_wx_pt',null);
-  var ptP=pt&&pt.lat===WX.lat?Promise.resolve(pt):wxGet('https://api.weather.gov/points/'+WX.lat+','+WX.lon).then(function(p){var x={lat:WX.lat,f:p.properties.forecast,h:p.properties.forecastHourly,st:p.properties.observationStations};save('cc_wx_pt',x);return x;});
-  ptP.then(function(p){
+  if(WX.busy)return;WX.busy=true;
+  wxWhere().then(function(loc){
+    var home=!loc;WX.here=!home;WX.lat=home?WXHOME.lat:loc.lat;WX.lon=home?WXHOME.lon:loc.lon;var key=WX.lat+','+WX.lon;
+    if(!force&&WX.data&&WX.data.key===key&&Date.now()-WX.data.at<14*60000){WX.busy=false;WX.place=WX.data.place;renderWeather();return;}
+    var pts=load('cc_wx_pts',{}),pt=pts[key];
+    var ptP=pt?Promise.resolve(pt):wxGet('https://api.weather.gov/points/'+key).then(function(p){var rl=p.properties.relativeLocation&&p.properties.relativeLocation.properties||{};
+      return wxGet(p.properties.observationStations).then(function(st){return st.features&&st.features[0]&&st.features[0].properties.stationIdentifier;}).catch(function(){return '';}).then(function(sid){
+        var x={f:p.properties.forecast,h:p.properties.forecastHourly,sid:sid||'KISP',city:rl.city||'',st:rl.state||''};var keys=Object.keys(pts);if(keys.length>20)delete pts[keys[0]];pts[key]=x;save('cc_wx_pts',pts);return x;});});
+    return ptP.then(function(p){WX.place=home?'Commack 11725':(p.city?p.city+', '+p.st:'Your location');return wxFetchAll(p,key,home);});
+  }).catch(function(){WX.busy=false;if(WX.data)renderWeather();else{var el=$('wx');if(el)el.innerHTML='<div class="wxmsg">Weather is unavailable here right now'+(WX.here?' (the National Weather Service covers the U.S. only)':'')+'. <button class="addlink" data-wxre>Try again</button></div>';}});
+}
+function wxFetchAll(p,key,home){
+  return Promise.resolve().then(function(){
     return Promise.all([
       wxGet(p.f).then(function(r){return r.properties.periods;}),
       wxGet(p.h).then(function(r){return r.properties.periods.slice(0,30);}).catch(function(){return [];}),
-      wxGet('https://api.weather.gov/stations/KISP/observations/latest').then(function(r){return r.properties;}).catch(function(){return null;}),
+      wxGet('https://api.weather.gov/stations/'+p.sid+'/observations/latest').then(function(r){return r.properties;}).catch(function(){return null;}),
       wxGet('https://api.weather.gov/alerts/active?point='+WX.lat+','+WX.lon).then(function(r){return (r.features||[]).map(function(f){return f.properties;});}).catch(function(){return [];}),
-      fetch('https://data.epa.gov/efservice/getEnvirofactsUVDAILY/ZIP/'+WX.zip+'/JSON').then(function(r){return r.json();}).then(function(a){return a&&a[0]?Number(a[0].UV_INDEX):null;}).catch(function(){return null;})
+      fetch(home?'https://data.epa.gov/efservice/getEnvirofactsUVDAILY/ZIP/'+WXHOME.zip+'/JSON':'https://data.epa.gov/efservice/getEnvirofactsUVDAILY/CITY/'+encodeURIComponent(String(p.city).toUpperCase())+'/STATE/'+p.st+'/JSON').then(function(r){return r.json();}).then(function(a){return a&&a[0]?Number(a[0].UV_INDEX):null;}).catch(function(){return null;})
     ]);
   }).then(function(r){
     var per=r[0],hr=r[1],ob=r[2],al=r[3],uv=r[4],h0=hr[0]||{};
@@ -2385,19 +2401,19 @@ function loadWeather(force){
     var td=byDate[ld]||days[0];
     if(td&&td.hi==null){var hs=hr.filter(function(h){return h.startTime.slice(0,10)===ld;}).map(function(h){return h.temperature;});if(t!=null)hs.push(t);td.hi=hs.length?Math.max.apply(null,hs):null;td.hiEst=true;}
     if(td){var hp=hr.filter(function(h){return h.startTime.slice(0,10)===ld;}).map(function(h){return (h.probabilityOfPrecipitation&&h.probabilityOfPrecipitation.value)||0;});if(hp.length)td.pop=Math.max(td.pop||0,Math.max.apply(null,hp));}
-    WX.data={at:Date.now(),t:t,feels:feels,rh:rh,mph:mph,dir:dir,gust:gust,cond:cond,uv:uv,days:days.slice(0,7),alerts:al.map(function(a){return {ev:a.event,sev:a.severity,head:a.headline,desc:a.description,instr:a.instruction,ends:a.ends||a.expires};}),obAt:fresh?ob.timestamp:null};
+    WX.data={key:key,place:WX.place,here:!home,lat:WX.lat,lon:WX.lon,at:Date.now(),t:t,feels:feels,rh:rh,mph:mph,dir:dir,gust:gust,cond:cond,uv:uv,days:days.slice(0,7),alerts:al.map(function(a){return {ev:a.event,sev:a.severity,head:a.headline,desc:a.description,instr:a.instruction,ends:a.ends||a.expires};}),obAt:fresh?ob.timestamp:null};
     save('cc_wx',WX.data);WX.busy=false;renderWeather();
   }).catch(function(){WX.busy=false;if(WX.data)renderWeather();else{var el=$('wx');if(el)el.innerHTML='<div class="wxmsg">Weather is unavailable right now. <button class="addlink" data-wxre>Try again</button></div>';}});
 }
 function uvWord(u){return u==null?'':u<3?'Low':u<6?'Moderate':u<8?'High':u<11?'Very high':'Extreme';}
 function renderWeather(){
   var el=$('wx'),d=WX.data;if(!el)return;if(!d){el.innerHTML='<div class="wxmsg">Loading weather…</div>';return;}
-  var now=new Date(),rise=wxSun(now,WX.lat,WX.lon,true),set=wxSun(now,WX.lat,WX.lon,false),night=now<rise||now>set,td=d.days[0]||{};
+  var now=new Date(),rise=wxSun(now,d.lat||WX.lat,d.lon||WX.lon,true),set=wxSun(now,d.lat||WX.lat,d.lon||WX.lon,false),night=now<rise||now>set,td=d.days[0]||{};
   var tm=function(x){return x.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});};
   var stat=function(ic,lab,val){return '<div class="wxs">'+ms(ic)+'<span><small>'+lab+'</small><b>'+val+'</b></span></div>';};
   var h='';
   if(d.alerts.length)h+='<div class="wxal">'+d.alerts.map(function(a,i){var red=/Extreme|Severe/.test(a.sev)||/Warning/.test(a.ev);return '<button class="wxa'+(red?' red':'')+'" data-wxal="'+i+'">'+ms('warning',true)+'<span><b>'+esc(a.ev)+'</b>'+(a.ends?' · until '+esc(new Date(a.ends).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})):'')+'</span>'+ms(WX.alOpen===i?'expand_less':'expand_more')+'</button>'+(WX.alOpen===i?'<div class="wxad">'+esc(a.head||'')+'<br><br>'+esc(a.desc||'').replace(/\n\n/g,'<br><br>').replace(/\n/g,' ')+(a.instr?'<br><br><b>What to do:</b> '+esc(a.instr).replace(/\n/g,' '):'')+'</div>':'');}).join('')+'</div>';
-  h+='<div class="wxnow"><div class="wxbig">'+ms(wxIcon(d.cond,night),true)+'<span class="wxt">'+(d.t!=null?d.t+'°':'—')+'</span><span class="wxc"><b>'+esc(d.cond||'')+'</b><small>Feels like '+(d.feels!=null?d.feels+'°':'—')+' · H '+(td.hi!=null?td.hi+'°':'—')+' L '+(td.lo!=null?td.lo+'°':'—')+'</small><small class="wxloc">'+ms('location_on')+esc(WX.place)+' '+esc(WX.zip)+'</small></span></div>'+
+  h+='<div class="wxnow"><div class="wxbig">'+ms(wxIcon(d.cond,night),true)+'<span class="wxt">'+(d.t!=null?d.t+'°':'—')+'</span><span class="wxc"><b>'+esc(d.cond||'')+'</b><small>Feels like '+(d.feels!=null?d.feels+'°':'—')+' · H '+(td.hi!=null?td.hi+'°':'—')+' L '+(td.lo!=null?td.lo+'°':'—')+'</small><button class="wxloc" data-wxloc title="Change weather location">'+ms(d.here?'my_location':'location_on')+esc(d.place||'Commack 11725')+(d.here?' · current location':'')+ms('expand_more')+'</button>'+(WX.mode==='here'&&!d.here&&WX.locErr?'<small>'+(WX.locErr==='denied'?'Location is off for this app, so showing Commack':'Couldn\'t get your location, so showing Commack')+'</small>':'')+'</span></div>'+
     '<div class="wxstats">'+stat('umbrella','Rain chance',(td.pop||0)+'%')+stat('air','Wind',(d.mph?d.mph+' mph '+esc(d.dir):'Calm')+(d.gust?' · gusts '+d.gust:''))+stat('humidity_percentage','Humidity',d.rh!=null?d.rh+'%':'—')+stat('light_mode','UV index',d.uv!=null?d.uv+' '+uvWord(d.uv):'—')+stat('wb_twilight','Sunrise',tm(rise))+stat('wb_twilight','Sunset',tm(set))+'</div></div>';
   h+='<div class="wxdays">'+d.days.map(function(x,i){var dt=new Date(x.date+'T12:00:00'),nm=i===0?'Today':dt.toLocaleDateString([], {weekday:'short'});
     return '<button class="wxd'+(WX.open===i?' on':'')+'" data-wxday="'+i+'"><span class="dn">'+nm+'</span>'+ms(wxIcon(x.short,x.night&&i===0),true)+'<span class="hl"><b>'+(x.hi!=null?x.hi+'°':'—')+'</b> '+(x.lo!=null?x.lo+'°':'')+'</span><span class="pp">'+ms('water_drop',true)+(x.pop||0)+'%</span></button>';}).join('')+'</div>';
@@ -2405,7 +2421,11 @@ function renderWeather(){
   h+='<div class="wxfoot">National Weather Service'+(d.obAt?' · observed '+esc(tm(new Date(d.obAt))):'')+' · updated '+esc(tm(new Date(d.at)))+' <button class="addlink" data-wxre title="Refresh weather">'+ms('refresh')+'</button></div>';
   el.innerHTML=h;
 }
-document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-wxday],[data-wxal],[data-wxre]');if(!t)return;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-wxday],[data-wxal],[data-wxre],[data-wxloc],[data-wxmode]');if(!t)return;
+  if(t.hasAttribute('data-wxloc')){ev.stopPropagation();closeDxMenu();var r=t.getBoundingClientRect(),m=document.createElement('div');m.className='dxpop';m.id='dxPop';
+    m.innerHTML='<button data-wxmode="here">'+ms('my_location')+'Use my current location'+(WX.mode==='here'?' ✓':'')+'</button><button data-wxmode="home">'+ms('home_pin')+'Always show Commack 11725'+(WX.mode==='home'?' ✓':'')+'</button>';
+    document.body.appendChild(m);m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left))+'px';m.style.top=(r.bottom+4)+'px';return;}
+  if(t.hasAttribute('data-wxmode')){closeDxMenu();WX.mode=t.getAttribute('data-wxmode');save('cc_wx_mode',WX.mode);WX.locErr='';var el=$('wx');if(el)el.style.opacity='.6';loadWeather(true);setTimeout(function(){if(el)el.style.opacity='';},2500);return;}
   if(t.hasAttribute('data-wxre')){loadWeather(true);return;}
   if(t.hasAttribute('data-wxday')){var i=+t.getAttribute('data-wxday');WX.open=WX.open===i?-1:i;renderWeather();}
   if(t.hasAttribute('data-wxal')){var j=+t.getAttribute('data-wxal');WX.alOpen=WX.alOpen===j?-1:j;renderWeather();}});
