@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Command Center</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/ https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; img-src * data: blob:; media-src 'self' data: blob: https://*.googleusercontent.com https://*.google.com https://*.googleapis.com; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://accounts.google.com https://oauth2.googleapis.com https://photon.komoot.io https://cdnjs.cloudflare.com; frame-src 'self' blob: data: https://accounts.google.com https://script.google.com https://*.googleusercontent.com https://docs.google.com https://drive.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/ https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; img-src * data: blob:; media-src 'self' data: blob: https://*.googleusercontent.com https://*.google.com https://*.googleapis.com; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://accounts.google.com https://oauth2.googleapis.com https://photon.komoot.io https://cdnjs.cloudflare.com https://api.weather.gov https://data.epa.gov; frame-src 'self' blob: data: https://accounts.google.com https://script.google.com https://*.googleusercontent.com https://docs.google.com https://drive.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b1f4d">
@@ -68,7 +68,17 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .banner .chip{height:32px;border:0;border-radius:16px;padding:0 12px;color:#fff;font-weight:700;font-size:12px}
 .empty{padding:28px;text-align:center;color:var(--mute);font-size:14px}
 /* today */
-.hero{position:relative;min-height:220px;flex-shrink:0;border-radius:24px;background:var(--navy);color:#fff;padding:24px 32px;display:flex;gap:28px;overflow:hidden}
+.hero{position:relative;min-height:220px;flex-shrink:0;border-radius:24px;background:var(--navy);color:#fff;padding:24px 32px;display:flex;flex-wrap:wrap;gap:28px;overflow:hidden}.wx{position:relative;flex:1 1 100%;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.wxmsg{color:#c9d4ee;font-size:14px}.wxmsg .addlink{color:var(--gold)}
+.wxnow{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.wxbig{display:flex;align-items:center;gap:14px;min-width:260px}.wxbig>.ms{font-size:56px;color:var(--gold)}
+.wxt{font-family:Fraunces,Georgia,serif;font-size:52px;line-height:1;font-weight:600}.wxc{display:flex;flex-direction:column;gap:3px}.wxc b{font-size:16px}.wxc small{color:#c9d4ee;font-size:13px}.wxloc{display:flex;align-items:center;gap:3px}.wxloc .ms{font-size:15px}
+.wxstats{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;min-width:300px}.wxs{display:flex;align-items:center;gap:9px}.wxs .ms{font-size:22px;color:#8fb0f2}.wxs span{display:flex;flex-direction:column;min-width:0}.wxs small{font-size:11px;color:#9fb0d6;text-transform:uppercase;letter-spacing:.5px;font-weight:700}.wxs b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.wxd{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;font:inherit;cursor:pointer}.wxd:hover,.wxd.on{background:rgba(255,255,255,.14);border-color:var(--gold)}
+.wxd .dn{font-size:12px;font-weight:700;color:#c9d4ee}.wxd>.ms{font-size:28px;color:var(--gold)}.wxd .hl{font-size:13px;color:#9fb0d6}.wxd .hl b{color:#fff;font-size:15px}.wxd .pp{display:flex;align-items:center;gap:2px;font-size:11.5px;color:#8fd0ff}.wxd .pp .ms{font-size:13px}
+.wxdet{background:rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;color:#dfe6f6}
+.wxal{display:flex;flex-direction:column;gap:6px}.wxa{display:flex;align-items:center;gap:10px;border:0;border-radius:12px;background:#f4b400;color:#3a2a00;padding:10px 14px;font:inherit;font-size:14px;text-align:left;cursor:pointer}.wxa.red{background:#d64545;color:#fff}.wxa span{flex:1}.wxad{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#dfe6f6}
+.wxfoot{font-size:11.5px;color:#8797bd;display:flex;align-items:center;gap:6px}.wxfoot .addlink{color:#8797bd;display:inline-flex}.wxfoot .ms{font-size:16px}
+@media (max-width:900px){.wxbig{min-width:0}.wxt{font-size:44px}.wxbig>.ms{font-size:44px}.wxstats{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;flex:1 1 100%}.wxdays{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.wxd{flex:0 0 74px}}
 .hero .rings{position:absolute;right:-60px;top:-40px;opacity:.35;pointer-events:none}
 .hero .l{position:relative;flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
 .hero .date{font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.5px}
@@ -752,6 +762,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
         <small id="unWhen"></small>
         <div id="unJoin"></div>
       </div>
+      <div class="wx" id="wx" aria-label="Weather"></div>
     </div>
     <div class="stats">
       <div class="stat"><span class="num" style="background:#e8f0fd;color:#1f5fd6" id="sUnread">–</span><div><b>Unread emails</b><small id="sUnreadSub">Across your inboxes</small></div></div>
@@ -2327,6 +2338,81 @@ function driveNew(kind){
   var w=kind==='folder'?null:window.open('about:blank','_blank');
   api(DR.acct,DAPI+'files?supportsAllDrives=true&fields=id,webViewLink',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,mimeType:types[kind],parents:[curParent()]})}).then(function(f){if(w)w.location=drAuth(f.webViewLink);toast(kind==='folder'?'Folder created':'Created');driveList();}).catch(function(){if(w)w.close();toast('Could not create it.');});
 }
+/* ---------- weather (National Weather Service + EPA UV), Commack 11725 ---------- */
+var WX={lat:40.8429,lon:-73.2929,zip:'11725',place:'Commack',data:load('cc_wx',null),open:-1,busy:false};
+function wxF(c){return c==null?null:Math.round(c*9/5+32);}
+function wxIcon(t,night){t=String(t||'').toLowerCase();
+  if(/thunder|t-storm/.test(t))return 'thunderstorm';if(/snow|flurr|sleet|ice|wintry/.test(t))return 'weather_snowy';if(/rain|shower|drizzle/.test(t))return 'rainy';
+  if(/fog|mist|haze|smoke/.test(t))return 'foggy';if(/partly|mostly sunny|mostly clear|few clouds|scattered/.test(t))return night?'nights_stay':'partly_cloudy_day';
+  if(/cloud|overcast/.test(t))return 'cloud';if(/wind|breez/.test(t))return 'air';return night?'bedtime':'sunny';}
+function wxCompass(d){if(d==null)return '';return ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(((d%360)+360)%360/22.5)%16];}
+function wxFeels(t,rh,mph){if(t==null)return null;if(t<=50&&mph>3)return Math.round(35.74+0.6215*t-35.75*Math.pow(mph,.16)+0.4275*t*Math.pow(mph,.16));
+  if(t>=80&&rh!=null){var hi=-42.379+2.04901523*t+10.14333127*rh-.22475541*t*rh-.00683783*t*t-.05481717*rh*rh+.00122874*t*t*rh+.00085282*t*rh*rh-.00000199*t*t*rh*rh;return Math.round(hi);}return t;}
+function wxSun(date,lat,lon,rise){   // NOAA sunrise/sunset, returns a Date
+  var rad=Math.PI/180,d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate(),12)),jd=d/86400000+2440587.5,n=jd-2451545.0+0.0008;
+  var js=n-lon/360,M=(357.5291+0.98560028*js)%360,C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad),L=(M+C+180+102.9372)%360;
+  var jt=2451545.0+js+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*L*rad),dec=Math.asin(Math.sin(L*rad)*Math.sin(23.4397*rad));
+  var w=Math.acos((Math.sin(-0.833*rad)-Math.sin(lat*rad)*Math.sin(dec))/(Math.cos(lat*rad)*Math.cos(dec)))/rad;
+  return new Date((jt+(rise?-1:1)*w/360-2440587.5)*86400000);}
+function wxGet(u){return fetch(u,{headers:{Accept:'application/geo+json'}}).then(function(r){if(!r.ok)throw r.status;return r.json();});}
+function loadWeather(force){
+  if(WX.busy)return;if(!force&&WX.data&&Date.now()-WX.data.at<14*60000){renderWeather();return;}
+  WX.busy=true;var pt=load('cc_wx_pt',null);
+  var ptP=pt&&pt.lat===WX.lat?Promise.resolve(pt):wxGet('https://api.weather.gov/points/'+WX.lat+','+WX.lon).then(function(p){var x={lat:WX.lat,f:p.properties.forecast,h:p.properties.forecastHourly,st:p.properties.observationStations};save('cc_wx_pt',x);return x;});
+  ptP.then(function(p){
+    return Promise.all([
+      wxGet(p.f).then(function(r){return r.properties.periods;}),
+      wxGet(p.h).then(function(r){return r.properties.periods.slice(0,30);}).catch(function(){return [];}),
+      wxGet('https://api.weather.gov/stations/KISP/observations/latest').then(function(r){return r.properties;}).catch(function(){return null;}),
+      wxGet('https://api.weather.gov/alerts/active?point='+WX.lat+','+WX.lon).then(function(r){return (r.features||[]).map(function(f){return f.properties;});}).catch(function(){return [];}),
+      fetch('https://data.epa.gov/efservice/getEnvirofactsUVDAILY/ZIP/'+WX.zip+'/JSON').then(function(r){return r.json();}).then(function(a){return a&&a[0]?Number(a[0].UV_INDEX):null;}).catch(function(){return null;})
+    ]);
+  }).then(function(r){
+    var per=r[0],hr=r[1],ob=r[2],al=r[3],uv=r[4],h0=hr[0]||{};
+    var fresh=ob&&ob.timestamp&&Date.now()-new Date(ob.timestamp)<2*3600000;
+    var t=fresh&&ob.temperature&&ob.temperature.value!=null?wxF(ob.temperature.value):h0.temperature;
+    var rh=fresh&&ob.relativeHumidity&&ob.relativeHumidity.value!=null?Math.round(ob.relativeHumidity.value):(h0.relativeHumidity&&h0.relativeHumidity.value);
+    var mph=fresh&&ob.windSpeed&&ob.windSpeed.value!=null?Math.round(ob.windSpeed.value*0.621371):parseInt(h0.windSpeed)||0;
+    var dir=fresh&&ob.windDirection&&ob.windDirection.value!=null?wxCompass(ob.windDirection.value):(h0.windDirection||'');
+    var gust=fresh&&ob.windGust&&ob.windGust.value!=null?Math.round(ob.windGust.value*0.621371):null;
+    var feels=fresh&&ob.windChill&&ob.windChill.value!=null?wxF(ob.windChill.value):fresh&&ob.heatIndex&&ob.heatIndex.value!=null?wxF(ob.heatIndex.value):wxFeels(t,rh,mph);
+    var cond=fresh&&ob.textDescription?ob.textDescription:(h0.shortForecast||per[0].shortForecast);
+    // 7 days: pair day + night periods by date
+    var days=[],byDate={};per.forEach(function(p){var d=p.startTime.slice(0,10);if(!byDate[d]){byDate[d]={date:d};days.push(byDate[d]);}var o=byDate[d];
+      if(p.isDaytime){o.hi=p.temperature;o.short=p.shortForecast;o.pop=Math.max(o.pop||0,(p.probabilityOfPrecipitation&&p.probabilityOfPrecipitation.value)||0);o.wind=p.windSpeed+' '+p.windDirection;o.dayTxt=p.detailedForecast;o.name=p.name;}
+      else{o.lo=p.temperature;o.short=o.short||p.shortForecast;o.night=!o.hi&&o.hi!==0;o.pop=Math.max(o.pop||0,(p.probabilityOfPrecipitation&&p.probabilityOfPrecipitation.value)||0);o.nightTxt=p.detailedForecast;o.wind=o.wind||p.windSpeed+' '+p.windDirection;o.name=o.name||p.name;}});
+    var today=new Date().toISOString().slice(0,10),loc=new Date(),ld=loc.getFullYear()+'-'+String(loc.getMonth()+1).padStart(2,'0')+'-'+String(loc.getDate()).padStart(2,'0');
+    var td=byDate[ld]||days[0];
+    if(td&&td.hi==null){var hs=hr.filter(function(h){return h.startTime.slice(0,10)===ld;}).map(function(h){return h.temperature;});if(t!=null)hs.push(t);td.hi=hs.length?Math.max.apply(null,hs):null;td.hiEst=true;}
+    if(td){var hp=hr.filter(function(h){return h.startTime.slice(0,10)===ld;}).map(function(h){return (h.probabilityOfPrecipitation&&h.probabilityOfPrecipitation.value)||0;});if(hp.length)td.pop=Math.max(td.pop||0,Math.max.apply(null,hp));}
+    WX.data={at:Date.now(),t:t,feels:feels,rh:rh,mph:mph,dir:dir,gust:gust,cond:cond,uv:uv,days:days.slice(0,7),alerts:al.map(function(a){return {ev:a.event,sev:a.severity,head:a.headline,desc:a.description,instr:a.instruction,ends:a.ends||a.expires};}),obAt:fresh?ob.timestamp:null};
+    save('cc_wx',WX.data);WX.busy=false;renderWeather();
+  }).catch(function(){WX.busy=false;if(WX.data)renderWeather();else{var el=$('wx');if(el)el.innerHTML='<div class="wxmsg">Weather is unavailable right now. <button class="addlink" data-wxre>Try again</button></div>';}});
+}
+function uvWord(u){return u==null?'':u<3?'Low':u<6?'Moderate':u<8?'High':u<11?'Very high':'Extreme';}
+function renderWeather(){
+  var el=$('wx'),d=WX.data;if(!el)return;if(!d){el.innerHTML='<div class="wxmsg">Loading weather…</div>';return;}
+  var now=new Date(),rise=wxSun(now,WX.lat,WX.lon,true),set=wxSun(now,WX.lat,WX.lon,false),night=now<rise||now>set,td=d.days[0]||{};
+  var tm=function(x){return x.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});};
+  var stat=function(ic,lab,val){return '<div class="wxs">'+ms(ic)+'<span><small>'+lab+'</small><b>'+val+'</b></span></div>';};
+  var h='';
+  if(d.alerts.length)h+='<div class="wxal">'+d.alerts.map(function(a,i){var red=/Extreme|Severe/.test(a.sev)||/Warning/.test(a.ev);return '<button class="wxa'+(red?' red':'')+'" data-wxal="'+i+'">'+ms('warning',true)+'<span><b>'+esc(a.ev)+'</b>'+(a.ends?' · until '+esc(new Date(a.ends).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})):'')+'</span>'+ms(WX.alOpen===i?'expand_less':'expand_more')+'</button>'+(WX.alOpen===i?'<div class="wxad">'+esc(a.head||'')+'<br><br>'+esc(a.desc||'').replace(/\n\n/g,'<br><br>').replace(/\n/g,' ')+(a.instr?'<br><br><b>What to do:</b> '+esc(a.instr).replace(/\n/g,' '):'')+'</div>':'');}).join('')+'</div>';
+  h+='<div class="wxnow"><div class="wxbig">'+ms(wxIcon(d.cond,night),true)+'<span class="wxt">'+(d.t!=null?d.t+'°':'—')+'</span><span class="wxc"><b>'+esc(d.cond||'')+'</b><small>Feels like '+(d.feels!=null?d.feels+'°':'—')+' · H '+(td.hi!=null?td.hi+'°':'—')+' L '+(td.lo!=null?td.lo+'°':'—')+'</small><small class="wxloc">'+ms('location_on')+esc(WX.place)+' '+esc(WX.zip)+'</small></span></div>'+
+    '<div class="wxstats">'+stat('umbrella','Rain chance',(td.pop||0)+'%')+stat('air','Wind',(d.mph?d.mph+' mph '+esc(d.dir):'Calm')+(d.gust?' · gusts '+d.gust:''))+stat('humidity_percentage','Humidity',d.rh!=null?d.rh+'%':'—')+stat('light_mode','UV index',d.uv!=null?d.uv+' '+uvWord(d.uv):'—')+stat('wb_twilight','Sunrise',tm(rise))+stat('wb_twilight','Sunset',tm(set))+'</div></div>';
+  h+='<div class="wxdays">'+d.days.map(function(x,i){var dt=new Date(x.date+'T12:00:00'),nm=i===0?'Today':dt.toLocaleDateString([], {weekday:'short'});
+    return '<button class="wxd'+(WX.open===i?' on':'')+'" data-wxday="'+i+'"><span class="dn">'+nm+'</span>'+ms(wxIcon(x.short,x.night&&i===0),true)+'<span class="hl"><b>'+(x.hi!=null?x.hi+'°':'—')+'</b> '+(x.lo!=null?x.lo+'°':'')+'</span><span class="pp">'+ms('water_drop',true)+(x.pop||0)+'%</span></button>';}).join('')+'</div>';
+  if(WX.open>=0&&d.days[WX.open]){var o=d.days[WX.open];h+='<div class="wxdet"><b>'+esc(o.name||'')+'</b> '+esc(o.dayTxt||'')+(o.nightTxt?'<br><b>Night:</b> '+esc(o.nightTxt):'')+'</div>';}
+  h+='<div class="wxfoot">National Weather Service'+(d.obAt?' · observed '+esc(tm(new Date(d.obAt))):'')+' · updated '+esc(tm(new Date(d.at)))+' <button class="addlink" data-wxre title="Refresh weather">'+ms('refresh')+'</button></div>';
+  el.innerHTML=h;
+}
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-wxday],[data-wxal],[data-wxre]');if(!t)return;
+  if(t.hasAttribute('data-wxre')){loadWeather(true);return;}
+  if(t.hasAttribute('data-wxday')){var i=+t.getAttribute('data-wxday');WX.open=WX.open===i?-1:i;renderWeather();}
+  if(t.hasAttribute('data-wxal')){var j=+t.getAttribute('data-wxal');WX.alOpen=WX.alOpen===j?-1:j;renderWeather();}});
+setInterval(function(){if(!document.hidden)loadWeather();},15*60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)loadWeather();});
+setTimeout(function(){renderWeather();loadWeather();},400);
+
 /* ---------- Docs, Sheets & Slides ---------- */
 var GT={doc:'application/vnd.google-apps.document',sheet:'application/vnd.google-apps.spreadsheet',slides:'application/vnd.google-apps.presentation'};
 var GTN={doc:'Docs',sheet:'Sheets',slides:'Slides'},GTC={doc:'#4285f4',sheet:'#0f9d58',slides:'#f4b400'};
