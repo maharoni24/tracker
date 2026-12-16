@@ -2482,7 +2482,7 @@ function dxMenu(btn,f){
   m.addEventListener('click',function(ev){var b=ev.target.closest('[data-dxact]');if(!b)return;closeDxMenu();dxAct(b.getAttribute('data-dxact'),f);});
 }
 function closeDxMenu(){var p=$('dxPop');if(p)p.remove();}
-document.addEventListener('click',function(ev){if($('dxPop')&&!ev.target.closest('#dxPop')&&!ev.target.closest('[data-dxmenu]'))closeDxMenu();});
+document.addEventListener('click',function(ev){if($('dxPop')&&!ev.target.closest('#dxPop')&&!ev.target.closest('[data-dxmenu]')&&!ev.target.closest('[data-wxloc]'))closeDxMenu();});
 function gUrl(f){return f.webViewLink?f.webViewLink+(f.webViewLink.indexOf('?')<0?'?':'&')+'authuser='+encodeURIComponent(DX.acct):'';}
 function dxAct(k,f){
   var acct=DX.acct;
