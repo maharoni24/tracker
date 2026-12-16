@@ -563,6 +563,9 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 .ltools input,.mrow .cb input{width:16px;height:16px;accent-color:var(--navy);margin:0}
 .ltools label{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center}
 .mrow{position:relative;display:flex;align-items:stretch;background:#fff}
+.mrow.swiping{z-index:2;transition:none}.mrow.swback{transition:transform .2s ease}.mrow.swgone{transition:transform .22s ease,opacity .22s ease;opacity:0}
+.swbg{position:absolute;inset:0;border-radius:inherit;display:flex;align-items:center;padding:0 22px;color:#fff;font-weight:700;font-size:14px;gap:8px;z-index:1;pointer-events:none}
+.swbg.l{background:#c62828;justify-content:flex-end}.swbg.r{background:#1e7d4f;justify-content:flex-start}.swbg .ms{font-size:22px;transition:transform .15s}.swbg.go .ms{transform:scale(1.25)}
 .mrow .cb{display:flex;align-items:center;padding:0 0 0 14px}
 .mrow .msg{padding-left:10px;width:auto;flex:1;min-width:0}
 .mrow.chk,.mrow.chk .msg{background:#fdf6e4}
@@ -1470,6 +1473,37 @@ function emptyFolder(){
     })).then(function(){checked={};loadInbox();loadFolderCounts();if(perm.length)needFull(perm);else toast((folder==='trash'?'Trash':'Spam')+' emptied');}).catch(function(){toast('Could not empty it all. Try again.');loadInbox();});
   });
 }
+/* swipe like Gmail: left = delete, right = archive (touch screens) */
+(function(){
+  var sw=null;
+  function rowMsg(row){var c=row.querySelector('[data-chk]');if(!c)return null;var k=c.getAttribute('data-chk');return mail.filter(function(m){return rowKey(m)===k;})[0]||null;}
+  document.addEventListener('touchstart',function(ev){
+    var row=ev.target.closest&&ev.target.closest('#msgs .mrow');if(!row||ev.touches.length>1)return;
+    var acts=folderActs(),t=ev.touches[0];
+    sw={row:row,x:t.clientX,y:t.clientY,dx:0,on:false,dead:false,L:acts.indexOf('trash')>=0?'trash':(acts.indexOf('forever')>=0?null:null),R:acts.indexOf('archive')>=0?'archive':null,w:row.offsetWidth};
+  },{passive:true});
+  document.addEventListener('touchmove',function(ev){
+    if(!sw||sw.dead)return;var t=ev.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+    if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw.dead=true;return;}if(Math.abs(dx)<12)return;
+      if((dx<0&&!sw.L)||(dx>0&&!sw.R)){sw.dead=true;return;}sw.on=true;
+      var bg=document.createElement('div');bg.className='swbg';sw.bg=bg;sw.row.insertBefore(bg,sw.row.firstChild);
+      sw.kids=[].slice.call(sw.row.children).filter(function(x){return x!==bg;});sw.kids.forEach(function(x){x.style.position='relative';x.style.zIndex='2';x.style.background='#fff';});}
+    if(ev.cancelable)ev.preventDefault();
+    if((dx<0&&!sw.L)||(dx>0&&!sw.R))dx=0;sw.dx=dx;
+    sw.kids.forEach(function(x){x.style.transform='translateX('+dx+'px)';});
+    var left=dx<0,k=left?sw.L:sw.R;sw.bg.className='swbg '+(left?'l':'r')+(Math.abs(dx)>sw.w*.33?' go':'');
+    sw.bg.innerHTML=left?'<span>'+ACTNAME[k]+'</span><span class="ms">delete</span>':'<span class="ms">archive</span><span>'+ACTNAME[k]+'</span>';
+  },{passive:false});
+  function end(){
+    if(!sw)return;var s=sw;sw=null;if(!s.on)return;
+    var go=Math.abs(s.dx)>s.w*.33,kind=s.dx<0?s.L:s.R,m=rowMsg(s.row);
+    var mv=function(v,ms){s.kids.forEach(function(x){x.style.transition='transform '+ms+'ms ease';x.style.transform=v;});};
+    if(go&&kind&&m){mv('translateX('+(s.dx<0?-s.w:s.w)+'px)',200);setTimeout(function(){runBulk(kind,[m]);},200);}
+    else{mv('',200);setTimeout(function(){s.kids.forEach(function(x){x.style.transition='';x.style.position='';x.style.zIndex='';x.style.background='';});if(s.bg)s.bg.remove();},220);}
+    var cancelClick=function(e){e.stopPropagation();e.preventDefault();document.removeEventListener('click',cancelClick,true);};document.addEventListener('click',cancelClick,true);setTimeout(function(){document.removeEventListener('click',cancelClick,true);},400);
+  }
+  document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);
+})();
 function renderList(){
   var more=Object.keys(pages).some(function(k){return pages[k];});
   Object.keys(checked).forEach(function(k){if(!mail.some(function(m){return rowKey(m)===k;}))delete checked[k];});renderTools();
