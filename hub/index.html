@@ -593,6 +593,8 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 /* phone */
 .tabbar{display:none}
 .mtop{display:none}
+.sbref{width:36px;height:36px;border:0;border-radius:18px;background:rgba(255,255,255,.1);color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;margin-left:auto}.sbref:hover{background:rgba(255,255,255,.2)}
+.ccref.spin .ms{animation:ccspin .8s linear infinite}@keyframes ccspin{to{transform:rotate(360deg)}}
 .fab{display:none;position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:12;height:56px;padding:0 22px 0 18px;border-radius:18px;border:0;background:#e2b04a;color:#0b1f4d;font-weight:800;font-size:15px;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(11,31,77,.3)}
 .fab.hide{display:none!important}
 .chback{display:none}
@@ -667,7 +669,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 <body>
 <div class="app">
 <aside class="side" aria-label="Command Center">
-  <div class="brand"><span class="mark">MA</span><div><b>Command Center</b><small>Good to see you, Mac</small></div></div>
+  <div class="brand"><span class="mark">MA</span><div style="flex:1;min-width:0"><b>Command Center</b><small>Good to see you, Mac</small></div><button class="ccref sbref" title="Refresh" aria-label="Refresh"><span class="ms">refresh</span></button></div>
   <label class="gsearch"><span class="ms">search</span><input id="gsearch" placeholder="Search everything" aria-label="Search everything"></label>
   <nav class="nav" id="nav"></nav>
   <div class="accts">
@@ -680,7 +682,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 </aside>
 <div class="rsz thin" data-rsz="side" title="Drag to resize · double-click to reset"></div>
 <main>
-  <div class="mtop" id="mtop"><span class="mk">MA</span><b>Command Center</b><button id="mtSearch" title="Search everything" aria-label="Search everything"><span class="ms">search</span></button><button id="mtLock" title="Lock now" aria-label="Lock now" style="display:none"><span class="ms">lock</span></button><button data-act="manage" title="Accounts, settings and sign out" aria-label="Accounts, settings and sign out"><span class="ms">manage_accounts</span><span class="n" id="mtBroken"></span></button></div>
+  <div class="mtop" id="mtop"><span class="mk">MA</span><b>Command Center</b><button class="ccref" title="Refresh" aria-label="Refresh"><span class="ms">refresh</span></button><button id="mtSearch" title="Search everything" aria-label="Search everything"><span class="ms">search</span></button><button id="mtLock" title="Lock now" aria-label="Lock now" style="display:none"><span class="ms">lock</span></button><button data-act="manage" title="Accounts, settings and sign out" aria-label="Accounts, settings and sign out"><span class="ms">manage_accounts</span><span class="n" id="mtBroken"></span></button></div>
   <div class="banner" id="banner"><span id="bannerText"></span></div>
 
   <section class="view" id="v-today">
@@ -2600,6 +2602,7 @@ document.addEventListener('change',function(ev){
 if(locked){$('lockScr').classList.add('on');}
 $('lockNow').style.display=LOCK.on?'':'none';$('mtLock').style.display=LOCK.on?'':'none';
 $('mtLock').addEventListener('click',function(){lockNow();});
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.ccref');if(!b)return;b.classList.add('spin');setTimeout(function(){location.reload();},150);});
 $('mtSearch').addEventListener('click',function(){go('search');setTimeout(function(){$('gsearch3').focus();},50);});
 $('fab').addEventListener('click',function(){var v=this.dataset.v;if(v==='calendar')openEvent();else if(v==='contacts')openContactForm(null);else openCompose();});
 function refreshAll(){renderBanner();renderAccts();loadUnread();loadEvents();loadInbox();loadSendAs();}
