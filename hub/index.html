@@ -3212,7 +3212,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
   if(t.hasAttribute('data-msallow')){connect(MS.acct,OOO_SCOPE);return;}
   if(t.hasAttribute('data-labren')){var l=MS.labels.filter(function(x){return x.id===t.getAttribute('data-labren');})[0];var nn=l&&prompt('Rename label',l.name);if(!nn||nn===l.name)return;api(MS.acct,G+'labels/'+l.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nn})}).then(function(){toast('Renamed');msRender();}).catch(function(){toast('Could not rename it. The name may already exist.');});return;}
   if(t.hasAttribute('data-labdel')){var l2=MS.labels.filter(function(x){return x.id===t.getAttribute('data-labdel');})[0];if(!l2||!confirm('Delete the label "'+l2.name+'"? The emails stay; only the label is removed.'))return;api(MS.acct,G+'labels/'+l2.id,{method:'DELETE'}).then(function(){toast('Label deleted');msRender();}).catch(function(){toast('Could not delete it.');});return;}
-  if(t.hasAttribute('data-fildel')){if(!confirm('Delete this filter? Emails it already sorted stay where they are.'))return;api(MS.acct,G+'settings/filters/'+t.getAttribute('data-fildel'),{method:'DELETE'}).then(function(){toast('Filter deleted');msRender();}).catch(function(){toast('Could not delete it.');});return;}
+  if(t.hasAttribute('data-fildel')){if(!confirm('Delete this filter? Emails it already sorted stay where they are.'))return;api(MS.acct,G+'settings/filters/'+t.getAttribute('data-fildel'),{method:'DELETE'}).then(function(){toast('Filter deleted');msRender();}).catch(function(e){if(e&&e.status===403)connect(MS.acct,OOO_SCOPE);else toast('Could not delete it.');});return;}
 });
 document.addEventListener('change',function(ev){if(ev.target.id==='msAcct'){MS.acct=ev.target.value;msRender();}});
 document.addEventListener('submit',function(ev){
@@ -3227,7 +3227,7 @@ document.addEventListener('submit',function(ev){
       if(!old)return;var q=[c.from?'from:('+c.from+')':'',c.to?'to:('+c.to+')':'',c.subject?'subject:('+c.subject+')':'',c.query||''].filter(Boolean).join(' ');
       return api(acct,G+'messages?maxResults=500&q='+encodeURIComponent(q)).then(function(r){var ids=(r.messages||[]).map(function(x){return x.id;});if(!ids.length)return;
         return api(acct,G+'messages/batchModify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:ids,addLabelIds:a.addLabelIds,removeLabelIds:a.removeLabelIds})}).then(function(){toast('Applied to '+ids.length+' existing email'+(ids.length>1?'s':''));});});
-    }).catch(function(){toast('Could not create that filter.');});}
+    }).catch(function(e){if(e&&(e.status===403||e.status===401)){if(confirm('Google needs one quick okay for '+meta(acct).name+' to create filters. Open Google\'s screen now? Then press Create filter again.'))connect(acct,OOO_SCOPE);}else toast('Could not create that filter.');});}
 });
 
 /* share */
