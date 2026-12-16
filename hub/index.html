@@ -2206,7 +2206,9 @@ function loadMeet(){
   (calsLoaded?Promise.resolve():loadCalList()).then(function(){
     var now=new Date(),end=addDays(now,8),past=addDays(now,-30);
     return Promise.all(calList.filter(function(c){return !calOff[calKey(c)];}).map(function(c){
-      return api(c.acct,C+'calendars/'+encodeURIComponent(c.id)+'/events?singleEvents=true&orderBy=startTime&maxResults=100&timeMin='+encodeURIComponent(past.toISOString())+'&timeMax='+encodeURIComponent(end.toISOString()))
+      var sod=new Date();sod.setHours(0,0,0,0);
+      var q=function(a,b){return api(c.acct,C+'calendars/'+encodeURIComponent(c.id)+'/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin='+encodeURIComponent(a.toISOString())+'&timeMax='+encodeURIComponent(b.toISOString())).then(function(x){return x.items||[];}).catch(function(){return [];});};
+      return Promise.all([q(sod,end),q(past,sod)]).then(function(r){return {items:r[0].concat(r[1])};})   // upcoming first, so a busy month can't crowd out today
         .then(function(x){return (x.items||[]).filter(function(e){return e.status!=='cancelled'&&e.hangoutLink;}).map(function(e){return {cal:c,acct:c.acct,title:e.summary||'(No title)',start:Date.parse(e.start.dateTime||e.start.date),end:Date.parse(e.end.dateTime||e.end.date),allDay:!e.start.dateTime,link:e.hangoutLink,code:meetCodeOf(e.hangoutLink)};});}).catch(function(){return [];});
     }));
   }).then(function(ls){
