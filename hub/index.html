@@ -1447,7 +1447,7 @@ function runBulk(kind,items,retry){
       case 'forever':return api(m.acct,T,{method:'DELETE'});
       case 'discard':return api(m.acct,G+'drafts/'+m.draftId,{method:'DELETE'});
     }};
-  var stays=kind==='read'||kind==='unread';
+  var stays=kind==='read'||kind==='unread'||(kind==='archive'&&folder==='all'&&!query);
   Promise.all(items.map(function(m){return one(m).then(function(){return {m:m,ok:1};},function(e){return {m:m,e:e};});})).then(function(rs){
     var done=rs.filter(function(r){return r.ok;}).map(function(r){return r.m;}),perm=rs.filter(function(r){return isScopeErr(r.e);}).map(function(r){return r.m.acct;});
     if(stays)done.forEach(function(m){m.unread=kind==='unread';});
@@ -1479,8 +1479,8 @@ function emptyFolder(){
   function rowMsg(row){var c=row.querySelector('[data-chk]');if(!c)return null;var k=c.getAttribute('data-chk');return mail.filter(function(m){return rowKey(m)===k;})[0]||null;}
   document.addEventListener('touchstart',function(ev){
     var row=ev.target.closest&&ev.target.closest('#msgs .mrow');if(!row||ev.touches.length>1)return;
-    var acts=folderActs(),t=ev.touches[0];
-    sw={row:row,x:t.clientX,y:t.clientY,dx:0,on:false,dead:false,L:acts.indexOf('trash')>=0?'trash':(acts.indexOf('forever')>=0?null:null),R:acts.indexOf('archive')>=0?'archive':null,w:row.offsetWidth};
+    var t=ev.touches[0],f=query?'':folder,LR=f==='drafts'?['discard',null]:f==='spam'?['forever','notspam']:f==='trash'?[null,null]:(f==='inbox'||f==='all'||!f)?['trash','archive']:['trash',null];
+    sw={row:row,x:t.clientX,y:t.clientY,dx:0,on:false,dead:false,L:LR[0],R:LR[1],w:row.offsetWidth};
   },{passive:true});
   document.addEventListener('touchmove',function(ev){
     if(!sw||sw.dead)return;var t=ev.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
@@ -1492,18 +1492,20 @@ function emptyFolder(){
     if((dx<0&&!sw.L)||(dx>0&&!sw.R))dx=0;sw.dx=dx;
     sw.kids.forEach(function(x){x.style.transform='translateX('+dx+'px)';});
     var left=dx<0,k=left?sw.L:sw.R;sw.bg.className='swbg '+(left?'l':'r')+(Math.abs(dx)>sw.w*.33?' go':'');
-    sw.bg.innerHTML=left?'<span>'+ACTNAME[k]+'</span><span class="ms">delete</span>':'<span class="ms">archive</span><span>'+ACTNAME[k]+'</span>';
+    var IC={trash:'delete',discard:'delete',forever:'delete_forever',archive:'archive',notspam:'report_off'};
+    sw.bg.innerHTML=left?'<span>'+ACTNAME[k]+'</span><span class="ms">'+IC[k]+'</span>':'<span class="ms">'+IC[k]+'</span><span>'+ACTNAME[k]+'</span>';
   },{passive:false});
   function end(){
     if(!sw)return;var s=sw;sw=null;if(!s.on)return;
     var go=Math.abs(s.dx)>s.w*.33,kind=s.dx<0?s.L:s.R,m=rowMsg(s.row);
     var mv=function(v,ms){s.kids.forEach(function(x){x.style.transition='transform '+ms+'ms ease';x.style.transform=v;});};
-    if(go&&kind&&m){mv('translateX('+(s.dx<0?-s.w:s.w)+'px)',200);setTimeout(function(){runBulk(kind,[m]);setTimeout(function(){swUndo(kind,m);},900);},200);}
+    if(go&&kind&&m&&(kind==='forever'||kind==='discard')&&!confirm(kind==='forever'?'Delete this conversation forever? This can\'t be undone.':'Discard this draft?'))go=false;
+    if(go&&kind&&m){mv('translateX('+(s.dx<0?-s.w:s.w)+'px)',200);setTimeout(function(){runBulk(kind,[m],kind==='forever'||kind==='discard');if(kind==='trash'||kind==='archive'||kind==='notspam')setTimeout(function(){swUndo(kind,m);},900);},200);}
     else{mv('',200);setTimeout(function(){s.kids.forEach(function(x){x.style.transition='';x.style.position='';x.style.zIndex='';x.style.background='';});if(s.bg)s.bg.remove();},220);}
     var cancelClick=function(e){e.stopPropagation();e.preventDefault();document.removeEventListener('click',cancelClick,true);};document.addEventListener('click',cancelClick,true);setTimeout(function(){document.removeEventListener('click',cancelClick,true);},400);
   }
-  window.swUndo=function(kind,m){var el=$('toast');el.innerHTML=esc(kind==='trash'?'Deleted':'Archived')+' <button type="button" id="swUndoB" style="margin-left:12px;background:none;border:0;color:#e2b04a;font-weight:800;font-size:14px;cursor:pointer">Undo</button>';el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){el.classList.remove('on');},6000);
-    $('swUndoB').onclick=function(){el.classList.remove('on');var T=G+'threads/'+m.id,p=kind==='trash'?api(m.acct,T+'/untrash',{method:'POST'}):api(m.acct,T+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({addLabelIds:['INBOX']})});
+  window.swUndo=function(kind,m){var el=$('toast');el.innerHTML=esc(kind==='trash'?'Deleted':kind==='notspam'?'Moved to Inbox':'Archived')+' <button type="button" id="swUndoB" style="margin-left:12px;background:none;border:0;color:#e2b04a;font-weight:800;font-size:14px;cursor:pointer">Undo</button>';el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){el.classList.remove('on');},6000);
+    $('swUndoB').onclick=function(){el.classList.remove('on');var T=G+'threads/'+m.id,p=kind==='notspam'?api(m.acct,T+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({addLabelIds:['SPAM'],removeLabelIds:['INBOX']})}):kind==='trash'?api(m.acct,T+'/untrash',{method:'POST'}):api(m.acct,T+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({addLabelIds:['INBOX']})});
       p.then(function(){toast('Undone');loadInbox();loadUnread();loadFolderCounts();}).catch(function(){toast('Could not undo. Find it in '+(kind==='trash'?'Trash':'All Mail')+'.');});};};
   document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);
 })();
