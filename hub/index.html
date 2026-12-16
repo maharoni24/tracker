@@ -2722,7 +2722,7 @@ function slOpen(){
 }
 function slFetch(){return api(ED.acct,SLAPI+SL.id).then(function(p){SL.p=p;if(SL.cur>=(p.slides||[]).length)SL.cur=Math.max(0,(p.slides||[]).length-1);});}
 function slTexts(page){var out=[];(page.pageElements||[]).forEach(function walk(el){if(el.elementGroup){(el.elementGroup.children||[]).forEach(walk);return;}
-  var sh=el.shape;if(!sh||!sh.text)return;var t=(sh.text.textElements||[]).map(function(x){return x.textRun?x.textRun.content:'';}).join('');out.push({id:el.objectId,type:sh.placeholder&&sh.placeholder.type||sh.shapeType,text:t});});return out;}
+  var sh=el.shape;if(!sh||!(sh.text||sh.placeholder&&/TITLE|SUBTITLE|BODY/.test(sh.placeholder.type)||sh.shapeType==='TEXT_BOX'))return;var t=((sh.text||{}).textElements||[]).map(function(x){return x.textRun?x.textRun.content:'';}).join('');out.push({id:el.objectId,type:sh.placeholder&&sh.placeholder.type||sh.shapeType,text:t});});return out;}
 function slNotes(slide){var np=slide.slideProperties&&slide.slideProperties.notesPage;if(!np)return null;var id=np.notesProperties&&np.notesProperties.speakerNotesObjectId,el=(np.pageElements||[]).filter(function(x){return x.objectId===id;})[0];
   var t=el&&el.shape&&el.shape.text?(el.shape.text.textElements||[]).map(function(x){return x.textRun?x.textRun.content:'';}).join(''):'';return {id:id,text:t};}
 function slThumb(i,size){var s=SL.p.slides[i];if(!s)return;var key=s.objectId+(size||'');if(SL.thumbs[key])return Promise.resolve(SL.thumbs[key]);
