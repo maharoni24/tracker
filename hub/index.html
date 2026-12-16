@@ -3085,9 +3085,9 @@ function renderCPend(){var el=$('cpend');if(!el)return;el.innerHTML=CPEND.map(fu
 function setThread(m){CTHREAD=m?{name:m.thread&&m.thread.name,snip:(m.text||'').slice(0,80),who:m._who||''}:null;var el=$('cthr');if(!el)return;el.hidden=!CTHREAD;
   if(CTHREAD)el.innerHTML=ms('reply')+'<span>Replying in thread'+(CTHREAD.who?' to <b>'+esc(CTHREAD.who)+'</b>':'')+': '+esc(CTHREAD.snip)+'</span><button type="button" data-cthrx aria-label="Cancel thread reply">'+ms('close')+'</button>';if(CTHREAD)$('ctext').focus();}
 function chatUpload(sp,file){
-  var bd='ccu'+Date.now().toString(36),enc=new TextEncoder(),head=enc.encode('--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({filename:file.name})+'\r\n--'+bd+'\r\nContent-Type: '+(file.type||'application/octet-stream')+'\r\n\r\n'),tail=enc.encode('\r\n--'+bd+'--');
-  return file.arrayBuffer().then(function(buf){return authFetch(CHAT_ACCT,'https://chat.googleapis.com/upload/v1/'+sp+'/attachments:upload?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:new Blob([head,buf,tail])});})
-    .then(function(r){if(!r.ok)return r.text().then(function(t){throw {status:r.status,text:t};});return r.json();});
+  if(file.size>25*1024*1024)return Promise.reject({status:413});
+  return file.arrayBuffer().then(function(buf){return keeper({action:'chat_upload',email:CHAT_ACCT,space:sp,name:file.name||'file',type:file.type||'application/octet-stream',b64:bytesB64(buf)});})
+    .then(function(r){if(!r||r.error||!r.attachmentDataRef)throw {status:r&&r.status||(r&&r.error==='too_big'?413:0),text:r&&(r.detail||r.error)};return r;});
 }
 function chatSend(){
   var txt=$('ctext').value.trim(),sp=curSpace,files=CPEND.slice(),thr=CTHREAD;if((!txt&&!files.length)||!sp)return;
