@@ -1987,8 +1987,8 @@ function loadChatImgs(box,stick){
 var QUICK_EMO=['👍','❤️','😂','🎉','🙏','👏','🔥','💯','🙌','😮','😢','✅'];
 function reactToggle(msg,emo){
   var who=meId?'users/'+meId:'users/me';
-  return api(CHAT_ACCT,CHATAPI+msg+'/reactions?pageSize=50&filter='+encodeURIComponent('emoji.unicode = "'+emo+'" AND user.name = "'+who+'"')).catch(function(){return {};}).then(function(r){
-    var mine=(r.reactions||[])[0];
+  return api(CHAT_ACCT,CHATAPI+msg+'/reactions?pageSize=200').catch(function(){return {};}).then(function(r){
+    var mine=meId?(r.reactions||[]).filter(function(x){return x.emoji&&x.emoji.unicode===emo&&x.user&&x.user.name===who;})[0]:null;
     return mine?api(CHAT_ACCT,CHATAPI+mine.name,{method:'DELETE'}):api(CHAT_ACCT,CHATAPI+msg+'/reactions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({emoji:{unicode:emo}})});
   }).then(function(){loadMsgs(false);}).catch(function(e){toast(e&&e.status===403?'Google needs your okay to add reactions. Tap Allow when asked.':'That reaction didn\'t go through.');if(e&&e.status===403)connect(CHAT_ACCT,CHAT_SCOPES);});
 }
