@@ -3146,11 +3146,13 @@ function recSeriesApply(e,scope,body,q,del){   // body = the changes for this oc
       else{delete b.start;delete b.end;}
       return api(e.acct,base+encodeURIComponent(e.rec)+q,{method:'PATCH',headers:json,body:JSON.stringify(b)});
     }
-    var allDay=!!(master.start&&master.start.date),cut=e.origStart-(allDay?86400000:1000);
-    return api(e.acct,base+encodeURIComponent(e.rec)+'?sendUpdates=none',{method:'PATCH',headers:json,body:JSON.stringify({recurrence:recRule(master.recurrence,cut,allDay)})}).then(function(){
+    var allDay=!!(master.start&&master.start.date),cut=e.origStart-(allDay?86400000:1000),lastP=Promise.resolve(0);
+    if((master.recurrence||[]).some(function(l){return /^RRULE:.*COUNT=/.test(l);}))   // "ends after N times": find the real last date so the new half ends the same day
+      lastP=api(e.acct,base+encodeURIComponent(e.rec)+'/instances?maxResults=2500&showDeleted=false').then(function(r){var it=(r.items||[]).map(function(x){var o=x.originalStartTime||x.start;return Date.parse(o.dateTime||o.date);});return it.length?Math.max.apply(null,it):0;}).catch(function(){return 0;});
+    return lastP.then(function(lastMs){if(lastMs)master._last=lastMs;return api(e.acct,base+encodeURIComponent(e.rec)+'?sendUpdates=none',{method:'PATCH',headers:json,body:JSON.stringify({recurrence:recRule(master.recurrence,cut,allDay)})});}).then(function(){
       if(del)return;
       var nb={summary:master.summary,location:master.location,description:master.description,attendees:master.attendees,reminders:master.reminders,colorId:master.colorId,conferenceData:master.conferenceData,
-        recurrence:(master.recurrence||[]).map(function(l){return /^RRULE:/.test(l)?l.replace(/;?COUNT=[^;]*/g,''):l;})};
+        recurrence:master._last?recRule(master.recurrence,master._last+(allDay?0:59000),allDay):(master.recurrence||[]).map(function(l){return /^RRULE:/.test(l)?l.replace(/;?COUNT=[^;]*/g,''):l;})};
       Object.keys(body).forEach(function(k){nb[k]=body[k];});
       if(!nb.start)nb.start=allDay?{date:ymd(new Date(e.start))}:{dateTime:new Date(e.start).toISOString(),timeZone:master.start.timeZone};
       if(!nb.end)nb.end=allDay?{date:ymd(new Date(e.end))}:{dateTime:new Date(e.end).toISOString(),timeZone:master.end.timeZone};
