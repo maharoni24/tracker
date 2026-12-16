@@ -2456,27 +2456,33 @@ function shLoad(keepSel){
   if(!keepSel)edStatus('Loading…');
   return api(ED.acct,SAPI+SH2.id+'?includeGridData=true&ranges='+encodeURIComponent(range)+'&fields='+encodeURIComponent('sheets(data(rowData(values(formattedValue,userEnteredValue,effectiveFormat(textFormat(bold,italic,foregroundColor),backgroundColor,horizontalAlignment))),columnMetadata(pixelSize),rowMetadata(pixelSize)),merges)')).then(function(r){
     var d=(r.sheets&&r.sheets[0]&&r.sheets[0].data&&r.sheets[0].data[0])||{};SH2.rows=d.rowData||[];SH2.colW=(d.columnMetadata||[]).map(function(c){return Math.max(40,Math.min(400,c.pixelSize||100));});
-    shRender();edStatus('All changes saved in Drive');
+    var g=$('shGrid');if(keepSel&&g&&g.dataset.dims===SH2.nrows+'x'+SH2.cols+'x'+SH2.cur)shUpdateCells();else shRender();edStatus('All changes saved in Drive');
   }).catch(function(e){$('edBody').innerHTML='<div class="empty">'+esc(edFail(e,'Sheets'))+'</div>';});
 }
 function cellAt(r,c){var row=SH2.rows[r];return row&&row.values&&row.values[c]||null;}
 function cellRaw(cell){if(!cell||!cell.userEnteredValue)return '';var v=cell.userEnteredValue;return v.formulaValue!=null?v.formulaValue:v.stringValue!=null?v.stringValue:v.numberValue!=null?(cell.formattedValue!=null&&!/[$%,]/.test(cell.formattedValue)&&!isNaN(Number(cell.formattedValue))?cell.formattedValue:String(v.numberValue)):v.boolValue!=null?String(v.boolValue).toUpperCase():'';}
 function rgb(c){if(!c)return '';var f=function(x){return Math.round((x||0)*255);};return 'rgb('+f(c.red)+','+f(c.green)+','+f(c.blue)+')';}
 function shRender(){
-  var h='<div class="shwrap" id="shWrap" tabindex="0"><table class="shgrid" id="shGrid"><thead><tr><th class="corner"></th>';
+  var h='<div class="shwrap" id="shWrap" tabindex="0"><table class="shgrid" id="shGrid" data-dims="'+SH2.nrows+'x'+SH2.cols+'x'+SH2.cur+'"><thead><tr><th class="corner"></th>';
   for(var c=0;c<SH2.cols;c++)h+='<th style="width:'+((SH2.colW&&SH2.colW[c])||100)+'px;min-width:'+((SH2.colW&&SH2.colW[c])||100)+'px" data-shcolh="'+c+'">'+colName(c)+'</th>';
   h+='</tr></thead><tbody>';
   for(var r=0;r<SH2.nrows;r++){h+='<tr><th data-shrowh="'+r+'">'+(r+1)+'</th>';
-    for(c=0;c<SH2.cols;c++){var cell=cellAt(r,c),f=cell&&cell.effectiveFormat||{},tf=f.textFormat||{},st='';
-      if(f.backgroundColor&&!(f.backgroundColor.red===1&&f.backgroundColor.green===1&&f.backgroundColor.blue===1))st+='background:'+rgb(f.backgroundColor)+';';
-      if(tf.bold)st+='font-weight:700;';if(tf.italic)st+='font-style:italic;';if(tf.foregroundColor&&(tf.foregroundColor.red||tf.foregroundColor.green||tf.foregroundColor.blue))st+='color:'+rgb(tf.foregroundColor)+';';
-      var al=f.horizontalAlignment||(cell&&cell.userEnteredValue&&(cell.userEnteredValue.numberValue!=null||cell.userEnteredValue.formulaValue!=null&&!isNaN(Number(String(cell.formattedValue||'').replace(/[$,%]/g,''))))?'RIGHT':'');if(al)st+='text-align:'+al.toLowerCase()+';';
+    for(c=0;c<SH2.cols;c++){var cell=cellAt(r,c),st=cellStyle(cell);
       h+='<td data-r="'+r+'" data-c="'+c+'"'+(st?' style="'+st+'"':'')+'>'+esc(cell&&cell.formattedValue||'')+'</td>';}
     h+='</tr>';}
   h+='</tbody></table>'+(SH2.nrows<((SH2.sheets[SH2.cur].gridProperties||{}).rowCount||0)?'<button class="pill ghost" id="shMoreRows" style="margin:10px">Show more rows</button>':'')+'</div>';
   h+='<div class="shtabs">'+SH2.sheets.map(function(s,i){return '<button class="'+(i===SH2.cur?'on':'')+'" data-shtab="'+i+'">'+esc(s.title)+'</button>';}).join('')+'<button data-shadd title="Add sheet" aria-label="Add sheet">'+ms('add')+'</button></div>';
   $('edBody').innerHTML=h;shPaint();
 }
+function shUpdateCells(){
+  for(var r=0;r<SH2.nrows;r++)for(var c=0;c<SH2.cols;c++){var td=shTd(r,c);if(!td||td.querySelector('.shin'))continue;var cell=cellAt(r,c),t=cell&&cell.formattedValue||'',st=cellStyle(cell);if(td.textContent!==t)td.textContent=t;if((td.getAttribute('style')||'')!==st){if(st)td.setAttribute('style',st);else td.removeAttribute('style');}}
+  shPaint();
+}
+function cellStyle(cell){var f=cell&&cell.effectiveFormat||{},tf=f.textFormat||{},st='';
+      if(f.backgroundColor&&!(f.backgroundColor.red===1&&f.backgroundColor.green===1&&f.backgroundColor.blue===1))st+='background:'+rgb(f.backgroundColor)+';';
+      if(tf.bold)st+='font-weight:700;';if(tf.italic)st+='font-style:italic;';if(tf.foregroundColor&&(tf.foregroundColor.red||tf.foregroundColor.green||tf.foregroundColor.blue))st+='color:'+rgb(tf.foregroundColor)+';';
+      var al=f.horizontalAlignment||(cell&&cell.userEnteredValue&&(cell.userEnteredValue.numberValue!=null||cell.userEnteredValue.formulaValue!=null&&!isNaN(Number(String(cell.formattedValue||'').replace(/[$,%]/g,''))))?'RIGHT':'');if(al)st+='text-align:'+al.toLowerCase()+';';
+      return st;}
 function shPaint(){
   var s=SH2.sel,r1=Math.min(s.r,s.r2),r2=Math.max(s.r,s.r2),c1=Math.min(s.c,s.c2),c2=Math.max(s.c,s.c2);
   document.querySelectorAll('#shGrid td.sel,#shGrid td.cur').forEach(function(td){td.classList.remove('sel','cur');});
@@ -2518,7 +2524,7 @@ function shSet(r,c,v){
 }
 function shRefreshValues(){   // formulas recalculate in Google: pull the new values and formats
   var keep={r:SH2.sel.r,c:SH2.sel.c,r2:SH2.sel.r2,c2:SH2.sel.c2},wrap=$('shWrap'),st=wrap&&wrap.scrollTop,sl=wrap&&wrap.scrollLeft;
-  return shLoad(true).then(function(){SH2.sel=keep;shPaint();var w=$('shWrap');if(w){w.scrollTop=st;w.scrollLeft=sl;}});
+  return shLoad(true).then(function(){var w=$('shWrap');if(w&&w.scrollTop!==st&&!SH2.editing){SH2.sel=keep;shPaint();w.scrollTop=st;w.scrollLeft=sl;}});
 }
 function shRange(){var s=SH2.sel,p=SH2.sheets[SH2.cur];return {sheetId:p.sheetId,startRowIndex:Math.min(s.r,s.r2),endRowIndex:Math.max(s.r,s.r2)+1,startColumnIndex:Math.min(s.c,s.c2),endColumnIndex:Math.max(s.c,s.c2)+1};}
 function hexRgb(h){if(!h||h==='none')return {red:1,green:1,blue:1};var n=parseInt(h.slice(1),16);return {red:(n>>16&255)/255,green:(n>>8&255)/255,blue:(n&255)/255};}
