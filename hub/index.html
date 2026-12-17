@@ -4391,7 +4391,7 @@ var BELL=load('cc_bell',[]),bellSeen=load('cc_bell_seen',0),BELLGONE=load('cc_be
 function bellAdd(o){if(BELLGONE[o.id]||BELL.some(function(x){return x.id===o.id;}))return;o.at=Date.now();BELL.unshift(o);BELL=BELL.slice(0,80);save('cc_bell',BELL);bellCount();if($('bellPanel').classList.contains('on'))renderBell();bellSyncSoon();}
 function bellGone(ids){var n=Date.now();ids.forEach(function(id){BELLGONE[id]=n;});BELL=BELL.filter(function(x){return !BELLGONE[x.id];});save('cc_bell',BELL);save('cc_bell_gone',BELLGONE);bellCount();bellSyncSoon();}
 function bellSyncSoon(){clearTimeout(bellT);bellT=setTimeout(bellSync,1200);}
-function bellSync(){if(!device||bellBusy||accounts.indexOf(OWNER)<0)return;bellBusy=true;   // one shared list across Mac's devices
+function bellSync(){if(!device||accounts.indexOf(OWNER)<0)return;if(bellBusy){bellSyncSoon();return;}bellBusy=true;   // one shared list across Mac's devices
   keeper({action:'bell_sync',items:BELL,gone:BELLGONE,seen:bellSeen}).then(function(r){bellBusy=false;if(!r||!Array.isArray(r.items))return;
     BELLGONE=r.gone||{};BELL=r.items.filter(function(x){return !BELLGONE[x.id];});bellSeen=Math.max(bellSeen,Number(r.seen)||0);
     save('cc_bell',BELL);save('cc_bell_gone',BELLGONE);save('cc_bell_seen',bellSeen);bellCount();if($('bellPanel').classList.contains('on'))renderBell();},function(){bellBusy=false;});}
