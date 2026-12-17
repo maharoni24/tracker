@@ -23,3 +23,19 @@ self.addEventListener('notificationclick', function (e) {
     return self.clients.openWindow(url);
   }));
 });
+
+/* Offline: keep the app itself, its fonts and icons on this device so the Command Center opens without a connection.
+   The page is always fetched fresh first; the saved copy is only used when there's no connection. */
+var SHELL = 'cc-shell-v1';
+self.addEventListener('fetch', function (e) {
+  var req = e.request; if (req.method !== 'GET') return;
+  var u = new URL(req.url);
+  if (req.mode === 'navigate' && u.origin === self.location.origin && u.pathname.indexOf('/hub') === 0) {
+    e.respondWith(fetch(req).then(function (r) { if (r && r.ok) { var c = r.clone(); caches.open(SHELL).then(function (ca) { ca.put('/hub/', c); }); } return r; })
+      .catch(function () { return caches.match('/hub/').then(function (h) { return h || new Response('<h1>Offline</h1><p>Open the Command Center once while online so it can work offline.</p>', { headers: { 'Content-Type': 'text/html' } }); }); }));
+    return;
+  }
+  if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname) || (u.origin === self.location.origin && /^\/hub\/.+\.(png|webmanifest)$/.test(u.pathname))) {
+    e.respondWith(caches.match(req).then(function (h) { return h || fetch(req).then(function (r) { if (r && (r.ok || r.type === 'opaque')) { var c = r.clone(); caches.open(SHELL).then(function (ca) { ca.put(req, c); }); } return r; }); }));
+  }
+});
