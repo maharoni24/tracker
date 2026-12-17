@@ -3825,7 +3825,7 @@ function dealAlerts(){
   DEALS.rows.forEach(function(d){if(DONE_ST.test(d.status))return;var cd=dDate(d.closing),le=dDate(d.listExp),days=cd?Math.round((cd-now)/86400000):null;
     if(cd&&days<0)out.push({d:d,tag:'Closing date passed',cls:'red',k:0});
     else if(cd&&days<=7)out.push({d:d,tag:days===0?'Closing today'+(d.closingTime?' '+d.closingTime:''):'Closing in '+days+' day'+(days>1?'s':''),cls:'gold',k:1+days/10});
-    else if(/contract|accepted|closing set/i.test(d.status)&&!cd)out.push({d:d,tag:'No closing date',cls:'blue',k:3});
+    else if(/closing set/i.test(d.status)&&!cd)out.push({d:d,tag:'Closing Set but no date',cls:'blue',k:3});
     if(le&&/active|coming/i.test(d.status)){var ld=Math.round((le-now)/86400000);if(ld>=0&&ld<=14)out.push({d:d,tag:'Listing expires in '+ld+' day'+(ld===1?'':'s'),cls:'gold',k:2});}
   });
   return out.sort(function(a,b){return a.k-b.k;});
@@ -4675,7 +4675,7 @@ var PIPE={q:'',agent:'',open:{}},CKL=['Inspection done','Mortgage commitment','A
 var PCOLS=[['Coming Soon',/coming/i],['Active',/^active/i],['Accepted Offer',/accepted/i],['Under Contract',/under contract/i],['Closing Set',/closing set/i],['Sold this year',/sold|closed|leased/i]];
 function dealIssues(){var now=sod(new Date()),out=[];DEALS.rows.forEach(function(d){if(DONE_ST.test(d.status))return;var cd=dDate(d.closing),le=dDate(d.listExp);
   if(cd&&cd<now)out.push({d:d,why:'Closing date passed '+cd.toLocaleDateString([], {month:'short',day:'numeric'})+' — mark Sold or update the date',cls:'red'});
-  else if(/contract|accepted|closing set/i.test(d.status)&&!cd)out.push({d:d,why:'No closing date',cls:'gold'});
+  else if(/closing set/i.test(d.status)&&!cd)out.push({d:d,why:'Closing Set but no date entered',cls:'gold'});
   if(le&&le<now&&/active|coming/i.test(d.status))out.push({d:d,why:'Listing agreement expired '+le.toLocaleDateString([], {month:'short',day:'numeric'}),cls:'red'});});return out;}
 function renderPipeline(){var el=$('pipeMain');if(!el)return;
   if(!DEALS.ok){el.innerHTML='<div class="empty">Loading deals…</div>';loadDeals().then(renderPipeline).catch(function(){el.innerHTML='<div class="empty">Could not load deals from the Deal Tracker.</div>';});return;}
