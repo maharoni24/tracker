@@ -1483,8 +1483,8 @@ function go(v){document.body.classList.remove('replyopen');if(typeof closeMore==
   if(v==='drive')loadDrive();
   if(v==='docs')loadDocs();
   if(v==='web')renderWeb();
-  if(v==='settings')renderSettings();
-  if(v==='agents')renderAgents();
+  if(v==='settings')setTimeout(renderSettings,0);
+  if(v==='agents')setTimeout(renderAgents,0);
   if(v!=='chat')clearInterval(chatTimer);
 }
 
