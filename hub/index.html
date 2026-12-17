@@ -4393,8 +4393,8 @@ function bellGone(ids){var n=Date.now();ids.forEach(function(id){BELLGONE[id]=n;
 function bellSyncSoon(){clearTimeout(bellT);bellT=setTimeout(bellSync,1200);}
 function bellSync(){if(!device||accounts.indexOf(OWNER)<0)return;if(bellBusy){bellSyncSoon();return;}bellBusy=true;   // one shared list across Mac's devices
   keeper({action:'bell_sync',items:BELL,gone:BELLGONE,seen:bellSeen}).then(function(r){bellBusy=false;if(!r||!Array.isArray(r.items))return;
-    BELLGONE=r.gone||{};BELL=r.items.filter(function(x){return !BELLGONE[x.id];});bellSeen=Math.max(bellSeen,Number(r.seen)||0);
-    save('cc_bell',BELL);save('cc_bell_gone',BELLGONE);save('cc_bell_seen',bellSeen);bellCount();if($('bellPanel').classList.contains('on'))renderBell();},function(){bellBusy=false;});}
+    var g2=r.gone||{},again=false;Object.keys(BELLGONE).forEach(function(k){if(!g2[k]){g2[k]=BELLGONE[k];again=true;}});BELLGONE=g2;BELL=r.items.filter(function(x){return !BELLGONE[x.id];});bellSeen=Math.max(bellSeen,Number(r.seen)||0);
+    save('cc_bell',BELL);save('cc_bell_gone',BELLGONE);save('cc_bell_seen',bellSeen);bellCount();if($('bellPanel').classList.contains('on'))renderBell();if(again)bellSyncSoon();},function(){bellBusy=false;});}
 function bellCount(){var n=BELL.filter(function(x){return x.at>bellSeen;}).length;document.querySelectorAll('.bn').forEach(function(b){b.textContent=n?(n>9?'9+':n):'';});}
 function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?'now':m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d';}
 function renderBell(){var p=$('bellPanel');
