@@ -1467,6 +1467,7 @@ function unlockGoogle(){
   }}).requestAccessToken();
 }
 function unlock(){
+  if(!LOCK.cred){lockBtns();$('lockErr').textContent=LOCK.kind==='pin'?'Enter your PIN above, or use Google.':'Use Unlock with Google.';return;}
   navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:b64d(LOCK.cred),transports:['internal','hybrid']}],userVerification:'required',timeout:60000}})
     .then(function(){locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');})
     .catch(function(){$('lockErr').textContent='Not unlocked. Try again.';});
@@ -4045,7 +4046,7 @@ document.addEventListener('change',function(ev){
   if(ev.target.id==='lockOn'){if(ev.target.checked){if(LOCK.cred||LOCK.kind==='google'||(LOCK.kind==='pin'&&LOCK.pin)){LOCK.on=true;saveLock();renderLockSet();toast('Lock is on');}else{ev.target.checked=false;asked=false;askLock();}}else{LOCK.on=false;saveLock();renderLockSet();toast('Lock is off');}}
   if(ev.target.id==='lockMins'){LOCK.mins=Number(ev.target.value);saveLock();}
 });
-if(locked){$('lockScr').classList.add('on');}
+if(locked){$('lockScr').classList.add('on');try{lockBtns();}catch(e){}setTimeout(function(){try{lockBtns();}catch(e){}},0);}
 $('lockNow').style.display=LOCK.on?'':'none';$('mtLock').style.display=LOCK.on?'':'none';
 $('mtLock').addEventListener('click',function(){lockNow();});
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.ccref');if(!b)return;b.classList.add('spin');setTimeout(function(){location.reload();},150);});
