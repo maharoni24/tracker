@@ -4813,7 +4813,7 @@ function secSummary(){var el=$('secWeek');if(!el)return;el.innerHTML='<div class
 
 /* ---- wiring ---- */
 document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-licnudge],[data-grp],#agSelOn,#agAll,[data-pdeal],#pipeFixT,[data-qf],[data-unsub],#calFind,[data-ftbook],#ftCopy,#ftLink,[data-chatsearch],[data-csrspace],[data-chatback],[data-tcmv],#csyncNow,#secWeekBtn,[data-tplcal]');
-  if(!t){var r=ev.target.closest&&ev.target.closest('.agrow');if(r&&AGSEL.on){ev.preventDefault();ev.stopImmediatePropagation();}return;}
+  if(!t)return;
   if(t.dataset.licnudge){closeAgent();licNudge(t.dataset.licnudge,t.dataset.n,t.dataset.d);return;}
   if(t.dataset.grp){groupAct(t.dataset.grp);return;}
   if(t.id==='agSelOn'){AGSEL.on=!AGSEL.on;if(!AGSEL.on)AGSEL.ids={};renderAgents();return;}
