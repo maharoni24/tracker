@@ -25,7 +25,7 @@ self.addEventListener('notificationclick', function (e) {
 
 /* Offline: keep the app itself, its fonts and icons on this device so the Command Center opens without a connection.
    The page is checked for updates first; the saved copy is used when the network is slow (2.5 s) or gone. */
-var SHELL = 'cc-shell-v4';
+var SHELL = 'cc-shell-v5';
 // A new version of this helper clears old saved copies and reloads any open Command Center once, so it never stays on an old copy.
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { var old = ks.filter(function (k) { return k !== SHELL && /^cc-shell/.test(k); }); return Promise.all(old.map(function (k) { return caches.delete(k); })).then(function () { return old.length; }); })
@@ -35,14 +35,14 @@ self.addEventListener('fetch', function (e) {
   var req = e.request; if (req.method !== 'GET') return;
   var u = new URL(req.url);
   if (req.mode === 'navigate' && u.origin === self.location.origin && u.pathname.indexOf('/hub') === 0) {
-    // Fast start: ask the network (a quick "has it changed?" check), but if it hasn't answered in 2.5 seconds,
+    // Fast start: ask the network (a quick "has it changed?" check), but if it hasn't answered in 8 seconds,
     // open the copy saved on this phone right away. The fresh copy is still saved for next time.
     var net = fetch(u.href, { cache: 'no-cache', credentials: 'include' }).then(function (r) {
       if (r && r.ok) { var c = r.clone(); caches.open(SHELL).then(function (ca) { ca.put('/hub/', c); }); }
       return r.redirected ? r.text().then(function (t) { return new Response(t, { status: r.status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }); }) : r;
     });
     var saved = caches.match('/hub/'), usedSaved = false;
-    var timer = new Promise(function (res) { setTimeout(res, 2500); }).then(function () { return saved.then(function (h) { if (h) usedSaved = true; return h; }); });
+    var timer = new Promise(function (res) { setTimeout(res, 8000); }).then(function () { return saved.then(function (h) { if (h) usedSaved = true; return h; }); });
     // if the saved copy was shown, compare it with the fresh one; when they differ, tell the page so it can reload into the new version
     e.waitUntil(Promise.all([net, saved]).then(function (rs) { var n = rs[0], o = rs[1]; if (!usedSaved || !n || !o) return;
       return Promise.all([n.clone().text(), o.text()]).then(function (t) { if (t[0] === t[1]) return;
