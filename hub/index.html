@@ -899,7 +899,7 @@ html.tdark .newmenu2 button,html.tdark .bit,html.tdark .seg2 button,html.tdark .
 html.tdark .seg2 button.on{background:#0b1f4d;border-color:#e2b04a;color:#fff}
 html.tdark .bic{filter:brightness(.8)}
 html.tdark h1,html.tdark h2,html.tdark h3{color:var(--ink)}
-html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b small{color:#4a5570!important}html.tdark .dcol.today{background-color:#1b2540!important}html.tdark .mm button.inr{background:#26324d!important;color:var(--ink)}html.tdark .mm button.today{background:#e2b04a!important;color:#0b1f4d!important}
+html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b small{color:#4a5570!important}html.tdark .tabbar button.on{color:#f3e2b5}body.moreopen #fab{display:none!important}html.tdark .dcol.today{background-color:#1b2540!important}html.tdark .mm button.inr{background:#26324d!important;color:var(--ink)}html.tdark .mm button.today{background:#e2b04a!important;color:#0b1f4d!important}
 </style>
 </head>
 <body>
@@ -4237,8 +4237,8 @@ function undoToast(msg,fn){var el=$('toast');el.innerHTML=esc(msg)+' <button typ
 
 /* ---- More sheet (phone) ---- */
 var MORE=[['tracker','Deals'],['meet','Meet'],['drive','Drive'],['docs','Docs'],['web','Web'],['contacts','Contacts'],['search','Search'],['settings','Settings']];
-function openMore(){$('msTiles').innerHTML=MORE.map(function(x){return '<button '+(x[0]==='search'?'data-moresearch="1"':'data-go="'+x[0]+'"')+' class="'+(current===x[0]?'on':'')+'"><span class="mti">'+svg(x[0])+'</span>'+x[1]+'</button>';}).join('');$('moreSheet').classList.add('on');}
-function closeMore(){var m=$('moreSheet');if(m)m.classList.remove('on');}
+function openMore(){$('msTiles').innerHTML=MORE.map(function(x){return '<button '+(x[0]==='search'?'data-moresearch="1"':'data-go="'+x[0]+'"')+' class="'+(current===x[0]?'on':'')+'"><span class="mti">'+svg(x[0])+'</span>'+x[1]+'</button>';}).join('');$('moreSheet').classList.add('on');document.body.classList.add('moreopen');}
+function closeMore(){var m=$('moreSheet');if(m)m.classList.remove('on');document.body.classList.remove('moreopen');}
 
 /* ---- Settings page ---- */
 function themePref(){var p=prefsItem();return (p&&p.theme)||load('cc_theme','light');}
