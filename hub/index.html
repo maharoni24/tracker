@@ -921,6 +921,7 @@ html.tdark .agacts>*:not(:first-child),html.tdark .agrow{border-color:var(--line
 .agrow.sel{cursor:pointer}.agrow.sel input{width:20px;height:20px;accent-color:#0b1f4d;flex-shrink:0}.agrow.sel.on{border-color:var(--gold);background:#fffaf0}
 .agprod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.agprod div{background:var(--bg);border-radius:12px;padding:8px 10px}.agprod small{display:block;font-size:11px;color:var(--mute);font-weight:700}.agprod b{display:block;font-size:20px}.agprod em{font-style:normal;font-size:12px;color:var(--mute)}
 .agnote2{margin:2px 0 0;font-size:11px;color:var(--mute)}
+.agtier{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:#fbefd2;color:#8a5a00;font-weight:800;font-size:12px;padding:4px 10px;border-radius:12px}.agtier .ms{font-size:16px}.agprod em.up{color:var(--green);font-weight:700}.agprod em.dn{color:var(--red);font-weight:700}
 #agNotes{width:100%;min-height:90px;border:1px solid #dfe4ee;border-radius:12px;padding:10px;font:inherit;font-size:14px;resize:vertical;background:var(--card);color:var(--ink)}.agsaved{margin-left:auto;font-size:11px;color:var(--mute);font-weight:600}
 .qchips{display:flex;gap:6px;padding:6px 12px 8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .qchips button{height:30px;display:inline-flex;align-items:center;gap:5px;padding:0 12px 0 9px;border:1px solid #dfe4ee;border-radius:15px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.qchips .ms{font-size:16px;color:var(--mute)}
@@ -4644,12 +4645,26 @@ function agentExtras(a){var box=$('agentCard').querySelector('.agin');if(!box)re
   var t=yr(y),l=yr(y-1),pipe=DEALS.rows.filter(function(d){return String(d.agent||'').toLowerCase()===nm&&/under contract|accepted|closing set/i.test(d.status);}).reduce(function(s,d){return s+num(d.uc||d.sale||d.price);},0);
   var notes=(prefsGet('agnotes',{})||{})[a.email||a.name]||'';
   var ld=pDate(a.lic),ldays=ld?Math.round((ld-sod(new Date()))/864e5):null;
-  var html='<section class="agsec"><h3>'+ms('trending_up')+'Production</h3><div class="agprod"><div><small>'+y+' closed</small><b>'+t.n+'</b><em>'+(money(t.v)||'—')+'</em></div><div><small>'+(y-1)+' closed</small><b>'+l.n+'</b><em>'+(money(l.v)||'—')+'</em></div><div><small>In contract now</small><b>'+money(pipe)+'</b><em>pending volume</em></div></div><p class="agnote2">From the Sold deals in your Deal Tracker.</p></section>'+
+  var html='<section class="agsec" id="agProd"><h3>'+ms('trending_up')+'Production</h3><div class="empty" style="padding:8px">Loading Production Insights…</div></section>'+
     '<section class="agsec"><h3>'+ms('sticky_note_2')+'My private notes<span class="agsaved" id="agSaved"></span></h3><textarea id="agNotes" data-agkey="'+esc(a.email||a.name)+'" placeholder="Only you see these. They sync to your other devices.">'+esc(notes)+'</textarea></section>';
   var deals=box.querySelector('.agsec');if(deals)deals.insertAdjacentHTML('beforebegin',html);
+  loadPI().then(function(pi){var el=$('agProd');if(!el)return;var r=pi.rows[a.name.toLowerCase()]||pi.rows[(a.name.split(/\s+/)[0]+' '+a.name.split(/\s+/).pop()).toLowerCase()];
+    if(!r){el.innerHTML='<h3>'+ms('trending_up')+'Production</h3><div class="empty" style="padding:8px">No Production Insights row for '+esc(a.name)+' yet.</div>';return;}
+    var c=function(l,v,sub){return '<div><small>'+l+'</small><b>'+esc(v&&v!=='-'?v:'—')+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</div>';},vs=r.vs&&r.vs!=='-'?'<em class="'+(/^\+/.test(r.vs)?'up':/^-/.test(r.vs)?'dn':'')+'">'+esc(r.vs)+' vs last year</em>':'';
+    el.innerHTML='<h3>'+ms('trending_up')+'Production'+(r.rank?'<span>#'+esc(r.rank)+'</span>':'')+'</h3>'+(r.tier&&r.tier!=='-'?'<div class="agtier">'+ms('workspace_premium')+esc(r.tier)+'</div>':'')+
+      '<div class="agprod">'+c('YTD earnings',r.ytd,vs)+c('Prior YTD',r.prior)+c('In contract',r.ic)+c('Rolling 12 months',r.r12,'transactions')+c('Listings YTD',r.lst)+c('Active now',r.act)+(r.rent&&r.rent!=='-'?c('Rental commissions',r.rent,(r.rentN&&r.rentN!=='-'?r.rentN+' closed':'')):'')+'</div>'+
+      '<p class="agnote2">From Production Insights (Darwin)'+(r.last&&r.last!=='-'?' · last transaction '+esc(r.last):'')+(pi.updated?' · '+esc(pi.updated):'')+'</p>';}).catch(function(){var el=$('agProd');if(el)el.innerHTML='<h3>'+ms('trending_up')+'Production</h3><div class="empty" style="padding:8px">Could not load Production Insights.</div>';});
   if(a.email&&ldays!==null&&ldays<=90){var acts=box.querySelector('.agacts');if(acts)acts.insertAdjacentHTML('beforeend','<button data-licnudge="'+esc(a.email)+'" data-n="'+esc(a.name)+'" data-d="'+esc(ld.toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'}))+'">'+ms('notification_important')+'License reminder</button>');}
 }
 var agNoteT=null;
+/* Production Insights: the Combined Agent Production sheet (synced from Darwin), cached 10 minutes */
+var PI={at:0,p:null,data:null},PISHEET='https://sheets.googleapis.com/v4/spreadsheets/1sCW0V1_finJVhanUvimMUED92s5TeqKsmUNWgZfOQg4';
+function loadPI(){if(PI.data&&Date.now()-PI.at<600000)return Promise.resolve(PI.data);if(PI.p)return PI.p;
+  PI.p=sheetApi('/values:batchGet?ranges='+encodeURIComponent('Combined Roster!A1:Q300')+'&ranges='+encodeURIComponent('Office Summary!B2'),null,PISHEET).then(function(r){var v=r.valueRanges||[],rows=(v[0]&&v[0].values)||[],hd=-1;
+    for(var i=0;i<rows.length;i++){if(rows[i][1]==='Agent'&&rows[i][0]==='Rank'){hd=i;break;}}var out={};
+    rows.slice(hd+1).forEach(function(x){if(!x[1])return;out[String(x[1]).trim().toLowerCase()]={rank:x[0],office:x[2],tier:x[3],ytd:x[4],prior:x[5],vs:x[6],ic:x[7],rent:x[8],rentN:x[9],total:x[10],r12:x[11],act:x[12],lst:x[13],last:x[14]};});
+    var up=((v[1]&&v[1].values)||[[]])[0][0]||'';PI.data={rows:out,updated:String(up).split(' — ')[0]?'updated '+String(up).split(' — ')[0]:''};PI.at=Date.now();PI.p=null;return PI.data;},function(e){PI.p=null;throw e;});
+  return PI.p;}
 
 /* ---- group messages from the Agents tab ---- */
 var AGSEL={on:false,ids:{},office:'',team:'',lic:false};
