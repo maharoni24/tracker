@@ -800,7 +800,8 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 .attc button{height:34px;display:inline-flex;align-items:center;gap:7px;padding:0 14px 0 10px;border:1px solid #e4e8f1;border-radius:17px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .attc button:hover{border-color:var(--gold)}.attc button b{font-weight:800}.attc .ms{font-size:17px;color:var(--navy)}
 .adot{width:10px;height:10px;border-radius:5px;flex-shrink:0;display:inline-block}
-@media (min-width:1101px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1101px){#v-today .cols{display:block;column-count:2;column-gap:18px}#v-today .cols>section{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;margin:0 0 18px;width:100%}#v-today .cols>section.tchide,#v-today .cols>section.tcoff{display:none!important}}
+.brlist{display:flex;flex-direction:column;gap:8px}.brlist div{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}.brlist .ms{font-size:19px;color:var(--gold);flex-shrink:0}
 .setwrap{display:flex;gap:18px;align-items:flex-start;min-height:0}
 .setnav{position:sticky;top:0;width:230px;flex-shrink:0;padding:10px;display:flex;flex-direction:column;gap:2px}
 .setnav a{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;cursor:pointer}
@@ -833,7 +834,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 .bit{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
 .bit:hover{background:var(--bg)}.bit.new{background:#fff8e8}.bit.new:hover{background:#fdf0d2}
 .bic{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#e8f0fd;color:#1f5fd6}.bic .ms{font-size:19px}
-.bic.chat{background:#e6f6ef;color:#0f9d6e}.bic.event{background:#f1ebfc;color:#7c4dcc}.bic.deal{background:#fdece6;color:#e0623c}
+.bic.chat{background:#e6f6ef;color:#0f9d6e}.bic.brief{background:#fbefd2;color:#b7791f}.bic.event{background:#f1ebfc;color:#7c4dcc}.bic.deal{background:#fdece6;color:#e0623c}
 .btx{flex:1;min-width:0}.btx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.btx small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bat{font-size:11px;color:var(--mute);font-weight:700;flex-shrink:0}
 .bx{width:30px;height:30px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);flex-shrink:0;margin-right:-6px}.bx .ms{font-size:18px}.bx:hover{background:var(--line);color:var(--ink)}
@@ -1040,6 +1041,7 @@ html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b 
         <form class="addtodo" id="todoForm"><label class="sr" for="todoIn">New follow-up</label><input id="todoIn" placeholder="Add a follow-up…"><button class="pill dark" type="submit">Add</button></form>
       </section>
       <section class="card"><div class="hd"><h2>Needs you</h2><button class="link" data-go="inbox">All mail</button></div><div id="tMail"></div></section>
+      <section class="card" id="tBriefCard"><div class="hd"><h2>Morning briefing</h2><button class="link" id="briefRef" style="border:0;background:none;color:#1f5fd6;font-weight:700;cursor:pointer">Refresh</button></div><div id="tBrief"><div class="empty">Loading…</div></div></section>
       <section class="card" id="tWeekCard"><div class="hd"><h2>This week</h2><span style="font-size:12px;color:var(--mute);font-weight:700">Monday to today</span></div><div id="tWeek"></div></section>
       <section class="card" id="tDealsCard" style="display:none"><div class="hd"><h2>Deals</h2><button class="link" data-go="tracker">Open Deal Tracker</button></div><div id="tDeals"></div></section>
       <section class="card" id="tLicCard" style="display:none"><div class="hd"><h2>Licenses expiring</h2><span style="font-size:12px;color:var(--mute);font-weight:700">next 90 days</span></div><div id="tLic"></div></section>
@@ -4415,7 +4417,7 @@ function openBell(btn){var p=$('bellPanel');if(p.classList.contains('on')){p.cla
 function bellGo(o){$('bellPanel').classList.remove('on');
   if(o.k==='mail'){go('inbox');var ab=document.querySelector('#chips [data-filter="all"]');if(filter!=='all'&&ab)ab.click();setTimeout(function(){loadInbox().then(function(){openMsg(o.thread);});},300);}
   else if(o.k==='chat'){go('chat');setTimeout(function(){try{openSpace(o.space);}catch(e){}},400);}
-  else if(o.k==='event')go('calendar');else if(o.k==='rem'){go('today');setTimeout(function(){var tt=$('tTodos');if(tt)tt.scrollIntoView({behavior:'smooth',block:'center'});},200);}else if(o.k==='deal')go('tracker');else if(o.k==='lic'){go('today');var c=$('tLicCard');if(c)c.scrollIntoView({behavior:'smooth'});}}
+  else if(o.k==='event')go('calendar');else if(o.k==='brief'){go('today');setTimeout(function(){var c=$('tBriefCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},200);}else if(o.k==='rem'){go('today');setTimeout(function(){var tt=$('tTodos');if(tt)tt.scrollIntoView({behavior:'smooth',block:'center'});},200);}else if(o.k==='deal')go('tracker');else if(o.k==='lic'){go('today');var c=$('tLicCard');if(c)c.scrollIntoView({behavior:'smooth'});}}
 var evWarned={};
 function eventSoon(){var now=Date.now();(typeof events!=='undefined'?events:[]).forEach(function(x){if(x.allDay||!x.start)return;var d=x.start-now;if(d>0&&d<=10*60000)bellAdd({k:'event',id:'e'+x.title+x.start,t:x.title,s:'Starts at '+fmtTime(new Date(x.start)),icon:'event'});});}
 
@@ -4820,16 +4822,21 @@ function chatSearch(q){var my=++CSR.n,box=$('convo');document.body.classList.add
     el.innerHTML=res.length?res.map(function(x){var who=x.m.sender&&(people[x.m.sender.name]||x.m.sender.displayName)||'';return '<button class="csr" data-csrspace="'+esc(x.sp.name)+'"><b>'+esc(spaceLabel(x.sp))+'</b><small>'+esc((who?who+' · ':'')+new Date(x.m.createTime).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</small><span>'+hi(x.m.text)+'</span></button>';}).join('')+'<p class="fthelp">Searched the last 4 months of your 40 most active chats.</p>':'<div class="empty">No messages found in the last 4 months of your 40 most active chats.</div>';});}
 
 /* ---- Today layout (choose and reorder cards) + week wrap-up ---- */
-var TCARDS=[['attn','Needs your attention'],['stats','Quick numbers'],['tWeekCard','Week wrap-up'],['tc-day','Your day'],['tc-fu','Follow-ups'],['tc-mail','Needs you (email)'],['tDealsCard','Deals'],['tLicCard','Licenses expiring'],['tBdayCard','Birthdays']];
+var TCARDS=[['attn','Needs your attention'],['stats','Quick numbers'],['tBriefCard','Morning briefing'],['tWeekCard','Week wrap-up'],['tc-day','Your day'],['tc-fu','Follow-ups'],['tc-mail','Needs you (email)'],['tDealsCard','Deals'],['tLicCard','Licenses expiring'],['tBdayCard','Birthdays']];
 function tId(){var p=function(inner,id){var e=$(inner);var s=e&&e.closest('section.card');if(s&&!s.id)s.id=id;};p('tEvents','tc-day');p('tTodos','tc-fu');p('tMail','tc-mail');var st=document.querySelector('#v-today .stats');if(st&&!st.id)st.id='stats';}
 function todayPref(){var t=prefsGet('today',null)||{};return {order:Array.isArray(t.order)?t.order:[],hide:Array.isArray(t.hide)?t.hide:[],weekAlways:!!t.weekAlways};}
 function tOrder(){var t=todayPref(),o=t.order.filter(function(k){return TCARDS.some(function(c){return c[0]===k;});});TCARDS.forEach(function(c){if(o.indexOf(c[0])<0)o.push(c[0]);});return o;}
-function applyToday(){tId();var t=todayPref(),o=tOrder();o.forEach(function(k,i){var e=$(k);if(!e)return;e.style.order=i;e.classList.toggle('tchide',t.hide.indexOf(k)>=0);});
+function applyToday(){tId();var t=todayPref(),o=tOrder();o.forEach(function(k,i){var e=$(k);if(!e)return;e.style.order=i;e.classList.toggle('tchide',t.hide.indexOf(k)>=0);if(e.parentNode&&e.parentNode.classList.contains('cols'))e.parentNode.appendChild(e);});
   var wk=$('tWeekCard');if(wk){var dw=new Date().getDay(),show=t.weekAlways||dw===5||dw===6||dw===0;wk.classList.toggle('tcoff',!show);}}
 function saveToday(t){setPref('today',t);applyToday();renderTodaySet();}
 function renderTodaySet(){var el=$('setTodayCards');if(!el)return;var t=todayPref(),o=tOrder();
   el.innerHTML=o.map(function(k,i){var c=TCARDS.filter(function(x){return x[0]===k;})[0];return '<div class="tcrow"><label><input type="checkbox" data-tchide="'+k+'"'+(t.hide.indexOf(k)<0?' checked':'')+'>'+esc(c[1])+'</label><button class="icb" data-tcmv="'+k+'" data-d="-1" aria-label="Move up"'+(i?'':' disabled')+'>'+ms('arrow_upward')+'</button><button class="icb" data-tcmv="'+k+'" data-d="1" aria-label="Move down"'+(i<o.length-1?'':' disabled')+'>'+ms('arrow_downward')+'</button></div>';}).join('')+
    '<label class="setrow" style="margin-top:8px"><input type="checkbox" id="tcWeek"'+(t.weekAlways?' checked':'')+'><span><b>Show the week wrap-up every day</b><small>Otherwise it shows Friday through Sunday.</small></span></label>';}
+function renderBrief(){var el=$('tBrief');if(!el||!device||accounts.indexOf(OWNER)<0)return;
+  keeper({action:'brief_get'}).then(function(r){if(!r||!r.msg){el.innerHTML='<div class="empty">Could not load the briefing.</div>';return;}var lines=String(r.msg.body||'').split('\n'),ic=['event','home_work','warning','badge','checklist','mail'];
+    el.innerHTML='<div class="brlist">'+lines.map(function(l){var i=/calendar/i.test(l)?'event':/closing/i.test(l)&&/passed/i.test(l)?'warning':/closing/i.test(l)?'home_work':/license/i.test(l)?'badge':/follow-up/i.test(l)?'checklist':/email/i.test(l)?'mail':'info';return '<div>'+ms(i)+'<span>'+esc(l)+'</span></div>';}).join('')+'</div><p class="agnote2" style="margin-top:8px">Sent to your phone at 7 AM'+(r.sentDay===ymd(new Date())?' today':'')+' when alerts are on · this is the live version.</p>';}).catch(function(){el.innerHTML='<div class="empty">Could not load the briefing.</div>';});}
+document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('#briefRef')){$('tBrief').innerHTML='<div class="empty">Loading…</div>';renderBrief();}});
+setTimeout(renderBrief,5000);setInterval(function(){if(current==='today'&&!document.hidden)renderBrief();},15*60000);
 function renderWeek(){var el=$('tWeek');if(!el)return;var ws=weekStart(),we=new Date(ws.getTime()+7*864e5),inW=function(d){return d&&d>=ws&&d<we;};
   var closings=DEALS.rows.filter(function(d){return inW(dDate(d.closing))&&!/withdrawn|cancel/i.test(d.status);}),added=DEALS.rows.filter(function(d){return inW(dDate(d.created));}),uc=DEALS.rows.filter(function(d){return inW(dDate(d.accept));});
   var fu=todos.filter(function(t){return !t.prefs&&t.done&&t.doneAt&&t.doneAt>=ws.getTime();}).length,vol=closings.reduce(function(s,d){return s+num(d.sale||d.uc||d.price);},0);
