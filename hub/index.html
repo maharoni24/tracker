@@ -1455,7 +1455,7 @@ function askLock(force){
   });
 }
 function lockNow(){if(!LOCK.on||(LOCK.kind==='key'&&!LOCK.cred)||locked)return;locked=true;$('lockErr').textContent='';lockBtns();$('lockScr').classList.add('on');document.querySelectorAll('.modal.on').forEach(function(m){if(m.id!=='lockScr')m.classList.remove('on');});}
-function lockBtns(){var pin=LOCK.kind==='pin'&&LOCK.pin,k=LOCK.kind==='key'||(pin&&!!LOCK.cred);$('lockScr').classList.toggle('haspin',!!pin);try{pinUnlockUI();}catch(e){}$('unlockBtn').style.display=k?'':'none';$('unlockTxt').textContent=LOCK.plat===false?'Unlock with my phone or key':'Unlock with '+lockWord();$('unlockG').style.display=(k&&!pin)?'none':'';}
+function lockBtns(){var pin=LOCK.kind==='pin'&&LOCK.pin,k=LOCK.kind==='key'||(pin&&!!LOCK.cred);$('lockScr').classList.toggle('haspin',!!pin);try{pinUnlockUI();}catch(e){}$('unlockBtn').style.display=k?'':'none';$('unlockTxt').textContent=LOCK.plat===false?'Unlock with my phone or key':'Unlock with '+lockWord();$('unlockG').style.display='';}   // Google sign-in is always offered as a way back in
 function unlockGoogle(){
   if(!gisReady()){$('lockErr').textContent='Google sign-in is still loading. Try again in a moment.';return;}
   google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:'openid email',hint:OWNER,prompt:'consent',callback:function(r){
