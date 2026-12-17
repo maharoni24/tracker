@@ -802,6 +802,11 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 .adot{width:10px;height:10px;border-radius:5px;flex-shrink:0;display:inline-block}
 @media (min-width:1101px){#v-today .cols{display:block;column-count:2;column-gap:18px}#v-today .cols>section{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;margin:0 0 18px;width:100%}#v-today .cols>section.tchide,#v-today .cols>section.tcoff{display:none!important}}
 .alstat{display:flex;gap:8px;align-items:flex-start;font-size:13px;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:6px;line-height:1.45}.alstat .ms{font-size:18px;color:#1f5fd6}
+.pinpad{display:flex;flex-direction:column;align-items:center;gap:16px;margin:6px 0}.pdots{display:flex;gap:12px;height:16px}.pdots i{width:14px;height:14px;border-radius:7px;border:2px solid #9aa6bf}.pdots i.on{background:#e2b04a;border-color:#e2b04a}.pdots i.ghost{opacity:.3}
+.pkeys{display:grid;grid-template-columns:repeat(3,72px);gap:12px}.pkeys button{width:72px;height:72px;border-radius:36px;border:0;background:rgba(255,255,255,.12);color:inherit;font:inherit;font-size:26px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center}.pkeys button:active{background:rgba(226,176,74,.45)}
+.pinsheet .pkeys button{background:var(--bg);color:var(--ink)}.pinsheet{max-width:360px;align-items:center;text-align:center}.pinsheet .btns{justify-content:center}
+.pinpad.shake{animation:pshake .35s}@keyframes pshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pinlbl{margin:0;font-weight:700}.pinwait{font-size:14px;max-width:280px}#lockScr.haspin #unlockBtn{background:transparent;border:1px solid rgba(255,255,255,.35);font-size:14px;height:42px}
 .brlist{display:flex;flex-direction:column;gap:8px}.brlist div{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}.brlist .ms{font-size:19px;color:var(--gold);flex-shrink:0}
 .setwrap{display:flex;gap:18px;align-items:flex-start;min-height:0}
 .setnav{position:sticky;top:0;width:230px;flex-shrink:0;padding:10px;display:flex;flex-direction:column;gap:2px}
@@ -1272,7 +1277,7 @@ html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="gbox2"><div class="mk">CC</div><h1 class="serif" id="gateT">Private</h1><p id="gateP">This Command Center is private. Sign in with an account that belongs to it.</p><button id="gateIn"><span class="ms">login</span>Sign in with Google</button><button id="gateCancel" class="gsec" style="display:none">Cancel</button></div></div>
 <div id="reader2" class="rdov" role="dialog" aria-modal="true" aria-label="Reader"><header class="rdhead"><button class="icb" id="rdClose" title="Close" aria-label="Close reader"><span class="ms">close</span></button><button class="icb" id="rdBack" title="Back" aria-label="Back"><span class="ms">arrow_back</span></button><button class="icb" id="rdFwd" title="Forward" aria-label="Forward"><span class="ms">arrow_forward</span></button><div class="rdt"><b id="rdTitle"></b><small id="rdUrl"></small></div><button class="icb" id="rdReload" title="Reload" aria-label="Reload"><span class="ms">refresh</span></button><button class="icb" id="rdPin" title="Add to Quick links" aria-label="Add to Quick links"><span class="ms">bookmark_add</span></button><button class="pill dark" id="rdSafari" title="Open in Safari"><span class="ms">open_in_new</span><span class="lbl">Open in Safari</span></button></header><iframe id="rdFrame" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Page"></iframe></div>
 <div id="ed" class="edov" role="dialog" aria-modal="true" aria-label="Editor"><header class="edhead"><button id="edBack" class="icb" title="Back" aria-label="Close editor"><span class="ms">arrow_back</span></button><span class="dxb" id="edIcon"></span><div class="edtitle"><input id="edName" aria-label="File name"><small id="edStat"></small></div><button id="edShare" class="pill ghost" title="Share"><span class="ms">person_add</span><span class="lbl">Share</span></button><button id="edGoogle" class="pill dark" title="Open in Google"><span class="ms">open_in_new</span><span class="lbl">Open in Google</span></button></header><div id="edTools"></div><div id="edBody" class="edbody"></div></div>
-<div id="lockScr" role="dialog" aria-modal="true" aria-labelledby="lockT"><div class="gbox2"><div class="mk">MA</div><h1 class="serif" id="lockT">Locked</h1><p>Your Command Center locked itself to keep your accounts private.</p><button id="unlockBtn"><span class="ms">fingerprint</span><span id="unlockTxt">Unlock</span></button><button id="unlockG" class="gsec" style="display:none"><span class="ms">login</span>Unlock with Google</button><p style="font-size:12px" id="lockErr"></p></div></div>
+<div id="lockScr" role="dialog" aria-modal="true" aria-labelledby="lockT"><div class="gbox2"><div class="mk">MA</div><h1 class="serif" id="lockT">Locked</h1><p>Your Command Center locked itself to keep your accounts private.</p><div id="lockPin" style="display:none"></div><button id="unlockBtn"><span class="ms">fingerprint</span><span id="unlockTxt">Unlock</span></button><button id="unlockG" class="gsec" style="display:none"><span class="ms">login</span>Unlock with Google</button><p style="font-size:12px" id="lockErr"></p></div></div>
 
 <script>
 (function(){
@@ -1420,7 +1425,7 @@ function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a;}
 function lockSupported(){return !!(window.PublicKeyCredential&&navigator.credentials);}
 function renderLockSet(){
   var el=$('lockSet');if(!el)return;
-  var how=LOCK.on?(LOCK.kind==='google'?'Opens with: Google sign-in (Personal Gmail)':LOCK.plat===false?'Opens with: your phone or security key':'Opens with: '+lockWord()):'';
+  var how=LOCK.on?(LOCK.kind==='pin'?'Opens with: your '+(LOCK.pin&&LOCK.pin.len||'')+'-digit PIN'+(LOCK.cred?' (or '+lockWord()+')':''):LOCK.kind==='google'?'Opens with: Google sign-in (Personal Gmail)':LOCK.plat===false?'Opens with: your phone or security key':'Opens with: '+lockWord()):'';
   el.innerHTML='<b style="display:flex;align-items:center;gap:8px"><span class="ms">shield_lock</span>Auto-lock on this device</b>'+(how?'<div style="font-size:13px;color:var(--mute)">'+esc(how)+' · <button type="button" class="addlink" id="lockRedo" style="font-size:13px">Change</button></div>':'')+'<div class="rowx"><label class="chkrow"><input type="checkbox" id="lockOn"'+(LOCK.on?' checked':'')+'> Lock the Command Center</label><span>after</span><select id="lockMins" style="height:34px;border:1px solid #dfe4ee;border-radius:10px">'+[[1,'1 minute'],[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes'],[60,'1 hour'],[240,'4 hours']].map(function(o){return '<option value="'+o[0]+'"'+(LOCK.mins===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select><span>away, and every time it opens.</span></div>';
 }
 function saveLock(){save('cc_lock',LOCK);$('lockNow').style.display=LOCK.on?'':'none';$('mtLock').style.display=LOCK.on?'':'none';}
@@ -1435,21 +1440,22 @@ function setupLock(){
 }
 function setupGoogleLock(){LOCK.kind='google';LOCK.cred='';LOCK.on=true;saveLock();renderLockSet();toast('Lock is on. Signing in with your Personal Gmail will open it.');}
 var asked=false;
-function askLock(){
-  if(asked||LOCK.on||!accounts.length||PENDING)return;asked=true;
+function askLock(force){
+  if(!force&&(asked||LOCK.on||!accounts.length||PENDING))return;asked=true;
   platformOk().then(function(plat){
     var m=document.createElement('div');m.className='modal on';m.id='lockAsk';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
-    m.innerHTML='<div class="sheet" style="max-width:460px"><h3 class="serif" style="display:flex;align-items:center;gap:10px"><span class="ms">shield_lock</span>Protect this device</h3><p style="margin:0;color:#56617a;font-size:14px;line-height:1.55">Your Command Center locks itself when you step away, so nobody who picks up this device can see your email, calendar or deals. '+(plat?'You\'ll open it with <b>'+lockWord()+'</b>.':'This device has no built-in lock, so you can use your phone (scan a code) or a security key, or sign in with your Personal Gmail.')+'</p><div class="btns" style="flex-wrap:wrap"><button class="pill ghost" data-later>Remind me next time</button>'+(plat?'':'<button class="pill ghost" data-glock>Use Google sign-in</button>')+'<button class="pill dark" data-setlock>'+(plat?'Turn on lock':'Use my phone or key')+'</button></div></div>';
+    m.innerHTML='<div class="sheet" style="max-width:460px"><h3 class="serif" style="display:flex;align-items:center;gap:10px"><span class="ms">shield_lock</span>Protect this device</h3><p style="margin:0;color:#56617a;font-size:14px;line-height:1.55">Your Command Center locks itself when you step away, so nobody who picks up this device can see your email, calendar or deals. '+(plat?'You\'ll open it with <b>'+lockWord()+'</b>.':'This device has no built-in lock, so you can use your phone (scan a code) or a security key, or sign in with your Personal Gmail.')+'</p><div class="btns" style="flex-wrap:wrap"><button class="pill ghost" data-later>'+(force?'Cancel':'Remind me next time')+'</button><button class="pill ghost" data-pinlock>Use a PIN</button>'+(plat?'':'<button class="pill ghost" data-glock>Use Google sign-in</button>')+'<button class="pill dark" data-setlock>'+(plat?'Turn on lock':'Use my phone or key')+'</button></div></div>';
     document.body.appendChild(m);
     m.addEventListener('click',function(ev){var t=ev.target.closest('button');if(!t)return;
       if(t.hasAttribute('data-later'))m.remove();
       if(t.hasAttribute('data-glock')){setupGoogleLock();m.remove();}
+      if(t.hasAttribute('data-pinlock')){m.remove();pinSetup().catch(function(){});}
       if(t.hasAttribute('data-setlock'))setupLock().then(function(){m.remove();}).catch(function(){toast(plat?'The lock wasn\'t set up. Try again, or use Google sign-in.':'That didn\'t work. You can use Google sign-in instead.');if(!m.querySelector('[data-glock]')){var g=document.createElement('button');g.className='pill ghost';g.setAttribute('data-glock','');g.textContent='Use Google sign-in';m.querySelector('.btns').insertBefore(g,t);}});
     });
   });
 }
 function lockNow(){if(!LOCK.on||(LOCK.kind==='key'&&!LOCK.cred)||locked)return;locked=true;$('lockErr').textContent='';lockBtns();$('lockScr').classList.add('on');document.querySelectorAll('.modal.on').forEach(function(m){if(m.id!=='lockScr')m.classList.remove('on');});}
-function lockBtns(){var k=LOCK.kind==='key';$('unlockBtn').style.display=k?'':'none';$('unlockTxt').textContent=LOCK.plat===false?'Unlock with my phone or key':'Unlock with '+lockWord();$('unlockG').style.display=k?'none':'';}
+function lockBtns(){var pin=LOCK.kind==='pin'&&LOCK.pin,k=LOCK.kind==='key'||(pin&&!!LOCK.cred);$('lockScr').classList.toggle('haspin',!!pin);try{pinUnlockUI();}catch(e){}$('unlockBtn').style.display=k?'':'none';$('unlockTxt').textContent=LOCK.plat===false?'Unlock with my phone or key':'Unlock with '+lockWord();$('unlockG').style.display=(k&&!pin)?'none':'';}
 function unlockGoogle(){
   if(!gisReady()){$('lockErr').textContent='Google sign-in is still loading. Try again in a moment.';return;}
   google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:'openid email',hint:OWNER,prompt:'consent',callback:function(r){
@@ -1468,7 +1474,7 @@ function unlock(){
 ['mousemove','keydown','touchstart','scroll','click'].forEach(function(n){document.addEventListener(n,function(){if(!locked)lastAct=Date.now();},{passive:true,capture:true});});
 setInterval(function(){if(LOCK.on&&!locked&&Date.now()-lastAct>LOCK.mins*60000)lockNow();},15000);
 document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(LOCK.on&&!locked&&Date.now()-lastAct>LOCK.mins*60000)lockNow();});
-if(LOCK.on&&(LOCK.cred||LOCK.kind==='google')){locked=true;}
+if(LOCK.on&&(LOCK.cred||LOCK.kind==='google'||(LOCK.kind==='pin'&&LOCK.pin))){locked=true;}
 function ago(t){var s=(Date.now()-t)/1000;return s<900?'Active now':s<3600*20?Math.round(s/3600)+' h ago':s<86400*45?Math.round(s/86400)+' days ago':new Date(t).toLocaleDateString();}
 function renderDevices(){
   var el=$('devSet');if(!el)return;if(!device){el.innerHTML='';return;}
@@ -4030,13 +4036,13 @@ applyOrder();
 $('gateIn').addEventListener('click',function(){connect();});
 $('unlockBtn').addEventListener('click',unlock);$('unlockG').addEventListener('click',unlockGoogle);
 $('gateCancel').addEventListener('click',function(){keeper({action:'signout_all'}).catch(function(){});clearTimeout(pendT);PENDING=false;device='';save('cc_device','');renderGate();});
-document.addEventListener('click',function(ev){if(ev.target.id==='lockRedo'){LOCK={on:false,cred:'',mins:LOCK.mins||15};saveLock();asked=false;askLock();}});
+document.addEventListener('click',function(ev){if(ev.target.id==='lockRedo'){asked=false;askLock(true);}});
 $('lockNow').addEventListener('click',function(){lockNow();});
 document.addEventListener('change',function(ev){
   var at2=ev.target;if(at2.id==='alOn'||at2.id==='alChat'||at2.id==='alMeet'||at2.id==='alRemind'||at2.id==='alBrief'||(at2.dataset&&at2.dataset.almail)){
     if(at2.id==='alOn'){ALERT.on=at2.checked;if(ALERT.on&&!ALERT.mail.length)ALERT.mail=accounts.slice();}else if(at2.id==='alChat')ALERT.chat=at2.checked;else if(at2.id==='alMeet')ALERT.meet=at2.checked;else if(at2.id==='alRemind')ALERT.remind=at2.checked;else if(at2.id==='alBrief')ALERT.brief=at2.checked;else{var e3=at2.dataset.almail;ALERT.mail=ALERT.mail.filter(function(x){return x!==e3;});if(at2.checked)ALERT.mail.push(e3);}
     save('cc_alert',ALERT);alertSync().then(function(){toast(ALERT.on?'Alerts are on for this device':'Alerts are off for this device');renderAlertSet();}).catch(function(e){if(e&&e.perm){ALERT.on=false;save('cc_alert',ALERT);toast('Allow notifications for this site in your browser settings, then try again.');}else toast('Could not turn on alerts. Try again.');renderAlertSet();});return;}
-  if(ev.target.id==='lockOn'){if(ev.target.checked){if(LOCK.cred||LOCK.kind==='google'){LOCK.on=true;saveLock();renderLockSet();toast('Lock is on');}else{ev.target.checked=false;asked=false;askLock();}}else{LOCK.on=false;saveLock();renderLockSet();toast('Lock is off');}}
+  if(ev.target.id==='lockOn'){if(ev.target.checked){if(LOCK.cred||LOCK.kind==='google'||(LOCK.kind==='pin'&&LOCK.pin)){LOCK.on=true;saveLock();renderLockSet();toast('Lock is on');}else{ev.target.checked=false;asked=false;askLock();}}else{LOCK.on=false;saveLock();renderLockSet();toast('Lock is off');}}
   if(ev.target.id==='lockMins'){LOCK.mins=Number(ev.target.value);saveLock();}
 });
 if(locked){$('lockScr').classList.add('on');}
@@ -4909,6 +4915,36 @@ function openTrackerDeal(id){if(!id){go('tracker');return;}closeAgent();go('trac
 window.addEventListener('message',function(ev){if(!/-script\.googleusercontent\.com$/.test(ev.origin))return;var d=ev.data||{};if(d.dtApp==='openAck'&&ODEAL.id&&String(d.id)===ODEAL.id){ODEAL.id=null;clearInterval(ODEAL.t);}});
 document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-opendeal]');if(!t)return;var inner=ev.target.closest('[data-agent]');if(inner&&inner!==t&&t.contains(inner))return;ev.preventDefault();ev.stopPropagation();openTrackerDeal(t.dataset.opendeal);},true);
 document.addEventListener('click',function(ev){if(!ev.target.closest||!ev.target.closest('#ccFresh'))return;toast('Loading the newest version…');var p=[];try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return /^cc-shell/.test(k);}).map(function(k){return caches.delete(k);}));}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistration('/hub/').then(function(r){return r&&r.update();}));}catch(e){}Promise.all(p).catch(function(){}).then(function(){location.replace('/hub/?v='+Date.now()+'#settings');});});
+/* ---- PIN unlock (stored only on this device as a salted PBKDF2 hash; 5 wrong tries pauses the PIN for 5 minutes) ---- */
+function pinHash(pin,salt){var enc=new TextEncoder();return crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:b64d(salt),iterations:150000,hash:'SHA-256'},k,256);}).then(b64e);}
+function padHtml(){return '<div class="pdots"></div><div class="pkeys">'+[1,2,3,4,5,6,7,8,9,'',0,'del'].map(function(k){return k===''?'<span></span>':'<button type="button" data-pk="'+k+'">'+(k==='del'?ms('backspace'):k)+'</button>';}).join('')+'</div>';}
+function bindPad(box,o){var v='';var dots=box.querySelector('.pdots');
+  var draw=function(){var n=o.len||Math.max(4,v.length);dots.innerHTML=Array.from({length:o.len||6},function(_,i){return '<i class="'+(i<v.length?'on':'')+(o.len||i<Math.max(4,v.length+1)?'':' ghost')+'"></i>';}).join('');if(o.onchange)o.onchange(v);};
+  var press=function(k){if(box.classList.contains('busy'))return;if(k==='del')v=v.slice(0,-1);else if(v.length<(o.len||6))v+=String(k);draw();if(o.len&&v.length===o.len){var p=v;v='';box.classList.add('busy');o.done(p,function(ok){box.classList.remove('busy');if(!ok){box.classList.add('shake');setTimeout(function(){box.classList.remove('shake');},400);}draw();});}};
+  box.addEventListener('click',function(ev){var b=ev.target.closest('[data-pk]');if(b)press(b.dataset.pk);});
+  box._key=function(ev){if(/^[0-9]$/.test(ev.key)){press(ev.key);ev.preventDefault();}else if(ev.key==='Backspace'){press('del');ev.preventDefault();}else if(ev.key==='Enter'&&!o.len&&v.length>=4&&o.done){o.done(v,function(){});}};
+  document.addEventListener('keydown',box._key);box._get=function(){return v;};box._clear=function(){v='';draw();};draw();}
+function pinSetup(){return new Promise(function(res,rej){
+  var m=document.createElement('div');m.className='modal on pinmodal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML='<div class="sheet pinsheet"><h3 class="serif" id="pinT">Choose a PIN</h3><p class="sethelp" id="pinS">4 to 6 digits. It only works on this device.</p><div class="pinpad">'+padHtml()+'</div><div class="btns"><button class="pill ghost" data-pincancel>Cancel</button><button class="pill dark" data-pinnext disabled>Next</button></div></div>';
+  document.body.appendChild(m);var pad=m.querySelector('.pinpad'),first=null,close=function(){document.removeEventListener('keydown',pad._key);m.remove();};
+  var next=m.querySelector('[data-pinnext]');
+  bindPad(pad,{onchange:function(v){next.disabled=v.length<4;},done:function(){next.click();}});
+  m.addEventListener('click',function(ev){if(ev.target.closest('[data-pincancel]')){close();rej();return;}
+    if(ev.target.closest('[data-pinnext]')){var v=pad._get();if(v.length<4)return;
+      if(first===null){first=v;pad._clear();$('pinT').textContent='Enter it again';$('pinS').textContent='Type the same PIN to confirm.';next.textContent='Turn on';return;}
+      if(v!==first){first=null;pad._clear();$('pinT').textContent='Choose a PIN';$('pinS').textContent='Those didn\'t match. Choose your PIN again.';next.textContent='Next';return;}
+      var salt=b64e(rnd(16));next.disabled=true;pinHash(v,salt).then(function(h){LOCK.pin={h:h,salt:salt,len:v.length};LOCK.kind='pin';LOCK.on=true;LOCK.tries=0;LOCK.pinWait=0;saveLock();renderLockSet();close();toast('Lock is on. Your '+v.length+'-digit PIN opens it.');res();});}});});}
+function pinUnlockUI(){var box=$('lockPin');if(!box)return;var on=LOCK.kind==='pin'&&LOCK.pin;box.style.display=on?'':'none';if(!on)return;
+  var wait=LOCK.pinWait&&LOCK.pinWait>Date.now();
+  box.innerHTML=wait?'<p class="pinwait">Too many wrong tries. Use '+(LOCK.cred?lockWord()+' or ':'')+'Google below, or wait '+Math.ceil((LOCK.pinWait-Date.now())/60000)+' min.</p>':'<p class="pinlbl">Enter your PIN</p><div class="pinpad">'+padHtml()+'</div>';
+  if(box._key)document.removeEventListener('keydown',box._key);
+  if(wait){setTimeout(function(){if(locked)pinUnlockUI();},30000);return;}
+  var pad=box.querySelector('.pinpad');bindPad(pad,{len:LOCK.pin.len,done:function(p,cb){pinHash(p,LOCK.pin.salt).then(function(h){
+    if(h===LOCK.pin.h){LOCK.tries=0;saveLock();document.removeEventListener('keydown',pad._key);cb(true);locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');return;}
+    LOCK.tries=(LOCK.tries||0)+1;var left=5-LOCK.tries;if(left<=0){LOCK.tries=0;LOCK.pinWait=Date.now()+5*60000;saveLock();document.removeEventListener('keydown',pad._key);pinUnlockUI();return;}
+    saveLock();$('lockErr').textContent='Wrong PIN. '+left+' tr'+(left===1?'y':'ies')+' left.';cb(false);});}});box._key=pad._key;}
+
 window.__ccok=1;
 })();
 </script>
