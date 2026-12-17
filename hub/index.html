@@ -522,6 +522,26 @@ body.edopen{overflow:hidden}
 .msnew{display:flex;gap:8px;flex-wrap:wrap}.msnew input{flex:1;min-width:200px}.msfil{display:flex;flex-direction:column;gap:10px;background:#f7f9fc;border-radius:14px;padding:12px}.msgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.msacts{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px}.msacts label{display:flex;align-items:center;gap:6px}.msacts input[type=checkbox]{height:auto!important;width:16px}.msacts select{height:34px!important}.msfil .pill{align-self:flex-start}
 .mslink{opacity:.85}
 @media (max-width:900px){.msgrid{grid-template-columns:1fr}.rted{min-height:140px}}
+
+/* reply card, Gmail style */
+.rbar{display:flex;gap:10px;flex-wrap:wrap;padding:6px 0 2px}.rbar button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:20px;border:1px solid #c4c7c5;background:#fff;font-weight:600;font-size:14px;color:#1f2937;cursor:pointer}.rbar button:hover{background:#f2f5fa}.rbar .ms{font-size:19px}
+.replybox.rclosed{display:none!important}
+.replybox{background:#fff!important;border:1px solid #dfe4ee;box-shadow:0 2px 10px rgba(16,26,51,.08);gap:6px!important;padding:10px 14px!important}
+.rhead{display:flex;align-items:center;gap:8px}.rhead #rMode{flex:1;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink);min-width:0}.rhead #rMode .ms{font-size:19px;color:#56617a}.rhead #rMode small{font-weight:500;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhead .rx{width:32px;height:32px}.rsendtop{display:none!important}
+.rsum{display:flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;font-size:13.5px;color:#1f2937;text-align:left;cursor:pointer;min-width:0;border-bottom:1px solid #eef1f6}.rsum .k{color:var(--mute);font-weight:700;font-size:12px;margin-left:4px}.rsum .k:first-child{margin-left:0}.rsum i{color:#98a2b3}.rsum .ms{margin-left:auto;font-size:18px;color:#8a94ab}
+.rfields{display:none;flex-direction:column;gap:6px;padding:4px 0}.replybox.rshowf .rfields{display:flex}.replybox.rshowf .rsum{display:none}
+.replybox .rtb{display:none}.replybox.fmt .rtb{display:flex}
+.replybox .rted{min-height:110px}
+.rsig{flex-direction:row!important;align-items:center;flex-wrap:wrap;border-style:solid!important;border-color:#eef1f6!important;padding:6px 10px!important}.rsig .sigtog{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:#56617a}.rsig iframe{display:none!important;flex-basis:100%}.rsig.open iframe{display:block!important}.rsig .addlink{font-size:12px;margin-left:auto}
+.rfoot{display:flex;align-items:center;gap:4px;padding-top:4px}.rfoot .pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 20px;margin-right:6px}.rfoot .pill .ms{font-size:18px}.rfoot .icb{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:18px;color:#56617a;cursor:pointer}.rfoot .icb.on{background:#e8eefb;color:var(--navy)}.rfoot #rTrash{margin-left:auto}.rsaved{font-size:11.5px;color:var(--mute);margin-left:6px}
+@media (max-width:900px){
+ body.replyopen .replybox{position:fixed;inset:0;z-index:45;border-radius:0!important;border:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px calc(env(safe-area-inset-bottom,0px) + 8px)!important;overflow:auto;display:flex}
+ body.replyopen .rsendtop{display:inline-flex!important;align-items:center;gap:6px;height:36px;padding:0 16px}body.replyopen .rfoot #rSend{display:none}
+ body.replyopen .replybox .rted{flex:1;min-height:200px;max-height:none}
+ body.replyopen .mtop,body.replyopen .tabbar,body.replyopen #fab{display:none!important}
+ .rbar button{flex:1;justify-content:center;padding:0 10px}
+}
 /* private gate + lock */
 #gate,#lockScr{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 30% 20%,#173a85,#0b1f4d 60%);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
 #gate.on,#lockScr.on{display:flex}
@@ -1258,7 +1278,7 @@ window.addEventListener('message',function(ev){if(!/-script\.googleusercontent\.
 /* the Deal Tracker (a Google Apps Script app) takes a while to start, so it loads in the background right away and stays open */
 setTimeout(preloadTracker,1200);
 function setFab(v){var f=$('fab');if(!f)return;var map={inbox:['edit','Compose'],calendar:['add','New event'],contacts:['person_add','Create contact']},x=map[v];f.classList.toggle('hide',!x);if(x){f.querySelector('.ms').textContent=x[0];$('fabT').textContent=x[1];f.dataset.v=v;}}
-function go(v){
+function go(v){document.body.classList.remove('replyopen');
   current=v;setFab(v);if(v!=='chat')document.body.classList.remove('chatopen');history.replaceState(null,'','#'+v);document.body.classList.remove('reading');
   document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});
   renderNav();
@@ -1613,7 +1633,7 @@ function renderNeeds(){
 function findPart(p,type){if(!p)return null;if(p.mimeType===type&&p.body&&p.body.data)return p;var parts=p.parts||[];for(var i=0;i<parts.length;i++){var r=findPart(parts[i],type);if(r)return r;}return null;}
 function collectAtts(p,out,msgId){if(!p)return out;if(p.filename&&p.body&&p.body.attachmentId)out.push({name:p.filename,type:p.mimeType,size:p.body.size,id:p.body.attachmentId,msg:msgId});(p.parts||[]).forEach(function(x){collectAtts(x,out,msgId);});return out;}
 var FRAMECSS='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src https: http: data: cid:; style-src \'unsafe-inline\' https:; font-src https: data:"><base target="_blank"><style>body{margin:0;font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#2b364d;word-wrap:break-word}img{max-width:100%;height:auto}@media (max-width:600px){body *{max-width:100%!important}table{width:100%!important}td,th{word-break:break-word}}</style>';
-function openMsg(id){
+function openMsg(id){document.body.classList.remove('replyopen');
   var m=mail.filter(function(x){return x.id===id;})[0];if(!m)return;
   if(m.isDraftRow){openDraft(m.acct,m.draftId);return;}
   selected=m;renderList();document.body.classList.add('reading');
@@ -1641,9 +1661,16 @@ function openMsg(id){
           msgHead(m,pt,i,open,a)+
           '<div id="tb'+i+'" style="display:'+(open?'block':'none')+'"><iframe class="body" data-fr="'+i+'" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin" title="Email"></iframe>'+
           (pt.atts.length?'<div class="atts">'+pt.atts.map(function(x,k){return '<span class="attw"><button class="att" data-attpv="'+(pt.base+k)+'" title="Preview"><span class="ic">'+esc((x.name.split('.').pop()||'FILE').slice(0,4).toUpperCase())+'</span><span><b>'+esc(x.name)+'</b><small>'+(x.size>1048576?(x.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(x.size/1024))+' KB')+' · <span class="pv">Preview</span></small></span></button><button class="attdl" data-att="'+(pt.base+k)+'" title="Download" aria-label="Download '+esc(x.name)+'">'+ms('download')+'</button></span>';}).join('')+'</div>':'')+(L.TRASH||L.SPAM?'':'<div class="msgfoot"><button data-mreply="'+i+'">'+ms('reply')+'Reply</button>'+(recipCount(m,pt)>1?'<button data-mreplyall="'+i+'">'+ms('reply_all')+'Reply all</button>':'')+'<button data-mfwd="'+i+'">'+ms('forward')+'Forward</button></div>')+'</div></div>';}).join('')+
-      '<form class="replybox" id="replyBox"><div class="row"><span id="rMode">Reply from <b style="color:'+a.c+'">'+esc(m.acct)+'</b></span><button type="button" class="addlink" id="rShowCc" style="font-size:12px">Cc / Bcc</button></div><div class="rrow"><label for="rTo">To</label><input id="rTo" autocomplete="off"></div><div class="rrow" id="rCcRow" style="display:none"><label for="rCc">Cc</label><input id="rCc" autocomplete="off"></div><div class="rrow" id="rBccRow" style="display:none"><label for="rBcc">Bcc</label><input id="rBcc" autocomplete="off"></div><label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea><div class="sigbox" id="rSigBox"><label class="sigtog" style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:#56617a"><input type="checkbox" id="rSigOn" checked> Add my Gmail signature</label><iframe id="rSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div><div class="files" id="rFiles"></div><div class="row"><button type="button" class="emoins" data-emoins="replyText" title="Insert emoji" aria-label="Insert emoji"><span class="ms">mood</span></button><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach<input type="file" id="rPick" multiple class="sr"></label><span style="display:flex;gap:8px"><button type="button" class="attach" id="rTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button class="pill dark" type="submit" id="rSend">Send</button></span></div></form>';replyFiles=[];renderSig('rSig','rSigBox',m.acct);
+      '<div class="rbar" id="rBar"><button type="button" data-rb="reply">'+ms('reply')+'Reply</button>'+(m.parts.length&&((m.parts[m.parts.length-1].to||'')+','+(m.parts[m.parts.length-1].cc||'')).split(',').filter(function(x){return x.trim();}).length>1?'<button type="button" data-rb="all">'+ms('reply_all')+'Reply all</button>':'')+'<button type="button" data-rb="fwd">'+ms('forward')+'Forward</button></div>'+
+      '<form class="replybox rclosed" id="replyBox"><div class="rhead"><button type="button" class="icb rx" id="rClose" title="Close" aria-label="Close reply">'+ms('close')+'</button><span id="rMode">Reply</span><button class="pill dark rsendtop" type="submit" id="rSendTop">'+ms('send')+'Send</button></div>'+
+      '<button type="button" class="rsum" id="rSum" aria-label="Show recipients"></button>'+
+      '<div class="rfields" id="rFields"><div class="rrow"><label for="rTo">To</label><input id="rTo" autocomplete="off"><button type="button" class="addlink" id="rShowCc">Cc / Bcc</button></div><div class="rrow" id="rCcRow" style="display:none"><label for="rCc">Cc</label><input id="rCc" autocomplete="off"></div><div class="rrow" id="rBccRow" style="display:none"><label for="rBcc">Bcc</label><input id="rBcc" autocomplete="off"></div></div>'+
+      '<label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea>'+
+      '<div class="files" id="rFiles"></div>'+
+      '<div class="sigbox rsig" id="rSigBox"><label class="sigtog"><input type="checkbox" id="rSigOn" checked> Signature</label><button type="button" class="addlink" id="rSigShow">Show</button><iframe id="rSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>'+
+      '<div class="rfoot"><button class="pill dark" type="submit" id="rSend">'+ms('send')+'Send</button><button type="button" class="icb" id="rFmt" title="Formatting" aria-label="Show formatting">'+ms('text_format')+'</button><label class="icb" title="Attach files" aria-label="Attach files">'+ms('attach_file')+'<input type="file" id="rPick" multiple class="sr"></label><button type="button" class="icb emoins" data-emoins="replyText" title="Insert emoji" aria-label="Insert emoji">'+ms('mood')+'</button><button type="button" class="icb" id="rTpl" title="Saved replies" aria-label="Saved replies">'+ms('article')+'</button><span class="rsaved" id="rSaved"></span><button type="button" class="icb" id="rTrash" title="Discard" aria-label="Discard reply">'+ms('delete')+'</button></div></form>';replyFiles=[];renderSig('rSig','rSigBox',m.acct);
     richify('replyText');
-    if(L.TRASH||L.SPAM)$('replyBox').style.display='none';else{setReply(m,m.parts.length-1,false,true);loadThreadDraft(m,t);}
+    if(L.TRASH||L.SPAM){$('replyBox').style.display='none';$('rBar').style.display='none';}else{setReply(m,m.parts.length-1,false,true);if(!rRestore())loadThreadDraft(m,t);}
     m.parts.forEach(function(pt,i){if($('tb'+i).style.display!=='none')fillFrame(m,i);});
     m.parts.forEach(function(pt,i){pt.reacts=m.reacts.filter(function(r){var id=pt.h['message-id']||'';return id&&r.to.indexOf(id)>=0;});});
     m.reacts.forEach(function(r){if(!m.parts.some(function(pt){return pt.reacts.indexOf(r)>=0;})&&m.parts.length)m.parts[m.parts.length-1].reacts.push(r);});
@@ -1704,7 +1731,7 @@ function loadThreadDraft(m,t){
     var body=txt?b64urlDecode(txt.body.data):(hb?htmlToText(hb):'');
     body=body.split(/\r?\n(?:On .{5,200}wrote:|-{5,} ?Original Message|-- \r?\n)/)[0].replace(/\s+$/,'');
     if($('replyText').value.trim())return;
-    m.draftId=d.id;$('replyText').value=body;
+    m.draftId=d.id;$('replyText').value=body;openReplyQuiet();
     if(h.to)$('rTo').value=h.to;if(h.cc){$('rCc').value=h.cc;$('rCcRow').style.display='';}if(h.bcc){$('rBcc').value=h.bcc;$('rBccRow').style.display='';}
     if(/gmail_signature/.test(hb)&&$('rSigOn')){$('rSigOn').checked=false;$('rSigOn').dispatchEvent(new Event('change',{bubbles:true}));}
     $('rMode').innerHTML='<span class="tag" style="background:#fdf3dc;color:#8a5a00;font-weight:700">Draft</span> Reply from <b style="color:'+meta(m.acct).c+'">'+esc(m.acct)+'</b> <button type="button" class="addlink" id="rDiscard" style="font-size:12px;color:#b42318">Discard draft</button>';
@@ -1721,9 +1748,35 @@ function setReply(m,i,all,quiet){
   var seen={};var clean=function(l){return l.filter(function(x){var e=addrEmail(x);if(!e||e===me||seen[e])return false;seen[e]=1;return true;});};
   to=clean(to);cc=clean(cc);
   $('rTo').value=to.join(', ');$('rCc').value=cc.join(', ');$('rBcc').value='';$('rCcRow').style.display=cc.length?'':'none';$('rBccRow').style.display='none';
-  $('rMode').innerHTML=(all?'Reply all':'Reply')+(m.parts.length>1?' to '+esc(pt.f.name)+'\'s message':'')+' from <b style="color:'+meta(m.acct).c+'">'+esc(m.acct)+'</b>';
-  if(!quiet){$('replyBox').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){$('replyText').focus();},250);}
+  $('rMode').innerHTML=ms(all?'reply_all':'reply')+'<span>'+(all?'Reply all':'Reply')+'</span><small>from <b style="color:'+meta(m.acct).c+'">'+esc(meta(m.acct).name)+'</b></small>';
+  rSummary();
+  if(!quiet)openReply();
 }
+function rSummary(){var el=$('rSum');if(!el)return;var names=function(v){return addrList(v).map(function(x){var f=parseFrom(x);return f.name||f.email;});};
+  var t=names($('rTo').value),c=names($('rCc').value).concat(names($('rBcc').value));
+  el.innerHTML='<span class="k">To</span>'+(t.length?esc(t.slice(0,3).join(', '))+(t.length>3?' +'+(t.length-3):''):'<i>add recipients</i>')+(c.length?'<span class="k">Cc</span>'+esc(c.slice(0,2).join(', '))+(c.length>2?' +'+(c.length-2):''):'')+ms('expand_more');}
+function openReply(){var b=$('replyBox');if(!b)return;b.classList.remove('rclosed');if($('rBar'))$('rBar').style.display='none';
+  if(innerWidth<=900)document.body.classList.add('replyopen');else b.scrollIntoView({block:'center',behavior:'smooth'});
+  setTimeout(function(){var t=$('replyText');if(t){t.focus();if(t.isRich){var r=document.createRange();r.selectNodeContents(t);r.collapse(true);var s=getSelection();s.removeAllRanges();s.addRange(r);}}},200);}
+function closeReply(){var b=$('replyBox');if(!b)return;b.classList.add('rclosed');document.body.classList.remove('replyopen');if($('rBar'))$('rBar').style.display='';}
+/* keep what you type: saved on this device per conversation until it is sent or discarded */
+function rKey(){return selected?'cc_rd_'+selected.acct+'_'+selected.id:'';}
+function rStash(){var k=rKey(),t=$('replyText');if(!k||!t)return;var h=t.isRich?t.innerHTML:t.value;if(!t.value.trim()&&!(t.isRich&&t.querySelector('img'))){try{localStorage.removeItem(k);}catch(e){}$('rSaved').textContent='';return;}
+  try{localStorage.setItem(k,JSON.stringify({h:h,to:$('rTo').value,cc:$('rCc').value,bcc:$('rBcc').value,at:Date.now()}));$('rSaved').textContent='Saved';}catch(e){}}
+function rRestore(){var k=rKey(),d=null;try{d=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}if(!d||Date.now()-d.at>14*86400000)return false;var t=$('replyText');if(!t||t.value.trim())return false;
+  if(t.isRich)t.innerHTML=d.h;else t.value=d.h;if(d.to)$('rTo').value=d.to;if(d.cc){$('rCc').value=d.cc;$('rCcRow').style.display='';}if(d.bcc){$('rBcc').value=d.bcc;$('rBccRow').style.display='';}rSummary();openReplyQuiet();$('rSaved').textContent='Unsent reply restored';return true;}
+function openReplyQuiet(){var b=$('replyBox');if(!b)return;b.classList.remove('rclosed');if($('rBar'))$('rBar').style.display='none';}
+function rForget(){var k=rKey();try{if(k)localStorage.removeItem(k);}catch(e){}}
+var rT=null;document.addEventListener('input',function(ev){if(!ev.target.closest||!ev.target.closest('#replyBox'))return;if(ev.target.id==='rTo'||ev.target.id==='rCc'||ev.target.id==='rBcc')rSummary();clearTimeout(rT);rT=setTimeout(rStash,800);});
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-rb],#rClose,#rSum,#rFmt,#rSigShow,#rTrash');if(!t)return;var m=selected;
+  if(t.hasAttribute('data-rb')){if(!m)return;var k=t.getAttribute('data-rb'),i=m.parts.length-1;if(k==='fwd'){forwardPart(m,i);return;}setReply(m,i,k==='all');return;}
+  if(t.id==='rClose'){rStash();closeReply();return;}
+  if(t.id==='rSum'){$('replyBox').classList.toggle('rshowf');if($('replyBox').classList.contains('rshowf'))$('rTo').focus();return;}
+  if(t.id==='rFmt'){$('replyBox').classList.toggle('fmt');t.classList.toggle('on');return;}
+  if(t.id==='rSigShow'){var on=$('rSigBox').classList.toggle('open');t.textContent=on?'Hide':'Show';return;}
+  if(t.id==='rTrash'){var tx=$('replyText');if(tx&&tx.value.trim()&&!confirm('Discard this reply?'))return;if(tx)tx.value='';replyFiles=[];renderFiles('rFiles',replyFiles,'r');rForget();$('rSaved').textContent='';
+    if(m&&m.draftId&&$('rDiscard')){$('rDiscard').click();}closeReply();return;}
+});
 function forwardPart(m,i){
   var pt=m.parts[i],fw=(pt.atts||[]).map(function(x){return {name:x.name,type:x.type,size:x.size,get:function(){return api(m.acct,G+'messages/'+x.msg+'/attachments/'+x.id).then(function(r){return r.data.replace(/-/g,'+').replace(/_/g,'/');});}};});
   var body=pt.text||(pt.html?htmlToText(pt.html):'');
@@ -3790,16 +3843,16 @@ $('searchForm').addEventListener('submit',function(ev){ev.preventDefault();query
 document.addEventListener('submit',function(ev){
   if(ev.target.id==='csend'){ev.preventDefault();chatSend();return;var txt=$('ctext').value.trim(),sp=curSpace;if(!txt||!sp)return;$('ctext').value='';$('csendBtn').disabled=true;
     api(CHAT_ACCT,CHATAPI+sp+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})}).then(function(){loadMsgs(true);}).catch(function(e){$('ctext').value=txt;toast('Message not sent'+(e&&e.status===403?': Chat access is blocked for this account.':'. Try again.'));});return;}
-  if(ev.target.id==='replyBox'){ev.preventDefault();var m=selected,txt=$('replyText').value.trim();if(!m||!txt)return;
+  if(ev.target.id==='replyBox'){ev.preventDefault();var m=selected,txt=$('replyText').value.trim();if(!m)return;if(!txt&&!replyFiles.length){toast('Write something first.');$('replyText').focus();return;}
     var rp=m.parts[RPL.i]||m.parts[m.parts.length-1],h=rp.h||{},to=$('rTo').value.trim(),rcc=$('rCc').value.trim(),rbcc=$('rBcc').value.trim(),subj=/^re:/i.test(m.subject)?m.subject:'Re: '+m.subject,mid=h['message-id'];
     if(!to&&!rcc){toast('Add who the reply goes to.');return;}
     var extra=mid?['In-Reply-To: '+mid,'References: '+((h.references?h.references+' ':'')+mid)]:[];if(rbcc)extra.push('Bcc: '+rbcc);
     if(totalMB(replyFiles)>MAXMB){toast('Attachments are over Gmail\'s 25 MB limit.');return;}
-    var rb=$('rSend');rb.disabled=true;var keepFiles=replyFiles.slice();
-    resolveFiles(replyFiles).then(function(fs){var raw=mime(m.acct,to,rcc,subj,txt,extra,fs,$('rSigOn')&&$('rSigOn').checked?sigOf(m.acct):'');rb.disabled=false;$('replyText').value='';replyFiles=[];renderFiles('rFiles',replyFiles,'r');
-      var back=function(){if(selected===m&&$('replyText')){$('replyText').value=txt;replyFiles=keepFiles;renderFiles('rFiles',replyFiles,'r');}};
-      var dId=m.draftId;delaySend('Sending reply…',function(){send(m.acct,raw,m.threadId).then(function(){if(dId){m.draftId=null;api(m.acct,G+'drafts/'+dId,{method:'DELETE'}).catch(function(){}).then(function(){if(typeof afterDraftChange==='function')afterDraftChange();});}toast('Reply sent from '+meta(m.acct).name);setTimeout(function(){if(selected===m)openMsg(m.id);},800);}).catch(function(){back();toast('Reply not sent. Your text is back in the box.');});},function(){back();toast('Sending undone');});
-    }).catch(function(){rb.disabled=false;toast('Could not prepare the attachments.');});}
+    var rb=$('rSend');rb.disabled=true;if($('rSendTop'))$('rSendTop').disabled=true;var keepFiles=replyFiles.slice(),keepHtml=$('replyText').isRich?$('replyText').innerHTML:txt,rkey=rKey();
+    resolveFiles(replyFiles).then(function(fs){var raw=mime(m.acct,to,rcc,subj,txt,extra,fs,$('rSigOn')&&$('rSigOn').checked?sigOf(m.acct):'');rb.disabled=false;if($('rSendTop'))$('rSendTop').disabled=false;$('replyText').value='';replyFiles=[];renderFiles('rFiles',replyFiles,'r');closeReply();
+      var back=function(){if(selected===m&&$('replyText')){var t=$('replyText');if(t.isRich)t.innerHTML=keepHtml;else t.value=txt;replyFiles=keepFiles;renderFiles('rFiles',replyFiles,'r');openReply();}};
+      var dId=m.draftId;delaySend('Sending reply…',function(){send(m.acct,raw,m.threadId).then(function(){if(dId){m.draftId=null;api(m.acct,G+'drafts/'+dId,{method:'DELETE'}).catch(function(){}).then(function(){if(typeof afterDraftChange==='function')afterDraftChange();});}try{localStorage.removeItem(rkey);}catch(e){}toast('Reply sent from '+meta(m.acct).name);setTimeout(function(){if(selected===m)openMsg(m.id);},800);}).catch(function(){back();toast('Reply not sent. Your text is back in the box.');});},function(){back();toast('Sending undone');});
+    }).catch(function(e){rb.disabled=false;if($('rSendTop'))$('rSendTop').disabled=false;console.warn(e);toast('Could not prepare the reply. Check the attachments and try again.');});}
 });
 $('cForm').addEventListener('submit',function(ev){ev.preventDefault();var from=$('cFrom').value;
   if(totalMB(composeFiles)>MAXMB){toast('Attachments are over Gmail\'s 25 MB limit.');return;}
