@@ -26,12 +26,16 @@ self.addEventListener('notificationclick', function (e) {
 
 /* Offline: keep the app itself, its fonts and icons on this device so the Command Center opens without a connection.
    The page is always fetched fresh first; the saved copy is only used when there's no connection. */
-var SHELL = 'cc-shell-v1';
+var SHELL = 'cc-shell-v2';
+self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== SHELL; }).map(function (k) { return caches.delete(k); })); })); });
 self.addEventListener('fetch', function (e) {
   var req = e.request; if (req.method !== 'GET') return;
   var u = new URL(req.url);
   if (req.mode === 'navigate' && u.origin === self.location.origin && u.pathname.indexOf('/hub') === 0) {
-    e.respondWith(fetch(req).then(function (r) { if (r && r.ok) { var c = r.clone(); caches.open(SHELL).then(function (ca) { ca.put('/hub/', c); }); } return r; })
+    // always ask the network for a fresh page (no stale browser copy); Safari won't show a redirected answer from here, so rebuild it
+    e.respondWith(fetch(u.href, { cache: 'no-store', credentials: 'include' }).then(function (r) {
+      if (r && r.ok) { var c = r.clone(); caches.open(SHELL).then(function (ca) { ca.put('/hub/', c); }); }
+      return r.redirected ? r.text().then(function (t) { return new Response(t, { status: r.status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }); }) : r; })
       .catch(function () { return caches.match('/hub/').then(function (h) { return h || new Response('<h1>Offline</h1><p>Open the Command Center once while online so it can work offline.</p>', { headers: { 'Content-Type': 'text/html' } }); }); }));
     return;
   }

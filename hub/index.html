@@ -4854,7 +4854,10 @@ document.addEventListener('submit',function(ev){var f=ev.target;var sel=f.queryS
 
 document.addEventListener('keydown',function(ev){if(ev.target.id==='chq'&&ev.key==='Enter'&&(ev.target.value||'').trim().length>=2){ev.preventDefault();chatSearch(ev.target.value.trim());}});
 setTimeout(function(){applyToday();renderQf();},0);setTimeout(applyToday,3000);
+window.__ccok=1;
 })();
 </script>
+<script>/* safety net: if the app ever fails to start, offer a clean reload instead of a blank screen */
+setTimeout(function(){if(window.__ccok)return;var d=document.createElement('div');d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#0b1f4d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:16px system-ui;padding:24px;text-align:center');d.innerHTML='<b style="font-size:20px">Command Center didn\'t start</b><span>Tap below to load a fresh copy.</span><button style="height:48px;padding:0 28px;border:0;border-radius:24px;background:#e2b04a;color:#0b1f4d;font-weight:800;font-size:16px">Reload</button>';d.querySelector('button').onclick=function(){var p=[];try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).catch(function(){}).then(function(){location.replace('/hub/?fresh='+Date.now());});};document.body.appendChild(d);},9000);</script>
 </body>
 </html>
