@@ -25,18 +25,25 @@ self.addEventListener('notificationclick', function (e) {
 });
 
 /* Offline: keep the app itself, its fonts and icons on this device so the Command Center opens without a connection.
-   The page is always fetched fresh first; the saved copy is only used when there's no connection. */
-var SHELL = 'cc-shell-v2';
+   The page is checked for updates first; the saved copy is used when the network is slow (2.5 s) or gone. */
+var SHELL = 'cc-shell-v3';
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== SHELL; }).map(function (k) { return caches.delete(k); })); })); });
 self.addEventListener('fetch', function (e) {
   var req = e.request; if (req.method !== 'GET') return;
   var u = new URL(req.url);
   if (req.mode === 'navigate' && u.origin === self.location.origin && u.pathname.indexOf('/hub') === 0) {
-    // always ask the network for a fresh page (no stale browser copy); Safari won't show a redirected answer from here, so rebuild it
-    e.respondWith(fetch(u.href, { cache: 'no-store', credentials: 'include' }).then(function (r) {
+    // Fast start: ask the network (a quick "has it changed?" check), but if it hasn't answered in 2.5 seconds,
+    // open the copy saved on this phone right away. The fresh copy is still saved for next time.
+    var net = fetch(u.href, { cache: 'no-cache', credentials: 'include' }).then(function (r) {
       if (r && r.ok) { var c = r.clone(); caches.open(SHELL).then(function (ca) { ca.put('/hub/', c); }); }
-      return r.redirected ? r.text().then(function (t) { return new Response(t, { status: r.status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }); }) : r; })
-      .catch(function () { return caches.match('/hub/').then(function (h) { return h || new Response('<h1>Offline</h1><p>Open the Command Center once while online so it can work offline.</p>', { headers: { 'Content-Type': 'text/html' } }); }); }));
+      return r.redirected ? r.text().then(function (t) { return new Response(t, { status: r.status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }); }) : r;
+    });
+    var saved = caches.match('/hub/');
+    var timer = new Promise(function (res) { setTimeout(res, 2500); }).then(function () { return saved; });
+    e.respondWith(Promise.race([net.catch(function () { return saved; }), timer.then(function (h) { return h || net; })]).then(function (r) {
+      return r || net.catch(function () { return new Response('<h1>Offline</h1><p>Open the Command Center once while online so it can work offline.</p>', { headers: { 'Content-Type': 'text/html' } }); });
+    }));
+    e.waitUntil(net.catch(function () {}));
     return;
   }
   if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname) || (u.origin === self.location.origin && /^\/hub\/.+\.(png|webmanifest)$/.test(u.pathname))) {
