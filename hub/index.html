@@ -788,11 +788,11 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
  .tabbar .badge:empty{display:none}
 }
 /* ===== layout & flow ===== */
-.newbtn{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:0;border-radius:14px;background:var(--gold);color:#0b1f4d;font-weight:800;font-size:15px;cursor:pointer;margin:-8px 0 -10px;box-shadow:0 4px 14px rgba(226,176,74,.25)}
+.newbtn{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;flex-shrink:0;border:0;border-radius:14px;background:var(--gold);color:#0b1f4d;font-weight:800;font-size:15px;cursor:pointer;margin:-10px 0 -12px;box-shadow:0 4px 14px rgba(226,176,74,.25)}
 .newbtn:hover{filter:brightness(1.05)}
 .sbref{position:relative}.sbref .n,.bellb .n{position:absolute;top:0;right:0;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 3px}
 .bellb .n:empty{display:none}
-.brand .bellb.sbref{margin-left:auto}
+.brand .bellb.sbref{margin-left:auto}.brand .sbref{width:32px;height:32px}
 .ibar.vh{min-height:46px}.vsp{flex:1}.vact{height:42px;display:inline-flex;align-items:center;gap:8px;border-radius:21px;cursor:pointer}.vact .ms{font-size:20px}
 .attn{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex-shrink:0;background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--gold)}
 .attl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}.attl .ms{font-size:18px;color:#c98a12}
@@ -4243,7 +4243,7 @@ function renderSettings(){
 
 /* ---- Needs your attention (Today) ---- */
 var ATT={chats:0,deals:[],lic:0,inv:[]};
-function renderAttn(){var el=$('attn');if(!el)return;var ch=[];
+function renderAttn(){var el=$('attn');if(!el||!ATT)return;var ch=[];
   accounts.forEach(function(e){var n=unread[e]||0;if(n)ch.push('<button data-attn="acct" data-a="'+esc(e)+'"><span class="adot" style="background:'+meta(e).c+'"></span><b>'+n+'</b> unread · '+esc(meta(e).name)+'</button>');});
   if(ATT.chats)ch.push('<button data-attn="chat">'+ms('chat')+'<b>'+ATT.chats+'</b> unread chat'+(ATT.chats>1?'s':'')+'</button>');
   if(ATT.inv.length)ch.push('<button data-attn="inv">'+ms('event_available')+'<b>'+ATT.inv.length+'</b> invitation'+(ATT.inv.length>1?'s':'')+' to answer</button>');
@@ -4258,7 +4258,7 @@ function loadInvites(){var a0=new Date(),b0=new Date(Date.now()+21*864e5);
 
 /* ---- Chat unread count without opening Chat ---- */
 var chatPrevUnread=null;
-function chatBadge(){if(typeof spaces==='undefined')return;var un=spaces.filter(isUnread),n=un.length;ATT.chats=n;
+function chatBadge(){if(typeof spaces==='undefined'||!ATT)return;var un=spaces.filter(isUnread),n=un.length;ATT.chats=n;
   ['tb-chat','nb-chat'].forEach(function(id){var b=$(id);if(b)b.textContent=n||'';});
   var names=un.map(function(x){return x.name+'|'+x.lastActiveTime;});
   if(chatPrevUnread)un.forEach(function(x){if(chatPrevUnread.indexOf(x.name+'|'+x.lastActiveTime)<0)bellAdd({k:'chat',id:'c'+x.name+x.lastActiveTime,space:x.name,t:spaceLabel(x),s:'New message in Google Chat',icon:'chat'});});
