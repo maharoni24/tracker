@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Command Center</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/ https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; img-src * data: blob:; media-src 'self' data: blob: https://*.googleusercontent.com https://*.google.com https://*.googleapis.com; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://accounts.google.com https://oauth2.googleapis.com https://photon.komoot.io https://cdnjs.cloudflare.com https://api.weather.gov https://data.epa.gov; frame-src 'self' blob: data: https://accounts.google.com https://script.google.com https://*.googleusercontent.com https://docs.google.com https://drive.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/ https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/ https://cdn.jsdelivr.net/npm/@mozilla/readability@0.5.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; img-src * data: blob:; media-src 'self' data: blob: https://*.googleusercontent.com https://*.google.com https://*.googleapis.com; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://accounts.google.com https://oauth2.googleapis.com https://photon.komoot.io https://cdnjs.cloudflare.com https://api.weather.gov https://data.epa.gov; frame-src 'self' blob: data: https://accounts.google.com https://script.google.com https://*.googleusercontent.com https://docs.google.com https://drive.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b1f4d">
@@ -542,6 +542,18 @@ body.edopen{overflow:hidden}
  body.replyopen .mtop,body.replyopen .tabbar,body.replyopen #fab{display:none!important}
  .rbar button{flex:1;justify-content:center;padding:0 10px}
 }
+
+/* Web + reader */
+.wbmain{padding:20px 22px;display:flex;flex-direction:column;gap:18px;overflow:auto}.wbtop h1{margin:0 0 12px;font-size:28px}
+.wbsearch{display:flex;align-items:center;gap:10px;border:1px solid #dfe4ee;border-radius:28px;padding:6px 6px 6px 16px;background:#fff;box-shadow:var(--shadow)}.wbsearch input{flex:1;border:0;outline:0;font-size:16px;min-width:0;background:none;height:40px}.wbsearch .ms{color:#8a94ab}
+.wbhint{font-size:12.5px;color:var(--mute);margin:8px 4px}.wbrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.wbrow .pill{display:inline-flex;gap:6px;align-items:center}.wbtog{display:flex;gap:8px;align-items:center;font-size:13px;color:#3c4657}.wbtog input{width:16px;height:16px}
+.wbsec h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute)}.wbpins{display:flex;gap:8px;flex-wrap:wrap}.wbpin{display:inline-flex;align-items:center;border:1px solid #dfe4ee;border-radius:18px;background:#fff}.wbpin button{border:0;background:none;display:inline-flex;align-items:center;gap:6px;padding:8px 6px 8px 12px;font-size:13.5px;font-weight:600;cursor:pointer}.wbpin .x{padding:8px 10px 8px 2px;color:#98a2b3}.wbpin .ms{font-size:17px}.wbpin .x .ms{font-size:15px}
+.wbrec{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;border-top:1px solid #eef1f6;background:none;padding:10px 4px;text-align:left;cursor:pointer}.wbrec b{font-size:14.5px}.wbrec small{font-size:12px;color:var(--mute)}.wbrec:hover{background:#f7f9fc}
+.swebrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}.swebrow .pill{display:inline-flex;gap:6px;align-items:center}
+.rdov{position:fixed;inset:0;z-index:42;background:#fff;display:none;flex-direction:column}.rdov.on{display:flex}body.rdopen{overflow:hidden}
+.rdhead{display:flex;align-items:center;gap:4px;padding:8px 10px;padding-top:calc(env(safe-area-inset-top,0px) + 8px);border-bottom:1px solid #e6eaf1;background:#fff}.rdhead .icb{width:38px;height:38px}.rdhead .icb:disabled{opacity:.35}.rdt{flex:1;min-width:0;display:flex;flex-direction:column;padding:0 6px}.rdt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rdt small{font-size:11.5px;color:var(--mute)}.rdhead .pill{display:inline-flex;gap:6px;align-items:center;height:36px}
+#rdFrame{flex:1;border:0;width:100%;background:#fff}
+@media (max-width:900px){.rdhead .lbl{display:none}.rdhead .pill{padding:0 10px}.rdhead #rdPin,.rdhead #rdReload{display:none}.wbmain{padding:16px}}
 /* private gate + lock */
 #gate,#lockScr{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 30% 20%,#173a85,#0b1f4d 60%);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
 #gate.on,#lockScr.on{display:flex}
@@ -842,6 +854,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
   <section class="view" id="v-tracker"></section>
   <section class="view" id="v-search">
     <div class="ibar"><h1 class="serif" id="sTitle">Search</h1><label class="gsearch light" style="flex:1;max-width:620px"><span class="ms">search</span><input id="gsearch3" placeholder="Search everything" aria-label="Search everything"></label></div>
+    <div class="swebrow"><button type="button" class="pill ghost" id="sGoogle"><span class="ms">travel_explore</span><span id="sGoogleT">Search Google</span></button><button type="button" class="pill ghost" data-go="web"><span class="ms">public</span>Web &amp; reader</button></div>
     <div class="sres" id="sRes"></div>
   </section>
 
@@ -901,6 +914,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
     <input type="file" id="drPick" multiple class="sr">
   </section>
   <section class="view" id="v-docs"><section class="card dxmain" id="dxMain"><div class="empty">Loading…</div></section></section>
+  <section class="view" id="v-web"><section class="card wbmain" id="webMain"></section></section>
   <section class="view" id="v-contacts">
     <div class="ctwrap">
       <aside class="card ctside" id="ctSide"></aside><div class="rsz" data-rsz="ctside" title="Drag to resize · double-click to reset"></div>
@@ -1038,6 +1052,7 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 <label class="chkrow"><input type="checkbox" id="ooContacts"> Only send a reply to people in my contacts</label>
 <div class="btns"><button type="button" class="pill ghost" data-close>Cancel</button><button class="pill dark" type="submit" id="ooSave">Save</button></div></form></div>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="gbox2"><div class="mk">CC</div><h1 class="serif" id="gateT">Private</h1><p id="gateP">This Command Center is private. Sign in with an account that belongs to it.</p><button id="gateIn"><span class="ms">login</span>Sign in with Google</button><button id="gateCancel" class="gsec" style="display:none">Cancel</button></div></div>
+<div id="reader2" class="rdov" role="dialog" aria-modal="true" aria-label="Reader"><header class="rdhead"><button class="icb" id="rdClose" title="Close" aria-label="Close reader"><span class="ms">close</span></button><button class="icb" id="rdBack" title="Back" aria-label="Back"><span class="ms">arrow_back</span></button><button class="icb" id="rdFwd" title="Forward" aria-label="Forward"><span class="ms">arrow_forward</span></button><div class="rdt"><b id="rdTitle"></b><small id="rdUrl"></small></div><button class="icb" id="rdReload" title="Reload" aria-label="Reload"><span class="ms">refresh</span></button><button class="icb" id="rdPin" title="Add to Quick links" aria-label="Add to Quick links"><span class="ms">bookmark_add</span></button><button class="pill dark" id="rdSafari" title="Open in Safari"><span class="ms">open_in_new</span><span class="lbl">Open in Safari</span></button></header><iframe id="rdFrame" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Page"></iframe></div>
 <div id="ed" class="edov" role="dialog" aria-modal="true" aria-label="Editor"><header class="edhead"><button id="edBack" class="icb" title="Back" aria-label="Close editor"><span class="ms">arrow_back</span></button><span class="dxb" id="edIcon"></span><div class="edtitle"><input id="edName" aria-label="File name"><small id="edStat"></small></div><button id="edShare" class="pill ghost" title="Share"><span class="ms">person_add</span><span class="lbl">Share</span></button><button id="edGoogle" class="pill dark" title="Open in Google"><span class="ms">open_in_new</span><span class="lbl">Open in Google</span></button></header><div id="edTools"></div><div id="edBody" class="edbody"></div></div>
 <div id="lockScr" role="dialog" aria-modal="true" aria-labelledby="lockT"><div class="gbox2"><div class="mk">MA</div><h1 class="serif" id="lockT">Locked</h1><p>Your Command Center locked itself to keep your accounts private.</p><button id="unlockBtn"><span class="ms">fingerprint</span><span id="unlockTxt">Unlock</span></button><button id="unlockG" class="gsec" style="display:none"><span class="ms">login</span>Unlock with Google</button><p style="font-size:12px" id="lockErr"></p></div></div>
 
@@ -1262,14 +1277,15 @@ var ICONS={
  drive:'<path d="M8 3h8l6 11-4 7H6l-4-7z"/><path d="M8 3l6 11h8M2 14h12l-4 7"/>',
  meet:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
  contacts:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
  docs:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>'
 };
-var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['inbox','Inbox','Inbox'],['calendar','Calendar','Calendar'],['chat','Google Chat','Chat'],['meet','Google Meet','Meet'],['drive','Google Drive','Drive'],['docs','Docs, Sheets & Slides','Docs'],['contacts','Contacts','Contacts']];
+var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['inbox','Inbox','Inbox'],['calendar','Calendar','Calendar'],['chat','Google Chat','Chat'],['meet','Google Meet','Meet'],['drive','Google Drive','Drive'],['docs','Docs, Sheets & Slides','Docs'],['web','Web','Web'],['contacts','Contacts','Contacts']];
 var current=(location.hash||'#today').slice(1);if(!ICONS[current])current='today';
 function svg(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+ICONS[k]+'</svg>';}
 function renderNav(){
   $('nav').innerHTML=NAV.map(function(n){return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+'">'+svg(n[0])+n[1]+'<span class="badge" id="nb-'+n[0]+'"></span></button>';}).join('');
-  $('tabbar').innerHTML=NAV.map(function(n){return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+'">'+svg(n[0])+n[2]+'<span class="badge" id="tb-'+n[0]+'"></span></button>';}).join('');
+  $('tabbar').innerHTML=NAV.filter(function(n){return n[0]!=='web';}).map(function(n){return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+'">'+svg(n[0])+n[2]+'<span class="badge" id="tb-'+n[0]+'"></span></button>';}).join('');
   setBadge();
 }
 function preloadTracker(){if($('v-tracker').firstChild)return;var f=document.createElement('iframe');f.src='/app/?cc=3';f.title='Deal Tracker';f.setAttribute('allow','clipboard-write; web-share; camera; geolocation');$('v-tracker').appendChild(f);}
@@ -1290,6 +1306,7 @@ function go(v){document.body.classList.remove('replyopen');
   if(v==='contacts')loadContacts();
   if(v==='drive')loadDrive();
   if(v==='docs')loadDocs();
+  if(v==='web')renderWeb();
   if(v!=='chat')clearInterval(chatTimer);
 }
 
@@ -1359,7 +1376,7 @@ function renderBdays(){
 /* ---------- one search for everything ---------- */
 var SRCH={q:'',n:0};
 function runSearch(q){
-  q=String(q||'').trim();if(!q)return;SRCH.q=q;var my=++SRCH.n;go('search');$('gsearch3').value=q;$('sTitle').textContent='Results for "'+q+'"';
+  q=String(q||'').trim();if(!q)return;SRCH.q=q;if($('sGoogleT'))$('sGoogleT').textContent='Search Google for “'+q+'”';var my=++SRCH.n;go('search');$('gsearch3').value=q;$('sTitle').textContent='Results for "'+q+'"';
   var card=function(id,icon,title){return '<section class="card" id="'+id+'"><h2 class="serif">'+ms(icon)+title+'</h2><div class="empty" style="padding:12px">Searching…</div></section>';};
   $('sRes').innerHTML=card('srMail','mail','Email')+card('srEv','event','Calendar')+card('srDrive','folder','Drive')+card('srCt','person','Contacts')+card('srDeal','home_work','Deals');
   var fill=function(id,rows,empty){if(my!==SRCH.n)return;var el=$(id);if(!el)return;el.querySelector('.empty,.list')&&el.querySelectorAll('.empty,.list').forEach(function(x){x.remove();});el.insertAdjacentHTML('beforeend',rows.length?'<div class="list">'+rows.join('')+'</div>':'<div class="empty" style="padding:12px">'+empty+'</div>');};
@@ -1794,6 +1811,7 @@ function inlineCids(m,pt,html){
 }
 function fillFrame(m,i){
   var fr=document.querySelector('iframe[data-fr="'+i+'"]');if(!fr||fr.dataset.done)return;fr.dataset.done=1;
+  if(!fr.dataset.rdhook){fr.dataset.rdhook=1;fr.addEventListener('load',function(){try{fr.contentDocument.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(a)maybeReader(ev,a);},true);}catch(e){}});}
   var pt=m.parts[i];
   if(pt.html&&/cid:/i.test(pt.html)&&!pt.cidDone){var raw=pt.html;fr.dataset.done='';inlineCids(m,pt,raw).then(function(h){pt.html=h;pt.cidDone=1;fillFrame(m,i);});return;}
   var body=pt.html||'<pre style="white-space:pre-wrap;font:15px/1.6 -apple-system,sans-serif">'+esc(pt.text)+'</pre>';
@@ -2353,7 +2371,7 @@ function saveBlob(blob,name){var u=URL.createObjectURL(blob),a=document.createEl
 
 /* ---------- file preview (email attachments + Drive) ---------- */
 var PV={items:[],i:0,url:null,blob:null};
-var SRI={'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js':'sha384-nFoSjZIoH3CCp8W639jJyQkuPHinJ2NHe7on1xvlUA7SuGfJAfvMldrsoAVm6ECz','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js':'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'};
+var SRI={'https://cdn.jsdelivr.net/npm/@mozilla/readability@0.5.0/Readability.js':'sha384-9PxKsCWFyeD5MBU9O+HvCer7oEKjk70414DZpYxnuOP7mVMJfd1TXIuHGaKiyRTG','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js':'sha384-nFoSjZIoH3CCp8W639jJyQkuPHinJ2NHe7on1xvlUA7SuGfJAfvMldrsoAVm6ECz','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js':'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'};
 var LIBS={};function lib(url,name){if(window[name])return Promise.resolve(window[name]);if(LIBS[url])return LIBS[url];LIBS[url]=new Promise(function(res,rej){var sc=document.createElement('script');sc.src=url;if(SRI[url]){sc.integrity=SRI[url];sc.crossOrigin='anonymous';}sc.onload=function(){res(window[name]);};sc.onerror=rej;document.head.appendChild(sc);});return LIBS[url];}
 function extOf(n){return (String(n||'').split('.').pop()||'').toLowerCase();}
 function openPreview(items,i){PV.items=items;PV.i=i||0;$('pvm').classList.add('on');showPreview();}
@@ -2637,6 +2655,65 @@ setInterval(function(){if(!document.hidden)loadWeather();},15*60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)loadWeather();});
 setTimeout(function(){renderWeather();loadWeather();},400);
 
+/* ---------- Web: Google search (opens Safari) + built-in reader ---------- */
+var WEB={hist:[],pos:-1,recent:load('cc_web_recent',[]),pins:load('cc_web_pins',null),linksHere:load('cc_web_links',false),busy:0};
+if(!WEB.pins)WEB.pins=[{t:'Google',u:'https://www.google.com'},{t:'Zillow',u:'https://www.zillow.com'},{t:'NYS license lookup',u:'https://appext20.dos.ny.gov/nydos/selSearchType.do'},{t:'Suffolk County Clerk',u:'https://www.suffolkcountyny.gov/Departments/County-Clerk'},{t:'Newsday',u:'https://www.newsday.com'}];
+function googleSearch(q){q=String(q||'').trim();if(!q)return;window.open(/^https?:\/\/\S+$/i.test(q)?q:'https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');}
+function renderWeb(){
+  var v=$('webMain');if(!v)return;
+  v.innerHTML='<div class="wbtop"><h1 class="serif">Web</h1><form id="wbForm" class="wbsearch" role="search"><span class="ms">search</span><input id="wbQ" placeholder="Search Google or type a web address" aria-label="Search Google or type a web address" autocomplete="off" enterkeyhint="search"><button class="pill dark" type="submit">Search</button></form>'+
+    '<div class="wbhint">Searches open Google in Safari. To read a page here instead, paste its address and tap <b>Read here</b>.</div>'+
+    '<div class="wbrow"><button class="pill ghost" type="button" id="wbReadHere">'+ms('chrome_reader_mode')+'Read here</button><label class="wbtog"><input type="checkbox" id="wbLinks"'+(WEB.linksHere?' checked':'')+'> Open links from emails and chats in the reader first</label></div></div>'+
+    '<div class="wbsec"><h4>Quick links</h4><div class="wbpins">'+WEB.pins.map(function(p,i){return '<span class="wbpin"><button type="button" data-wbopen="'+esc(p.u)+'">'+ms('public')+esc(p.t)+'</button><button type="button" class="x" data-wbunpin="'+i+'" aria-label="Remove '+esc(p.t)+'">'+ms('close')+'</button></span>';}).join('')+'</div></div>'+
+    '<div class="wbsec"><h4>Recently read</h4>'+(WEB.recent.length?WEB.recent.slice(0,15).map(function(r){return '<button type="button" class="wbrec" data-wbread="'+esc(r.u)+'"><b>'+esc(r.t||r.u)+'</b><small>'+esc(hostOf(r.u))+' · '+esc(new Date(r.at).toLocaleDateString([], {month:'short',day:'numeric'}))+'</small></button>';}).join('')+'<button type="button" class="addlink" id="wbClear">Clear history</button>':'<div class="empty" style="padding:10px 0">Pages you read here show up here.</div>')+'</div>';
+}
+function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'');}catch(e){return u;}}
+function absolutize(doc,base){doc.querySelectorAll('[href],[src],[srcset]').forEach(function(n){['href','src'].forEach(function(a){var v=n.getAttribute(a);if(v&&!/^(data:|mailto:|tel:|#|javascript:)/i.test(v)){try{n.setAttribute(a,new URL(v,base).href);}catch(e){}}});var ss=n.getAttribute('srcset');if(ss){try{n.setAttribute('srcset',ss.split(',').map(function(p){var b=p.trim().split(/\s+/);try{b[0]=new URL(b[0],base).href;}catch(e){}return b.join(' ');}).join(', '));}catch(e){}}});}
+function readerOpen(url,nohist){
+  url=String(url||'').trim();if(!url)return;if(!/^https?:\/\//i.test(url))url='https://'+url;
+  if(!nohist){WEB.hist=WEB.hist.slice(0,WEB.pos+1);WEB.hist.push(url);WEB.pos=WEB.hist.length-1;}
+  var r=$('reader2');r.classList.add('on');document.body.classList.add('rdopen');$('rdUrl').textContent=hostOf(url);$('rdUrl').title=url;$('rdTitle').textContent='Loading…';
+  $('rdBack').disabled=WEB.pos<=0;$('rdFwd').disabled=WEB.pos>=WEB.hist.length-1;
+  var fr=$('rdFrame');fr.srcdoc='<p style="font:15px -apple-system,sans-serif;color:#666;padding:40px;text-align:center">Loading '+esc(hostOf(url))+'…</p>';
+  var my=++WEB.busy;
+  Promise.all([keeper({action:'fetch_page',url:url}),lib('https://cdn.jsdelivr.net/npm/@mozilla/readability@0.5.0/Readability.js','Readability')]).then(function(res){if(my!==WEB.busy)return;var p=res[0];
+    if(!p||p.error||!p.html){rdFail(url,p&&p.error==='not_html'?'This link is a file, not a page.':p&&p.error==='unknown_action'?'The reader needs the Key Keeper update.':'This page couldn\'t be loaded here.');return;}
+    var final=p.url||url,doc=new DOMParser().parseFromString(p.html,'text/html');absolutize(doc,final);
+    var title=(doc.querySelector('meta[property="og:title"]')||{}).content||doc.title||hostOf(final);
+    var art=null;try{art=new Readability(doc.cloneNode(true),{charThreshold:300}).parse();}catch(e){}
+    var body;
+    if(art&&art.content&&(art.textContent||'').length>200){body='<article>'+(art.title?'<h1>'+esc(art.title)+'</h1>':'')+(art.byline||art.siteName?'<p class="by">'+esc([art.byline,art.siteName].filter(Boolean).join(' · '))+'</p>':'')+art.content+'</article>';title=art.title||title;}
+    else{doc.querySelectorAll('script,style,noscript,iframe,svg,form,nav,header,footer,aside,button,input,select,textarea,link,meta').forEach(function(n){n.remove();});body='<article><h1>'+esc(title)+'</h1>'+(doc.body?doc.body.innerHTML:'')+'</article>';}
+    var clean=new DOMParser().parseFromString(body,'text/html');clean.querySelectorAll('script,style,iframe,object,embed,form').forEach(function(n){n.remove();});clean.querySelectorAll('*').forEach(function(n){[].slice.call(n.attributes).forEach(function(a){if(/^on/i.test(a.name)||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name);});});
+    $('rdTitle').textContent=title;$('rdUrl').textContent=hostOf(final);$('rdUrl').title=final;WEB.hist[WEB.pos]=final;
+    fr.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank"><style>body{margin:0;background:#fff;color:#1f2329;font:17px/1.65 Georgia,"Iowan Old Style",serif}article{max-width:700px;margin:0 auto;padding:28px 20px 80px}h1{font:700 30px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0 0 8px}h2,h3,h4{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.3}.by{color:#6b7280;font:14px -apple-system,sans-serif;margin:0 0 24px}img,video{max-width:100%;height:auto;border-radius:8px}figure{margin:18px 0}figcaption{font:13px -apple-system,sans-serif;color:#6b7280}a{color:#1155cc}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font:14px -apple-system,sans-serif}td,th{border:1px solid #e5e7eb;padding:6px 8px}pre{white-space:pre-wrap;background:#f6f7f9;padding:12px;border-radius:8px;font-size:14px}blockquote{border-left:3px solid #e2b04a;margin:16px 0;padding:2px 16px;color:#374151}</style></head><body>'+clean.body.innerHTML+'</body></html>';
+    WEB.recent=[{u:final,t:title,at:Date.now()}].concat(WEB.recent.filter(function(x){return x.u!==final;})).slice(0,40);save('cc_web_recent',WEB.recent);
+  }).catch(function(){if(my===WEB.busy)rdFail(url,'This page couldn\'t be loaded here.');});
+}
+function rdFail(url,msg){$('rdTitle').textContent=hostOf(url);$('rdFrame').srcdoc='<div style="font:16px -apple-system,sans-serif;color:#374151;padding:48px 24px;text-align:center;line-height:1.5"><p style="font-size:18px;font-weight:700">'+esc(msg)+'</p><p>Pages that need you signed in, or that are mostly interactive, work best in Safari.</p></div>';}
+function readerClose(){$('reader2').classList.remove('on');document.body.classList.remove('rdopen');WEB.busy++;if(current==='web')renderWeb();}
+function readerFrameClicks(){var fr=$('rdFrame');fr.addEventListener('load',function(){var d=fr.contentDocument;if(!d)return;d.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^https?:/i.test(h)){ev.preventDefault();if(/\.(pdf|zip|docx?|xlsx?|pptx?|mp4|mov|jpg|jpeg|png)(\?|$)/i.test(h))window.open(h,'_blank','noopener');else readerOpen(h);}});});}
+document.addEventListener('submit',function(ev){if(ev.target.id!=='wbForm')return;ev.preventDefault();var q=$('wbQ').value.trim();if(!q)return;googleSearch(q);});
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-wbopen],[data-wbread],[data-wbunpin],#wbReadHere,#wbClear,#rdBack,#rdFwd,#rdReload,#rdSafari,#rdClose,#rdPin');if(!t)return;
+  if(t.hasAttribute('data-wbopen')){window.open(t.getAttribute('data-wbopen'),'_blank','noopener');return;}
+  if(t.hasAttribute('data-wbread')){readerOpen(t.getAttribute('data-wbread'));return;}
+  if(t.hasAttribute('data-wbunpin')){WEB.pins.splice(+t.getAttribute('data-wbunpin'),1);save('cc_web_pins',WEB.pins);renderWeb();return;}
+  if(t.id==='wbReadHere'){var q=$('wbQ').value.trim();if(!q){toast('Paste a web address first.');$('wbQ').focus();return;}if(!/^(https?:\/\/)?[\w-]+(\.[\w-]+)+\S*$/i.test(q)){toast('That isn\'t a web address. Tap Search to look it up on Google.');return;}readerOpen(q);return;}
+  if(t.id==='wbClear'){WEB.recent=[];save('cc_web_recent',[]);renderWeb();return;}
+  if(t.id==='rdBack'&&WEB.pos>0){WEB.pos--;readerOpen(WEB.hist[WEB.pos],true);return;}
+  if(t.id==='rdFwd'&&WEB.pos<WEB.hist.length-1){WEB.pos++;readerOpen(WEB.hist[WEB.pos],true);return;}
+  if(t.id==='rdReload'){readerOpen(WEB.hist[WEB.pos],true);return;}
+  if(t.id==='rdSafari'){window.open(WEB.hist[WEB.pos],'_blank','noopener');return;}
+  if(t.id==='rdPin'){var u=WEB.hist[WEB.pos];if(!WEB.pins.some(function(p){return p.u===u;})){WEB.pins.push({t:$('rdTitle').textContent.slice(0,40)||hostOf(u),u:u});save('cc_web_pins',WEB.pins);toast('Added to Quick links');}return;}
+  if(t.id==='rdClose'){readerClose();return;}
+});
+document.addEventListener('change',function(ev){if(ev.target.id==='wbLinks'){WEB.linksHere=ev.target.checked;save('cc_web_links',WEB.linksHere);toast(WEB.linksHere?'Links from emails and chats now open in the reader':'Links open in Safari again');}});
+/* links from emails (inside their frames) and chats */
+function maybeReader(ev,a){if(!WEB.linksHere||!a)return false;var h=a.getAttribute('href')||'';if(!/^https?:/i.test(h)||/\.(pdf|zip|docx?|xlsx?|pptx?|mp4|mov)(\?|$)/i.test(h)||/(docusign|skyslope|accounts\.google|login|signin|auth|unsubscribe|calendar\.google|meet\.google|zoom\.us)/i.test(h))return false;ev.preventDefault();ev.stopPropagation();readerOpen(h);return true;}
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('#cmsgs a[href], .cm a[href]');if(a)maybeReader(ev,a);},true);
+
+setTimeout(readerFrameClicks,0);
+document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('#sGoogle'))googleSearch(SRCH.q||$('gsearch3').value);});
 /* ---------- Docs, Sheets & Slides ---------- */
 var GT={doc:'application/vnd.google-apps.document',sheet:'application/vnd.google-apps.spreadsheet',slides:'application/vnd.google-apps.presentation'};
 var GTN={doc:'Docs',sheet:'Sheets',slides:'Slides'},GTC={doc:'#4285f4',sheet:'#0f9d58',slides:'#f4b400'};
