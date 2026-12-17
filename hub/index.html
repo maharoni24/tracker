@@ -1536,7 +1536,7 @@ function go(v){document.body.classList.remove('replyopen');if(typeof closeMore==
   document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});
   renderNav();
   if(v==='tracker')preloadTracker();
-  if(v==='inbox'&&!inboxLoaded)loadInbox();
+  if(v==='inbox'){if(!inboxLoaded)loadInbox();else if(Date.now()-(window.INBOX_AT||0)>30000)loadInbox(false,true);}   // coming back to Inbox brings in anything new
   if(v==='calendar')loadCal();
   if(v==='chat')loadChat();
   if(v==='meet')loadMeet();
@@ -1749,10 +1749,10 @@ function fetchThread(acct,id){   // one conversation: newest message on top of t
     return {acct:acct,id:t.id,threadId:t.id,count:msgs.length,fromName:f.name,fromEmail:f.email,starred:!!lab.STARRED,hasDraft:!!lab.DRAFT,labels:lab,people:folder==='sent'?names[0]:names.length>1?names.slice(-3).join(', '):f.name,subject:hf.subject||hl.subject||'(No subject)',snippet:last.snippet||'',date:Number(last.internalDate)||0,unread:msgs.some(function(m){return (m.labelIds||[]).indexOf('UNREAD')>=0;})};
   });
 }
-function loadInbox(more){
-  inboxLoaded=true;
+function loadInbox(more,quiet){
+  inboxLoaded=true;window.INBOX_AT=Date.now();quiet=quiet&&!!document.querySelector('#msgs .mrow');
   var targets=(filter==='all'?accounts:[filter]).filter(ok);
-  if(!more){mail=[];pages={};$('msgs').innerHTML='<div class="empty">Loading…</div>';
+  if(!more){mail=quiet?mail:[];pages={};if(!quiet)$('msgs').innerHTML='<div class="empty">Loading…</div>';
     if(INBOX_SNAP&&filter==='all'&&folder==='inbox'&&!query){try{mail=INBOX_SNAP.map(function(m){m.date=+m.date||Date.parse(m.date)||0;return m;});renderList();}catch(e){}mail=[];INBOX_SNAP=null;}}
   if(!targets.length){$('msgs').innerHTML='<div class="empty">'+(accounts.length?'Connect your accounts again to load mail.':'Connect an account to see your mail.')+'</div>';renderNeeds();return Promise.resolve();}
   if(!more){renderFolders();loadFolderCounts();}
@@ -1767,6 +1767,7 @@ function loadInbox(more){
     if(loadInbox.key!==myFolder)return;   // the person switched folders while this was loading
     if(folder==='snoozed')lists.forEach(function(l){(l||[]).forEach(function(m){var j=m&&JOBS.filter(function(x){return x.kind==='snooze'&&x.threadId===m.id;})[0];if(j)m.people='Until '+fmtAt(j.at)+' · '+m.people;});});
     var add=[].concat.apply([],lists).filter(Boolean),have={};
+    if(quiet&&!more)mail=[];   // quiet refresh: swap in the fresh list (drops anything archived or deleted elsewhere)
     mail.forEach(function(m){have[m.acct+m.id]=1;});
     mail=mail.concat(add.filter(function(m){return !have[m.acct+m.id];})).sort(function(a,b){return b.date-a.date;});
     renderList();if(!more)inboxSnapSave();
@@ -4031,7 +4032,7 @@ function checkNew(){
         if(typeof bellAdd==='function')bellAdd({k:'mail',id:'m'+id,acct:acct,thread:m.threadId,t:m.fromName||'New email',s:m.subject||'',icon:'mail'});
         if(window.Notification&&Notification.permission==='granted'){var n=new Notification('New email · '+meta(acct).name,{body:m.fromName+': '+m.subject,tag:id});n.onclick=function(){window.focus();go('inbox');loadInbox().then(function(){openMsg(m.threadId);});};}
       }).catch(function(){});});
-      if(fresh.length){loadUnread();if(current==='inbox'&&filter!=='all'&&filter!==acct)return;if(current==='inbox'&&!query)loadInbox();}
+      if(fresh.length){loadUnread();if(current==='inbox'&&filter!=='all'&&filter!==acct)return;if(current==='inbox'&&!query)loadInbox(false,true);}
     }).catch(function(){});
   });
 }
@@ -4349,9 +4350,10 @@ richify('cBody');
 /* coming back to the app (phone unlocked, tab switched back): bring chat and mail up to date right away */
 var lastWake=0;function wakeRefresh(){if(document.hidden||Date.now()-lastWake<3000)return;lastWake=Date.now();
   try{if(current==='chat'){if(typeof loadChat==='function')loadChat();if(curSpace&&typeof loadMsgs==='function')loadMsgs(false);}}catch(e){}
-  try{if(current==='inbox'&&typeof loadInbox==='function')loadInbox();}catch(e){}try{if(typeof checkNew==='function')checkNew();}catch(e){}}
+  try{if(current==='inbox'&&typeof loadInbox==='function')loadInbox(false,true);}catch(e){}try{if(typeof checkNew==='function')checkNew();}catch(e){}}
 document.addEventListener('visibilitychange',wakeRefresh);window.addEventListener('focus',wakeRefresh);window.addEventListener('pageshow',function(e){if(e.persisted)wakeRefresh();});
-setInterval(function(){if(!document.hidden)checkNew();},30000);setTimeout(checkNew,5000);
+setInterval(function(){if(!document.hidden)checkNew();},30000);
+setInterval(function(){if(document.hidden||current!=='inbox'||query||document.querySelector('#msgs .mrow.chk')||document.body.classList.contains('replyopen'))return;if(Date.now()-(window.INBOX_AT||0)>55000)loadInbox(false,true);},20000);   // inbox keeps itself current while it's on screensetTimeout(checkNew,5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){renderBanner();loadUnread();}});
 window.addEventListener('hashchange',function(){var v=(location.hash||'#today').slice(1);if(ICONS[v]&&v!==current)go(v);});
 
