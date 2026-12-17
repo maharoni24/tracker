@@ -914,6 +914,7 @@ html.tdark .agacts>*:not(:first-child),html.tdark .agrow{border-color:var(--line
 .pmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}.pmeta em{font-style:normal;font-weight:800;font-size:12px}
 .pdays,.pck{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;background:#e8f0fd;color:#1f5fd6}.pdays.gold{background:#fbefd2;color:#8a5a00}.pdays.red{background:#fdeaea;color:#b42318}.pck{background:#e6f6ef;color:#0f9d6e}.pck .ms{font-size:13px}
 .pagent{font-size:12px;color:var(--mute)}
+.pdates{display:flex;flex-direction:column;gap:2px;margin-top:2px}.pdates span{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink)}.pdates .ms{font-size:14px;color:var(--mute)}.pdates b{font-weight:700;color:var(--mute);min-width:74px}
 .pdet{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}.prow{display:flex;align-items:center;gap:6px;font-size:13px}.prow .ms{font-size:16px;color:var(--mute)}
 .pckl{display:flex;flex-direction:column;gap:4px}.pckl label{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}.pckl input{width:17px;height:17px;accent-color:#0f9d6e}
 .agtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.agtools .pill{height:40px;display:inline-flex;align-items:center;gap:6px}.agchk{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
@@ -3819,7 +3820,7 @@ function loadDeals(force){
     var v=r.values||[],hd=v[0]||[],c={};hd.forEach(function(h,i){c[h]=i;});DEALS.cols=c;
     var g=function(row,k){var i=c[k];return i==null?'':String(row[i]||'');};
     DEALS.rows=v.slice(1).map(function(row,i){if(!g(row,'Deal ID'))return null;var addr=[g(row,'Street No.'),g(row,'Direction'),g(row,'Street Name')].filter(Boolean).join(' ')+(g(row,'Unit')?' #'+g(row,'Unit'):'');
-      return {row:i+2,id:g(row,'Deal ID'),agent:g(row,'Agent Name'),side:g(row,'Side'),status:g(row,'Status'),addr:addr||g(row,'Offer Property Address')||'(No address)',town:g(row,'City / Town'),client:[g(row,'Client First Name'),g(row,'Client Last Name')].filter(Boolean).join(' '),closing:g(row,'Closing Date'),closingTime:g(row,'Closing Time'),listExp:g(row,'Listing Expiration'),mls:g(row,'MLS #'),price:g(row,'Sale Price / Rent')||g(row,'List Price'),sale:g(row,'Sale Price / Rent'),uc:g(row,'Under Contract Price'),list:g(row,'List Price'),created:g(row,'Created At'),accept:g(row,'Acceptance Date')||g(row,'Contract Signed Date'),next:g(row,'Next Milestone'),agentEmail:g(row,'Agent Email'),office:g(row,'Office')};}).filter(Boolean);
+      return {row:i+2,id:g(row,'Deal ID'),agent:g(row,'Agent Name'),side:g(row,'Side'),status:g(row,'Status'),addr:addr||g(row,'Offer Property Address')||'(No address)',town:g(row,'City / Town'),client:[g(row,'Client First Name'),g(row,'Client Last Name')].filter(Boolean).join(' '),closing:g(row,'Closing Date'),closingTime:g(row,'Closing Time'),listExp:g(row,'Listing Expiration'),mls:g(row,'MLS #'),price:g(row,'Sale Price / Rent')||g(row,'List Price'),sale:g(row,'Sale Price / Rent'),uc:g(row,'Under Contract Price'),list:g(row,'List Price'),created:g(row,'Created At'),accept:g(row,'Acceptance Date')||g(row,'Contract Signed Date'),next:g(row,'Next Milestone'),agentEmail:g(row,'Agent Email'),office:g(row,'Office'),listDate:g(row,'Go-Active Date')||g(row,'Listing Date'),csDate:g(row,'Coming Soon Date'),acceptDate:g(row,'Acceptance Date'),contractDate:g(row,'Contract Signed Date')};}).filter(Boolean);
     DEALS.ok=true;DEALS.at=Date.now();return DEALS.rows;});
 }
 function dDate(s){if(!s)return null;var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(m)return new Date(+m[1],+m[2]-1,+m[3]);var d=new Date(s);return isNaN(d)?null:sod(d);}
@@ -4694,6 +4695,13 @@ function groupAct(k){var l=agSelected();if(!l.length)return;
 /* ---- Pipeline (deal board, needs-a-fix sweep, closing countdown + checklist) ---- */
 var PIPE={q:'',agent:'',office:'',open:{}},CKL=['Inspection done','Mortgage commitment','Appraisal in','Title clear','Final walk-through','Clear to close'];
 var PCOLS=[['Coming Soon',/coming/i],['Active',/^active/i],['Accepted Offer',/accepted/i],['Under Contract',/under contract/i],['Closing Set',/closing set/i],['Sold this year',/sold|closed|leased/i]];
+function pDates(d){var f=function(v){var x=dDate(v);return x?x.toLocaleDateString([], {month:'short',day:'numeric',year:x.getFullYear()!==new Date().getFullYear()?'numeric':undefined}):'';},sold=/sold|closed|leased/i.test(d.status),out=[];
+  if(d.csDate&&/coming/i.test(d.status))out.push(['schedule','Coming soon',f(d.csDate)]);
+  if(f(d.listDate))out.push(['storefront','Active',f(d.listDate)]);
+  if(f(d.acceptDate))out.push(['handshake','Accepted',f(d.acceptDate)]);
+  if(f(d.contractDate))out.push(['contract','In contract',f(d.contractDate)]);
+  if(f(d.closing))out.push(sold?['sell','Sold',f(d.closing)]:['event','Closing',f(d.closing)+(d.closingTime?' · '+d.closingTime:'')]);
+  return out.length?'<div class="pdates">'+out.map(function(x){return '<span title="'+x[1]+'">'+ms(x[0])+'<b>'+x[1]+'</b> '+esc(x[2])+'</span>';}).join('')+'</div>':'';}
 function dealIssues(){var now=sod(new Date()),out=[];DEALS.rows.forEach(function(d){if(DONE_ST.test(d.status))return;var cd=dDate(d.closing),le=dDate(d.listExp);
   if(cd&&cd<now)out.push({d:d,why:'Closing date passed '+cd.toLocaleDateString([], {month:'short',day:'numeric'})+' — mark Sold or update the date',cls:'red'});
   else if(/closing set/i.test(d.status)&&!cd)out.push({d:d,why:'Closing Set but no date entered',cls:'gold'});
@@ -4707,7 +4715,7 @@ function renderPipeline(){var el=$('pipeMain');if(!el)return;
   var card=function(d){var cd=dDate(d.closing),days=cd?Math.round((cd-now)/864e5):null,live=/contract|accepted|closing set/i.test(d.status),done=(ck[d.id]||[]).length,op=PIPE.open[d.id];
     return '<div class="pcard'+(op?' open':'')+'"><button class="pch" data-pdeal="'+esc(d.id)+'"><b>'+esc(d.addr)+'</b><small>'+esc([d.town,d.side].filter(Boolean).join(' · '))+'</small>'+
       '<span class="pmeta">'+(money(d.uc||d.sale||d.price)?'<em>'+money(d.uc||d.sale||d.price)+'</em>':'')+(cd&&live?'<span class="pdays '+(days<0?'red':days<=7?'gold':'')+'">'+(days<0?Math.abs(days)+'d overdue':days===0?'Closes today':'Closes in '+days+'d')+'</span>':'')+(live?'<span class="pck">'+ms('checklist')+done+'/'+CKL.length+'</span>':'')+'</span></button>'+
-      '<div class="pagent">'+(d.agent?'<span class="aglink" data-agent="'+esc(d.agent)+'">'+esc(d.agent)+'</span>':'')+(d.client?' · '+esc(d.client):'')+'</div>'+
+      pDates(d)+'<div class="pagent">'+(d.agent?'<span class="aglink" data-agent="'+esc(d.agent)+'">'+esc(d.agent)+'</span>':'')+(d.client?' · '+esc(d.client):'')+'</div>'+
       (op?'<div class="pdet">'+(cd?'<div class="prow">'+ms('event')+'Closing '+esc(cd.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))+(d.closingTime?' · '+esc(d.closingTime):'')+'</div>':'')+(d.next?'<div class="prow">'+ms('flag')+'Next: '+esc(d.next)+'</div>':'')+
         (live?'<div class="pckl">'+CKL.map(function(c,i){var on=(ck[d.id]||[]).indexOf(i)>=0;return '<label><input type="checkbox" data-dck="'+esc(d.id)+'" data-i="'+i+'"'+(on?' checked':'')+'>'+esc(c)+'</label>';}).join('')+'</div>':'')+
         '<button class="pill ghost" data-opendeal="'+esc(d.id)+'" style="height:34px;align-self:flex-start">'+ms('open_in_new')+'Open in Deal Tracker</button></div>':'')+'</div>';};
