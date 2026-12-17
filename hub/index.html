@@ -898,6 +898,48 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing iframe{pointer-ev
 .offbar.on{display:flex}.offbar .ms{font-size:18px}
 @media (max-width:900px){.agin{width:100%;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 30px)}.agfacts{grid-template-columns:1fr}.aggrid{grid-template-columns:1fr}.offbar{top:calc(env(safe-area-inset-top,0px) + 62px)}.remmenu{bottom:calc(env(safe-area-inset-bottom,0px) + 90px)!important}}
 html.tdark .agacts>*:not(:first-child),html.tdark .agrow{border-color:var(--line)}html.tdark .agtag{filter:brightness(.85)}html.tdark .agchip{background:#33301f;color:#f3e2b5}html.tdark .agav{background:#0b1f4d}
+/* pipeline, filters, find a time, chat search, today layout */
+.tchide,.tcoff{display:none!important}
+.pipemain{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;overflow:auto}
+.ptop{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ptop .gsearch{flex:1;min-width:220px;max-width:520px}
+.ptop select,.agtools select{height:40px;border:1px solid #dfe4ee;border-radius:12px;padding:0 10px;font:inherit;font-size:13px;background:var(--card);color:var(--ink)}
+.pfix{background:#fff6f4;border:1px solid #f6d3c9;border-radius:16px;padding:12px 14px}.pfix h3{margin:0;display:flex;align-items:center;gap:8px;font-size:15px}.pfix h3 span{background:#fdece6;color:#b42318;border-radius:10px;padding:1px 8px;font-size:12px}.pfix h3 .link{margin-left:auto}.pfix .dlist{margin-top:8px}
+.pboard{display:grid;grid-template-columns:repeat(6,minmax(220px,1fr));gap:12px;overflow-x:auto;align-items:start;padding-bottom:6px}
+.pcol{background:var(--bg);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pcol h3{margin:0 4px;font-size:13px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.04em}.pcol h3 span{background:var(--card);border-radius:10px;padding:1px 8px;font-size:12px}.pcol h3 em{margin-left:auto;font-style:normal;color:var(--mute);font-size:12px;text-transform:none;letter-spacing:0}
+.pcards{display:flex;flex-direction:column;gap:8px}
+.pcard{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:10px 12px;display:flex;flex-direction:column;gap:4px}.pcard.open{outline:2px solid var(--gold)}
+.pch{border:0;background:none;padding:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px}.pch b{font-size:14px}.pch small{font-size:12px;color:var(--mute)}
+.pmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}.pmeta em{font-style:normal;font-weight:800;font-size:12px}
+.pdays,.pck{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;background:#e8f0fd;color:#1f5fd6}.pdays.gold{background:#fbefd2;color:#8a5a00}.pdays.red{background:#fdeaea;color:#b42318}.pck{background:#e6f6ef;color:#0f9d6e}.pck .ms{font-size:13px}
+.pagent{font-size:12px;color:var(--mute)}
+.pdet{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}.prow{display:flex;align-items:center;gap:6px;font-size:13px}.prow .ms{font-size:16px;color:var(--mute)}
+.pckl{display:flex;flex-direction:column;gap:4px}.pckl label{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}.pckl input{width:17px;height:17px;accent-color:#0f9d6e}
+.agtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.agtools .pill{height:40px;display:inline-flex;align-items:center;gap:6px}.agchk{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.agbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%;background:#fbefd2;border-radius:14px;padding:8px 10px}.agbar b{margin-right:auto;font-size:13px;color:#0b1f4d}.agbar .pill{height:36px;font-size:13px}.agbar .pill:disabled{opacity:.45}
+.agrow.sel{cursor:pointer}.agrow.sel input{width:20px;height:20px;accent-color:#0b1f4d;flex-shrink:0}.agrow.sel.on{border-color:var(--gold);background:#fffaf0}
+.agprod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.agprod div{background:var(--bg);border-radius:12px;padding:8px 10px}.agprod small{display:block;font-size:11px;color:var(--mute);font-weight:700}.agprod b{display:block;font-size:20px}.agprod em{font-style:normal;font-size:12px;color:var(--mute)}
+.agnote2{margin:2px 0 0;font-size:11px;color:var(--mute)}
+#agNotes{width:100%;min-height:90px;border:1px solid #dfe4ee;border-radius:12px;padding:10px;font:inherit;font-size:14px;resize:vertical;background:var(--card);color:var(--ink)}.agsaved{margin-left:auto;font-size:11px;color:var(--mute);font-weight:600}
+.qchips{display:flex;gap:6px;padding:6px 12px 8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.qchips button{height:30px;display:inline-flex;align-items:center;gap:5px;padding:0 12px 0 9px;border:1px solid #dfe4ee;border-radius:15px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.qchips .ms{font-size:16px;color:var(--mute)}
+.qchips button.on{background:var(--navy);border-color:var(--navy);color:#fff}.qchips button.on .ms{color:var(--gold)}.qchips .clr{border:0;background:none;color:#1f5fd6}
+.unsubb{height:26px;padding:0 10px;border:1px solid #dfe4ee;border-radius:13px;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--mute);cursor:pointer;margin-right:6px}.unsubb:hover{color:var(--red);border-color:var(--red)}
+.nudgesel{height:36px;border:1px solid #dfe4ee;border-radius:18px;padding:0 10px;font:inherit;font-size:12px;font-weight:600;background:var(--card);color:var(--ink);max-width:190px}
+.ftsheet{width:min(720px,100%)}.ftopts{display:flex;gap:10px;flex-wrap:wrap}.ftopts label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mute)}.ftopts select{height:38px;border:1px solid #dfe4ee;border-radius:10px;padding:0 8px;font:inherit;font-size:14px}
+#ftRes{display:flex;flex-direction:column;gap:12px;max-height:50vh;overflow:auto}.ftday b{font-size:14px}.ftslots{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ftslots button{height:34px;padding:0 12px;border:1px solid #cfe0fb;border-radius:17px;background:#eef4fe;color:#1f5fd6;font:inherit;font-weight:700;font-size:13px;cursor:pointer}.ftslots button:hover{background:#1f5fd6;color:#fff}.ftslots span{font-size:12px;color:var(--mute);align-self:center}
+.fthelp{font-size:12px;color:var(--mute);margin:4px 0 0}
+.csrbtn{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:4px 8px 8px;height:40px;padding:0 12px;border:1px dashed #b9c9ea;border-radius:12px;background:#f3f7fe;color:#1f5fd6;font:inherit;font-weight:700;font-size:13px;cursor:pointer;text-align:left}
+.csres{overflow:auto;flex:1;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.csr{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font:inherit;color:var(--ink);cursor:pointer}.csr:hover{border-color:var(--gold)}.csr small{font-size:11px;color:var(--mute)}.csr span{font-size:13px;line-height:1.45}.csr mark{background:#fbefd2;border-radius:3px;padding:0 2px}
+.chback2{display:none}
+.tcrow{display:flex;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid var(--line)}.tcrow label{flex:1;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;cursor:pointer}.tcrow input{width:18px;height:18px;accent-color:#0b1f4d}.tcrow .icb:disabled{opacity:.25}
+.wkgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.wkgrid div{background:var(--bg);border-radius:12px;padding:10px}.wkgrid b{display:block;font-size:22px}.wkgrid small{font-size:11px;color:var(--mute);font-weight:700}
+#tWeek h4{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.wkli{font-size:13px;padding:3px 0}
+.secweek{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}.secweek b{display:flex;align-items:center;gap:6px}.secpre{white-space:pre-wrap;font:inherit;font-size:13px;background:var(--bg);border-radius:12px;padding:12px;margin:0}
+@media (max-width:900px){.pboard{grid-template-columns:repeat(6,82vw);scroll-snap-type:x mandatory}.pcol{scroll-snap-align:start}.wkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.chback2{display:inline-flex}.agprod{grid-template-columns:1fr 1fr 1fr}.agprod b{font-size:16px}}
+html.tdark .pfix{background:#2a1c1a;border-color:#4a2a24}html.tdark .agbar{background:#33301f}html.tdark .agbar b{color:#f3e2b5}html.tdark .agrow.sel.on{background:#2a2a20}html.tdark .csrbtn{background:#17233d;border-color:#2c3d63;color:#8ab4f8}html.tdark .ftslots button{background:#17233d;border-color:#2c3d63;color:#8ab4f8}html.tdark .csr mark{background:#5a4a22;color:#fff}
+html.tdark .ptop select,html.tdark .agtools select,html.tdark .nudgesel,html.tdark .qchips button:not(.on),html.tdark .unsubb,html.tdark #agNotes{border-color:#2a3550}
 /* dark: generated */
 html.tdark .icb.on,html.tdark .sec,html.tdark .sp,html.tdark .convo header h2,html.tdark .cm .who b,html.tdark .cm .tx,html.tdark .cm .tx a,html.tdark .ccb a,html.tdark .cm .att,html.tdark .cm .reply,html.tdark .csend .sendb,html.tdark .chnote button,html.tdark .chkrow,html.tdark .addlink,html.tdark .meetbig .join,html.tdark .jbtn.ghost,html.tdark .att small .pv,html.tdark .drmain.drop:after,html.tdark .cthr,html.tdark .gbox2 button,html.tdark .attach{color:var(--ink)!important}
 html.tdark .chsearch,html.tdark .icb,html.tdark .sec .ms,html.tdark .sec .cnt,html.tdark .convo header small,html.tdark .dsep,html.tdark .cm .who,html.tdark .cm .reacts button,html.tdark .cm .reacts .radd,html.tdark .mreacts .radd,html.tdark .emoins,html.tdark .emopick #emoMore,html.tdark .cch small,html.tdark .ccd small,html.tdark .folders button svg,html.tdark .acl .pin,html.tdark .gchip button,html.tdark .ctcard .ln .ms,html.tdark .multi .r button,html.tdark .attw .attdl,html.tdark /* chat composer extras */
@@ -995,6 +1037,7 @@ html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b 
         <form class="addtodo" id="todoForm"><label class="sr" for="todoIn">New follow-up</label><input id="todoIn" placeholder="Add a follow-up…"><button class="pill dark" type="submit">Add</button></form>
       </section>
       <section class="card"><div class="hd"><h2>Needs you</h2><button class="link" data-go="inbox">All mail</button></div><div id="tMail"></div></section>
+      <section class="card" id="tWeekCard"><div class="hd"><h2>This week</h2><span style="font-size:12px;color:var(--mute);font-weight:700">Monday to today</span></div><div id="tWeek"></div></section>
       <section class="card" id="tDealsCard" style="display:none"><div class="hd"><h2>Deals</h2><button class="link" data-go="tracker">Open Deal Tracker</button></div><div id="tDeals"></div></section>
       <section class="card" id="tLicCard" style="display:none"><div class="hd"><h2>Licenses expiring</h2><span style="font-size:12px;color:var(--mute);font-weight:700">next 90 days</span></div><div id="tLic"></div></section>
       <section class="card" id="tBdayCard" style="display:none"><div class="hd"><h2>Birthdays coming up</h2><button class="link" data-go="contacts">Contacts</button></div><div id="tBdays"></div></section>
@@ -1020,7 +1063,7 @@ html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b 
       <nav class="card folders" id="folders" aria-label="Mail folders"></nav><div class="rsz" data-rsz="folders" title="Drag to resize · double-click to reset"></div>
       <section class="card list" aria-label="Messages">
         <div class="tabs" id="itabs"></div>
-        <div class="ltools" id="ltools"></div><div class="fnote" id="fnote" hidden></div><div class="msgs" id="msgs"></div>
+        <div class="ltools" id="ltools"></div><div class="qchips" id="qchips"></div><div class="fnote" id="fnote" hidden></div><div class="msgs" id="msgs"></div>
       </section><div class="rsz" data-rsz="list" title="Drag to resize · double-click to reset"></div>
       <article class="card reader" id="reader"><div class="empty">Choose an email to read it here.</div></article>
     </div>
@@ -1032,7 +1075,7 @@ html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b 
       <button class="navbtn" data-calnav="-1" aria-label="Previous">‹</button><button class="pill ghost" data-calnav="0">Today</button><button class="navbtn" data-calnav="1" aria-label="Next">›</button>
       <span style="flex:1"></span>
       <div class="seg" id="calSeg"><button data-calview="day">Day</button><button data-calview="week">Week</button><button data-calview="month">Month</button><button data-calview="schedule">Schedule</button></div>
-      <button class="pill gold" data-act="event" style="height:46px;border-radius:23px">+ New event</button>
+      <button class="pill ghost" id="calFind" style="height:46px;border-radius:23px"><span class="ms" style="font-size:18px;vertical-align:-4px">event_available</span> Find a time</button><button class="pill gold" data-act="event" style="height:46px;border-radius:23px">+ New event</button>
     </div>
     <div class="calwrap">
       <aside class="calside"><div class="card" id="mini"></div><div class="card" id="calPick"></div></aside><div class="rsz" data-rsz="calside" title="Drag to resize · double-click to reset"></div>
@@ -1081,18 +1124,20 @@ html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b 
       <section class="card convo" id="convo"><div class="empty">Choose a group to open the conversation.</div></section>
     </div>
   </section>
+  <section class="view" id="v-pipeline"><div class="ibar vh"><h1 class="serif">Pipeline</h1><span class="vsp"></span><button class="pill ghost vact" data-go="tracker"><span class="ms">open_in_new</span>Deal Tracker</button></div><section class="card pipemain" id="pipeMain"></section></section>
   <section class="view" id="v-agents"><div class="ibar vh"><h1 class="serif">Agents</h1><span class="vsp"></span><button class="pill ghost vact" data-go="tracker"><span class="ms">home_work</span>Deal Tracker</button></div><section class="card agmain" id="agMain"></section></section>
   <section class="view" id="v-settings">
     <div class="ibar vh"><h1 class="serif">Settings</h1></div>
     <div class="setwrap">
-      <nav class="card setnav" aria-label="Settings sections"><a href="#set-acc" data-setjump="set-acc"><span class="ms">group</span>Accounts</a><a data-setjump="set-look"><span class="ms">palette</span>Look</a><a data-setjump="set-today"><span class="ms">wb_sunny</span>Today page</a><a data-setjump="set-web"><span class="ms">public</span>Web links</a><a data-setjump="set-notif"><span class="ms">notifications</span>Notifications</a><a data-setjump="set-sec"><span class="ms">shield_lock</span>Security &amp; devices</a></nav>
+      <nav class="card setnav" aria-label="Settings sections"><a href="#set-acc" data-setjump="set-acc"><span class="ms">group</span>Accounts</a><a data-setjump="set-look"><span class="ms">palette</span>Look</a><a data-setjump="set-today"><span class="ms">wb_sunny</span>Today page</a><a data-setjump="set-deals"><span class="ms">home_work</span>Deals</a><a data-setjump="set-web"><span class="ms">public</span>Web links</a><a data-setjump="set-notif"><span class="ms">notifications</span>Notifications</a><a data-setjump="set-sec"><span class="ms">shield_lock</span>Security &amp; devices</a></nav>
       <div class="setbody">
         <section class="card setsec" id="set-acc"><div class="hd"><h2>Accounts</h2></div><p class="sethelp">Accounts stay signed in until you sign out here. Use the arrows to set the order your accounts appear in everywhere. Each account has its own labels, filters and out-of-office buttons. The order carries over to your other devices.</p><div id="mList"></div><div class="btns" style="justify-content:flex-start"><button type="button" class="pill ghost" id="mConnect">+ Connect an account</button><button type="button" class="pill dark" id="mOutAll">Sign out of everything</button></div></section>
         <section class="card setsec" id="set-look"><div class="hd"><h2>Look</h2></div><p class="sethelp">Dark mode is easier on the eyes at night. "Match my device" follows your iPhone, iPad or computer setting. This carries over to your other devices.</p><div class="seg2" id="setTheme"><button data-theme="light"><span class="ms">light_mode</span>Light</button><button data-theme="dark"><span class="ms">dark_mode</span>Dark</button><button data-theme="auto"><span class="ms">contrast</span>Match my device</button></div></section>
-        <section class="card setsec" id="set-today"><div class="hd"><h2>Today page</h2></div><p class="sethelp">Where the weather comes from.</p><div class="seg2" id="setWx"><button data-setwx="here"><span class="ms">my_location</span>Where I am</button><button data-setwx="home"><span class="ms">home_pin</span>Always Commack 11725</button></div></section>
+        <section class="card setsec" id="set-today"><div class="hd"><h2>Today page</h2></div><p class="sethelp">Choose which cards show on Today and their order. This carries over to your other devices.</p><div id="setTodayCards"></div><p class="sethelp" style="margin-top:10px">Where the weather comes from.</p><div class="seg2" id="setWx"><button data-setwx="here"><span class="ms">my_location</span>Where I am</button><button data-setwx="home"><span class="ms">home_pin</span>Always Commack 11725</button></div></section>
+        <section class="card setsec" id="set-deals"><div class="hd"><h2>Deals</h2></div><label class="setrow"><input type="checkbox" id="setCloseCal"><span><b>Put closing dates on my calendar</b><small>Adds each closing from the Deal Tracker to your Personal Gmail calendar in gold, and keeps it updated when a date changes. Guests are never invited.</small></span></label><button type="button" class="pill ghost" id="csyncNow" style="align-self:flex-start;height:36px">Update calendar now</button></section>
         <section class="card setsec" id="set-web"><div class="hd"><h2>Web links</h2></div><label class="setrow"><input type="checkbox" id="setWbLinks"><span><b>Open links from emails and chats in the reader first</b><small>Sign-in, DocuSign, SkySlope, Zoom, Meet and file links always open in Safari.</small></span></label></section>
         <section class="card setsec" id="set-notif"><div class="hd"><h2>Notifications</h2></div><div class="alertset" id="alertSet"></div></section>
-        <section class="card setsec" id="set-sec"><div class="hd"><h2>Security &amp; devices</h2></div><div class="lockset" id="lockSet"></div><div class="lockset" id="devSet"></div></section>
+        <section class="card setsec" id="set-sec"><div class="hd"><h2>Security &amp; devices</h2></div><div class="lockset" id="lockSet"></div><div class="lockset" id="devSet"></div><div class="secweek"><b><span class="ms">verified_user</span>Weekly security check</b><p class="sethelp">Every Monday at 8 AM you get an email (and an alert, if alerts are on) listing every device that can open your Command Center, new device requests, and blocked attempts.</p><button type="button" class="pill ghost" id="secWeekBtn" style="align-self:flex-start;height:36px">Show this week so far</button><div id="secWeek"></div></div></section>
       </div>
     </div>
   </section>
@@ -1172,7 +1217,7 @@ html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b 
     <label>Message<textarea id="cBody"></textarea></label>
     <div class="sigbox" id="cSigBox"><label class="sigtog"><input type="checkbox" id="cSigOn" checked> Add my Gmail signature</label><iframe id="cSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>
     <div class="files" id="cFiles"></div>
-    <div class="btns"><button type="button" class="emoins" data-emoins="cBody" title="Insert emoji" aria-label="Insert emoji"><span class="ms">mood</span></button><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach files<input type="file" id="cPick" multiple class="sr"></label><button type="button" class="attach" id="cTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button type="button" class="attach" id="cDrive" style="margin-right:auto"><span class="ms" style="font-size:18px">add_to_drive</span>Drive</button><button type="button" class="pill ghost" id="cDiscard">Discard</button><button type="button" class="pill ghost" id="cDraft">Save draft</button><button type="button" class="pill ghost" id="cSchedule" title="Schedule send"><span class="ms" style="font-size:18px;vertical-align:-4px">schedule_send</span></button><button class="pill dark" type="submit" id="cSend">Send</button></div>
+    <div class="btns"><select id="cNudge" class="nudgesel" title="Remind me if nobody replies" aria-label="Remind me if nobody replies"><option value="">No reply nudge</option><option value="1">Nudge if no reply in 1 day</option><option value="2">… in 2 days</option><option value="3">… in 3 days</option><option value="7">… in 1 week</option></select><button type="button" class="emoins" data-emoins="cBody" title="Insert emoji" aria-label="Insert emoji"><span class="ms">mood</span></button><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach files<input type="file" id="cPick" multiple class="sr"></label><button type="button" class="attach" id="cTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button type="button" class="attach" id="cDrive" style="margin-right:auto"><span class="ms" style="font-size:18px">add_to_drive</span>Drive</button><button type="button" class="pill ghost" id="cDiscard">Discard</button><button type="button" class="pill ghost" id="cDraft">Save draft</button><button type="button" class="pill ghost" id="cSchedule" title="Schedule send"><span class="ms" style="font-size:18px;vertical-align:-4px">schedule_send</span></button><button class="pill dark" type="submit" id="cSend">Send</button></div>
   </form>
 </div>
 <div class="modal" id="evm" role="dialog" aria-modal="true" aria-labelledby="eTitle">
@@ -1195,6 +1240,7 @@ html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b 
     <div class="btns"><button type="button" class="pill ghost" id="eDel" style="margin-right:auto;color:#b42318;display:none">Delete event</button><button type="button" class="pill ghost" data-close>Cancel</button><button class="pill dark" type="submit" id="eSave">Add to calendar</button></div>
   </form>
 </div>
+<div class="modal" id="ftm" role="dialog" aria-modal="true" aria-label="Find a time"><div class="sheet ftsheet"><h3 class="serif" style="margin:0">Find a time</h3><div id="ftBody"></div><div class="btns"><button type="button" class="pill ghost" id="ftLink">Copy my Calendly link</button><button type="button" class="pill ghost" id="ftCopy">Copy open times to send</button><button type="button" class="pill dark" data-close>Close</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div id="undoBar" role="status"><span id="undoTxt">Sending…</span><button id="undoBtn">Undo</button><button id="undoNow">Send now</button></div>
 <div class="modal" id="dealm" role="dialog" aria-modal="true" aria-labelledby="dealT"><div class="sheet" style="width:min(560px,100%)"><h3 class="serif" id="dealT">Save to a deal</h3>
@@ -1451,9 +1497,10 @@ var ICONS={
  docs:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>',
  settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
  agents:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4.5-6.2"/>',
+ pipeline:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',
  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
 };
-var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['agents','Agents','Agents'],['inbox','Inbox','Inbox'],['calendar','Calendar','Calendar'],['chat','Google Chat','Chat'],['meet','Google Meet','Meet'],['drive','Google Drive','Drive'],['docs','Docs, Sheets & Slides','Docs'],['web','Web','Web'],['contacts','Contacts','Contacts']];
+var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['agents','Agents','Agents'],['pipeline','Pipeline','Pipeline'],['inbox','Inbox','Inbox'],['calendar','Calendar','Calendar'],['chat','Google Chat','Chat'],['meet','Google Meet','Meet'],['drive','Google Drive','Drive'],['docs','Docs, Sheets & Slides','Docs'],['web','Web','Web'],['contacts','Contacts','Contacts']];
 var current=(location.hash||'#today').slice(1);if(!ICONS[current])current='today';
 function svg(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+ICONS[k]+'</svg>';}
 function renderNav(){
@@ -1485,6 +1532,7 @@ function go(v){document.body.classList.remove('replyopen');if(typeof closeMore==
   if(v==='web')renderWeb();
   if(v==='settings')setTimeout(renderSettings,0);
   if(v==='agents')setTimeout(renderAgents,0);
+  if(v==='pipeline')setTimeout(renderPipeline,0);
   if(v!=='chat')clearInterval(chatTimer);
 }
 
@@ -1660,7 +1708,7 @@ function textToHtml(t){return esc(t||'').replace(/\r?\n/g,'<br>').replace(/(http
 var TABS=[{id:'primary',name:'Primary'},{id:'promotions',name:'Promotions'},{id:'social',name:'Social'},{id:'updates',name:'Updates'},{id:'forums',name:'Forums'}],catUnread={};
 function catCount(id){var t=0;(filter==='all'?accounts:[filter]).forEach(function(e){t+=id==='primary'?(unread[e]||0):((catUnread[e]&&catUnread[e][id])||0);});return t;}
 function renderTabs(){var el=$('itabs');if(!el)return;el.style.display='none';return;el.innerHTML=TABS.filter(function(x){return x.id!=='forums'||catCount('forums')||tab==='forums';}).map(function(x){var n=catCount(x.id);return '<button data-tab="'+x.id+'" class="'+(tab===x.id?'on':'')+'">'+x.name+(n?' <span style="display:inline-block;margin-left:4px;padding:1px 7px;border-radius:9px;font-size:11px;background:'+(x.id==='primary'?'var(--navy)':'#e2b04a')+';color:#fff">'+n+(x.id==='primary'?'':' new')+'</span>':'')+'</button>';}).join('');}
-function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' '+NOTMAIN;else q+=' category:'+tab;if(folder!=='inbox')q=curFolder().q;return query?query:q;}
+function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' '+NOTMAIN;else q+=' category:'+tab;if(folder!=='inbox')q=curFolder().q;var b=query?query:q;var x=typeof qfExtra==='function'&&QF&&QF.length?qfExtra():'';return x?((b||'')+x).trim():b;}
 function loadUnread(){   // like Gmail: the badge counts unread conversations in Primary; other tabs show "N new"
   var cnt=function(e,q){return api(e,G+'threads?maxResults=100&q='+encodeURIComponent('in:inbox is:unread '+q)).then(function(r){return (r.threads||[]).length;});};
   accounts.filter(ok).forEach(function(e){
@@ -1692,7 +1740,7 @@ function loadInbox(more){
     if(INBOX_SNAP&&filter==='all'&&folder==='inbox'&&!query){try{mail=INBOX_SNAP.map(function(m){m.date=+m.date||Date.parse(m.date)||0;return m;});renderList();}catch(e){}mail=[];INBOX_SNAP=null;}}
   if(!targets.length){$('msgs').innerHTML='<div class="empty">'+(accounts.length?'Connect your accounts again to load mail.':'Connect an account to see your mail.')+'</div>';renderNeeds();return Promise.resolve();}
   if(!more){renderFolders();loadFolderCounts();}
-  var q=tabQuery(),cf=curFolder(),isDraft=folder==='drafts'&&!query,myFolder=folder+'|'+filter+'|'+query+'|'+tab;loadInbox.key=myFolder;
+  var q=tabQuery(),cf=curFolder(),isDraft=folder==='drafts'&&!query,myFolder=folder+'|'+filter+'|'+query+'|'+tab+'|'+(typeof QF!=='undefined'&&QF?QF.join():'');loadInbox.key=myFolder;
   return Promise.all(targets.map(function(acct){
     if(more&&!pages[acct])return [];
     var n=filter==='all'?12:30,pg=more?'&pageToken='+pages[acct]:'';
@@ -1868,7 +1916,7 @@ function openMsg(id){document.body.classList.remove('replyopen');
       '<label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea>'+
       '<div class="files" id="rFiles"></div>'+
       '<div class="sigbox rsig" id="rSigBox"><label class="sigtog"><input type="checkbox" id="rSigOn" checked> Signature</label><button type="button" class="addlink" id="rSigShow">Show</button><iframe id="rSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>'+
-      '<div class="rfoot"><button class="pill dark" type="submit" id="rSend">'+ms('send')+'Send</button><button type="button" class="icb" id="rFmt" title="Formatting" aria-label="Show formatting">'+ms('text_format')+'</button><label class="icb" title="Attach files" aria-label="Attach files">'+ms('attach_file')+'<input type="file" id="rPick" multiple class="sr"></label><button type="button" class="icb emoins" data-emoins="replyText" title="Insert emoji" aria-label="Insert emoji">'+ms('mood')+'</button><button type="button" class="icb" id="rTpl" title="Saved replies" aria-label="Saved replies">'+ms('article')+'</button><span class="rsaved" id="rSaved"></span><button type="button" class="icb" id="rTrash" title="Discard" aria-label="Discard reply">'+ms('delete')+'</button></div></form>';replyFiles=[];renderSig('rSig','rSigBox',m.acct);
+      '<div class="rfoot"><button class="pill dark" type="submit" id="rSend">'+ms('send')+'Send</button><button type="button" class="icb" id="rFmt" title="Formatting" aria-label="Show formatting">'+ms('text_format')+'</button><label class="icb" title="Attach files" aria-label="Attach files">'+ms('attach_file')+'<input type="file" id="rPick" multiple class="sr"></label><button type="button" class="icb emoins" data-emoins="replyText" title="Insert emoji" aria-label="Insert emoji">'+ms('mood')+'</button><button type="button" class="icb" id="rTpl" title="Saved replies" aria-label="Saved replies">'+ms('article')+'</button>'+nudgeSel('rNudge')+'<span class="rsaved" id="rSaved"></span><button type="button" class="icb" id="rTrash" title="Discard" aria-label="Discard reply">'+ms('delete')+'</button></div></form>';replyFiles=[];renderSig('rSig','rSigBox',m.acct);
     richify('replyText');
     if(L.TRASH||L.SPAM){$('replyBox').style.display='none';$('rBar').style.display='none';}else{setReply(m,m.parts.length-1,false,true);if(!rRestore())loadThreadDraft(m,t);}
     m.parts.forEach(function(pt,i){if($('tb'+i).style.display!=='none')fillFrame(m,i);});
@@ -1919,7 +1967,7 @@ function msgHead(m,pt,i,open,a){
   var rc='to '+esc(shortNames(pt.to)||'(no one)')+(pt.cc?', cc '+esc(shortNames(pt.cc)):'')+(pt.bcc?', bcc '+esc(shortNames(pt.bcc)):'');
   return '<div class="mhead" data-togd="'+i+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(pt.f.name))+'</span><div class="who"><b>'+esc(pt.f.name)+'</b>'+(pt.f.email&&pt.f.email!==pt.f.name?'<span class="em">&lt;'+esc(pt.f.email)+'&gt;</span>':'')+(pt.f.email&&AG&&AG.rows.length&&agentFind(pt.f.email)?'<button type="button" class="agchip" data-agent="'+esc(pt.f.email)+'"><span class="ms">badge</span>Agent card</button>':'')+
     (open?'<div class="rcp">'+rc+' <button type="button" data-mdet="'+i+'" aria-label="Show details" title="Show details">'+ms('arrow_drop_down')+'</button></div>':'<small style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(unent(pt.snippet))+'</small>')+'</div>'+
-    '<div class="ma"><span class="when">'+esc(when)+'</span>'+(open?'<button type="button" class="icb" data-mreply="'+i+'" title="Reply" aria-label="Reply">'+ms('reply')+'</button><button type="button" class="icb" data-mmore="'+i+'" title="More" aria-label="More actions">'+ms('more_vert')+'</button>':'')+'</div></div>'+
+    '<div class="ma">'+(open&&typeof unsubInfo==='function'&&unsubInfo(pt)?'<button type="button" class="unsubb" data-unsub="'+i+'">Unsubscribe</button>':'')+'<span class="when">'+esc(when)+'</span>'+(open?'<button type="button" class="icb" data-mreply="'+i+'" title="Reply" aria-label="Reply">'+ms('reply')+'</button><button type="button" class="icb" data-mmore="'+i+'" title="More" aria-label="More actions">'+ms('more_vert')+'</button>':'')+'</div></div>'+
     '<div class="mdet" id="md'+i+'" style="display:none"><span>from:</span><span>'+esc(pt.h.from||'')+'</span>'+(pt.h['reply-to']?'<span>reply-to:</span><span>'+esc(pt.h['reply-to'])+'</span>':'')+'<span>to:</span><span>'+esc(pt.to||'')+'</span>'+(pt.cc?'<span>cc:</span><span>'+esc(pt.cc)+'</span>':'')+(pt.bcc?'<span>bcc:</span><span>'+esc(pt.bcc)+'</span>':'')+'<span>date:</span><span>'+esc(d.toLocaleString([], {weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}))+'</span><span>subject:</span><span>'+esc(pt.h.subject||m.subject)+'</span><span>account:</span><span>'+esc(m.acct)+'</span></div>';
 }
 /* a draft already saved in this conversation (by you, Gmail, or another tool) loads into the reply box */
@@ -2031,7 +2079,10 @@ function mime(from,to,cc,subject,body,extra,files,sig){
   return out+'--'+bd+'--';
 }
 function resolveFiles(list){return Promise.all(list.map(function(f){return f.b64?f:f.get().then(function(b){return {name:f.name,type:f.type,size:f.size,b64:b};});}));}
-function send(acct,msg,threadId){   // msg is the full email text; big ones go through Gmail's upload path
+function send(acct,msg,threadId){return send0(acct,msg,threadId).then(function(r){try{nudgeAfter(acct,r);}catch(e){}return r;});}
+function nudgeAfter(acct,r){var n=NUDGE.next;NUDGE.next=null;if(!n||Date.now()-n.at>40000||!r||!r.threadId)return;var at=new Date(Date.now()+n.days*864e5);at.setHours(9,0,0,0);
+  var to=String(n.to||'').split(',')[0].replace(/<.*>/,'').replace(/"/g,'').trim();todos.unshift({id:Date.now()+''+Math.random().toString(36).slice(2,6),title:'No reply yet? '+(n.subj||'(no subject)'),tag:'Sent to '+(to||'them')+' · '+meta(acct).name,done:false,remind:at.getTime(),nr:{acct:acct,thread:r.threadId,at:Date.now()}});saveTodos();renderTodos();toast('I\'ll nudge you '+fmtRem(at.getTime())+' if there\'s no reply');}
+function send0(acct,msg,threadId){   // msg is the full email text; big ones go through Gmail's upload path
   if(msg.length<4000000){var payload={raw:b64url(msg)};if(threadId)payload.threadId=threadId;
     return api(acct,G+'messages/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}
   var bd='up_'+Date.now().toString(36),body='--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(threadId?{threadId:threadId}:{})+'\r\n--'+bd+'\r\nContent-Type: message/rfc822\r\n\r\n'+msg+'\r\n--'+bd+'--';
@@ -2235,7 +2286,7 @@ function avatarHtml(sp,cls){
   if(ph)return '<span class="'+cls+'" style="background-image:url(\''+esc(ph)+'\')"></span>';
   return '<span class="'+cls+'" style="background:'+colorFor(sp.name)+'">'+(dm?esc((nm.replace(/[^A-Za-z0-9]/g,'')[0]||'?').toUpperCase()):esc((nm.replace(/[^A-Za-z0-9]/g,'')[0]||'#').toUpperCase()))+'</span>';
 }
-function renderSpaces(){if(typeof chatBadge==='function')setTimeout(chatBadge,0);
+function renderSpaces(){if(typeof chatSearchBtn==='function')setTimeout(chatSearchBtn,0);if(typeof chatBadge==='function')setTimeout(chatBadge,0);
   if(!$('spaces'))return;var pl=pins(),q=chatQ.toLowerCase();
   var match=function(x){return !q||spaceLabel(x).toLowerCase().indexOf(q)>=0;};
   var unread=spaces.filter(function(x){return isUnread(x)&&match(x);}).sort(function(a,b){return String(b.lastActiveTime||'')<String(a.lastActiveTime||'')?-1:1;}),notU=function(x){return unread.indexOf(x)<0;};
@@ -3645,7 +3696,7 @@ function templates(){var p=prefsItem();return (p&&Array.isArray(p.templates))?p.
 function setTemplates(l){var p=prefsItem();if(!p){p={id:'__prefs',prefs:true,done:false,title:''};todos.push(p);}p.templates=l;p.synced=0;saveTodos();}
 function tplMenu(anchor,target){
   var l=templates();
-  popMenu(anchor,'<small>Saved replies</small>'+(l.length?l.map(function(t){return '<button data-tplins="'+esc(t.id)+'" data-tgt="'+target+'"><span class="ms">article</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(t.name)+'</span><span class="x" data-tpldel="'+esc(t.id)+'" title="Delete" role="button">×</span></button>';}).join(''):'<small style="padding-top:0">None yet. Write one, then save it here.</small>')+'<hr><button data-tplsave="'+target+'">'+ms('bookmark_add')+'Save what I wrote as a saved reply</button>');
+  popMenu(anchor,'<small>Saved replies</small>'+(l.length?l.map(function(t){return '<button data-tplins="'+esc(t.id)+'" data-tgt="'+target+'"><span class="ms">article</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(t.name)+'</span><span class="x" data-tpldel="'+esc(t.id)+'" title="Delete" role="button">×</span></button>';}).join(''):'<small style="padding-top:0">None yet. Write one, then save it here.</small>')+'<button data-tplcal="'+target+'">'+ms('event_available')+'Insert my booking link</button><small style="padding-top:0;line-height:1.4">Fill-ins for saved replies: {first name} {name} {date} {booking link}</small><hr><button data-tplsave="'+target+'">'+ms('bookmark_add')+'Save what I wrote as a saved reply</button>');
 }
 function insertAt(el,text){var a=el.selectionStart||0,b=el.selectionEnd||0,v=el.value;el.value=v.slice(0,a)+text+v.slice(b);el.focus();el.selectionStart=el.selectionEnd=a+text.length;}
 
@@ -3763,7 +3814,7 @@ function loadDeals(force){
     var v=r.values||[],hd=v[0]||[],c={};hd.forEach(function(h,i){c[h]=i;});DEALS.cols=c;
     var g=function(row,k){var i=c[k];return i==null?'':String(row[i]||'');};
     DEALS.rows=v.slice(1).map(function(row,i){if(!g(row,'Deal ID'))return null;var addr=[g(row,'Street No.'),g(row,'Direction'),g(row,'Street Name')].filter(Boolean).join(' ')+(g(row,'Unit')?' #'+g(row,'Unit'):'');
-      return {row:i+2,id:g(row,'Deal ID'),agent:g(row,'Agent Name'),side:g(row,'Side'),status:g(row,'Status'),addr:addr||g(row,'Offer Property Address')||'(No address)',town:g(row,'City / Town'),client:[g(row,'Client First Name'),g(row,'Client Last Name')].filter(Boolean).join(' '),closing:g(row,'Closing Date'),closingTime:g(row,'Closing Time'),listExp:g(row,'Listing Expiration'),mls:g(row,'MLS #'),price:g(row,'Sale Price / Rent')||g(row,'List Price')};}).filter(Boolean);
+      return {row:i+2,id:g(row,'Deal ID'),agent:g(row,'Agent Name'),side:g(row,'Side'),status:g(row,'Status'),addr:addr||g(row,'Offer Property Address')||'(No address)',town:g(row,'City / Town'),client:[g(row,'Client First Name'),g(row,'Client Last Name')].filter(Boolean).join(' '),closing:g(row,'Closing Date'),closingTime:g(row,'Closing Time'),listExp:g(row,'Listing Expiration'),mls:g(row,'MLS #'),price:g(row,'Sale Price / Rent')||g(row,'List Price'),sale:g(row,'Sale Price / Rent'),uc:g(row,'Under Contract Price'),list:g(row,'List Price'),created:g(row,'Created At'),accept:g(row,'Acceptance Date')||g(row,'Contract Signed Date'),next:g(row,'Next Milestone'),agentEmail:g(row,'Agent Email')};}).filter(Boolean);
     DEALS.ok=true;DEALS.at=Date.now();return DEALS.rows;});
 }
 function dDate(s){if(!s)return null;var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(m)return new Date(+m[1],+m[2]-1,+m[3]);var d=new Date(s);return isNaN(d)?null:sod(d);}
@@ -3788,11 +3839,11 @@ function renderTodayLicenses(){   // agent licenses from the Office Sheets roste
     out.sort(function(p,q){return p.days-q.days;});ATT.lic=out.filter(function(o){return o.days<=30;}).length;renderAttn();BRIEF.lic=out.map(function(o){return {name:o.name,days:o.days};});briefPush();
     $('tLicCard').style.display='';
     $('tLic').innerHTML=out.length?'<div class="dlist">'+out.map(function(o){var cls=o.days<=30?'red':o.days<=60?'gold':'blue',tag=o.days<0?'Expired '+(-o.days)+'d ago':o.days===0?'Expires today':o.days+' day'+(o.days===1?'':'s');
-      return '<div class="drow2" data-agent="'+esc(o.email||o.name)+'" style="cursor:pointer"><span class="tx"><b>'+esc(o.name)+'</b><small>'+esc(o.office+' · expires '+o.d.toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}))+'</small></span><span class="dtag '+cls+'">'+esc(tag)+'</span>'+(o.email?'<button class="icb" data-ctmail="'+esc(o.email)+'" title="Email '+esc(o.name)+'" aria-label="Email '+esc(o.name)+'">'+ms('mail')+'</button>':'')+(o.phone?'<a class="icb" href="tel:'+esc(o.phone.replace(/[^\d+]/g,''))+'" title="Call" aria-label="Call '+esc(o.name)+'">'+ms('call')+'</a>':'')+'</div>';}).join('')+'</div>':'<div class="empty">No agent licenses expire in the next 90 days.</div>';
+      return '<div class="drow2" data-agent="'+esc(o.email||o.name)+'" style="cursor:pointer"><span class="tx"><b>'+esc(o.name)+'</b><small>'+esc(o.office+' · expires '+o.d.toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}))+'</small></span><span class="dtag '+cls+'">'+esc(tag)+'</span>'+(o.email?'<button class="icb" data-licnudge="'+esc(o.email)+'" data-n="'+esc(o.name)+'" data-d="'+esc(o.d.toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'}))+'" title="Send a renewal reminder" aria-label="Send '+esc(o.name)+' a renewal reminder">'+ms('notification_important')+'</button>':'')+(o.email?'<button class="icb" data-ctmail="'+esc(o.email)+'" title="Email '+esc(o.name)+'" aria-label="Email '+esc(o.name)+'">'+ms('mail')+'</button>':'')+(o.phone?'<a class="icb" href="tel:'+esc(o.phone.replace(/[^\d+]/g,''))+'" title="Call" aria-label="Call '+esc(o.name)+'">'+ms('call')+'</a>':'')+'</div>';}).join('')+'</div>':'<div class="empty">No agent licenses expire in the next 90 days.</div>';
   }).catch(function(e){$('tLicCard').style.display='';$('tLic').innerHTML='<div class="empty" style="font-size:13px">'+(e&&e.nosheet?'Allow Google Drive for Personal Gmail (Drive tab) to see licenses here.':'Could not load the roster.')+'</div>';});
 }
 function renderTodayDeals(){
-  loadDeals().then(function(){var a=dealAlerts();$('tDealsCard').style.display='';ATT.deals=a;renderAttn();var n0=sod(new Date());BRIEF.deals=a.map(function(x){var cd=dDate(x.d.closing);return {addr:x.d.addr,agent:x.d.agent,tag:x.tag,days:cd?Math.round((cd-n0)/864e5):99};});briefPush();var dk=new Date().toDateString();a.filter(function(x){return x.cls!=='blue';}).forEach(function(x){bellAdd({k:'deal',id:'d'+dk+x.d.addr+x.tag,t:x.d.addr,s:x.tag,icon:'home_work'});});
+  loadDeals().then(function(){var a=dealAlerts();$('tDealsCard').style.display='';ATT.deals=a;renderAttn();try{renderWeek();applyToday();syncClosings();}catch(e){}var n0=sod(new Date());BRIEF.deals=a.map(function(x){var cd=dDate(x.d.closing);return {addr:x.d.addr,agent:x.d.agent,tag:x.tag,days:cd?Math.round((cd-n0)/864e5):99};});briefPush();var dk=new Date().toDateString();a.filter(function(x){return x.cls!=='blue';}).forEach(function(x){bellAdd({k:'deal',id:'d'+dk+x.d.addr+x.tag,t:x.d.addr,s:x.tag,icon:'home_work'});});
     $('tDeals').innerHTML=a.length?'<div class="dlist">'+a.slice(0,8).map(function(x){return '<button class="drow2" data-go="tracker"><span class="tx"><b>'+esc(x.d.addr)+'</b><small>'+esc(x.d.status)+(x.d.agent?' · <span class="aglink" data-agent="'+esc(x.d.agent)+'">'+esc(x.d.agent)+'</span>':'')+(x.d.client?' · '+esc(x.d.client):'')+'</small></span><span class="dtag '+x.cls+'">'+esc(x.tag)+'</span></button>';}).join('')+'</div>'+(a.length>8?'<div style="font-size:12px;color:var(--mute);margin-top:6px">+ '+(a.length-8)+' more in the Deal Tracker</div>':''):'<div class="empty">No deals need you right now.</div>';
   }).catch(function(e){$('tDealsCard').style.display='';$('tDeals').innerHTML='<div class="empty" style="font-size:13px">'+(e&&e.nosheet?'Allow Google Drive for Personal Gmail (Drive tab) to see deals here.':'Could not load deals.')+'</div>';});
 }
@@ -4035,7 +4086,7 @@ document.addEventListener('click',function(ev){
   if(t.id==='cTpl'){tplMenu(t,'cBody');return;}
   if(t.id==='rTpl'){tplMenu(t,'replyText');return;}
   if(ev.target.dataset&&ev.target.dataset.tpldel){var did=ev.target.dataset.tpldel;closePop();if(confirm('Delete this saved reply?')){setTemplates(templates().filter(function(x){return x.id!==did;}));toast('Saved reply deleted');}return;}
-  if(t.dataset.tplins){var tp=templates().filter(function(x){return x.id===t.dataset.tplins;})[0],tg=$(t.dataset.tgt);closePop();if(tp&&tg){insertAt(tg,tp.body);if(tg.id==='cBody'&&tp.subject&&!$('cSubj').value)$('cSubj').value=tp.subject;}return;}
+  if(t.dataset.tplins){var tp=templates().filter(function(x){return x.id===t.dataset.tplins;})[0],tg=$(t.dataset.tgt);closePop();if(tp&&tg){insertAt(tg,tplFill(tp.body,t.dataset.tgt));if(tg.id==='cBody'&&tp.subject&&!$('cSubj').value)$('cSubj').value=tplFill(tp.subject,'cBody');}return;}
   if(t.dataset.tplsave){var src=$(t.dataset.tplsave);closePop();if(!src||!src.value.trim()){toast('Write the reply first, then save it.');return;}var nm2=prompt('Name this saved reply');if(!nm2)return;setTemplates(templates().concat([{id:Date.now().toString(36),name:nm2.trim(),body:src.value,subject:src.id==='cBody'?$('cSubj').value:''}]));toast('Saved reply added');return;}
   if(t.dataset.ooo){openOOO(t.dataset.ooo);return;}
   if(t.dataset.srmail){var sm=SRCH.mail[Number(t.dataset.srmail)];if(sm){go('inbox');if(!mail.some(function(x){return x.id===sm.id;}))mail.unshift(sm);openMsg(sm.id);}return;}
@@ -4284,7 +4335,7 @@ function undoToast(msg,fn){var el=$('toast');el.innerHTML=esc(msg)+' <button typ
   el.querySelector('.undob').onclick=function(){el.classList.remove('on');Promise.resolve().then(fn).then(function(){toast('Undone');},function(){toast('Could not undo that.');});};}
 
 /* ---- More sheet (phone) ---- */
-var MORE=[['tracker','Deals'],['agents','Agents'],['meet','Meet'],['drive','Drive'],['docs','Docs'],['web','Web'],['contacts','Contacts'],['search','Search'],['settings','Settings']];
+var MORE=[['tracker','Deals'],['pipeline','Pipeline'],['agents','Agents'],['meet','Meet'],['drive','Drive'],['docs','Docs'],['web','Web'],['contacts','Contacts'],['search','Search'],['settings','Settings']];
 function openMore(){$('msTiles').innerHTML=MORE.map(function(x){return '<button '+(x[0]==='search'?'data-moresearch="1"':'data-go="'+x[0]+'"')+' class="'+(current===x[0]?'on':'')+'"><span class="mti">'+svg(x[0])+'</span>'+x[1]+'</button>';}).join('');$('moreSheet').classList.add('on');document.body.classList.add('moreopen');}
 function closeMore(){var m=$('moreSheet');if(m)m.classList.remove('on');document.body.classList.remove('moreopen');}
 
@@ -4295,6 +4346,7 @@ function applyTheme(){var t=themePref(),dark=t==='dark'||(t==='auto'&&window.mat
   document.documentElement.classList.toggle('tdark',dark);save('cc_theme',t);var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',dark?'#0a1630':'#0b1f4d');}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);}catch(e){}
 function renderSettings(){
+  try{renderTodaySet();if($('setCloseCal'))$('setCloseCal').checked=prefsGet('closeCal',true)!==false;}catch(e){}
   try{renderManage();renderLockSet();renderAlertSet();}catch(e){}
   var th=themePref();document.querySelectorAll('#setTheme [data-theme]').forEach(function(b){b.classList.toggle('on',b.dataset.theme===th);});
   var wm=(typeof WX!=='undefined'&&WX.mode)||'here';document.querySelectorAll('#setWx [data-setwx]').forEach(function(b){b.classList.toggle('on',b.dataset.setwx===wm);});
@@ -4474,6 +4526,7 @@ function renderAgent(a){var box=$('agentCard').querySelector('.agin'),ini=a.name
     '<section class="agsec"><h3>'+ms('home_work')+'Active deals <span>'+act.length+'</span>'+(closed.length?'<em>'+closed.length+' closed in '+yr+'</em>':'')+'</h3>'+(act.length?'<div class="dlist">'+act.slice(0,12).map(function(d){var cd=dDate(d.closing);return '<button class="drow2" data-go="tracker"><span class="tx"><b>'+esc(d.addr)+'</b><small>'+esc([d.status,d.side,d.client,cd?'closing '+cd.toLocaleDateString([], {month:'short',day:'numeric'}):''].filter(Boolean).join(' · '))+'</small></span></button>';}).join('')+'</div>':'<div class="empty" style="padding:10px">No active deals.</div>')+'</section>'+
     '<section class="agsec"><h3>'+ms('mail')+'Recent emails'+(a.email?'<button class="link" data-agallmail="'+esc(a.email)+'">See all</button>':'')+'</h3><div id="agMail"><div class="empty" style="padding:10px">'+(a.email?'Loading…':'No email on file.')+'</div></div></section>'+
     '<section class="agsec"><h3>'+ms('chat')+'Google Chat</h3><div id="agChat"><div class="empty" style="padding:10px">'+(a.email?'Loading…':'No email on file.')+'</div></div></section>';
+  try{agentExtras(a);}catch(e){}
   if(!a.email)return;var my=a.email;
   Promise.all(accounts.filter(ok).map(function(acct){return api(acct,G+'threads?maxResults=4&q='+encodeURIComponent('from:'+a.email+' OR to:'+a.email)).then(function(r){return Promise.all((r.threads||[]).map(function(x){return fetchThread(acct,x.id).catch(function(){return null;});}));}).catch(function(){return [];});}))
    .then(function(ls){if(!$('agMail')||$('agentCard').querySelector('[data-agmail]').dataset.agmail!==my)return;var res=[].concat.apply([],ls).filter(Boolean).sort(function(x,y){return y.date-x.date;}).slice(0,6);SRCH.mail=res;
@@ -4492,12 +4545,14 @@ var AGQ='';
 function renderAgents(){var el=$('agMain');if(!el)return;
   if(!AG.rows.length){el.innerHTML='<div class="empty">Loading your agents…</div>';loadAgents().then(function(){loadDeals().catch(function(){}).then(renderAgents);}).catch(function(){el.innerHTML='<div class="empty">Could not load the Agents list from the Deal Tracker.</div>';});return;}
   var q=AGQ.toLowerCase(),offs={};AG.rows.forEach(function(a){offs[a.office||'Other']=1;});
-  var list=AG.rows.filter(function(a){return agentIsActive(a)||q;}).filter(function(a){return !q||[a.name,a.email,a.office,a.team,a.phone,a.role].join(' ').toLowerCase().indexOf(q)>=0;});
+  var list=agFiltered();
   var cnt=function(a){var n=a.name.toLowerCase();return DEALS.rows.filter(function(d){return String(d.agent||'').toLowerCase()===n&&!DONE_ST.test(d.status);}).length;};
-  if(!$('agQ'))el.innerHTML='<div class="agtop"><label class="gsearch light">'+ms('search')+'<input id="agQ" placeholder="Search agents by name, office, team or phone" aria-label="Search agents"></label><span class="agn" id="agN"></span></div><div class="aggrid" id="agGrid"></div>';
+  if(!$('agQ'))el.innerHTML='<div class="agtop"><label class="gsearch light">'+ms('search')+'<input id="agQ" placeholder="Search agents by name, office, team or phone" aria-label="Search agents"></label><span class="agn" id="agN"></span></div><div class="agtools" id="agTools"></div><div class="aggrid" id="agGrid"></div>';
+  agToolbar();
   $('agN').textContent=list.length+' agent'+(list.length===1?'':'s');
   $('agGrid').innerHTML=list.map(function(a){var ini=a.name.split(/\s+/).map(function(x){return x[0];}).join('').slice(0,2).toUpperCase(),ld=pDate(a.lic),dd=ld?Math.round((ld-sod(new Date()))/864e5):null,bd=nextBday(a.bday),n=cnt(a);
-    return '<button class="agrow" data-agent="'+esc(a.email||a.name)+'"><span class="agav sm">'+esc(ini)+'</span><span class="tx"><b>'+esc(a.name)+'</b><small>'+esc([a.office,a.team].filter(Boolean).join(' · ')||a.role||'')+'</small></span>'+
+    var key=a.email||a.name;if(AGSEL.on)return '<label class="agrow sel'+(AGSEL.ids[key]?' on':'')+'"><input type="checkbox" data-agsel="'+esc(key)+'"'+(AGSEL.ids[key]?' checked':'')+'><span class="tx"><b>'+esc(a.name)+'</b><small>'+esc([a.office,a.team].filter(Boolean).join(' · '))+(a.phone?'':' · no phone')+'</small></span></label>';
+    return '<button class="agrow" data-agent="'+esc(key)+'"><span class="agav sm">'+esc(ini)+'</span><span class="tx"><b>'+esc(a.name)+'</b><small>'+esc([a.office,a.team].filter(Boolean).join(' · ')||a.role||'')+'</small></span>'+
       (n?'<span class="agtag">'+n+' deal'+(n>1?'s':'')+'</span>':'')+(dd!==null&&dd<=60?'<span class="agtag '+(dd<=30?'red':'gold')+'">'+(dd<0?'License expired':'License '+dd+'d')+'</span>':'')+(bd&&bd.days<=14?'<span class="agtag gold">'+ms('cake')+(bd.days===0?'Today':bd.days+'d')+'</span>':'')+'</button>';}).join('')||'<div class="empty">No agents match.</div>';}
 
 /* ---- follow-up reminders ---- */
@@ -4515,7 +4570,10 @@ function setRem(id,k){var t=todos.filter(function(x){return x.id===id;})[0];if(!
   if(k!=='off'&&!(at>Date.now())){toast('Pick a time in the future.');return;}
   if(at){t.remind=at;}else delete t.remind;delete t.remShown;saveTodos();renderTodos();$('remMenu').classList.remove('on');
   toast(at?'I\'ll remind you '+fmtRem(at)+(ALERT.on?'':' (turn on alerts in Settings to get it when the app is closed)'):'Reminder removed');}
-function remCheck(){var now=Date.now(),ch=false;todos.forEach(function(t){if(t.prefs||t.done||!t.remind||t.remind>now||t.remShown===t.remind)return;t.remShown=t.remind;ch=true;
+function remCheck(){var now=Date.now(),ch=false;todos.forEach(function(t){if(t.prefs||t.done||!t.remind||t.remind>now||t.remShown===t.remind)return;
+  if(t.nr&&!t.nrOk){if(t.nrBusy)return;t.nrBusy=1;api(t.nr.acct,G+'threads/'+encodeURIComponent(t.nr.thread)+'?format=metadata&metadataHeaders=From').then(function(th){delete t.nrBusy;var rep=(th.messages||[]).some(function(m){return +m.internalDate>t.nr.at+1000&&String(hdrs(m).from||'').toLowerCase().indexOf(String(t.nr.acct).toLowerCase())<0;});
+    if(rep){t.done=true;t.doneAt=Date.now();t.remShown=t.remind;t.tag=(t.tag?t.tag+' · ':'')+'They replied';saveTodos();renderTodos();}else{t.nrOk=1;remCheck();}},function(){delete t.nrBusy;t.nrOk=1;remCheck();});return;}
+  t.remShown=t.remind;ch=true;
   bellAdd({k:'rem',id:'r'+t.id+t.remind,t:t.title,s:'Follow-up reminder',icon:'alarm'});toast('⏰ '+t.title);
   if(!ALERT.on&&window.Notification&&Notification.permission==='granted'){try{new Notification('Follow-up reminder',{body:t.title,tag:'rem-'+t.id});}catch(e){}}});
   if(ch){saveTodos();renderTodos();}
@@ -4538,7 +4596,7 @@ window.addEventListener('offline',function(){offBanner(true);});window.addEventL
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/hub/sw.js',{scope:'/hub/'}).catch(function(){});
 
 /* ---- wiring ---- */
-document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-agent]');if(!t)return;ev.preventDefault();ev.stopPropagation();openAgent(t.dataset.agent);},true);
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-agent]');if(!t)return;var inner=ev.target.closest('button,a');if(inner&&inner!==t&&t.contains(inner))return;ev.preventDefault();ev.stopPropagation();openAgent(t.dataset.agent);},true);
 document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-agclose],[data-agmail],[data-agchat],[data-agspace],[data-agallmail],[data-todorem],[data-remset]'),rm=$('remMenu');
   if(rm.classList.contains('on')&&!ev.target.closest('#remMenu')&&!ev.target.closest('[data-todorem]'))rm.classList.remove('on');
   if(ev.target.id==='agentCard'){closeAgent();return;}
@@ -4557,6 +4615,230 @@ setTimeout(function(){loadAgents().catch(function(){});},7000);
 setInterval(remCheck,30000);setTimeout(remCheck,3000);setTimeout(offPrune,20000);
 if(!navigator.onLine)offBanner(true);
 
+
+/* ===== Pipeline board, closings on the calendar, group messages, templates, nudges, filters, unsubscribe, find a time, chat search, Today layout, week wrap-up ===== */
+function prefsGet(k,d){var p=prefsItem();return p&&p[k]!==undefined?p[k]:d;}
+var CALENDLY='https://calendly.com/mike-aharoni';
+function money(v){var n=Number(String(v||'').replace(/[^\d.]/g,''));if(!n)return '';return n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,'')+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+n;}
+function num(v){return Number(String(v||'').replace(/[^\d.]/g,''))||0;}
+function weekStart(d){var x=sod(d||new Date());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+function firstName(n){return String(n||'').trim().split(/\s+/)[0]||'';}
+
+/* ---- license nudge ---- */
+function licNudge(email,name,dateTxt){openCompose(null,email,'Your real estate license renewal is coming up','Hi '+firstName(name)+',\n\nQuick reminder that your real estate license expires on '+dateTxt+'. To keep everything active with no gap, please finish your continuing education and submit your renewal through the NYS DOS eAccessNY portal as soon as you can.\n\nIf you need CE hours or help with any part of it, just let me know.\n\nThank you,\nMac');}
+
+/* ---- agent card extras: production + private notes + license reminder (added after the card draws) ---- */
+function agentExtras(a){var box=$('agentCard').querySelector('.agin');if(!box)return;var nm=a.name.toLowerCase(),y=new Date().getFullYear();
+  var mine=DEALS.rows.filter(function(d){return String(d.agent||'').toLowerCase()===nm&&/sold|closed|leased/i.test(d.status);});
+  var yr=function(Y){var l=mine.filter(function(d){var c=dDate(d.closing);return c&&c.getFullYear()===Y;});return {n:l.length,v:l.reduce(function(s,d){return s+num(d.sale||d.price);},0)};};
+  var t=yr(y),l=yr(y-1),pipe=DEALS.rows.filter(function(d){return String(d.agent||'').toLowerCase()===nm&&/under contract|accepted|closing set/i.test(d.status);}).reduce(function(s,d){return s+num(d.uc||d.sale||d.price);},0);
+  var notes=(prefsGet('agnotes',{})||{})[a.email||a.name]||'';
+  var ld=pDate(a.lic),ldays=ld?Math.round((ld-sod(new Date()))/864e5):null;
+  var html='<section class="agsec"><h3>'+ms('trending_up')+'Production</h3><div class="agprod"><div><small>'+y+' closed</small><b>'+t.n+'</b><em>'+(money(t.v)||'—')+'</em></div><div><small>'+(y-1)+' closed</small><b>'+l.n+'</b><em>'+(money(l.v)||'—')+'</em></div><div><small>In contract now</small><b>'+money(pipe)+'</b><em>pending volume</em></div></div><p class="agnote2">From the Sold deals in your Deal Tracker.</p></section>'+
+    '<section class="agsec"><h3>'+ms('sticky_note_2')+'My private notes<span class="agsaved" id="agSaved"></span></h3><textarea id="agNotes" data-agkey="'+esc(a.email||a.name)+'" placeholder="Only you see these. They sync to your other devices.">'+esc(notes)+'</textarea></section>';
+  var deals=box.querySelector('.agsec');if(deals)deals.insertAdjacentHTML('beforebegin',html);
+  if(a.email&&ldays!==null&&ldays<=90){var acts=box.querySelector('.agacts');if(acts)acts.insertAdjacentHTML('beforeend','<button data-licnudge="'+esc(a.email)+'" data-n="'+esc(a.name)+'" data-d="'+esc(ld.toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'}))+'">'+ms('notification_important')+'License reminder</button>');}
+}
+var agNoteT=null;
+
+/* ---- group messages from the Agents tab ---- */
+var AGSEL={on:false,ids:{},office:'',team:'',lic:false};
+function agFiltered(){var q=AGQ.toLowerCase();return AG.rows.filter(function(a){return agentIsActive(a)||q;}).filter(function(a){
+  if(q&&[a.name,a.email,a.office,a.team,a.phone,a.role].join(' ').toLowerCase().indexOf(q)<0)return false;
+  if(AGSEL.office&&a.office!==AGSEL.office)return false;if(AGSEL.team&&a.team!==AGSEL.team)return false;
+  if(AGSEL.lic){var d=pDate(a.lic);if(!d||Math.round((d-sod(new Date()))/864e5)>60)return false;}return true;});}
+function agToolbar(){var el=$('agTools');if(!el)return;var offs={},teams={};AG.rows.forEach(function(a){if(a.office)offs[a.office]=1;if(a.team)teams[a.team]=1;});
+  var opt=function(o,v){return Object.keys(o).sort().map(function(k){return '<option'+(k===v?' selected':'')+'>'+esc(k)+'</option>';}).join('');};
+  var n=Object.keys(AGSEL.ids).length;
+  el.innerHTML='<select id="agOff" aria-label="Office"><option value="">All offices</option>'+opt(offs,AGSEL.office)+'</select><select id="agTeam" aria-label="Team"><option value="">All teams</option>'+opt(teams,AGSEL.team)+'</select>'+
+    '<label class="agchk"><input type="checkbox" id="agLic"'+(AGSEL.lic?' checked':'')+'>License expiring (60 days)</label>'+
+    '<button class="pill '+(AGSEL.on?'dark':'ghost')+'" id="agSelOn">'+ms(AGSEL.on?'close':'checklist')+(AGSEL.on?'Done selecting':'Select to message')+'</button>'+
+    (AGSEL.on?'<div class="agbar"><button class="pill ghost" id="agAll">Select all shown</button><b>'+n+' selected</b><button class="pill gold" data-grp="mail"'+(n?'':' disabled')+'>'+ms('mail')+'Email (Bcc)</button><button class="pill ghost" data-grp="sms"'+(n?'':' disabled')+'>'+ms('sms')+'Group text</button><button class="pill ghost" data-grp="emails"'+(n?'':' disabled')+'>'+ms('content_copy')+'Copy emails</button><button class="pill ghost" data-grp="phones"'+(n?'':' disabled')+'>'+ms('content_copy')+'Copy numbers</button></div>':'');}
+function agSelected(){return AG.rows.filter(function(a){return AGSEL.ids[a.email||a.name];});}
+function groupAct(k){var l=agSelected();if(!l.length)return;
+  if(k==='mail'){var em=l.map(function(a){return a.email;}).filter(Boolean);openCompose();$('cTo').value=$('cFrom').value;$('cBcc').value=em.join(', ');toast(em.length+' agents added as Bcc, so nobody sees the others\' addresses');}
+  else if(k==='sms'){var ph=l.map(function(a){return String(a.phone||'').replace(/[^\d+]/g,'');}).filter(Boolean).map(function(p){return p.length===10?'+1'+p:p;});if(!ph.length){toast('None of them have a phone number on file.');return;}if(ph.length<l.length)toast((l.length-ph.length)+' had no phone number on file');location.href='sms://open?addresses='+ph.join(',');}
+  else{var txt=l.map(function(a){return k==='emails'?a.email:a.phone;}).filter(Boolean).join(k==='emails'?', ':'\n');navigator.clipboard.writeText(txt).then(function(){toast('Copied');},function(){prompt('Copy these:',txt);});}}
+
+/* ---- Pipeline (deal board, needs-a-fix sweep, closing countdown + checklist) ---- */
+var PIPE={q:'',agent:'',open:{}},CKL=['Inspection done','Mortgage commitment','Appraisal in','Title clear','Final walk-through','Clear to close'];
+var PCOLS=[['Coming Soon',/coming/i],['Active',/^active/i],['Accepted Offer',/accepted/i],['Under Contract',/under contract/i],['Closing Set',/closing set/i],['Sold this year',/sold|closed|leased/i]];
+function dealIssues(){var now=sod(new Date()),out=[];DEALS.rows.forEach(function(d){if(DONE_ST.test(d.status))return;var cd=dDate(d.closing),le=dDate(d.listExp);
+  if(cd&&cd<now)out.push({d:d,why:'Closing date passed '+cd.toLocaleDateString([], {month:'short',day:'numeric'})+' — mark Sold or update the date',cls:'red'});
+  else if(/contract|accepted|closing set/i.test(d.status)&&!cd)out.push({d:d,why:'No closing date',cls:'gold'});
+  if(le&&le<now&&/active|coming/i.test(d.status))out.push({d:d,why:'Listing agreement expired '+le.toLocaleDateString([], {month:'short',day:'numeric'}),cls:'red'});});return out;}
+function renderPipeline(){var el=$('pipeMain');if(!el)return;
+  if(!DEALS.ok){el.innerHTML='<div class="empty">Loading deals…</div>';loadDeals().then(renderPipeline).catch(function(){el.innerHTML='<div class="empty">Could not load deals from the Deal Tracker.</div>';});return;}
+  var y=new Date().getFullYear(),q=PIPE.q.toLowerCase(),now=sod(new Date()),ck=prefsGet('dck',{})||{};
+  var rows=DEALS.rows.filter(function(d){if(PIPE.agent&&d.agent!==PIPE.agent)return false;return !q||[d.addr,d.town,d.client,d.agent,d.mls,d.status].join(' ').toLowerCase().indexOf(q)>=0;});
+  var agents={};DEALS.rows.forEach(function(d){if(d.agent)agents[d.agent]=1;});
+  var iss=dealIssues().filter(function(x){return rows.indexOf(x.d)>=0;});
+  var card=function(d){var cd=dDate(d.closing),days=cd?Math.round((cd-now)/864e5):null,live=/contract|accepted|closing set/i.test(d.status),done=(ck[d.id]||[]).length,op=PIPE.open[d.id];
+    return '<div class="pcard'+(op?' open':'')+'"><button class="pch" data-pdeal="'+esc(d.id)+'"><b>'+esc(d.addr)+'</b><small>'+esc([d.town,d.side].filter(Boolean).join(' · '))+'</small>'+
+      '<span class="pmeta">'+(money(d.uc||d.sale||d.price)?'<em>'+money(d.uc||d.sale||d.price)+'</em>':'')+(cd&&live?'<span class="pdays '+(days<0?'red':days<=7?'gold':'')+'">'+(days<0?Math.abs(days)+'d overdue':days===0?'Closes today':'Closes in '+days+'d')+'</span>':'')+(live?'<span class="pck">'+ms('checklist')+done+'/'+CKL.length+'</span>':'')+'</span></button>'+
+      '<div class="pagent">'+(d.agent?'<span class="aglink" data-agent="'+esc(d.agent)+'">'+esc(d.agent)+'</span>':'')+(d.client?' · '+esc(d.client):'')+'</div>'+
+      (op?'<div class="pdet">'+(cd?'<div class="prow">'+ms('event')+'Closing '+esc(cd.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))+(d.closingTime?' · '+esc(d.closingTime):'')+'</div>':'')+(d.next?'<div class="prow">'+ms('flag')+'Next: '+esc(d.next)+'</div>':'')+
+        (live?'<div class="pckl">'+CKL.map(function(c,i){var on=(ck[d.id]||[]).indexOf(i)>=0;return '<label><input type="checkbox" data-dck="'+esc(d.id)+'" data-i="'+i+'"'+(on?' checked':'')+'>'+esc(c)+'</label>';}).join('')+'</div>':'')+
+        '<button class="pill ghost" data-go="tracker" style="height:34px;align-self:flex-start">'+ms('open_in_new')+'Open in Deal Tracker</button></div>':'')+'</div>';};
+  var cols=PCOLS.map(function(c){var l=rows.filter(function(d){return c[1].test(d.status)&&(c[0]!=='Sold this year'||((dDate(d.closing)||{getFullYear:function(){return 0;}}).getFullYear()===y));});
+    if(/contract|closing|accepted/i.test(c[0]))l.sort(function(a,b){return (dDate(a.closing)||9e15)-(dDate(b.closing)||9e15);});
+    var vol=l.reduce(function(s,d){return s+num(d.uc||d.sale||d.price);},0);
+    return '<section class="pcol"><h3>'+esc(c[0])+'<span>'+l.length+'</span>'+(vol?'<em>'+money(vol)+'</em>':'')+'</h3><div class="pcards">'+(l.map(card).join('')||'<div class="empty" style="padding:14px;font-size:13px">None</div>')+'</div></section>';}).join('');
+  var top=$('pipeQ')?null:'<div class="ptop"><label class="gsearch light">'+ms('search')+'<input id="pipeQ" placeholder="Search address, client, agent or MLS #" aria-label="Search deals"></label><select id="pipeAgent" aria-label="Agent"><option value="">All agents</option>'+Object.keys(agents).sort().map(function(a){return '<option>'+esc(a)+'</option>';}).join('')+'</select></div><div id="pipeIss"></div><div class="pboard" id="pipeBoard"></div>';
+  if(top)el.innerHTML=top;
+  $('pipeIss').innerHTML=iss.length?'<section class="pfix"><h3>'+ms('build')+'Needs a fix <span>'+iss.length+'</span><button class="link" id="pipeFixT">'+(PIPE.fixOpen?'Hide':'Show')+'</button></h3>'+(PIPE.fixOpen?'<div class="dlist">'+iss.map(function(x){return '<div class="drow2"><span class="tx"><b>'+esc(x.d.addr)+'</b><small>'+esc(x.d.status)+(x.d.agent?' · <span class="aglink" data-agent="'+esc(x.d.agent)+'">'+esc(x.d.agent)+'</span>':'')+'</small></span><span class="dtag '+x.cls+'">'+esc(x.why)+'</span><button class="icb" data-go="tracker" title="Fix in Deal Tracker" aria-label="Fix in Deal Tracker">'+ms('edit')+'</button></div>';}).join('')+'</div>':'')+'</section>':'';
+  $('pipeBoard').innerHTML=cols;}
+
+/* ---- closing dates on the calendar (Personal Gmail main calendar, gold, kept in step with the Deal Tracker) ---- */
+function parseTime(s){var m=/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m?/i.exec(s||'');if(!m)return null;var h=+m[1]%12+(/p/i.test(m[3])?12:0);return {h:h,m:+(m[2]||0)};}
+function ymd(d){var p=function(x){return (x<10?'0':'')+x;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function syncClosings(force){if(prefsGet('closeCal',true)===false||accounts.indexOf(OWNER)<0||!DEALS.ok)return Promise.resolve();
+  if(!force&&Date.now()-load('cc_csync',0)<6*3600000)return Promise.resolve();save('cc_csync',Date.now());
+  var base=C+'calendars/primary/events',now=sod(new Date()),t0=new Date(now.getTime()-60*864e5).toISOString(),t1=new Date(now.getTime()+730*864e5).toISOString(),J={'Content-Type':'application/json'};
+  return api(OWNER,base+'?maxResults=250&singleEvents=true&privateExtendedProperty='+encodeURIComponent('ccKind=closing')+'&timeMin='+encodeURIComponent(t0)+'&timeMax='+encodeURIComponent(t1)).then(function(r){
+    var have={};(r.items||[]).forEach(function(e){var id=e.extendedProperties&&e.extendedProperties.private&&e.extendedProperties.private.ccDeal;if(id)have[id]=e;});
+    var want={},jobs=[];
+    DEALS.rows.forEach(function(d){if(/withdrawn|cancel|expired|tom|off market/i.test(d.status))return;var cd=dDate(d.closing);if(!cd||cd<new Date(now.getTime()-30*864e5))return;
+      var tm=parseTime(d.closingTime),st,en;if(tm){st=new Date(cd);st.setHours(tm.h,tm.m,0,0);en=new Date(st.getTime()+3600000);}
+      var sold=/sold|closed|leased/i.test(d.status);
+      var body={summary:(sold?'Closed: ':'Closing: ')+d.addr,description:[d.status,d.agent?'Agent: '+d.agent:'',d.client?'Client: '+d.client:'',d.town,'Added by your Command Center from the Deal Tracker.'].filter(Boolean).join('\n'),
+        start:tm?{dateTime:st.toISOString()}:{date:ymd(cd)},end:tm?{dateTime:en.toISOString()}:{date:ymd(new Date(cd.getTime()+864e5))},colorId:'5',transparency:'transparent',extendedProperties:{private:{ccKind:'closing',ccDeal:d.id}}};
+      want[d.id]=1;var ex=have[d.id];
+      if(!ex)jobs.push(function(){return api(OWNER,base+'?sendUpdates=none',{method:'POST',headers:J,body:JSON.stringify(body)});});
+      else{var same=ex.summary===body.summary&&JSON.stringify({d:ex.start.date||'',t:ex.start.dateTime?Date.parse(ex.start.dateTime):0})===JSON.stringify({d:body.start.date||'',t:body.start.dateTime?Date.parse(body.start.dateTime):0});
+        if(!same)jobs.push(function(){return api(OWNER,base+'/'+encodeURIComponent(ex.id)+'?sendUpdates=none',{method:'PATCH',headers:J,body:JSON.stringify(body)});});}});
+    Object.keys(have).forEach(function(id){if(!want[id]){var e=have[id],sd=e.start.date?new Date(e.start.date+'T00:00:00'):new Date(e.start.dateTime);if(sd>=now)jobs.push(function(){return api(OWNER,base+'/'+encodeURIComponent(e.id)+'?sendUpdates=none',{method:'DELETE'});});}});
+    var n=jobs.length;return jobs.reduce(function(p,f){return p.then(f).catch(function(){});},Promise.resolve()).then(function(){if(n&&force)toast(n+' closing date'+(n>1?'s':'')+' updated on your calendar');else if(force)toast('Calendar already matches the Deal Tracker');if(n){try{loadEvents();}catch(e){}}});
+  }).catch(function(e){if(force)toast('Could not update the calendar'+(e&&e.status===403?' — Personal Gmail needs calendar access':'')+'.');});}
+
+/* ---- saved replies with fill-ins ---- */
+function tplFill(text,target){var to='';
+  if(target==='cBody')to=($('cTo').value||'').split(',')[0];else if(typeof selected!=='undefined'&&selected&&selected.parts){var lp=selected.parts[selected.parts.length-1];to=(lp&&lp.f&&lp.f.name)||'';}
+  var nm=String(to).replace(/<[^>]*>/g,'').replace(/["']/g,'').trim();if(/@/.test(nm)&&!/\s/.test(nm))nm=nm.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
+  var ag=typeof AG!=='undefined'&&AG.rows.length?agentFind(nm)||agentFind((/<([^>]+)>/.exec(to)||[])[1]||to):null;if(ag)nm=ag.name;
+  var parts=nm.split(/\s+/),d=new Date();
+  return String(text).replace(/\{first name\}/gi,parts[0]||'there').replace(/\{last name\}/gi,parts.length>1?parts[parts.length-1]:'').replace(/\{name\}/gi,nm||'there')
+    .replace(/\{my name\}/gi,'Mac').replace(/\{date\}/gi,d.toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'})).replace(/\{day\}/gi,d.toLocaleDateString([], {weekday:'long'})).replace(/\{booking link\}/gi,CALENDLY)
+    .replace(/\{office\}/gi,ag&&ag.office||'').replace(/\{team\}/gi,ag&&ag.team||'');}
+
+/* ---- nudge me if no reply ---- */
+var NUDGE={next:null};
+function nudgeSel(id){return '<select id="'+id+'" class="nudgesel" title="Remind me if nobody replies" aria-label="Remind me if nobody replies"><option value="">No reply nudge</option><option value="1">Nudge if no reply in 1 day</option><option value="2">… in 2 days</option><option value="3">… in 3 days</option><option value="7">… in 1 week</option></select>';}
+
+/* ---- inbox quick filters ---- */
+var QF=[];
+function qfExtra(){var x='';if(QF.indexOf('unread')>=0)x+=' is:unread';if(QF.indexOf('att')>=0)x+=' has:attachment';
+  if(QF.indexOf('agent')>=0){var em=(AG.rows||[]).map(function(a){return a.email;}).filter(Boolean);if(em.length)x+=' {'+em.map(function(e){return 'from:'+e;}).join(' ')+'}';}return x;}
+function renderQf(){var el=$('qchips');if(!el)return;el.innerHTML=[['unread','mark_email_unread','Unread'],['att','attach_file','Has attachment'],['agent','badge','From an agent']].map(function(c){return '<button data-qf="'+c[0]+'" class="'+(QF.indexOf(c[0])>=0?'on':'')+'">'+ms(c[1])+c[2]+'</button>';}).join('')+(QF.length?'<button data-qf="clear" class="clr">Clear</button>':'');}
+
+/* ---- one-click unsubscribe ---- */
+function unsubInfo(pt){var h=pt&&pt.h||{},v=h['list-unsubscribe'];if(!v)return null;var urls=(String(v).match(/<([^>]+)>/g)||[]).map(function(x){return x.slice(1,-1).trim();});
+  return {http:urls.filter(function(u){return /^https:/i.test(u);})[0],mail:urls.filter(function(u){return /^mailto:/i.test(u);})[0],one:/one-click/i.test(h['list-unsubscribe-post']||''),from:(pt.f&&(pt.f.name||pt.f.email))||'this sender'};}
+function doUnsub(i){var m=selected;if(!m)return;var pt=m.parts[+i],u=unsubInfo(pt);if(!u)return;
+  if(!confirm('Unsubscribe from '+u.from+'?'))return;
+  var done=function(){toast('Unsubscribed from '+u.from+'. It can take a few days to stop.');};
+  if(u.http&&u.one){keeper({action:'unsub',url:u.http}).then(function(r){if(r&&r.ok)done();else if(u.mail)mailUnsub();else window.open(u.http,'_blank','noopener');}).catch(function(){window.open(u.http,'_blank','noopener');});return;}
+  if(u.mail){mailUnsub();return;}if(u.http)window.open(u.http,'_blank','noopener');
+  function mailUnsub(){var mm=/^mailto:([^?]+)(?:\?(.*))?$/i.exec(u.mail);if(!mm)return;var qs={};(mm[2]||'').split('&').forEach(function(p){var kv=p.split('=');if(kv[0])qs[decodeURIComponent(kv[0]).toLowerCase()]=decodeURIComponent((kv[1]||'').replace(/\+/g,' '));});
+    var raw='To: '+decodeURIComponent(mm[1])+'\r\nSubject: '+(qs.subject||'unsubscribe')+'\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n'+(qs.body||'unsubscribe');
+    send(m.acct,raw).then(done,function(){toast('Could not unsubscribe. Try the link at the bottom of the email.');});}}
+
+/* ---- find a time ---- */
+var FT={dur:30,from:9,to:18,days:7};
+function openFindTime(){$('ftm').classList.add('on');ftRender();}
+function ftRender(){var b=$('ftBody');b.innerHTML='<div class="ftopts"><label>Length<select id="ftDur">'+[15,30,45,60,90].map(function(m){return '<option value="'+m+'"'+(m===FT.dur?' selected':'')+'>'+(m<60?m+' min':m/60+' hr'+(m>60?'s':''))+'</option>';}).join('')+'</select></label><label>Between<select id="ftFrom">'+[7,8,9,10,11,12].map(function(h){return '<option value="'+h+'"'+(h===FT.from?' selected':'')+'>'+(h>12?h-12:h)+(h<12?' AM':' PM')+'</option>';}).join('')+'</select></label><label>and<select id="ftTo">'+[15,16,17,18,19,20,21].map(function(h){return '<option value="'+h+'"'+(h===FT.to?' selected':'')+'>'+(h-12)+' PM</option>';}).join('')+'</select></label><label>Over the next<select id="ftDays">'+[3,7,14].map(function(n){return '<option value="'+n+'"'+(n===FT.days?' selected':'')+'>'+n+' days</option>';}).join('')+'</select></label></div><div id="ftRes"><div class="empty">Checking all your calendars…</div></div>';
+  var t0=new Date(),t1=sod(new Date());t1.setDate(t1.getDate()+FT.days+1);
+  (calsLoaded?Promise.resolve():loadCalList()).then(function(){var by={};calList.filter(function(c){return !calOff[calKey(c)]&&!/holiday|birthday|cowboys|jets|jewish/i.test(c.name||'');}).forEach(function(c){(by[c.acct]=by[c.acct]||[]).push({id:c.id});});
+    return Promise.all(Object.keys(by).map(function(a){return api(a,C+'freeBusy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({timeMin:t0.toISOString(),timeMax:t1.toISOString(),items:by[a]})}).then(function(r){var bz=[];Object.keys(r.calendars||{}).forEach(function(k){(r.calendars[k].busy||[]).forEach(function(x){bz.push([Date.parse(x.start),Date.parse(x.end)]);});});return bz;},function(){return [];});}));})
+  .then(function(ls){var busy=[].concat.apply([],ls),out=[],d=sod(new Date());
+    for(var i=0;i<=FT.days&&out.length<FT.days;i++){var day=new Date(d);day.setDate(d.getDate()+i);if(day.getDay()===0)continue;var slots=[];
+      for(var m=FT.from*60;m+FT.dur<=FT.to*60;m+=30){var s=new Date(day);s.setHours(0,m,0,0);var e=s.getTime()+FT.dur*60000;if(s.getTime()<Date.now()+30*60000)continue;
+        if(!busy.some(function(b){return b[0]<e&&b[1]>s.getTime();}))slots.push(s.getTime());}
+      if(slots.length)out.push({day:day,slots:slots});}
+    FT.out=out;$('ftRes').innerHTML=out.length?out.map(function(o){return '<div class="ftday"><b>'+esc(o.day.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))+'</b><div class="ftslots">'+o.slots.slice(0,10).map(function(s){return '<button data-ftbook="'+s+'">'+esc(fmtTime(new Date(s)))+'</button>';}).join('')+(o.slots.length>10?'<span>+'+(o.slots.length-10)+' more</span>':'')+'</div></div>';}).join('')+'<p class="fthelp">Tap a time to book it. Times skip anything on your calendars, Sundays, and holiday or sports calendars.</p>':'<div class="empty">No open times in that window.</div>';
+  });}
+function ftCopy(){var o=FT.out||[];var txt='Here are a few times that work for me:\n'+o.slice(0,4).map(function(x){var pick=x.slots.filter(function(s,i){return i%3===0;}).slice(0,3);return '• '+x.day.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'})+': '+pick.map(function(s){return fmtTime(new Date(s));}).join(', ');}).join('\n')+'\n\nOr pick any time here: '+CALENDLY;
+  navigator.clipboard.writeText(txt).then(function(){toast('Times copied. Paste them into an email or text.');},function(){prompt('Copy these times:',txt);});}
+
+/* ---- search inside chat messages ---- */
+var CSR={n:0};
+function chatSearchBtn(){var l=document.querySelector('#spaces .chlist');if(!l||l.querySelector('.csrbtn'))return;var q=(chatQ||'').trim();if(q.length<2)return;
+  l.insertAdjacentHTML('afterbegin','<button class="csrbtn" data-chatsearch="1">'+ms('manage_search')+'Search messages for “'+esc(q)+'”</button>');}
+function chatSearch(q){var my=++CSR.n,box=$('convo');document.body.classList.add('chatopen');
+  box.innerHTML='<header><button class="icb chback2" data-chatback="1" aria-label="Back">'+ms('arrow_back')+'</button><h2>Messages with “'+esc(q)+'”</h2></header><div class="csres"><div class="empty">Searching your most active chats…</div></div>';
+  var since=new Date(Date.now()-120*864e5).toISOString(),ql=q.toLowerCase(),list=spaces.slice().sort(function(a,b){return String(b.lastActiveTime||'').localeCompare(String(a.lastActiveTime||''));}).slice(0,40);
+  Promise.all(list.map(function(sp){return api(CHAT_ACCT,CHATAPI+sp.name+'/messages?pageSize=250&orderBy='+encodeURIComponent('createTime desc')+'&filter='+encodeURIComponent('createTime > "'+since+'"')).then(function(r){return (r.messages||[]).filter(function(m){return String(m.text||'').toLowerCase().indexOf(ql)>=0;}).map(function(m){return {sp:sp,m:m};});},function(){return [];});}))
+  .then(function(ls){if(my!==CSR.n)return;var res=[].concat.apply([],ls).sort(function(a,b){return String(b.m.createTime).localeCompare(String(a.m.createTime));}).slice(0,80),el=box.querySelector('.csres');if(!el)return;
+    var hi=function(t){var s=String(t),i=s.toLowerCase().indexOf(ql),a=Math.max(0,i-60);var part=(a?'…':'')+s.slice(a,i+ql.length+120);return esc(part).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/&/g,'&amp;').replace(/</g,'&lt;'),'ig'),function(x){return '<mark>'+x+'</mark>';});};
+    el.innerHTML=res.length?res.map(function(x){var who=x.m.sender&&(people[x.m.sender.name]||x.m.sender.displayName)||'';return '<button class="csr" data-csrspace="'+esc(x.sp.name)+'"><b>'+esc(spaceLabel(x.sp))+'</b><small>'+esc((who?who+' · ':'')+new Date(x.m.createTime).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</small><span>'+hi(x.m.text)+'</span></button>';}).join('')+'<p class="fthelp">Searched the last 4 months of your 40 most active chats.</p>':'<div class="empty">No messages found in the last 4 months of your 40 most active chats.</div>';});}
+
+/* ---- Today layout (choose and reorder cards) + week wrap-up ---- */
+var TCARDS=[['attn','Needs your attention'],['stats','Quick numbers'],['tWeekCard','Week wrap-up'],['tc-day','Your day'],['tc-fu','Follow-ups'],['tc-mail','Needs you (email)'],['tDealsCard','Deals'],['tLicCard','Licenses expiring'],['tBdayCard','Birthdays']];
+function tId(){var p=function(inner,id){var e=$(inner);var s=e&&e.closest('section.card');if(s&&!s.id)s.id=id;};p('tEvents','tc-day');p('tTodos','tc-fu');p('tMail','tc-mail');var st=document.querySelector('#v-today .stats');if(st&&!st.id)st.id='stats';}
+function todayPref(){var t=prefsGet('today',null)||{};return {order:Array.isArray(t.order)?t.order:[],hide:Array.isArray(t.hide)?t.hide:[],weekAlways:!!t.weekAlways};}
+function tOrder(){var t=todayPref(),o=t.order.filter(function(k){return TCARDS.some(function(c){return c[0]===k;});});TCARDS.forEach(function(c){if(o.indexOf(c[0])<0)o.push(c[0]);});return o;}
+function applyToday(){tId();var t=todayPref(),o=tOrder();o.forEach(function(k,i){var e=$(k);if(!e)return;e.style.order=i;e.classList.toggle('tchide',t.hide.indexOf(k)>=0);});
+  var wk=$('tWeekCard');if(wk){var dw=new Date().getDay(),show=t.weekAlways||dw===5||dw===6||dw===0;wk.classList.toggle('tcoff',!show);}}
+function saveToday(t){setPref('today',t);applyToday();renderTodaySet();}
+function renderTodaySet(){var el=$('setTodayCards');if(!el)return;var t=todayPref(),o=tOrder();
+  el.innerHTML=o.map(function(k,i){var c=TCARDS.filter(function(x){return x[0]===k;})[0];return '<div class="tcrow"><label><input type="checkbox" data-tchide="'+k+'"'+(t.hide.indexOf(k)<0?' checked':'')+'>'+esc(c[1])+'</label><button class="icb" data-tcmv="'+k+'" data-d="-1" aria-label="Move up"'+(i?'':' disabled')+'>'+ms('arrow_upward')+'</button><button class="icb" data-tcmv="'+k+'" data-d="1" aria-label="Move down"'+(i<o.length-1?'':' disabled')+'>'+ms('arrow_downward')+'</button></div>';}).join('')+
+   '<label class="setrow" style="margin-top:8px"><input type="checkbox" id="tcWeek"'+(t.weekAlways?' checked':'')+'><span><b>Show the week wrap-up every day</b><small>Otherwise it shows Friday through Sunday.</small></span></label>';}
+function renderWeek(){var el=$('tWeek');if(!el)return;var ws=weekStart(),we=new Date(ws.getTime()+7*864e5),inW=function(d){return d&&d>=ws&&d<we;};
+  var closings=DEALS.rows.filter(function(d){return inW(dDate(d.closing))&&!/withdrawn|cancel/i.test(d.status);}),added=DEALS.rows.filter(function(d){return inW(dDate(d.created));}),uc=DEALS.rows.filter(function(d){return inW(dDate(d.accept));});
+  var fu=todos.filter(function(t){return !t.prefs&&t.done&&t.doneAt&&t.doneAt>=ws.getTime();}).length,vol=closings.reduce(function(s,d){return s+num(d.sale||d.uc||d.price);},0);
+  var li=function(l){return l.slice(0,5).map(function(d){return '<div class="wkli">'+esc(d.addr)+(d.agent?' · <span class="aglink" data-agent="'+esc(d.agent)+'">'+esc(d.agent)+'</span>':'')+'</div>';}).join('')+(l.length>5?'<div class="wkli" style="color:var(--mute)">+'+(l.length-5)+' more</div>':'');};
+  el.innerHTML='<div class="wkgrid"><div><b>'+closings.length+'</b><small>Closings'+(vol?' · '+money(vol):'')+'</small></div><div><b>'+uc.length+'</b><small>Went into contract</small></div><div><b>'+added.length+'</b><small>New deals added</small></div><div><b>'+fu+'</b><small>Follow-ups done</small></div></div>'+
+    (closings.length?'<h4>Closings</h4>'+li(closings):'')+(uc.length?'<h4>Into contract</h4>'+li(uc):'')+(added.length?'<h4>New deals</h4>'+li(added):'');}
+
+/* ---- weekly security summary (in Settings) ---- */
+function secSummary(){var el=$('secWeek');if(!el)return;el.innerHTML='<div class="empty" style="padding:8px">Checking…</div>';
+  keeper({action:'sec_test'}).then(function(r){if(!r||!r.msg){el.innerHTML='<div class="empty" style="padding:8px">Could not load the summary.</div>';return;}el.innerHTML='<pre class="secpre">'+esc(r.msg.text)+'</pre>';}).catch(function(){el.innerHTML='<div class="empty" style="padding:8px">Could not load the summary.</div>';});}
+
+/* ---- wiring ---- */
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-licnudge],[data-grp],#agSelOn,#agAll,[data-pdeal],#pipeFixT,[data-qf],[data-unsub],#calFind,[data-ftbook],#ftCopy,#ftLink,[data-chatsearch],[data-csrspace],[data-chatback],[data-tcmv],#csyncNow,#secWeekBtn,[data-tplcal]');
+  if(!t){var r=ev.target.closest&&ev.target.closest('.agrow');if(r&&AGSEL.on){ev.preventDefault();ev.stopImmediatePropagation();}return;}
+  if(t.dataset.licnudge){closeAgent();licNudge(t.dataset.licnudge,t.dataset.n,t.dataset.d);return;}
+  if(t.dataset.grp){groupAct(t.dataset.grp);return;}
+  if(t.id==='agSelOn'){AGSEL.on=!AGSEL.on;if(!AGSEL.on)AGSEL.ids={};renderAgents();return;}
+  if(t.id==='agAll'){agFiltered().forEach(function(a){AGSEL.ids[a.email||a.name]=1;});renderAgents();return;}
+  if(t.dataset.pdeal){PIPE.open[t.dataset.pdeal]=!PIPE.open[t.dataset.pdeal];renderPipeline();return;}
+  if(t.id==='pipeFixT'){PIPE.fixOpen=!PIPE.fixOpen;renderPipeline();return;}
+  if(t.dataset.qf){var k=t.dataset.qf;if(k==='clear')QF=[];else if(QF.indexOf(k)>=0)QF.splice(QF.indexOf(k),1);else QF.push(k);
+    if(k==='agent'&&!AG.rows.length){loadAgents().then(function(){loadInbox();});}else loadInbox();renderQf();return;}
+  if(t.dataset.unsub){doUnsub(t.dataset.unsub);return;}
+  if(t.id==='calFind'){openFindTime();return;}
+  if(t.dataset.ftbook){$('ftm').classList.remove('on');openEvent(null,'',{start:+t.dataset.ftbook});setTimeout(function(){try{var e=$('eEnd'),s=$('eStart');if(e&&s&&s.value&&/T/.test(s.value)){var d=new Date(+t.dataset.ftbook+FT.dur*60000),p=function(x){return (x<10?'0':'')+x;};e.value=ymd(d)+'T'+p(d.getHours())+':'+p(d.getMinutes());}}catch(x){}},120);return;}
+  if(t.id==='ftCopy'){ftCopy();return;}
+  if(t.id==='ftLink'){navigator.clipboard.writeText(CALENDLY).then(function(){toast('Booking link copied');},function(){prompt('Your booking link:',CALENDLY);});return;}
+  if(t.dataset.chatsearch){chatSearch((chatQ||'').trim());return;}
+  if(t.dataset.csrspace){var s=t.dataset.csrspace;openSpace(s);return;}
+  if(t.dataset.chatback){document.body.classList.remove('chatopen');$('convo').innerHTML='<div class="empty">Choose a group to open the conversation.</div>';return;}
+  if(t.dataset.tcmv){var o=tOrder(),i=o.indexOf(t.dataset.tcmv),j=i+(+t.dataset.d);if(j<0||j>=o.length)return;o.splice(i,1);o.splice(j,0,t.dataset.tcmv);var tp=todayPref();tp.order=o;saveToday(tp);return;}
+  if(t.id==='csyncNow'){syncClosings(true);return;}
+  if(t.id==='secWeekBtn'){secSummary();return;}
+  if(t.dataset.tplcal){var tg=$(t.dataset.tplcal);closePop();if(tg)insertAt(tg,CALENDLY);return;}
+},true);
+document.addEventListener('change',function(ev){var t=ev.target;
+  if(t.dataset&&t.dataset.agsel!==undefined){if(t.checked)AGSEL.ids[t.dataset.agsel]=1;else delete AGSEL.ids[t.dataset.agsel];agToolbar();return;}
+  if(t.id==='agOff'){AGSEL.office=t.value;renderAgents();return;}if(t.id==='agTeam'){AGSEL.team=t.value;renderAgents();return;}if(t.id==='agLic'){AGSEL.lic=t.checked;renderAgents();return;}
+  if(t.id==='pipeAgent'){PIPE.agent=t.value;renderPipeline();return;}
+  if(t.dataset&&t.dataset.dck){var ck=Object.assign({},prefsGet('dck',{})||{}),id=t.dataset.dck,i=+t.dataset.i,l=(ck[id]||[]).slice();if(t.checked){if(l.indexOf(i)<0)l.push(i);}else l=l.filter(function(x){return x!==i;});ck[id]=l;setPref('dck',ck);renderPipeline();return;}
+  if(t.id==='ftDur'||t.id==='ftFrom'||t.id==='ftTo'||t.id==='ftDays'){FT.dur=+$('ftDur').value;FT.from=+$('ftFrom').value;FT.to=+$('ftTo').value;FT.days=+$('ftDays').value;ftRender();return;}
+  if(t.dataset&&t.dataset.tchide){var tp=todayPref(),k=t.dataset.tchide;tp.hide=tp.hide.filter(function(x){return x!==k;});if(!t.checked)tp.hide.push(k);saveToday(tp);return;}
+  if(t.id==='tcWeek'){var tp2=todayPref();tp2.weekAlways=t.checked;saveToday(tp2);return;}
+  if(t.id==='setCloseCal'){setPref('closeCal',t.checked);if(t.checked)syncClosings(true);toast(t.checked?'Closing dates will be kept on your calendar':'Closing dates will no longer be added');return;}
+  if(t.dataset&&t.dataset.todo){var td=todos.filter(function(x){return x.id===t.dataset.todo;})[0];if(td){if(t.checked)td.doneAt=Date.now();else delete td.doneAt;saveTodos();}}
+});
+document.addEventListener('input',function(ev){var t=ev.target;
+  if(t.id==='agNotes'){clearTimeout(agNoteT);var key=t.dataset.agkey,val=t.value;$('agSaved').textContent='Saving…';agNoteT=setTimeout(function(){var n=Object.assign({},prefsGet('agnotes',{})||{});if(val.trim())n[key]=val;else delete n[key];setPref('agnotes',n);$('agSaved').textContent='Saved';},700);}
+  if(t.id==='pipeQ'){PIPE.q=t.value;renderPipeline();}
+});
+document.addEventListener('submit',function(ev){var f=ev.target;var sel=f.querySelector&&(f.querySelector('#cNudge')||f.querySelector('#rNudge'));if(!sel)return;
+  var d=+sel.value;if(!d){NUDGE.next=null;return;}var to=f.querySelector('#cTo');var subj=f.querySelector('#cSubj');
+  NUDGE.next={days:d,at:Date.now(),to:to?to.value:(selected&&selected.parts?(selected.parts[selected.parts.length-1].f||{}).name:''),subj:subj?subj.value:(selected&&selected.subject)||''};sel.value='';},true);
+
+document.addEventListener('keydown',function(ev){if(ev.target.id==='chq'&&ev.key==='Enter'&&(ev.target.value||'').trim().length>=2){ev.preventDefault();chatSearch(ev.target.value.trim());}});
+setTimeout(function(){applyToday();renderQf();},0);setTimeout(applyToday,3000);
 })();
 </script>
 </body>
