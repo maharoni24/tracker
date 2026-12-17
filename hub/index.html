@@ -3800,7 +3800,9 @@ function alertSync(){
         .then(function(sub){return sub||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToU8(v.key)});});});})
     .then(function(sub){return keeper({action:'push_sub',sub:sub.toJSON(),prefs:{mail:ALERT.mail,chat:ALERT.chat,meet:ALERT.meet,remind:ALERT.remind!==false,brief:ALERT.brief!==false},chatMe:meId||''});});
 }
-if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&ev.data.cc==='go'&&ev.data.hash)go(ev.data.hash);});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&ev.data.cc==='go'&&ev.data.hash)go(ev.data.hash);
+  if(ev.data&&ev.data.cc==='update'){var busy=document.querySelector('.modal.on,#compose.on,#ed.on')||document.body.classList.contains('replyopen');   // a newer Command Center is ready
+    if(!busy&&performance.now()<20000){location.reload();return;}var el=$('toast');el.innerHTML='A new version is ready <button type="button" class="undob" id="ccUpd">Refresh</button>';el.classList.add('on');clearTimeout(toast.h);$('ccUpd').onclick=function(){location.reload();};}});
 if(ALERT.on&&'serviceWorker' in navigator&&device)setTimeout(function(){alertSync().catch(function(){});},5000);
 
 /* ---------- Deal Tracker sheet (deals, notes, CRM) ---------- */

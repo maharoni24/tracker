@@ -1,6 +1,5 @@
 /* Command Center alerts: shows the notifications the key keeper sends, and opens the right screen when tapped. */
 self.addEventListener('install', function (e) { self.skipWaiting(); });
-self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: 'Command Center', body: e.data ? e.data.text() : '' }; }
@@ -26,8 +25,12 @@ self.addEventListener('notificationclick', function (e) {
 
 /* Offline: keep the app itself, its fonts and icons on this device so the Command Center opens without a connection.
    The page is checked for updates first; the saved copy is used when the network is slow (2.5 s) or gone. */
-var SHELL = 'cc-shell-v3';
-self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== SHELL; }).map(function (k) { return caches.delete(k); })); })); });
+var SHELL = 'cc-shell-v4';
+// A new version of this helper clears old saved copies and reloads any open Command Center once, so it never stays on an old copy.
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) { var old = ks.filter(function (k) { return k !== SHELL && /^cc-shell/.test(k); }); return Promise.all(old.map(function (k) { return caches.delete(k); })).then(function () { return old.length; }); })
+    .then(function (hadOld) { return self.clients.claim().then(function () { if (!hadOld) return; return self.clients.matchAll({ type: 'window' }).then(function (cs) { cs.forEach(function (c) { if (c.url.indexOf('/hub') >= 0 && c.navigate) { try { c.navigate(c.url); } catch (x) {} } }); }); }); }));
+});
 self.addEventListener('fetch', function (e) {
   var req = e.request; if (req.method !== 'GET') return;
   var u = new URL(req.url);
@@ -38,8 +41,12 @@ self.addEventListener('fetch', function (e) {
       if (r && r.ok) { var c = r.clone(); caches.open(SHELL).then(function (ca) { ca.put('/hub/', c); }); }
       return r.redirected ? r.text().then(function (t) { return new Response(t, { status: r.status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }); }) : r;
     });
-    var saved = caches.match('/hub/');
-    var timer = new Promise(function (res) { setTimeout(res, 2500); }).then(function () { return saved; });
+    var saved = caches.match('/hub/'), usedSaved = false;
+    var timer = new Promise(function (res) { setTimeout(res, 2500); }).then(function () { return saved.then(function (h) { if (h) usedSaved = true; return h; }); });
+    // if the saved copy was shown, compare it with the fresh one; when they differ, tell the page so it can reload into the new version
+    e.waitUntil(Promise.all([net, saved]).then(function (rs) { var n = rs[0], o = rs[1]; if (!usedSaved || !n || !o) return;
+      return Promise.all([n.clone().text(), o.text()]).then(function (t) { if (t[0] === t[1]) return;
+        return self.clients.matchAll({ type: 'window' }).then(function (cs) { cs.forEach(function (c) { if (c.url.indexOf('/hub') >= 0) c.postMessage({ cc: 'update' }); }); }); }); }).catch(function () {}));
     e.respondWith(Promise.race([net.catch(function () { return saved; }), timer.then(function (h) { return h || net; })]).then(function (r) {
       return r || net.catch(function () { return new Response('<h1>Offline</h1><p>Open the Command Center once while online so it can work offline.</p>', { headers: { 'Content-Type': 'text/html' } }); });
     }));
