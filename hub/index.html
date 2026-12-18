@@ -2344,7 +2344,7 @@ function openMsg(id){document.body.classList.remove('replyopen');
     var replyTo=mineLast?(last.h.to||''):(last.h['reply-to']||last.f.email);m.replyTo=replyTo;
     var nonDraft=(t.messages||[]).filter(function(x){return (x.labelIds||[]).indexOf('DRAFT')<0;}),every=function(l){return nonDraft.length&&nonDraft.every(function(x){return (x.labelIds||[]).indexOf(l)>=0;});};var L=Object.assign({},m.labels);if(!(every('TRASH')||folder==='trash'))delete L.TRASH;if(!(every('SPAM')||folder==='spam'))delete L.SPAM;m.labels=L;var IB=function(d,ic,t,x){return '<button class="rib" data-do="'+d+'" title="'+t+'" aria-label="'+t+'"'+(x||'')+'>'+ms(ic)+'</button>';};
     var acts=L.TRASH?'<button class="rib lbl" data-do="untrash" title="Move to Inbox">'+ms('move_to_inbox')+'<span>Move to Inbox</span></button>'+IB('forever','delete_forever','Delete forever',' style="color:#b42318"'):L.SPAM?IB('notspam','report_off','Not spam')+IB('forever','delete_forever','Delete forever',' style="color:#b42318"'):
-      (L.INBOX?IB('archive','archive','Archive'):IB('inbox','move_to_inbox','Move to Inbox'))+IB('trash','delete','Delete')+IB('unread','mark_email_unread','Mark unread')+IB('snooze','schedule',folder==='snoozed'?'Unsnooze':'Snooze')+IB('label','label','Label')+IB(L.STARRED?'unstar':'star','star',L.STARRED?'Remove star':'Star',L.STARRED?' style="color:#c9921b"':'')+'<button class="rib" data-rmore="1" title="More" aria-label="More">'+ms('more_horiz')+'</button>';
+      (L.INBOX?IB('archive','archive','Archive'):IB('inbox','move_to_inbox','Move to Inbox'))+IB('trash','delete','Delete')+IB('unread','mark_email_unread','Mark unread')+IB('snooze','schedule',folder==='snoozed'?'Unsnooze':'Snooze')+IB('label','label','Label')+IB(L.STARRED?'unstar':'star','star',L.STARRED?'Remove star':'Star',L.STARRED?' style="color:#c9921b"':'')+'<button class="rib" data-print="mail" title="Print" aria-label="Print">'+ms('print')+'</button><button class="rib" data-rmore="1" title="More" aria-label="More">'+ms('more_horiz')+'</button>';
     var np=m.parts.length,fold=np>3?np-2:0;
     r.innerHTML='<div class="ractions"><button class="rib back" data-back title="Back" aria-label="Back">'+ms('arrow_back')+'</button>'+acts+'<span class="sp"></span></div>'+
       '<h2 class="rsubj">'+esc(m.subject)+'</h2><div class="mtags rtags"><span class="mtag" style="background:'+a.t+';color:'+a.c+'">'+esc(a.name)+'</span>'+(np>1?'<span class="mtag">'+np+' messages</span>':'')+'</div>'+
@@ -5476,7 +5476,7 @@ function pinUnlockUI(){var box=$('lockPin');if(!box)return;var on=LOCK.kind==='p
       else h+='<div class="nmh" style="text-transform:none;letter-spacing:0;font-weight:600">Pick one account to see its labels.</div>';
       var mn2=popMenu(t,h);mn2.dataset.k='fmore';return;}
     if(t.dataset.rmore){if($('popMenu')&&$('popMenu').dataset.k==='rmore'){closePop();return;}
-      var m=selected,h2='<button type="button" data-do="replyall">'+ms('reply_all')+'Reply all</button><button type="button" data-do="forward">'+ms('forward')+'Forward</button><button type="button" data-do="spamit">'+ms('report')+'Report spam</button><button type="button" data-do="crm">'+ms('person_add')+'Add to CRM</button>';
+      var m=selected,h2='<button type="button" data-do="replyall">'+ms('reply_all')+'Reply all</button><button type="button" data-do="forward">'+ms('forward')+'Forward</button><button type="button" data-do="spamit">'+ms('report')+'Report spam</button><button type="button" data-do="crm">'+ms('person_add')+'Add to CRM</button><button type="button" data-print="mail">'+ms('print')+'Print</button>';
       var mn3=popMenu(t,h2);mn3.dataset.k='rmore';return;}
     if(t.hasAttribute('data-rearl')){[].forEach.call(document.querySelectorAll('#reader .tfold'),function(x){x.classList.remove('tfold');var i=x.querySelector('[data-fr]');});t.remove();
       if(selected)selected.parts.forEach(function(pt,i){var tb=$('tb'+i);if(tb&&tb.style.display!=='none'&&tb.querySelector('iframe')&&!tb.querySelector('iframe').srcdoc)fillFrame(selected,i);});return;}
@@ -5687,7 +5687,7 @@ var NBSTY=[['div','Body'],['h1','Title'],['h2','Heading'],['h3','Subheading'],['
 function nbEditor(n,html){var m=$('nbMain');NB.cur=n;
   var B=function(c,ic,t,x){return '<button type="button" data-nbx="'+c+'" title="'+t+'" aria-label="'+t+'"'+(x||'')+'>'+ms(ic)+'</button>';};
   m.innerHTML='<div class="nbhead"><button type="button" class="icb nbback" data-nbback="1" aria-label="Back to notes">'+ms('arrow_back')+'</button><span class="st" id="nbSt">'+(n.id?'Edited '+esc(nbWhen(n.u))+'':'New note')+'</span>'+
-    '<button type="button" class="icb" data-nbgm="1" title="Gemini" aria-label="Gemini">'+ms('auto_awesome')+'</button><button type="button" class="icb'+(n.pinned?' on':'')+'" data-nbpin="1" title="'+(n.pinned?'Unpin':'Pin')+'" aria-label="Pin">'+ms('push_pin',n.pinned)+'</button><button type="button" class="icb" data-nbdel="1" title="Delete note" aria-label="Delete note">'+ms('delete')+'</button></div>'+
+    '<button type="button" class="icb" data-nbgm="1" title="Gemini" aria-label="Gemini">'+ms('auto_awesome')+'</button><button type="button" class="icb'+(n.pinned?' on':'')+'" data-nbpin="1" title="'+(n.pinned?'Unpin':'Pin')+'" aria-label="Pin">'+ms('push_pin',n.pinned)+'</button><button type="button" class="icb" data-print="note" title="Print note" aria-label="Print note">'+ms('print')+'</button><button type="button" class="icb" data-nbdel="1" title="Delete note" aria-label="Delete note">'+ms('delete')+'</button></div>'+
     '<div class="nbtb">'+B('undo','undo','Undo')+B('redo','redo','Redo')+'<span class="sep"></span><select id="nbSty" aria-label="Text style">'+NBSTY.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select>'+
     B('bold','format_bold','Bold')+B('italic','format_italic','Italic')+B('underline','format_underlined','Underline')+B('strikeThrough','strikethrough_s','Strikethrough')+B('color','format_color_text','Text color')+B('hilite','ink_highlighter','Highlight')+'<span class="sep"></span>'+
     B('insertUnorderedList','format_list_bulleted','Bullets')+B('insertOrderedList','format_list_numbered','Numbers')+B('check','checklist','Checklist')+B('outdent','format_indent_decrease','Outdent')+B('indent','format_indent_increase','Indent')+'<span class="sep"></span>'+
@@ -6129,6 +6129,24 @@ function lmCheck(){var b=document.getElementById('moreBtn');if(!b||LMORE.busy||c
 document.addEventListener('scroll',function(){clearTimeout(LMORE.t);LMORE.t=setTimeout(lmCheck,120);},true);
 
 document.addEventListener('input',function(ev){if(ev.target&&ev.target.id==='rSubj'){try{rSummary();}catch(e){}}});
+/* ===== Print emails and notes ===== */
+function printDoc(title,body){
+  var old=$('prFrame');if(old)old.remove();var f=document.createElement('iframe');f.id='prFrame';f.title='Print';f.setAttribute('aria-hidden','true');
+  f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+  var css='@page{margin:0.6in}body{font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#111;line-height:1.45;margin:0}img{max-width:100%;height:auto}table{max-width:100%}.pm{color:#666;font-size:9.5pt;margin:0 0 14px}hr{border:0;border-top:1px solid #ccc;margin:14px 0}'+
+    'ul.nb-check{list-style:none;padding-left:4px}ul.nb-check li{position:relative;padding-left:22px}ul.nb-check li:before{content:"\\2610";position:absolute;left:0}ul.nb-check li[data-done]:before{content:"\\2611"}ul.nb-check li[data-done]{text-decoration:line-through;color:#777}blockquote{border-left:3px solid #ccc;margin:8px 0;padding-left:12px;color:#444}pre{white-space:pre-wrap}';
+  f.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>'+esc(title)+'</title><style>'+css+'</style></head><body>'+body+'</body></html>';
+  f.onload=function(){var w=f.contentWindow,d=w.document,imgs=[].slice.call(d.images).filter(function(i){return !i.complete;}),go=function(){if(go.done)return;go.done=1;try{w.focus();w.print();}catch(e){toast('Could not open printing.');}setTimeout(function(){f.remove();},60000);};
+    if(!imgs.length)return setTimeout(go,100);var left=imgs.length;imgs.forEach(function(i){i.onload=i.onerror=function(){if(--left<=0)go();};});setTimeout(go,3000);};
+  document.body.appendChild(f);}
+function printMail(m){if(!m||!m.parts){toast('Open the email first.');return;}toast('Getting it ready to print…');
+  etdHtml(m).then(function(h){var b=/<body[^>]*>([\s\S]*)<\/body>/i.exec(h);printDoc(m.subject||'Email',b?b[1]:h);}).catch(function(){toast('Could not get that email ready to print.');});}
+function printNote(){var n=NB.cur,el=$('nbBody');if(!n||!el){toast('Open a note first.');return;}var tt=(n.title||'').trim()||'Note';
+  printDoc(tt,'<p class="pm">Note · '+esc(new Date().toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}))+'</p>'+el.innerHTML);}
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-print]');if(!t)return;ev.preventDefault();ev.stopPropagation();try{closePop();}catch(e){}
+  if(t.dataset.print==='note')printNote();else printMail(selected);},true);
+document.addEventListener('keydown',function(ev){if((ev.metaKey||ev.ctrlKey)&&!ev.shiftKey&&!ev.altKey&&(ev.key==='p'||ev.key==='P')){if(current==='inbox'&&selected){ev.preventDefault();printMail(selected);}else if(current==='notes'&&NB.cur&&$('nbBody')){ev.preventDefault();printNote();}}});
+
 window.__ccok=1;
 })();
 </script>
