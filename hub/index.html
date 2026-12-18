@@ -1789,12 +1789,13 @@ function ensure(email){
     if(j.error==='pending'){PENDING=true;renderGate();pollPending();throw {offline:email};}
     if(j.error==='reconnect'||j.error==='unknown_device'){broken[email]=1;saveBroken();renderBanner();}
     throw {expired:email};
-  },function(e){delete inflight[email];throw {offline:email};});
+  },function(e){return new Promise(function(r){setTimeout(r,1500);}).then(function(){return keeper({action:'token',email:email});}).then(function(j){delete inflight[email];
+      if(j&&j.access_token){tokens[email]={t:j.access_token,exp:Date.now()+(Number(j.expires_in)||3600)*1000};saveTokens();return j.access_token;}throw {offline:email};},function(){delete inflight[email];throw {offline:email};});});
   return inflight[email];
 }
 function api(email,url,opt,retried){
   var get=!(opt&&opt.method&&opt.method!=='GET');if(!retried&&get&&OFFRX&&OFFRX.test(url)){var k=email+' '+url;
-    return api0(email,url,opt).then(function(r){offPut(k,r);return r;},function(e){if(navigator.onLine&&e&&e.status)throw e;return offGet(k).then(function(v){if(v===undefined)throw e;offBanner(true);return v;});});}
+    return api0(email,url,opt).then(function(r){offPut(k,r);if(OFF.shown)offBanner(false);return r;},function(e){if(navigator.onLine&&e&&e.status)throw e;return offGet(k).then(function(v){if(v===undefined)throw e;offCheck();return v;});});}
   return api0(email,url,opt,retried);
 }
 function api0(email,url,opt,retried){
@@ -5101,8 +5102,11 @@ function offPut(k,v){offDb().then(function(db){db.transaction('r','readwrite').o
 function offGet(k){return offDb().then(function(db){return new Promise(function(res){var q=db.transaction('r').objectStore('r').get(k);q.onsuccess=function(){res(q.result?q.result.v:undefined);};q.onerror=function(){res(undefined);};});},function(){return undefined;});}
 function offPrune(){offDb().then(function(db){var cut=Date.now()-10*864e5,st=db.transaction('r','readwrite').objectStore('r');st.openCursor().onsuccess=function(e){var c=e.target.result;if(!c)return;if(!c.value||c.value.at<cut)c.delete();c.continue();};}).catch(function(){});}
 var OFFRX=/gmail\.googleapis\.com\/gmail\/v1\/users\/me\/(threads|messages|labels|drafts)|www\.googleapis\.com\/calendar\/v3\/(calendars\/[^?]*\/events|users\/me\/calendarList)|chat\.googleapis\.com\/v1\/spaces/;
-function offBanner(on){var b=$('offBar');if(b)b.classList.toggle('on',on);}
-window.addEventListener('offline',function(){offBanner(true);});window.addEventListener('online',function(){offBanner(false);try{refreshAll();}catch(e){}});
+function offBanner(on){OFF.shown=!!on;var b=$('offBar');if(b)b.classList.toggle('on',!!on);clearInterval(OFF.iv);if(on)OFF.iv=setInterval(function(){offProbe().then(function(ok){if(ok){offBanner(false);try{refreshAll();}catch(e){}}});},20000);}
+function offProbe(){if(!navigator.onLine)return Promise.resolve(false);var c=new AbortController(),t=setTimeout(function(){c.abort();},6000);
+  return fetch('/hub/privacy.html?ping='+Date.now(),{method:'HEAD',cache:'no-store',signal:c.signal}).then(function(){return true;},function(){return fetch('https://www.googleapis.com/discovery/v1/apis?name=gmail&ping='+Date.now(),{cache:'no-store',signal:c.signal}).then(function(){return true;},function(){return false;});}).then(function(ok){clearTimeout(t);return ok;});}
+function offCheck(){if(OFF.shown||OFF.checking)return;OFF.checking=1;offProbe().then(function(ok){OFF.checking=0;if(!ok)offBanner(true);});}
+window.addEventListener('offline',function(){setTimeout(function(){if(!navigator.onLine)offBanner(true);},3000);});document.addEventListener('visibilitychange',function(){if(!document.hidden&&OFF.shown)offProbe().then(function(ok){if(ok){offBanner(false);try{refreshAll();}catch(e){}}});});window.addEventListener('online',function(){offBanner(false);try{refreshAll();}catch(e){}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/hub/sw.js',{scope:'/hub/'}).catch(function(){});
 
 /* ---- wiring ---- */
