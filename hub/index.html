@@ -1066,6 +1066,77 @@ html.tdark .mtag.drready{background:#3a2f12;color:#f3d9a0}
  .reader .mhead .who>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .mshort button{height:34px;padding:0 12px}
 }
+
+/* ===== Search & Web (Dec 2026) ===== */
+#v-search{gap:14px}
+.sxhead{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sxhead h1{margin:0;font-size:32px;white-space:nowrap}
+.sxbox{flex:1;min-width:260px;max-width:760px;height:52px;display:flex;align-items:center;gap:10px;padding:0 8px 0 18px;border-radius:26px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
+.sxbox:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,176,74,.25)}
+.sxbox>.ms{color:var(--mute)}
+.sxbox input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:17px;color:var(--ink);height:100%}
+.sxbox input::-webkit-search-cancel-button{display:none}
+.sxclr{width:38px;height:38px;border:0;border-radius:19px;background:none;color:var(--mute);display:none;align-items:center;justify-content:center;cursor:pointer}.sxclr.on{display:inline-flex}.sxclr:hover{background:var(--bg)}
+.sxchips{display:flex;gap:6px;flex-wrap:wrap}.sxchips:empty{display:none}
+.sxchips button{height:34px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sxchips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sxchips button i{font-style:normal;font-weight:800;opacity:.75}
+.sxchips .ld{width:6px;height:6px;border-radius:3px;background:var(--gold);animation:sxp 1s ease-in-out infinite}
+@keyframes sxp{50%{opacity:.25}}
+.sxbody{flex:1;min-height:0;overflow:auto;padding-bottom:30px}
+.sxgrid{column-count:2;column-gap:16px}
+.sxgrid>.card,.sxone>.card{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;margin:0 0 16px;padding:16px 18px}
+.sxsec h2{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
+.sxsec h2 .ms{font-size:20px;color:var(--gold)}
+.sxsec h2 .n{font:700 12px/1 inherit;font-family:inherit;color:var(--mute);background:var(--bg);border-radius:10px;padding:4px 8px}
+.sxsec h2 .sp{flex:1}
+.sxsec h2 .lnk{font:700 13px/1 inherit;font-family:inherit;color:#1f5fd6;background:none;border:0;cursor:pointer;padding:6px}
+.sxsec .empty{padding:8px 4px;font-size:13px;color:var(--mute)}
+.sxrow{display:flex;align-items:center;gap:4px}.sxrow>.sitem{flex:1;min-width:0}
+.sxrow .icb{flex-shrink:0}
+.sxst{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:9px;margin-right:6px;vertical-align:1px;background:var(--bg);color:var(--mute)}
+.sxst.a{background:#e6f6ef;color:#0b7a55}.sxst.c{background:#fbefd2;color:#7a5208}.sxst.u{background:#e8f0fd;color:#1f5fd6}.sxst.s{background:#efe6fb;color:#5a3596}.sxst.x{background:#f1f2f5;color:#6b7280}
+.sxabout{font-size:11px;font-weight:700;color:#7a5208;background:#fbefd2;border-radius:8px;padding:1px 7px;margin-left:6px}
+.sitem.unr b{font-weight:800}
+.sxrec{display:flex;flex-wrap:wrap;gap:8px}
+.sxrec span{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.sxrec button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);padding:7px 4px 7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.sxrec button .ms{font-size:16px;color:var(--mute)}
+.sxrec .x{padding:7px 10px 7px 4px;color:#98a2b3}
+.sxpre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sxpre button{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-width:0}
+.sxpre button:hover{border-color:var(--gold)}
+.sxpre .ms{font-size:20px;color:#c9921b;flex-shrink:0}
+.sxpre .tx{min-width:0;flex:1}.sxpre b{display:block;font-size:13.5px;line-height:1.25}.sxpre small{display:block;font-size:12px;color:var(--mute)}
+.sxpins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sxpin{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-width:0;text-decoration:none}
+.sxpin:hover{border-color:var(--gold)}
+.sxpin img,.sxpin .fav{width:26px;height:26px;border-radius:6px;flex-shrink:0;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:var(--mute)}
+.sxpin b{font-size:13.5px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.sxpins.ed .sxpin{cursor:default;padding-right:6px}
+.sxed{display:flex;gap:0;flex-shrink:0}.sxed button{width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.sxed button:hover{background:var(--bg);color:var(--ink)}.sxed .ms{font-size:17px}
+.sxadd{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sxadd input{flex:1;min-width:140px;height:40px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
+.sxread{display:flex;gap:8px;flex-wrap:wrap}
+.sxread input{flex:1;min-width:180px;height:42px;border:1px solid var(--line);border-radius:21px;padding:0 16px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
+.sxread .pill{height:42px;display:inline-flex;align-items:center;gap:6px}
+.sxtog{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-top:10px}
+.sxrd{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:10px 4px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.sxrd:first-of-type{border-top:0}.sxrd b{font-size:14px;line-height:1.3}.sxrd small{font-size:12px;color:var(--mute);margin-top:2px;display:flex;align-items:center;gap:6px}.sxrd small img{width:14px;height:14px;border-radius:3px}
+.sxrd:hover{background:var(--bg)}
+.sxweb{display:flex;flex-direction:column;gap:2px}
+.sxback{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:#1f5fd6;font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:4px 0;margin-bottom:6px}
+.sxmore{margin-top:6px}
+html.tdark .sxst.a{background:#0f3326;color:#7fd9b5}html.tdark .sxst.c,html.tdark .sxabout{background:#3a2f12;color:#f3d9a0}html.tdark .sxst.u{background:#16284d;color:#9dbcf5}html.tdark .sxst.s{background:#2a1f44;color:#c9b3f0}html.tdark .sxst.x{background:#232a3a;color:#9aa4b8}
+@media (max-width:1100px){.sxgrid{column-count:1}}
+@media (max-width:900px){
+ .sxhead{gap:10px}.sxhead h1{display:none}
+ .sxbox{min-width:0;height:48px;max-width:none}
+ .sxchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.sxchips::-webkit-scrollbar{display:none}
+ .sxchips button{flex-shrink:0}
+ .sxpre{grid-template-columns:1fr}
+ .sxpins{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -1137,9 +1208,10 @@ html.tdark .mtag.drready{background:#3a2f12;color:#f3d9a0}
 
   <section class="view" id="v-tracker"></section>
   <section class="view" id="v-search">
-    <div class="ibar"><h1 class="serif" id="sTitle">Search</h1><label class="gsearch light" style="flex:1;max-width:620px"><span class="ms">search</span><input id="gsearch3" placeholder="Search everything" aria-label="Search everything"></label></div>
-    <div class="swebrow"><button type="button" class="pill ghost" id="sGoogle"><span class="ms">travel_explore</span><span id="sGoogleT">Search Google</span></button><button type="button" class="pill ghost" data-go="web"><span class="ms">public</span>Web &amp; reader</button></div>
-    <div class="sres" id="sRes"></div>
+    <div class="sxhead"><h1 class="serif" id="sTitle">Search &amp; Web</h1>
+      <form class="sxbox" id="sxForm" role="search" autocomplete="off"><span class="ms">search</span><label class="sr" for="gsearch3">Search everything</label><input id="gsearch3" type="search" placeholder="Search deals, agents, email, Drive, or the web" enterkeyhint="search" autocomplete="off"><button type="button" class="sxclr" id="sxClear" aria-label="Clear search" title="Clear"><span class="ms">close</span></button></form></div>
+    <div class="sxchips" id="sxChips"></div>
+    <div id="sxBody" class="sxbody"></div>
   </section>
 
   <section class="view" id="v-inbox">
@@ -1595,8 +1667,8 @@ var ICONS={
  pipeline:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',
  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
 };
-var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['agents','Agents','Agents'],['pipeline','Pipeline','Pipeline'],['inbox','Inbox','Inbox'],['calendar','Calendar','Calendar'],['chat','Google Chat','Chat'],['meet','Google Meet','Meet'],['drive','Google Drive','Drive'],['docs','Docs, Sheets & Slides','Docs'],['web','Web','Web'],['contacts','Contacts','Contacts']];
-var current=(location.hash||'#today').slice(1);if(!ICONS[current])current='today';
+var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['agents','Agents','Agents'],['pipeline','Pipeline','Pipeline'],['inbox','Inbox','Inbox'],['calendar','Calendar','Calendar'],['chat','Google Chat','Chat'],['meet','Google Meet','Meet'],['drive','Google Drive','Drive'],['docs','Docs, Sheets & Slides','Docs'],['search','Search & Web','Search'],['contacts','Contacts','Contacts']];
+var current=(location.hash||'#today').slice(1);if(current==='web')current='search';if(!ICONS[current])current='today';
 function svg(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+ICONS[k]+'</svg>';}
 function renderNav(){
   $('nav').innerHTML=NAV.map(function(n){return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+'">'+svg(n[0])+n[1]+'<span class="badge" id="nb-'+n[0]+'"></span></button>';}).join('');
@@ -1612,7 +1684,7 @@ window.addEventListener('message',function(ev){if(!/-script\.googleusercontent\.
 /* the Deal Tracker (a Google Apps Script app) takes a while to start, so it loads in the background right away and stays open */
 setTimeout(preloadTracker,1200);
 function setFab(v){var f=$('fab');if(!f)return;var map={inbox:['edit','Compose'],calendar:['add','New event'],contacts:['person_add','Create contact']},x=map[v]||(['tracker','settings','web','search','chat'].indexOf(v)<0?['add','New']:null);if(x&&!map[v])v='new';f.classList.toggle('hide',!x);if(x){f.querySelector('.ms').textContent=x[0];$('fabT').textContent=x[1];f.dataset.v=v;}}
-function go(v){document.body.classList.remove('replyopen');if(typeof closeMore==='function')closeMore();
+function go(v){if(v==='web')v='search';document.body.classList.remove('replyopen');if(typeof closeMore==='function')closeMore();
   current=v;setFab(v);if(v!=='chat')document.body.classList.remove('chatopen');history.replaceState(null,'','#'+v);document.body.classList.remove('reading');
   document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});
   renderNav();
@@ -1625,6 +1697,7 @@ function go(v){document.body.classList.remove('replyopen');if(typeof closeMore==
   if(v==='drive')loadDrive();
   if(v==='docs')loadDocs();
   if(v==='web')renderWeb();
+  if(v==='search'&&typeof sxShow==='function')sxShow();
   if(v==='settings')setTimeout(renderSettings,0);
   if(v==='agents')setTimeout(renderAgents,0);
   if(v==='pipeline')setTimeout(renderPipeline,0);
@@ -3038,7 +3111,7 @@ function readerOpen(url,nohist){
   }).catch(function(){if(my===WEB.busy)rdFail(url,'This page couldn\'t be loaded here.');});
 }
 function rdFail(url,msg){$('rdTitle').textContent=hostOf(url);$('rdFrame').srcdoc='<div style="font:16px -apple-system,sans-serif;color:#374151;padding:48px 24px;text-align:center;line-height:1.5"><p style="font-size:18px;font-weight:700">'+esc(msg)+'</p><p>Pages that need you signed in, or that are mostly interactive, work best in Safari.</p></div>';}
-function readerClose(){$('reader2').classList.remove('on');document.body.classList.remove('rdopen');WEB.busy++;if(current==='web')renderWeb();}
+function readerClose(){$('reader2').classList.remove('on');document.body.classList.remove('rdopen');WEB.busy++;if(current==='web')renderWeb();if(current==='search'&&typeof sxShow==='function')sxShow();}
 function readerFrameClicks(){var fr=$('rdFrame');fr.addEventListener('load',function(){var d=fr.contentDocument;if(!d)return;d.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^https?:/i.test(h)){ev.preventDefault();if(/\.(pdf|zip|docx?|xlsx?|pptx?|mp4|mov|jpg|jpeg|png)(\?|$)/i.test(h))window.open(h,'_blank','noopener');else readerOpen(h);}});});}
 document.addEventListener('submit',function(ev){if(ev.target.id!=='wbForm')return;ev.preventDefault();var q=$('wbQ').value.trim();if(!q)return;googleSearch(q);});
 document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-wbopen],[data-wbread],[data-wbunpin],#wbReadHere,#wbClear,#rdBack,#rdFwd,#rdReload,#rdSafari,#rdClose,#rdPin');if(!t)return;
@@ -3051,7 +3124,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
   if(t.id==='rdFwd'&&WEB.pos<WEB.hist.length-1){WEB.pos++;readerOpen(WEB.hist[WEB.pos],true);return;}
   if(t.id==='rdReload'){readerOpen(WEB.hist[WEB.pos],true);return;}
   if(t.id==='rdSafari'){window.open(WEB.hist[WEB.pos],'_blank','noopener');return;}
-  if(t.id==='rdPin'){var u=WEB.hist[WEB.pos];if(!WEB.pins.some(function(p){return p.u===u;})){WEB.pins.push({t:$('rdTitle').textContent.slice(0,40)||hostOf(u),u:u});save('cc_web_pins',WEB.pins);toast('Added to Quick links');}return;}
+  if(t.id==='rdPin'){var u=WEB.hist[WEB.pos];if(typeof sxAddPin==='function'){sxAddPin($('rdTitle').textContent.slice(0,40)||hostOf(u),u);}else if(!WEB.pins.some(function(p){return p.u===u;})){WEB.pins.push({t:$('rdTitle').textContent.slice(0,40)||hostOf(u),u:u});save('cc_web_pins',WEB.pins);toast('Added to Quick links');}return;}
   if(t.id==='rdClose'){readerClose();return;}
 });
 document.addEventListener('change',function(ev){if(ev.target.id==='setWbLinks'){WEB.linksHere=ev.target.checked;save('cc_web_links',WEB.linksHere);toast(WEB.linksHere?'Links will open in the reader first':'Links will open in Safari');return;}if(ev.target.id==='wbLinks'){WEB.linksHere=ev.target.checked;save('cc_web_links',WEB.linksHere);toast(WEB.linksHere?'Links from emails and chats now open in the reader':'Links open in Safari again');}});
@@ -4453,7 +4526,7 @@ function undoToast(msg,fn){var el=$('toast');el.innerHTML=esc(msg)+' <button typ
   el.querySelector('.undob').onclick=function(){el.classList.remove('on');Promise.resolve().then(fn).then(function(){toast('Undone');},function(){toast('Could not undo that.');});};}
 
 /* ---- More sheet (phone) ---- */
-var MORE=[['tracker','Deals'],['pipeline','Pipeline'],['agents','Agents'],['meet','Meet'],['drive','Drive'],['docs','Docs'],['web','Web'],['contacts','Contacts'],['search','Search'],['settings','Settings']];
+var MORE=[['tracker','Deals'],['pipeline','Pipeline'],['agents','Agents'],['meet','Meet'],['drive','Drive'],['docs','Docs'],['search','Search & Web'],['contacts','Contacts'],['settings','Settings']];
 function openMore(){$('msTiles').innerHTML=MORE.map(function(x){return '<button '+(x[0]==='search'?'data-moresearch="1"':'data-go="'+x[0]+'"')+' class="'+(current===x[0]?'on':'')+'"><span class="mti">'+svg(x[0])+'</span>'+x[1]+'</button>';}).join('');$('moreSheet').classList.add('on');document.body.classList.add('moreopen');}
 function closeMore(){var m=$('moreSheet');if(m)m.classList.remove('on');document.body.classList.remove('moreopen');}
 
@@ -4550,7 +4623,7 @@ function doNew(k){$('newMenu').classList.remove('on');
   else if(k==='doc'||k==='sheet'||k==='slides'){var kk=k;if(current!=='docs')go('docs');var tries=0;(function w(){if(DX.acct)dxNew(kk);else if(tries++<30)setTimeout(w,200);})();}
   else if(k==='drive'){go('drive');var n=0;(function w(){var b=$('drNew');if(b)b.click();else if(n++<30)setTimeout(w,200);})();}
   else if(k==='contact'){if(current!=='contacts')go('contacts');setTimeout(function(){openContactForm(null);},200);}
-  else if(k==='web'){var i=document.querySelector('#webMain input');if(i){i.focus();i.scrollIntoView({block:'center'});}}
+  else if(k==='web'){go('search');setTimeout(function(){var i=$('gsearch3');if(i)i.focus();},80);}
 }
 function newChat(){if(accounts.indexOf(CHAT_ACCT)<0||!chatOn){go('chat');return;}
   var em=prompt('Start a chat with (email address)');if(!em)return;em=em.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('Enter an email address.');return;}
@@ -5089,6 +5162,142 @@ function pinUnlockUI(){var box=$('lockPin');if(!box)return;var on=LOCK.kind==='p
     if(t.id==='chkClear'){checked={};renderList();return;}
   });
   setTimeout(renderMail2,0);
+})();
+
+/* ===== Search & Web: one place for searching your stuff and the web ===== */
+(function(){
+  var SX={q:'',f:'all',n:0,deals:[],agents:[],ct:[],mail:null,ev:null,drive:null,pre:null,edit:false,tL:0,tR:0,big:{}};
+  var DEFPINS=[{t:'Matrix',u:'https://matrix-new.onekeymlsny.com'},{t:'SkySlope',u:'https://app.skyslope.com'},{t:'SkySlope Forms',u:'https://forms.skyslope.com'},{t:'OneKey MLS',u:'https://www.onekeymls.com'},{t:'Zillow',u:'https://www.zillow.com'},{t:'NYS license lookup',u:'https://appext20.dos.ny.gov/nydos/selSearchType.do'},{t:'Suffolk County Clerk',u:'https://www.suffolkcountyny.gov/Departments/County-Clerk'},{t:'Nassau County Clerk',u:'https://www.nassaucountyny.gov/1545/County-Clerk'},{t:'Newsday',u:'https://www.newsday.com'},{t:'Google Maps',u:'https://www.google.com/maps'}];
+  function pins(){var p=prefsGet('webpins',null);if(Array.isArray(p))return p;var out=[];
+    DEFPINS.concat((WEB.pins||[]).filter(function(x){return !/^https?:\/\/(www\.)?google\.com\/?$/i.test(x.u);})).forEach(function(x){if(!out.some(function(y){return y.u.replace(/\/$/,'')===x.u.replace(/\/$/,'');}))out.push({t:x.t,u:x.u});});return out;}
+  function savePins(p){setPref('webpins',p);WEB.pins=p;save('cc_web_pins',p);}
+  window.sxAddPin=function(t,u){var p=pins().slice();if(p.some(function(x){return x.u===u;})){toast('Already in Quick links');return;}p.push({t:t,u:u});savePins(p);toast('Added to Quick links');};
+  function recents(){var r=prefsGet('srecent',[]);return Array.isArray(r)?r:[];}
+  function addRecent(q){q=String(q||'').trim();if(q.length<2)return;var r=[q].concat(recents().filter(function(x){return x.toLowerCase()!==q.toLowerCase();})).slice(0,12);setPref('srecent',r);}
+  function fav(u){return '<img class="sxfav" src="https://www.google.com/s2/favicons?sz=64&domain='+encodeURIComponent(hostOf(u))+'" alt="" loading="lazy">';}
+  document.addEventListener('error',function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains('sxfav')){var sp=document.createElement('span');sp.className='fav ms';sp.textContent='public';t.replaceWith(sp);}},true);
+  function toks(q){return String(q||'').toLowerCase().replace(/[,#]/g,' ').split(/\s+/).filter(Boolean);}
+  function hit(hay,ts){hay=String(hay||'').toLowerCase();return ts.every(function(t){return hay.indexOf(t)>=0;});}
+  function stCls(st){return /sold|closed|leased/i.test(st)?'s':/withdrawn|cancel|expired|tom|off market/i.test(st)?'x':/closing/i.test(st)?'c':/contract|accepted/i.test(st)?'u':/active|coming|searching/i.test(st)?'a':'x';}
+  function dealRank(d){return DONE_ST.test(d.status)?1:0;}
+  function findDeals(q){var ts=toks(q);return DEALS.rows.filter(function(d){return hit([d.addr,d.town,d.client,d.agent,d.mls,d.id,d.status,d.side,d.office].join(' '),ts);}).sort(function(a,b){return dealRank(a)-dealRank(b)||String(b.created).localeCompare(String(a.created));});}
+  function dealRow(d,i){var cd=d.closing?' · Closing '+d.closing:'',pr=money(d.sale||d.uc||d.list||d.price);
+    return '<div class="sxrow"><button class="sitem" data-opendeal="'+esc(d.id)+'" data-sxpick="1"><span class="ms" style="color:#1f5fd6">home_work</span><span class="tx"><b>'+esc(d.addr+(d.town?', '+d.town:''))+'</b><small><span class="sxst '+stCls(d.status)+'">'+esc(d.status||'—')+'</span>'+esc([d.side,d.agent,d.client].filter(Boolean).join(' · ')+(pr?' · '+pr:'')+cd)+'</small></span></button>'+(/^\(No address/.test(d.addr)?'':'<button class="icb" data-sxabout="'+i+'" title="Emails about this deal" aria-label="Emails about '+esc(d.addr)+'">'+ms('mail')+'</button>')+'</div>';}
+  function agRow(a){return '<button class="sitem" data-agent="'+esc(a.email||a.name)+'" data-sxpick="1"><span class="cav" style="width:32px;height:32px;font-size:12px;background:#0b1f4d">'+esc(a.name.split(/\s+/).map(function(x){return x[0];}).join('').slice(0,2))+'</span><span class="tx"><b>'+esc(a.name)+'</b><small>'+esc([a.office,a.team,a.phone,a.email].filter(Boolean).join(' · '))+'</small></span></button>';}
+  function mailRow(m,i){var a=meta(m.acct);return '<button class="sitem'+(m.unread?' unr':'')+'" data-srmail="'+i+'" data-sxpick="1"><span class="cav" style="width:32px;height:32px;font-size:11px;background:'+a.c+'">'+esc(a.ini)+'</span><span class="tx"><b>'+esc(m.subject)+(m._about?'<span class="sxabout">'+esc(m._about)+'</span>':'')+'</b><small>'+esc(m.people)+' · '+esc(fmtWhen(m.date))+' · '+esc(unent(m.snippet||''))+'</small></span></button>';}
+  function evRow(e,i){var m=calColor(e.cal),d=new Date(e.start);return '<button class="sitem" data-srev="'+i+'" data-sxpick="1"><span style="width:12px;height:12px;border-radius:6px;background:'+m.dot+';flex-shrink:0;margin:0 10px"></span><span class="tx"><b>'+esc(e.title)+'</b><small>'+esc(d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric',year:'numeric'})+(e.allDay?'':' · '+fmtTime(d))+(e.where?' · '+e.where:''))+'</small></span></button>';}
+  function drRow(f,i){return '<button class="sitem" data-srdrive="'+i+'" data-sxpick="1">'+fileIcon(f)+'<span class="tx"><b>'+esc(f.name)+'</b><small>'+esc(meta(f._acct).name)+' Drive · '+esc(new Date(f.modifiedTime).toLocaleDateString())+'</small></span></button>';}
+  function ctRow(p){return '<button class="sitem" data-srct="'+esc(p.resourceName)+'" data-sxpick="1">'+cav(p)+'<span class="tx"><b>'+esc(pName(p))+'</b><small>'+esc([((p.emailAddresses||[])[0]||{}).value,((p.phoneNumbers||[])[0]||{}).value,((p.organizations||[])[0]||{}).name].filter(Boolean).join(' · '))+'</small></span></button>';}
+  function isUrl(q){return /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(q)&&!/\s/.test(q);}
+  function webRows(q){var r=[],e=encodeURIComponent(q),W=function(icon,t,sub,attr){return '<button class="sitem" '+attr+'><span class="ms" style="color:#c9921b">'+icon+'</span><span class="tx"><b>'+t+'</b><small>'+sub+'</small></span></button>';};
+    if(isUrl(q)){var u=/^https?:/i.test(q)?q:'https://'+q;r.push(W('chrome_reader_mode','Read this page here',esc(hostOf(u)),'data-wbread="'+esc(u)+'" data-sxpick="1"'));r.push(W('open_in_new','Open in the browser',esc(hostOf(u)),'data-wbopen="'+esc(u)+'" data-sxpick="1"'));}
+    r.push(W('travel_explore','Search Google for “'+esc(q)+'”','Opens in your browser','data-wbopen="https://www.google.com/search?q='+e+'" data-sxpick="1"'));
+    if(/^\d+[a-z]?\s+\S+/i.test(q)||SX.deals.length){var addr=SX.deals.length&&!/^\(No address/.test(SX.deals[0].addr)&&SX.deals.length<=3?SX.deals[0].addr+(SX.deals[0].town?', '+SX.deals[0].town:'')+', NY':q;var ea=encodeURIComponent(addr);
+      r.push(W('map','Map “'+esc(addr)+'”','Google Maps','data-wbopen="https://www.google.com/maps/search/?api=1&query='+ea+'" data-sxpick="1"'));
+      r.push(W('real_estate_agent','Look up on Zillow',esc(addr),'data-wbopen="https://www.zillow.com/homes/'+encodeURIComponent(addr.replace(/,/g,''))+'_rb/" data-sxpick="1"'));}
+    if(SX.agents.length)r.push(W('verified','Check a license on the NYS lookup','Department of State','data-wbopen="https://appext20.dos.ny.gov/nydos/selSearchType.do" data-sxpick="1"'));
+    pins().filter(function(p){return hit(p.t+' '+hostOf(p.u),toks(q));}).slice(0,3).forEach(function(p){r.push('<button class="sitem" data-wbopen="'+esc(p.u)+'" data-sxpick="1">'+fav(p.u)+'<span class="tx"><b>'+esc(p.t)+'</b><small>Quick link · '+esc(hostOf(p.u))+'</small></span></button>');});
+    return r;}
+  var SECS=[['deals','Deals','home_work'],['agents','Agents','badge'],['mail','Email','mail'],['ev','Calendar','event'],['drive','Drive','folder'],['ct','Contacts','person'],['web','Web','public']];
+  function rowsFor(k){var L=SX[k];if(k==='web')return webRows(SX.q);if(!L)return null;
+    return L.map(function(x,i){return k==='deals'?dealRow(x,i):k==='agents'?agRow(x):k==='mail'?mailRow(x,i):k==='ev'?evRow(x,i):k==='drive'?drRow(x,i):ctRow(x);});}
+  function cnt(k){var L=SX[k];return k==='web'?null:L?L.length:null;}
+  function render(){var b=$('sxBody'),c=$('sxChips');if(!b)return;$('sxClear').classList.toggle('on',!!$('gsearch3').value);
+    if(SX.pre){renderPreset();return;}
+    if(!SX.q){c.innerHTML='';renderStart();return;}
+    c.innerHTML=[['all','All']].concat(SECS.map(function(x){return [x[0],x[1]];})).map(function(x){var n=x[0]==='all'||x[0]==='web'?null:cnt(x[0]),busy=x[0]!=='all'&&x[0]!=='web'&&n===null;
+      if(x[0]!=='all'&&x[0]!=='web'&&n===0&&SX.f!==x[0])return '';return '<button type="button" data-sxf="'+x[0]+'" class="'+(SX.f===x[0]?'on':'')+'">'+x[1]+(n?' <i>'+(n>=SX.cap(x[0])?n+'+':n)+'</i>':'')+(busy?'<span class="ld"></span>':'')+'</button>';}).join('');
+    if(SX.f==='all'){var h='',any=false;
+      SECS.forEach(function(x){var k=x[0],rows=rowsFor(k);if(rows===null){h+='<section class="card sxsec"><h2>'+ms(x[2])+x[1]+'</h2><div class="empty">Searching…</div></section>';return;}
+        if(!rows.length)return;if(k!=='web')any=true;var lim=k==='web'?6:4;
+        h+='<section class="card sxsec"><h2>'+ms(x[2])+x[1]+(k!=='web'?' <span class="n">'+(rows.length>=SX.cap(k)?rows.length+'+':rows.length)+'</span>':'')+'<span class="sp"></span>'+(rows.length>lim?'<button class="lnk" data-sxf="'+k+'">Show all</button>':'')+'</h2><div class="list">'+rows.slice(0,lim).join('')+'</div></section>';});
+      var done=SECS.every(function(x){return x[0]==='web'||SX[x[0]]!==null;});
+      b.innerHTML=(done&&!any?'<div class="card sxsec" style="margin-bottom:16px"><div class="empty" style="font-size:14px">Nothing in your deals, agents, email, calendar, Drive or contacts matches “'+esc(SX.q)+'”. Try fewer words, or search the web below.</div></div>':'')+'<div class="sxgrid">'+h+'</div>';
+    }else{var x=SECS.filter(function(y){return y[0]===SX.f;})[0],rows=rowsFor(SX.f);
+      b.innerHTML='<div class="sxone"><section class="card sxsec"><h2>'+ms(x[2])+x[1]+(rows&&SX.f!=='web'?' <span class="n">'+rows.length+'</span>':'')+'</h2>'+(rows===null?'<div class="empty">Searching…</div>':rows.length?'<div class="list">'+rows.join('')+'</div>'+(['mail','ev','drive'].indexOf(SX.f)>=0&&!SX.big[SX.f]&&rows.length>=SX.cap(SX.f)?'<button class="pill ghost sxmore" data-sxbig="'+SX.f+'">Show more</button>':''):'<div class="empty">No '+x[1].toLowerCase()+' match “'+esc(SX.q)+'”.</div>')+'</section></div>';}
+  }
+  SX.cap=function(k){return k==='mail'?(SX.big.mail?60:24):k==='ev'?(SX.big.ev?60:20):k==='drive'?(SX.big.drive?60:20):9999;};
+  function renderStart(){var b=$('sxBody'),rc=recents(),P=pins(),h='';
+    if(rc.length)h+='<section class="card sxsec"><h2>'+ms('history')+'Recent searches<span class="sp"></span><button class="lnk" data-sxrclear="1">Clear</button></h2><div class="sxrec">'+rc.map(function(q,i){return '<span><button type="button" data-sxq="'+esc(q)+'">'+ms('search')+esc(q)+'</button><button type="button" class="x" data-sxrdel="'+i+'" aria-label="Remove '+esc(q)+'">'+ms('close')+'</button></span>';}).join('')+'</div></section>';
+    var dn=DEALS.ok?PRE.map(function(p){return p.deal?PREF[p.k]().length:null;}):[];
+    h+='<section class="card sxsec"><h2>'+ms('bolt')+'Shortcuts</h2><div class="sxpre">'+PRE.map(function(p,i){return '<button type="button" data-sxpre="'+p.k+'">'+ms(p.i)+'<span class="tx"><b>'+p.t+'</b><small>'+(p.deal?(DEALS.ok?dn[i]+' deal'+(dn[i]===1?'':'s'):'Loading…'):p.s)+'</small></span></button>';}).join('')+'</div></section>';
+    h+='<section class="card sxsec"><h2>'+ms('link')+'Quick links<span class="sp"></span><button class="lnk" data-sxedit="1">'+(SX.edit?'Done':'Edit')+'</button></h2><div class="sxpins'+(SX.edit?' ed':'')+'">'+P.map(function(p,i){return SX.edit?'<div class="sxpin">'+fav(p.u)+'<b title="'+esc(p.u)+'">'+esc(p.t)+'</b><span class="sxed"><button type="button" data-sxpm="'+i+'" data-d="-1" aria-label="Move up" title="Move up">'+ms('arrow_upward')+'</button><button type="button" data-sxpm="'+i+'" data-d="1" aria-label="Move down" title="Move down">'+ms('arrow_downward')+'</button><button type="button" data-sxpdel="'+i+'" aria-label="Remove '+esc(p.t)+'" title="Remove">'+ms('close')+'</button></span></div>':'<button type="button" class="sxpin" data-wbopen="'+esc(p.u)+'" title="'+esc(p.u)+'">'+fav(p.u)+'<b>'+esc(p.t)+'</b></button>';}).join('')+'</div>'+
+      (SX.edit?'<form class="sxadd" id="sxAddF"><input id="sxAddT" placeholder="Name" aria-label="Link name" maxlength="40"><input id="sxAddU" placeholder="Web address" aria-label="Web address" inputmode="url" autocapitalize="off"><button class="pill dark" type="submit">Add link</button></form><div style="font-size:12px;color:var(--mute);margin-top:6px">Your links are the same on every device.</div>':'')+'</section>';
+    h+='<section class="card sxsec"><h2>'+ms('chrome_reader_mode')+'Read a page here</h2><form class="sxread" id="sxReadF"><input id="sxReadU" placeholder="Paste a link" aria-label="Paste a link to read" inputmode="url" autocapitalize="off"><button class="pill dark" type="submit">'+ms('chrome_reader_mode')+'Read</button></form><label class="sxtog"><input type="checkbox" id="wbLinks"'+(WEB.linksHere?' checked':'')+'> Open links from emails and chats here first</label></section>';
+    h+='<section class="card sxsec"><h2>'+ms('auto_stories')+'Recently read'+(WEB.recent.length?'<span class="sp"></span><button class="lnk" id="wbClear">Clear</button>':'')+'</h2>'+(WEB.recent.length?WEB.recent.slice(0,8).map(function(r){return '<button type="button" class="sxrd" data-wbread="'+esc(r.u)+'"><b>'+esc(r.t||r.u)+'</b><small>'+fav(r.u)+esc(hostOf(r.u))+' · '+esc(new Date(r.at).toLocaleDateString([], {month:'short',day:'numeric'}))+'</small></button>';}).join(''):'<div class="empty">Pages you read here show up here.</div>')+'</section>';
+    b.innerHTML='<div class="sxgrid">'+h+'</div>';
+    if(!DEALS.ok&&!renderStart.ld){renderStart.ld=1;loadDeals().then(function(){renderStart.ld=0;if(!SX.q&&!SX.pre&&current==='search')render();}).catch(function(){renderStart.ld=0;});}
+  }
+  var now0=function(){return sod(new Date());};
+  var PREF={
+    closing:function(){var n=new Date();return DEALS.rows.filter(function(d){var c=dDate(d.closing);return c&&c.getMonth()===n.getMonth()&&c.getFullYear()===n.getFullYear()&&!/withdrawn|cancel|expired/i.test(d.status);}).sort(function(a,b){return dDate(a.closing)-dDate(b.closing);});},
+    soon:function(){var n=now0();return DEALS.rows.filter(function(d){var c=dDate(d.closing),x=c?Math.round((c-n)/864e5):-1;return c&&x>=0&&x<=30&&!DONE_ST.test(d.status);}).sort(function(a,b){return dDate(a.closing)-dDate(b.closing);});},
+    uc:function(){return DEALS.rows.filter(function(d){return /contract|accepted|closing set/i.test(d.status)&&!DONE_ST.test(d.status);});},
+    active:function(){return DEALS.rows.filter(function(d){return /^(active|coming)/i.test(d.status);});},
+    expiring:function(){var n=now0();return DEALS.rows.filter(function(d){var e=dDate(d.listExp),x=e?Math.round((e-n)/864e5):-1;return e&&x>=0&&x<=30&&/active|coming/i.test(d.status);}).sort(function(a,b){return dDate(a.listExp)-dDate(b.listExp);});}
+  };
+  var PRE=[{k:'closing',i:'event_available',t:'Closing this month',deal:1},{k:'soon',i:'schedule',t:'Closing in the next 30 days',deal:1},{k:'uc',i:'handshake',t:'Under contract and accepted',deal:1},{k:'active',i:'storefront',t:'Active and coming soon',deal:1},{k:'expiring',i:'timer',t:'Listings expiring in 30 days',deal:1},
+    {k:'mUA',i:'mark_email_unread',t:'Unread email from agents',s:'Opens your inbox'},{k:'mAtt',i:'attach_file',t:'Email with attachments',s:'Opens your inbox'},{k:'mDr',i:'edit_note',t:'Your drafts',s:'Opens Drafts'}];
+  function renderPreset(){var p=PRE.filter(function(x){return x.k===SX.pre;})[0],L=DEALS.ok?PREF[SX.pre]():null;$('sxChips').innerHTML='';
+    SX.deals=L||[];
+    $('sxBody').innerHTML='<div class="sxone"><section class="card sxsec"><button class="sxback" data-sxhome="1">'+ms('arrow_back')+'Search &amp; Web</button><h2>'+ms(p.i)+p.t+(L?' <span class="n">'+L.length+'</span>':'')+'</h2>'+(L===null?'<div class="empty">Loading deals…</div>':L.length?'<div class="list">'+L.map(dealRow).join('')+'</div>':'<div class="empty">No deals right now.</div>')+'</section></div>';
+    if(L===null)loadDeals().then(function(){if(SX.pre)render();});}
+  function local(){var q=SX.q,ts=toks(q),my=SX.n;
+    loadDeals().then(function(){if(my!==SX.n)return;SX.deals=findDeals(q);render();}).catch(function(){if(my!==SX.n)return;SX.deals=[];render();});
+    loadAgents().then(function(){if(my!==SX.n)return;SX.agents=AG.rows.filter(function(a){return hit([a.name,a.email,a.office,a.team,a.phone].join(' '),ts);}).slice(0,40);render();}).catch(function(){if(my!==SX.n)return;SX.agents=[];render();});
+    if(!CT.list.length&&!CT.loaded&&!local.ct){local.ct=1;try{loadContacts();}catch(e){}setTimeout(function(){if(SX.q===q)local2();},2500);}
+    local2();}
+  function local2(){var ts=toks(SX.q);SX.ct=CT.list.filter(function(p){return hit([pName(p)].concat((p.emailAddresses||[]).map(function(x){return x.value;}),(p.phoneNumbers||[]).map(function(x){return x.value;}),(p.organizations||[]).map(function(x){return x.name;})).join(' '),ts);}).slice(0,40);render();}
+  function remote(only){var q=SX.q,my=SX.n;if(!q)return;
+    if(!only||only==='mail'){var per=SX.big.mail?15:6;
+      var aboutTerms=[];setTimeout(function(){},0);
+      var run=function(){var dl=SX.deals.filter(function(d){return !/^\(No address/.test(d.addr);}).slice(0,3);
+        if(dl.length&&dl.length<=3&&SX.deals.length<=3)dl.forEach(function(d){var m=/^(\S+)\s+(?:[NSEW]\.?\s+)?(\S+)/i.exec(d.addr);if(m)aboutTerms.push({t:'"'+m[1]+' '+m[2]+'"',a:m[1]+' '+m[2]});if(d.mls)aboutTerms.push({t:'"'+d.mls+'"',a:m?m[1]+' '+m[2]:d.addr});});
+        var qs=[{t:q,a:''}].concat(aboutTerms.filter(function(x){return x.t.toLowerCase().indexOf(q.toLowerCase())<0;}));
+        return Promise.all(accounts.filter(ok).map(function(acct){return Promise.all(qs.map(function(qq){return api(acct,G+'threads?maxResults='+per+'&q='+encodeURIComponent(qq.t)).then(function(r){return Promise.all((r.threads||[]).map(function(x){return fetchThread(acct,x.id).then(function(m){if(m&&qq.a)m._about=qq.a;return m;}).catch(function(){return null;});}));}).catch(function(){return [];});}));}));};
+      (SX.deals.length||!DEALS.ok?loadDeals().catch(function(){}):Promise.resolve()).then(function(){if(my!==SX.n)return;return run();}).then(function(ls){if(my!==SX.n||!ls)return;var seen={},all=[];[].concat.apply([],[].concat.apply([],ls)).filter(Boolean).forEach(function(m){var k=m.acct+m.id;if(seen[k]){if(!m._about)seen[k]._about='';return;}seen[k]=m;all.push(m);});
+        all.sort(function(a,b){return (a._about?1:0)-(b._about?1:0)||b.date-a.date;});all.sort(function(a,b){return b.date-a.date;});SX.mail=all.slice(0,SX.cap('mail'));SRCH.mail=SX.mail;render();});}
+    if(!only||only==='ev'){var mx=SX.big.ev?25:8;(calsLoaded?Promise.resolve():loadCalList()).then(function(){var a0=new Date(Date.now()-365*86400000).toISOString(),a1=new Date(Date.now()+365*86400000).toISOString();
+      return Promise.all(calList.map(function(c){return api(c.acct,C+'calendars/'+encodeURIComponent(c.id)+'/events?singleEvents=true&orderBy=startTime&maxResults='+mx+'&q='+encodeURIComponent(q)+'&timeMin='+encodeURIComponent(a0)+'&timeMax='+encodeURIComponent(a1)).then(function(x){return (x.items||[]).filter(function(e){return e.status!=='cancelled';}).map(function(e){var all=!e.start.dateTime;return {id:e.id,cal:c,acct:c.acct,title:e.summary||'(No title)',start:all?parseDay(e.start.date):Date.parse(e.start.dateTime),end:all?parseDay(e.end.date):Date.parse(e.end.dateTime),allDay:all,where:e.location||'',notes:e.description||'',link:e.hangoutLink||'',attendees:e.attendees||[],self:!e.organizer||!!e.organizer.self,rec:e.recurringEventId||'',origStart:e.originalStartTime?Date.parse(e.originalStartTime.dateTime||e.originalStartTime.date):0,editable:c.role==='owner'||c.role==='writer'};});}).catch(function(){return [];});}));})
+      .then(function(ls){if(my!==SX.n)return;var now=Date.now(),seen={};SX.ev=[].concat.apply([],ls).filter(function(e){var k=e.title+e.start;if(seen[k])return false;seen[k]=1;return true;}).sort(function(a,b){return Math.abs(a.start-now)-Math.abs(b.start-now);}).slice(0,SX.cap('ev'));SRCH.ev=SX.ev;render();}).catch(function(){if(my!==SX.n)return;SX.ev=[];render();});}
+    if(!only||only==='drive'){var qq=q.replace(/\\/g,'\\\\').replace(/'/g,"\\'"),ps=SX.big.drive?30:10;
+      Promise.all(DRIVE_ACCTS.filter(function(a){return accounts.indexOf(a)>=0&&ok(a);}).map(function(a){return api(a,DAPI+'files?pageSize='+ps+'&fields=files('+GFIELDS+')&q='+encodeURIComponent("(name contains '"+qq+"' or fullText contains '"+qq+"') and trashed=false")+drAllParams()+'&corpora=user').then(function(r){return (r.files||[]).map(function(f){f._acct=a;return f;});}).catch(function(){return [];});}))
+      .then(function(ls){if(my!==SX.n)return;SX.drive=[].concat.apply([],ls).sort(function(a,b){return String(b.modifiedTime).localeCompare(String(a.modifiedTime));}).slice(0,SX.cap('drive'));SRCH.drive=SX.drive;render();});}
+  }
+  function sxRun(q,now){q=String(q||'').trim();SX.pre=null;
+    if(q===SX.q&&!now){render();return;}
+    if(q!==SX.q){SX.f=SX.f==='web'?'all':SX.f;SX.big={};}
+    SX.q=q;SRCH.q=q;var my=++SX.n;clearTimeout(SX.tR);
+    if(!q){render();return;}
+    SX.mail=SX.ev=SX.drive=null;local();render();
+    if(now)remote();else SX.tR=setTimeout(function(){if(my===SX.n)remote();},650);}
+  window.sxShow=function(){render();};
+  runSearch=function(q){q=String(q||'').trim();if(current!=='search')go('search');$('gsearch3').value=q;SX.f='all';sxRun(q,true);if(q)addRecent(q);};
+  var inp=$('gsearch3');
+  inp.addEventListener('input',function(){clearTimeout(SX.tL);var v=inp.value;$('sxClear').classList.toggle('on',!!v);SX.tL=setTimeout(function(){sxRun(v.trim().length>=2?v:'',false);},160);});
+  document.addEventListener('submit',function(ev){if(ev.target.id==='sxForm'){ev.preventDefault();runSearch(inp.value);return;}
+    if(ev.target.id==='sxReadF'){ev.preventDefault();var u=$('sxReadU').value.trim();if(!u){$('sxReadU').focus();return;}if(!isUrl(u)){toast('That isn\'t a web address. Search for it above instead.');return;}readerOpen(u);return;}
+    if(ev.target.id==='sxAddF'){ev.preventDefault();var t=$('sxAddT').value.trim(),u2=$('sxAddU').value.trim();if(!u2||!isUrl(u2)){toast('Enter a web address, like matrix-new.onekeymlsny.com');$('sxAddU').focus();return;}if(!/^https?:/i.test(u2))u2='https://'+u2;var p=pins().slice();p.push({t:t||hostOf(u2),u:u2});savePins(p);render();setTimeout(function(){var a=$('sxAddT');if(a)a.focus();},30);}});
+  document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-sxf],[data-sxq],[data-sxrdel],[data-sxrclear],[data-sxpre],[data-sxhome],[data-sxedit],[data-sxpm],[data-sxpdel],[data-sxabout],[data-sxbig],[data-sxpick],#sxClear,#wbClear');if(!t)return;
+    if(t.id==='wbClear'){setTimeout(render,0);return;}
+    if(t.hasAttribute('data-sxpick')){if(SX.q)addRecent(SX.q);return;}
+    if(t.id==='sxClear'){inp.value='';sxRun('',true);inp.focus();return;}
+    if(t.hasAttribute('data-sxf')){SX.f=t.getAttribute('data-sxf');render();$('sxBody').scrollTop=0;return;}
+    if(t.hasAttribute('data-sxbig')){var k=t.getAttribute('data-sxbig');SX.big[k]=1;SX[k]=null;render();remote(k);return;}
+    if(t.hasAttribute('data-sxq')){runSearch(t.getAttribute('data-sxq'));return;}
+    if(t.hasAttribute('data-sxrdel')){var r=recents().slice();r.splice(+t.getAttribute('data-sxrdel'),1);setPref('srecent',r);render();return;}
+    if(t.hasAttribute('data-sxrclear')){setPref('srecent',[]);render();return;}
+    if(t.hasAttribute('data-sxhome')){SX.pre=null;render();return;}
+    if(t.hasAttribute('data-sxedit')){SX.edit=!SX.edit;render();return;}
+    if(t.hasAttribute('data-sxpm')){var i=+t.getAttribute('data-sxpm'),d=+t.getAttribute('data-d'),p=pins().slice(),j=i+d;if(j<0||j>=p.length)return;var x=p[i];p[i]=p[j];p[j]=x;savePins(p);render();return;}
+    if(t.hasAttribute('data-sxpdel')){var p2=pins().slice();p2.splice(+t.getAttribute('data-sxpdel'),1);savePins(p2);render();return;}
+    if(t.hasAttribute('data-sxabout')){var dd=SX.deals[+t.getAttribute('data-sxabout')];if(!dd)return;var m=/^(\S+)\s+(?:[NSEW]\.?\s+)?(\S+)/i.exec(dd.addr),q2=m?m[1]+' '+m[2]:dd.addr;inp.value=q2;SX.pre=null;SX.f='mail';sxRun(q2,true);addRecent(q2);return;}
+    if(t.hasAttribute('data-sxpre')){var k2=t.getAttribute('data-sxpre');
+      if(k2==='mUA'||k2==='mAtt'||k2==='mDr'){go('inbox');folder=k2==='mDr'?'drafts':'inbox';query='';$('q').value='';checked={};selected=null;QF=k2==='mUA'?['unread','agent']:k2==='mAtt'?['att']:[];
+        if(k2==='mUA'&&!AG.rows.length)loadAgents().then(function(){loadInbox();});else loadInbox();try{renderQf();}catch(e){}return;}
+      SX.pre=k2;render();return;}
+  });
+  setTimeout(function(){if(current==='search')render();},0);
 })();
 
 window.__ccok=1;
