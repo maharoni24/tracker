@@ -2021,7 +2021,7 @@ function emptyFolder(){
     var t=ev.touches[0],f=query?'':folder,LR=f==='drafts'?['discard',null]:f==='spam'?['forever','notspam']:f==='trash'?[null,null]:(f==='inbox'||f==='all'||!f)?['trash','archive']:['trash',null];
     sw={row:row,x:t.clientX,y:t.clientY,dx:0,on:false,dead:false,L:LR[0],R:LR[1],w:row.offsetWidth};
   },{passive:true});
-  document.addEventListener('touchmove',function(ev){
+  (function hook(){var L=$('msgs');if(!L){setTimeout(hook,500);return;}L.addEventListener('touchmove',function(ev){
     if(!sw||sw.dead)return;var t=ev.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
     if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw.dead=true;return;}if(Math.abs(dx)<12)return;
       if((dx<0&&!sw.L)||(dx>0&&!sw.R)){sw.dead=true;return;}sw.on=true;
@@ -2033,7 +2033,7 @@ function emptyFolder(){
     var left=dx<0,k=left?sw.L:sw.R;sw.bg.className='swbg '+(left?'l':'r')+(Math.abs(dx)>sw.w*.33?' go':'');
     var IC={trash:'delete',discard:'delete',forever:'delete_forever',archive:'archive',notspam:'report_off'};
     sw.bg.innerHTML=left?'<span>'+ACTNAME[k]+'</span><span class="ms">'+IC[k]+'</span>':'<span class="ms">'+IC[k]+'</span><span>'+ACTNAME[k]+'</span>';
-  },{passive:false});
+  },{passive:false});})();
   function end(){
     if(!sw)return;var s=sw;sw=null;if(!s.on)return;
     var go=Math.abs(s.dx)>s.w*.33,kind=s.dx<0?s.L:s.R,m=rowMsg(s.row);
@@ -2464,8 +2464,8 @@ function loadChat(){
   });
 }
 function loadReadStates(){
-  if(!readOk)return;
-  spaces.slice().sort(function(a,b){return String(b.lastActiveTime||'')>String(a.lastActiveTime||'')?1:-1;}).slice(0,150).forEach(function(sp){
+  if(!readOk)return;var lim=loadReadStates.done?25:150;loadReadStates.done=1;
+  spaces.slice().sort(function(a,b){return String(b.lastActiveTime||'')>String(a.lastActiveTime||'')?1:-1;}).slice(0,lim).forEach(function(sp){
     api(CHAT_ACCT,CHATAPI+'users/me/'+sp.name+'/spaceReadState').then(function(r){readState[sp.name]=r.lastReadTime||'';renderSpacesSoon();}).catch(function(e){if(e&&(e.status===403||e.status===401)){if(readOk){readOk=false;renderSpaces();}}});
   });
 }
