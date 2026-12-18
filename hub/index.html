@@ -2357,7 +2357,7 @@ function openMsg(id){document.body.classList.remove('replyopen');
       '<div class="rbar" id="rBar"><button type="button" data-rb="reply">'+ms('reply')+'Reply</button>'+(m.parts.length&&((m.parts[m.parts.length-1].to||'')+','+(m.parts[m.parts.length-1].cc||'')).split(',').filter(function(x){return x.trim();}).length>1?'<button type="button" data-rb="all">'+ms('reply_all')+'Reply all</button>':'')+'<button type="button" data-rb="fwd">'+ms('forward')+'Forward</button></div>'+
       '<form class="replybox rclosed" id="replyBox"><div class="rhead"><button type="button" class="icb rx" id="rClose" title="Close" aria-label="Close reply">'+ms('close')+'</button><span id="rMode">Reply</span><button class="pill dark rsendtop" type="submit" id="rSendTop">'+ms('send')+'Send</button></div>'+
       '<button type="button" class="rsum" id="rSum" aria-label="Show recipients"></button>'+
-      '<div class="rfields" id="rFields"><div class="rrow"><label for="rTo">To</label><input id="rTo" autocomplete="off"><button type="button" class="addlink" id="rShowCc">Cc / Bcc</button></div><div class="rrow" id="rCcRow" style="display:none"><label for="rCc">Cc</label><input id="rCc" autocomplete="off"></div><div class="rrow" id="rBccRow" style="display:none"><label for="rBcc">Bcc</label><input id="rBcc" autocomplete="off"></div></div>'+
+      '<div class="rfields" id="rFields"><div class="rrow"><label for="rTo">To</label><input id="rTo" autocomplete="off"><button type="button" class="addlink" id="rShowCc">Cc / Bcc</button></div><div class="rrow" id="rCcRow" style="display:none"><label for="rCc">Cc</label><input id="rCc" autocomplete="off"></div><div class="rrow" id="rBccRow" style="display:none"><label for="rBcc">Bcc</label><input id="rBcc" autocomplete="off"></div><div class="rrow"><label for="rSubj">Subject</label><input id="rSubj" autocomplete="off"></div></div>'+
       '<label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea>'+
       '<div class="files" id="rFiles"></div>'+
       '<div class="sigbox rsig" id="rSigBox"><label class="sigtog"><input type="checkbox" id="rSigOn" checked> Signature</label><button type="button" class="addlink" id="rSigShow">Show</button><iframe id="rSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>'+
@@ -2440,14 +2440,14 @@ function setReply(m,i,all,quiet){
   var cc=all?(mine?addrList(pt.cc):addrList(pt.to).concat(addrList(pt.cc))):[];
   var seen={};var clean=function(l){return l.filter(function(x){var e=addrEmail(x);if(!e||e===me||seen[e])return false;seen[e]=1;return true;});};
   to=clean(to);cc=clean(cc);
-  $('rTo').value=to.join(', ');$('rCc').value=cc.join(', ');$('rBcc').value='';$('rCcRow').style.display=cc.length?'':'none';$('rBccRow').style.display='none';
+  $('rTo').value=to.join(', ');$('rCc').value=cc.join(', ');$('rBcc').value='';if($('rSubj')){var sb0=String(pt.h.subject||m.subject||'');$('rSubj').value=/^re:/i.test(sb0)?sb0:'Re: '+sb0;}$('rCcRow').style.display=cc.length?'':'none';$('rBccRow').style.display='none';
   $('rMode').innerHTML=ms(all?'reply_all':'reply')+'<span>'+(all?'Reply all':'Reply')+'</span><small>from <b style="color:'+meta(m.acct).c+'">'+esc(meta(m.acct).name)+'</b></small>';
   rSummary();
   if(!quiet)openReply();
 }
 function rSummary(){var el=$('rSum');if(!el)return;var names=function(v){return addrList(v).map(function(x){var f=parseFrom(x);return f.name||f.email;});};
   var t=names($('rTo').value),c=names($('rCc').value).concat(names($('rBcc').value));
-  el.innerHTML='<span class="k">To</span>'+(t.length?esc(t.slice(0,3).join(', '))+(t.length>3?' +'+(t.length-3):''):'<i>add recipients</i>')+(c.length?'<span class="k">Cc</span>'+esc(c.slice(0,2).join(', '))+(c.length>2?' +'+(c.length-2):''):'')+ms('expand_more');}
+  el.innerHTML='<span class="k">To</span>'+(t.length?esc(t.slice(0,3).join(', '))+(t.length>3?' +'+(t.length-3):''):'<i>add recipients</i>')+(c.length?'<span class="k">Cc</span>'+esc(c.slice(0,2).join(', '))+(c.length>2?' +'+(c.length-2):''):'')+($('rSubj')&&$('rSubj').value?'<span class="k">Subject</span>'+esc($('rSubj').value.slice(0,40))+($('rSubj').value.length>40?'…':''):'')+ms('expand_more');}
 function openReply(){var b=$('replyBox');if(!b)return;b.classList.remove('rclosed');if($('rBar'))$('rBar').style.display='none';
   if(innerWidth<=900)document.body.classList.add('replyopen');else b.scrollIntoView({block:'center',behavior:'smooth'});
   setTimeout(function(){var t=$('replyText');if(t){t.focus();if(t.isRich){var r=document.createRange();r.selectNodeContents(t);r.collapse(true);var s=getSelection();s.removeAllRanges();s.addRange(r);}}},200);}
@@ -4658,7 +4658,7 @@ document.addEventListener('submit',function(ev){
   if(ev.target.id==='csend'){ev.preventDefault();chatSend();return;var txt=$('ctext').value.trim(),sp=curSpace;if(!txt||!sp)return;$('ctext').value='';$('csendBtn').disabled=true;
     api(CHAT_ACCT,CHATAPI+sp+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})}).then(function(){loadMsgs(true);}).catch(function(e){$('ctext').value=txt;toast('Message not sent'+(e&&e.status===403?': Chat access is blocked for this account.':'. Try again.'));});return;}
   if(ev.target.id==='replyBox'){ev.preventDefault();var m=selected,txt=$('replyText').value.trim();if(!m)return;if(!txt&&!replyFiles.length){toast('Write something first.');$('replyText').focus();return;}
-    var rp=m.parts[RPL.i]||m.parts[m.parts.length-1],h=rp.h||{},to=$('rTo').value.trim(),rcc=$('rCc').value.trim(),rbcc=$('rBcc').value.trim(),subj=/^re:/i.test(m.subject)?m.subject:'Re: '+m.subject,mid=h['message-id'];
+    var rp=m.parts[RPL.i]||m.parts[m.parts.length-1],h=rp.h||{},to=$('rTo').value.trim(),rcc=$('rCc').value.trim(),rbcc=$('rBcc').value.trim(),subj=($('rSubj')&&$('rSubj').value.trim())||(/^re:/i.test(m.subject)?m.subject:'Re: '+m.subject),mid=h['message-id'];
     if(!to&&!rcc){toast('Add who the reply goes to.');return;}
     var extra=mid?['In-Reply-To: '+mid,'References: '+((h.references?h.references+' ':'')+mid)]:[];if(rbcc)extra.push('Bcc: '+rbcc);
     if(totalMB(replyFiles)>MAXMB){toast('Attachments are over Gmail\'s 25 MB limit.');return;}
@@ -6128,6 +6128,7 @@ function lmCheck(){var b=document.getElementById('moreBtn');if(!b||LMORE.busy||c
   LMORE.busy=1;b.textContent='Loading more…';Promise.resolve(loadInbox(true)).catch(function(){}).then(function(){setTimeout(function(){LMORE.busy=0;lmCheck();},400);});}
 document.addEventListener('scroll',function(){clearTimeout(LMORE.t);LMORE.t=setTimeout(lmCheck,120);},true);
 
+document.addEventListener('input',function(ev){if(ev.target&&ev.target.id==='rSubj'){try{rSummary();}catch(e){}}});
 window.__ccok=1;
 })();
 </script>
