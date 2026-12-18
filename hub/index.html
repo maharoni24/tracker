@@ -1371,6 +1371,7 @@ html.tdark .attth{background:#1b2333;border-color:#2a3447}html.tdark .attth .tb{
 @media (max-width:600px){.attth{width:calc(50% - 5px)}.attth .tb{height:130px}}
 .csep{display:flex!important;flex-direction:row!important;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--ink);margin:0;cursor:pointer}.csep input{width:18px;height:18px;margin:0;accent-color:#0b1f4d;flex-shrink:0}.csep small{color:var(--mute);font-weight:500}
 .addrn{display:block;font-size:11.5px;font-weight:600;color:var(--mute);margin-top:3px}.addrn.bad{color:#b42318}
+.rib.lbl{width:auto!important;padding:0 14px 0 10px;gap:6px;display:inline-flex;align-items:center;border-radius:18px;background:#0b1f4d;color:#fff;font:inherit;font-size:13px;font-weight:700}.rib.lbl .ms{color:#f3d9a0}.rib.lbl:hover{background:#162f66}
 </style>
 </head>
 <body>
@@ -2195,11 +2196,11 @@ function fetchDraftRow(acct,d){
 var FULL='https://mail.google.com/',checked={};
 function rowKey(m){return m.acct+'|'+m.id;}
 function ico(k){var P={archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',read:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',unread:'<path d="M21 10v9H3V7l9 6 3-2"/><circle cx="19" cy="5" r="3"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',restore:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',spam:'<path d="M12 3 21 19H3z"/><path d="M12 10v4M12 17v.01"/>',notspam:'<path d="M5 12l5 5 9-10"/>',forever:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11l4 5M14 11l-4 5"/>'};return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(P[k]||'')+'</svg>';}
-var ACTNAME={archive:'Archive',trash:'Delete',read:'Mark as read',unread:'Mark as unread',restore:'Restore',spam:'Report spam',notspam:'Not spam',forever:'Delete forever',discard:'Discard draft'};
+var ACTNAME={archive:'Archive',trash:'Delete',read:'Mark as read',unread:'Mark as unread',restore:'Move to Inbox',spam:'Report spam',notspam:'Not spam',forever:'Delete forever',discard:'Discard draft'};
 function folderActs(){
   if(folder==='drafts'&&!query)return ['discard'];
-  if(folder==='trash'&&!query)return ['restore','forever','read','unread'];
-  if(folder==='spam'&&!query)return ['notspam','forever','read','unread'];
+  if(folder==='trash')return ['restore','forever','read','unread'];
+  if(folder==='spam')return ['notspam','forever','read','unread'];
   return [folder==='inbox'||query?'archive':null,'trash','read','unread','spam'].filter(Boolean);
 }
 function renderTools(){
@@ -2229,7 +2230,7 @@ function runBulk(kind,items,retry){
       case 'trash':return api(m.acct,T+'/trash',{method:'POST'});
       case 'read':return post(m,T+'/modify',{removeLabelIds:['UNREAD']});
       case 'unread':return post(m,T+'/modify',{addLabelIds:['UNREAD']});
-      case 'restore':return api(m.acct,T+'/untrash',{method:'POST'});
+      case 'restore':return api(m.acct,T+'/untrash',{method:'POST'}).then(function(){return post(m,T+'/modify',{addLabelIds:['INBOX']});});
       case 'spam':return post(m,T+'/modify',{addLabelIds:['SPAM'],removeLabelIds:['INBOX']});
       case 'notspam':return post(m,T+'/modify',{removeLabelIds:['SPAM'],addLabelIds:['INBOX']});
       case 'forever':return api(m.acct,T,{method:'DELETE'});
@@ -2340,7 +2341,7 @@ function openMsg(id){document.body.classList.remove('replyopen');
     var mineLast=last.f.email.toLowerCase()===m.acct.toLowerCase();m.mineLast=mineLast;
     var replyTo=mineLast?(last.h.to||''):(last.h['reply-to']||last.f.email);m.replyTo=replyTo;
     var nonDraft=(t.messages||[]).filter(function(x){return (x.labelIds||[]).indexOf('DRAFT')<0;}),every=function(l){return nonDraft.length&&nonDraft.every(function(x){return (x.labelIds||[]).indexOf(l)>=0;});};var L=Object.assign({},m.labels);if(!(every('TRASH')||folder==='trash'))delete L.TRASH;if(!(every('SPAM')||folder==='spam'))delete L.SPAM;m.labels=L;var IB=function(d,ic,t,x){return '<button class="rib" data-do="'+d+'" title="'+t+'" aria-label="'+t+'"'+(x||'')+'>'+ms(ic)+'</button>';};
-    var acts=L.TRASH?IB('untrash','restore_from_trash','Restore')+IB('forever','delete_forever','Delete forever',' style="color:#b42318"'):L.SPAM?IB('notspam','report_off','Not spam')+IB('forever','delete_forever','Delete forever',' style="color:#b42318"'):
+    var acts=L.TRASH?'<button class="rib lbl" data-do="untrash" title="Move to Inbox">'+ms('move_to_inbox')+'<span>Move to Inbox</span></button>'+IB('forever','delete_forever','Delete forever',' style="color:#b42318"'):L.SPAM?IB('notspam','report_off','Not spam')+IB('forever','delete_forever','Delete forever',' style="color:#b42318"'):
       (L.INBOX?IB('archive','archive','Archive'):IB('inbox','move_to_inbox','Move to Inbox'))+IB('trash','delete','Delete')+IB('unread','mark_email_unread','Mark unread')+IB('snooze','schedule',folder==='snoozed'?'Unsnooze':'Snooze')+IB('label','label','Label')+IB(L.STARRED?'unstar':'star','star',L.STARRED?'Remove star':'Star',L.STARRED?' style="color:#c9921b"':'')+'<button class="rib" data-rmore="1" title="More" aria-label="More">'+ms('more_horiz')+'</button>';
     var np=m.parts.length,fold=np>3?np-2:0;
     r.innerHTML='<div class="ractions"><button class="rib back" data-back title="Back" aria-label="Back">'+ms('arrow_back')+'</button>'+acts+'<span class="sp"></span></div>'+
@@ -2550,7 +2551,7 @@ function doAction(kind){
   if(kind==='star'){mod({addLabelIds:['STARRED']},G+'messages/'+m.lastId+'/modify').then(function(){m.starred=true;openMsg(m.id);}).catch(fail);return;}
   if(kind==='unstar'){mod({removeLabelIds:['STARRED']}).then(function(){m.starred=false;if(folder==='starred')drop('Star removed.');else openMsg(m.id);}).catch(fail);return;}
   if(kind==='unread'){mod({addLabelIds:['UNREAD']}).then(function(){m.unread=true;selected=null;document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Marked as unread.</div>';renderList();loadUnread();}).catch(fail);return;}
-  if(kind==='untrash'){api(m.acct,G+'threads/'+m.id+'/untrash',{method:'POST'}).then(function(){drop('Conversation restored.');}).catch(fail);return;}
+  if(kind==='untrash'){api(m.acct,G+'threads/'+m.id+'/untrash',{method:'POST'}).then(function(){return mod({addLabelIds:['INBOX']});}).then(function(){drop('Moved to Inbox.');toast('Moved to Inbox');}).catch(fail);return;}
   if(kind==='notspam'){mod({removeLabelIds:['SPAM'],addLabelIds:['INBOX']}).then(function(){drop('Moved to Inbox.');}).catch(fail);return;}
   if(kind==='inbox'){mod({addLabelIds:['INBOX']}).then(function(){toast('Moved to Inbox');openMsg(m.id);}).catch(fail);return;}
   var p=kind==='trash'?api(m.acct,G+'threads/'+m.id+'/trash',{method:'POST'}):api(m.acct,G+'threads/'+m.id+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({removeLabelIds:['INBOX']})});
