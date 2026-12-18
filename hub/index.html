@@ -6033,10 +6033,10 @@ setTimeout(function(){if(current==='news')nwShow();},0);
 
 /* ===== Save an email (PDF + attachments) to a deal ===== */
 function etdBody(h){var m=/<body[^>]*>([\s\S]*)<\/body>/i.exec(h),st=(h.match(/<style[\s\S]*?<\/style>/gi)||[]).join('');return st+(m?m[1]:h).replace(/<script[\s\S]*?<\/script>/gi,'');}
-function etdHtml(m){var a=meta(m.acct);
+function etdHtml(m,lbl){var a=meta(m.acct);
   return Promise.all(m.parts.map(function(pt){return pt.html?inlineCids(m,pt,pt.html).catch(function(){return pt.html;}):Promise.resolve('');})).then(function(hs){
     var out='<html><head><meta charset="utf-8"></head><body style="font-family:Arial,sans-serif;font-size:11pt">'+
-      '<h2 style="font-family:Arial,sans-serif;margin:0 0 4px">'+esc(m.subject||'(no subject)')+'</h2><p style="color:#555;margin:0 0 12px">Saved from '+esc(a.name)+' ('+esc(m.acct)+') on '+esc(new Date().toLocaleString())+'</p>';
+      '<h2 style="font-family:Arial,sans-serif;margin:0 0 4px">'+esc(m.subject||'(no subject)')+'</h2><p style="color:#555;margin:0 0 12px">'+(lbl||'Saved from')+' '+esc(a.name)+' ('+esc(m.acct)+') on '+esc(new Date().toLocaleString())+'</p>';
     m.parts.forEach(function(pt,i){var row=function(k,v){return v?'<tr><td style="color:#666;padding:1px 10px 1px 0;vertical-align:top"><b>'+k+'</b></td><td>'+esc(v)+'</td></tr>':'';};
       out+='<hr><table style="font-size:10pt;margin:6px 0 10px">'+row('From',(pt.f.name?pt.f.name+' ':'')+'<'+pt.f.email+'>')+row('To',pt.to)+row('Cc',pt.cc)+row('Date',new Date(pt.date).toLocaleString())+
         (pt.atts&&pt.atts.length?row('Attachments',pt.atts.map(function(x){return x.name;}).join(', ')):'')+'</table>'+
@@ -6140,7 +6140,7 @@ function printDoc(title,body){
     if(!imgs.length)return setTimeout(go,100);var left=imgs.length;imgs.forEach(function(i){i.onload=i.onerror=function(){if(--left<=0)go();};});setTimeout(go,3000);};
   document.body.appendChild(f);}
 function printMail(m){if(!m||!m.parts){toast('Open the email first.');return;}toast('Getting it ready to print…');
-  etdHtml(m).then(function(h){var b=/<body[^>]*>([\s\S]*)<\/body>/i.exec(h);printDoc(m.subject||'Email',b?b[1]:h);}).catch(function(){toast('Could not get that email ready to print.');});}
+  etdHtml(m,'Printed from').then(function(h){var b=/<body[^>]*>([\s\S]*)<\/body>/i.exec(h);printDoc(m.subject||'Email',b?b[1]:h);}).catch(function(){toast('Could not get that email ready to print.');});}
 function printNote(){var n=NB.cur,el=$('nbBody');if(!n||!el){toast('Open a note first.');return;}var tt=(n.title||'').trim()||'Note';
   printDoc(tt,'<p class="pm">Note · '+esc(new Date().toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}))+'</p>'+el.innerHTML);}
 document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-print]');if(!t)return;ev.preventDefault();ev.stopPropagation();try{closePop();}catch(e){}
