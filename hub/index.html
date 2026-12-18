@@ -1275,7 +1275,7 @@ html.tdark .cb .tx{background:#1d2a4a}html.tdark .sp.on{background:#2a2410}
 .scpg img{max-width:100%;max-height:100%;display:block}
 .scpg .n{position:absolute;left:6px;top:6px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;border-radius:9px;padding:1px 7px}
 .scpg .b{position:absolute;right:4px;bottom:4px;display:flex;gap:4px}.scpg .b button{width:30px;height:30px;border-radius:15px;border:0;background:rgba(255,255,255,.92);color:#222;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.scpg .b .ms{font-size:17px}
-.scadd{display:flex;gap:8px;flex-wrap:wrap}.scadd label{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.scadd{display:flex;gap:8px;flex-wrap:wrap}.scadd .pill.dark,.scadd .pill.dark .ms{color:#fff}.scadd label{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .scform{display:grid;gap:10px;margin-top:12px}.scform label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--mute)}.scform input,.scform select{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
 .scform .chkrow{flex-direction:row;align-items:center;font-weight:600;color:var(--ink);font-size:14px}
 </style>
@@ -5677,7 +5677,7 @@ function scanOpen(){SC.pages=[];SC.bw=false;var m=document.createElement('div');
     '<div class="scpages" id="scPages"></div><div class="scform"><label class="chkrow"><input type="checkbox" id="scBw"> Black and white (sharper text)</label>'+
     '<label>File name<input id="scName" value="Scan '+esc(d)+'"></label><label>Save to<select id="scTo"><option value="me">My Drive › Scans (Personal Gmail)</option>'+(accounts.indexOf('maharoni@cbamhomes.com')>=0?'<option value="cb">My Drive › Scans (Coldwell Banker)</option>':'')+'</select></label></div>'+
     '<div class="btns"><button type="button" class="pill ghost" data-scx="1">Cancel</button><button type="button" class="pill gold" data-scsave="1">Save PDF</button></div></div>';
-  document.body.appendChild(m);
+  document.body.appendChild(m);scDraw();
   loadDeals().then(function(){var sel=$('scTo');if(!sel)return;var L=DEALS.rows.filter(function(x){return /\/folders\/[\w-]+/.test(x.docs||'')&&!DONE_ST.test(x.status);});if(!L.length)return;
     sel.insertAdjacentHTML('beforeend','<optgroup label="A deal\'s documents folder">'+L.map(function(x){return '<option value="deal:'+esc(x.id)+'">'+esc(x.addr+(x.town?', '+x.town:''))+'</option>';}).join('')+'</optgroup>');}).catch(function(){});}
 function scDraw(){var el=$('scPages');if(!el)return;el.innerHTML=SC.pages.map(function(p,i){return '<div class="scpg"><img src="'+p.thumb+'" alt="Page '+(i+1)+'"><span class="n">'+(i+1)+'</span><span class="b"><button type="button" data-scrot="'+i+'" aria-label="Rotate page '+(i+1)+'">'+ms('rotate_right')+'</button><button type="button" data-scdel="'+i+'" aria-label="Remove page '+(i+1)+'">'+ms('delete')+'</button></span></div>';}).join('')||'<div class="empty" style="grid-column:1/-1;padding:14px">No pages yet.</div>';}
