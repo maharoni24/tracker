@@ -5145,6 +5145,7 @@ function pinUnlockUI(){var box=$('lockPin');if(!box)return;var on=LOCK.kind==='p
   },true);
   document.addEventListener('click',function(ev){
     var t=ev.target.closest&&ev.target.closest('[data-amode],#acctBtn,[data-fmore],[data-rmore],[data-rearl],#refresh2,#chkClear,#popMenu [data-filter],#popMenu [data-folder],#popMenu [data-qf],#popMenu [data-do],#popMenu [data-mailset]');if(!t)return;
+    if(t.hasAttribute('data-amode')){closePop();filter='all';folder=t.getAttribute('data-amode');checked={};query='';$('q').value='';selected=null;if(typeof QF!=='undefined')QF=[];document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Choose an email to read it here.</div>';renderAccts();loadInbox();return;}
     if(t.closest('#popMenu')){setTimeout(closePop,0);return;}
     if(t.id==='acctBtn'){if($('popMenu')&&$('popMenu').dataset.k==='acct'){closePop();return;}
       var tu=totalUnread(),row=function(id,c,ini,name,sub,n){return '<button type="button" data-filter="'+esc(id)+'" class="'+(filter===id?'on':'')+'"><span class="d2" style="background:'+c+'">'+esc(ini)+'</span><span class="tx"><b>'+esc(name)+'</b><small>'+esc(sub)+'</small></span>'+(n?'<span class="c">'+n+'</span>':'')+'</button>';};
@@ -5164,7 +5165,6 @@ function pinUnlockUI(){var box=$('lockPin');if(!box)return;var on=LOCK.kind==='p
       var mn3=popMenu(t,h2);mn3.dataset.k='rmore';return;}
     if(t.hasAttribute('data-rearl')){[].forEach.call(document.querySelectorAll('#reader .tfold'),function(x){x.classList.remove('tfold');var i=x.querySelector('[data-fr]');});t.remove();
       if(selected)selected.parts.forEach(function(pt,i){var tb=$('tb'+i);if(tb&&tb.style.display!=='none'&&tb.querySelector('iframe')&&!tb.querySelector('iframe').srcdoc)fillFrame(selected,i);});return;}
-    if(t.hasAttribute('data-amode')){closePop();filter='all';folder=t.getAttribute('data-amode');checked={};query='';$('q').value='';selected=null;if(typeof QF!=='undefined')QF=[];document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Choose an email to read it here.</div>';renderAccts();loadInbox();return;}
     if(t.id==='refresh2'){t.classList.add('spin');loadInbox(false,true).then(function(){t.classList.remove('spin');});loadUnread();return;}
     if(t.id==='chkClear'){checked={};renderList();return;}
   });
