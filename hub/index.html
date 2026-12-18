@@ -5871,7 +5871,7 @@ function spRender(){var bar=$('spBar'),body=$('spBody');if(!bar||!body)return;do
   if(SP.lg!=='fav')(SP.lg==='all'?lgs:SPL.filter(function(L){return L[0]===SP.lg;})).forEach(function(L){var G=spGames(SP.day,L[0]).slice().sort(spSort);
     h+='<div class="splh">'+esc(L[2])+' <small>'+G.length+' game'+(G.length===1?'':'s')+'</small></div>'+(G.length?'<div class="spgrid">'+G.map(spCard).join('')+'</div>':'<div class="spempty">No '+esc(L[2])+' games on this day.</div>');});
   if(!h)h='<div class="spempty">'+(SPL.every(function(L){return SP.data[L[0]+spYmd(SP.day)];})?'No games on this day.':'Loading scores…')+'</div>';
-  var br=spBreaking();if(br)h=br+h;
+
   var st=body.scrollTop;body.innerHTML=h;body.scrollTop=st;}
 function spTick(){clearTimeout(SP.timer);if(current!=='sports'&&!$('spGame'))return;var anyLive=SPL.some(function(L){return spGames(SP.day,L[0]).some(function(g){return g.state==='in';});});
   SP.timer=setTimeout(function(){if(document.hidden){spTick();return;}if(SP.tab==='scores'&&current==='sports')spLoad(SP.day,true).then(function(){spRender();spTick();});else spTick();},anyLive?20000:120000);}
