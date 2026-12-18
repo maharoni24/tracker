@@ -5684,7 +5684,7 @@ function scanOpen(){SC.pages=[];SC.bw=false;SCNAMED=false;var m=document.createE
 var SCTYPES=['Other','Copy of Check','Preapproval/Qualification/POF','Lead Paint Fully Executed','Lead Paint Disclosures','Residential Listing Worksheet','Condo-Coop Listing Worksheet','CB American Homes Purchase Offer','Letter of Intent','Commission Bill','Transaction Report','NYS Agency Disclosure - Buyer','NYS Fair Housing Disclosure'];
 var SCNAMED=false;
 function scDealPick(){var v=($('scTo')||{}).value||'',box=$('scDeal');if(!box)return;var dl=v.indexOf('deal:')===0?DEALS.rows.filter(function(x){return x.id===v.slice(5);})[0]:null;box.hidden=!dl;box.style.display=dl?'grid':'none';
-  if(dl){var sk=$('scSkyRow');sk.style.display=dl.upEmail?'':'none';$('scSky').checked=!!dl.upEmail;if(!SCNAMED)$('scName').value=(dl.addr+' '+($('scType').value||'Scan')).replace(/[\\/:*?"<>|]+/g,' ').trim();}
+  if(dl){var sk=$('scSkyRow');sk.style.display=dl.upEmail?'':'none';$('scSky').checked=!!dl.upEmail;if(!SCNAMED)$('scName').value=(dl.addr+' '+(($('scType').value||'Other')==='Other'?'Scan':$('scType').value)).replace(/[\\/:*?"<>|]+/g,' ').trim();}
   else if(!SCNAMED)$('scName').value='Scan '+new Date().toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'});}
 document.addEventListener('change',function(ev){if(ev.target.id==='scTo')scDealPick();});
 document.addEventListener('input',function(ev){if(ev.target.id==='scName')SCNAMED=true;if(ev.target.id==='scType')scDealPick();});
