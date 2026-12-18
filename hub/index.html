@@ -1007,6 +1007,7 @@ html.tdark .ev .b,html.tdark .ev .b b{color:#101a33!important}html.tdark .ev .b 
 .amenu button:hover{background:var(--bg)}.amenu button.on{background:#fff8e6}
 .amenu .tx{flex:1;min-width:0}.amenu .tx b{display:block;font-size:14px}.amenu .tx small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .amenu .c{font-size:12px;font-weight:800;color:#1f5fd6}
+.amenu .tx b,.amenu .tx small{margin:0!important;padding:0!important;text-indent:0}.amenu .d2 .ms{font-size:17px;color:#fff}.amsep{height:1px;background:var(--line);margin:4px 8px}
 .fchips{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;flex-shrink:0}
 .fchips button{height:32px;display:inline-flex;align-items:center;gap:5px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .fchips button:hover{color:var(--ink);border-color:#c9d1e0}
@@ -5123,7 +5124,7 @@ function pinUnlockUI(){var box=$('lockPin');if(!box)return;var on=LOCK.kind==='p
 /* ===== Email v2: account picker, folder chips, menus ===== */
 (function(){
   function acctLbl(){var am=filter!=='all'?meta(filter):null,n=filter==='all'?totalUnread():(unread[filter]||0);
-    return (am?'<span class="d2" style="background:'+am.c+'">'+esc(am.ini)+'</span><span class="nm2">'+esc(am.name)+'</span>':'<span class="d2">All</span><span class="nm2">All inboxes</span>')+(n?'<span class="n2">'+n+'</span>':'')+ms('expand_more');}
+    return (am?'<span class="d2" style="background:'+am.c+'">'+esc(am.ini)+'</span><span class="nm2">'+esc(am.name)+'</span>':'<span class="d2">All</span><span class="nm2">'+(folder==='all'?'All mail':folder==='trash'?'All trash':'All inboxes')+'</span>')+(n?'<span class="n2">'+n+'</span>':'')+ms('expand_more');}
   function renderMail2(){
     var b=$('acctBtn');if(b)b.innerHTML=acctLbl();
     var el=$('fchips');if(!el)return;
@@ -5143,11 +5144,12 @@ function pinUnlockUI(){var box=$('lockPin');if(!box)return;var on=LOCK.kind==='p
     var t=ev.target.closest&&ev.target.closest('[data-f2inbox]');if(t&&typeof QF!=='undefined'&&QF.length){QF=[];}
   },true);
   document.addEventListener('click',function(ev){
-    var t=ev.target.closest&&ev.target.closest('#acctBtn,[data-fmore],[data-rmore],[data-rearl],#refresh2,#chkClear,#popMenu [data-filter],#popMenu [data-folder],#popMenu [data-qf],#popMenu [data-do],#popMenu [data-mailset]');if(!t)return;
+    var t=ev.target.closest&&ev.target.closest('[data-amode],#acctBtn,[data-fmore],[data-rmore],[data-rearl],#refresh2,#chkClear,#popMenu [data-filter],#popMenu [data-folder],#popMenu [data-qf],#popMenu [data-do],#popMenu [data-mailset]');if(!t)return;
     if(t.closest('#popMenu')){setTimeout(closePop,0);return;}
     if(t.id==='acctBtn'){if($('popMenu')&&$('popMenu').dataset.k==='acct'){closePop();return;}
       var tu=totalUnread(),row=function(id,c,ini,name,sub,n){return '<button type="button" data-filter="'+esc(id)+'" class="'+(filter===id?'on':'')+'"><span class="d2" style="background:'+c+'">'+esc(ini)+'</span><span class="tx"><b>'+esc(name)+'</b><small>'+esc(sub)+'</small></span>'+(n?'<span class="c">'+n+'</span>':'')+'</button>';};
-      var mn=popMenu(t,row('all','var(--navy)','All','All inboxes','Every account together',tu)+accounts.map(function(e){var m=meta(e);return row(e,m.c,m.ini,m.name,e,unread[e]||0);}).join(''));mn.classList.add('amenu');mn.dataset.k='acct';return;}
+      var sp=function(k,ic,name,sub){return '<button type="button" data-amode="'+k+'" class="'+(filter==='all'&&folder===k?'on':'')+'"><span class="d2" style="background:#56617a">'+ms(ic)+'</span><span class="tx"><b>'+name+'</b><small>'+sub+'</small></span></button>';};
+      var mn=popMenu(t,row('all','var(--navy)','All','All inboxes','Every account together',filter==='all'&&folder==='inbox'?tu:tu).replace('class="on"',filter==='all'&&folder!=='inbox'&&(folder==='all'||folder==='trash')?'class=""':'class="on"')+sp('all','all_inbox','All mail','Everything in every account')+sp('trash','delete','All trash','Trash from every account')+'<div class="amsep"></div>'+accounts.map(function(e){var m=meta(e);return row(e,m.c,m.ini,m.name,e,unread[e]||0);}).join(''));mn.classList.add('amenu');mn.dataset.k='acct';return;}
     if(t.dataset.fmore){if($('popMenu')&&$('popMenu').dataset.k==='fmore'){closePop();return;}
       var q=typeof QF!=='undefined'?QF:[],it=function(id,ic,l){return '<button type="button" data-folder="'+id+'">'+ms(ic)+l+(folder===id?' ✓':'')+'</button>';};
       var h=it('important','label_important','Important')+it('all','all_inbox','All Mail')+it('spam','report','Spam'+(sumCount('spam')?' ('+sumCount('spam')+')':''))+it('trash','delete','Trash')+
@@ -5162,6 +5164,7 @@ function pinUnlockUI(){var box=$('lockPin');if(!box)return;var on=LOCK.kind==='p
       var mn3=popMenu(t,h2);mn3.dataset.k='rmore';return;}
     if(t.hasAttribute('data-rearl')){[].forEach.call(document.querySelectorAll('#reader .tfold'),function(x){x.classList.remove('tfold');var i=x.querySelector('[data-fr]');});t.remove();
       if(selected)selected.parts.forEach(function(pt,i){var tb=$('tb'+i);if(tb&&tb.style.display!=='none'&&tb.querySelector('iframe')&&!tb.querySelector('iframe').srcdoc)fillFrame(selected,i);});return;}
+    if(t.hasAttribute('data-amode')){closePop();filter='all';folder=t.getAttribute('data-amode');checked={};query='';$('q').value='';selected=null;if(typeof QF!=='undefined')QF=[];document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Choose an email to read it here.</div>';renderAccts();loadInbox();return;}
     if(t.id==='refresh2'){t.classList.add('spin');loadInbox(false,true).then(function(){t.classList.remove('spin');});loadUnread();return;}
     if(t.id==='chkClear'){checked={};renderList();return;}
   });
