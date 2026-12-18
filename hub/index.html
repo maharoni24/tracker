@@ -1369,6 +1369,8 @@ html.tdark .nwmort{background:#2a2410;border-color:#5c4a1a}
 .attth .attdl{border:0;background:none;width:38px;color:#56617a;display:inline-flex;align-items:center;justify-content:center;border-left:1px solid #e6eaf2;cursor:pointer}
 html.tdark .attth{background:#1b2333;border-color:#2a3447}html.tdark .attth .tb{background:#111826}html.tdark .attth .ft,html.tdark .attth .attdl{border-color:#2a3447}
 @media (max-width:600px){.attth{width:calc(50% - 5px)}.attth .tb{height:130px}}
+.csep{display:flex!important;flex-direction:row!important;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--ink);margin:0;cursor:pointer}.csep input{width:18px;height:18px;margin:0;accent-color:#0b1f4d;flex-shrink:0}.csep small{color:var(--mute);font-weight:500}
+.addrn{display:block;font-size:11.5px;font-weight:600;color:var(--mute);margin-top:3px}.addrn.bad{color:#b42318}
 </style>
 </head>
 <body>
@@ -1628,6 +1630,7 @@ html.tdark .attth{background:#1b2333;border-color:#2a3447}html.tdark .attth .tb{
     <label>From<select id="cFrom"></select></label>
     <label style="position:relative">To<input id="cTo" type="text" placeholder="name@example.com, another@example.com" required autocomplete="off"><div class="acl" id="cToList"></div></label>
     <div class="row"><label style="position:relative">Cc<input id="cCc" type="text" autocomplete="off"><div class="acl" id="cCcList"></div></label><label style="position:relative">Bcc<input id="cBcc" type="text" autocomplete="off"><div class="acl" id="cBccList"></div></label></div>
+    <label class="csep"><input type="checkbox" id="cSep"> <span>Send separately: each person gets their own email <small id="cSepN"></small></span></label>
     <label>Subject<input id="cSubj" type="text"></label>
     <label>Message<textarea id="cBody"></textarea></label>
     <div class="sigbox" id="cSigBox"><label class="sigtog"><input type="checkbox" id="cSigOn" checked> Add my Gmail signature</label><iframe id="cSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>
@@ -4376,7 +4379,7 @@ function acctOptions(sel,chosen){sel.innerHTML=accounts.map(function(e){return '
 function openCompose(from,to,subj,body){
   if(!accounts.length){toast('Connect an account first.');return;}
   acctOptions($('cFrom'),from||(filter!=='all'?filter:accounts[0]));
-  $('cTo').value=to||'';$('cCc').value='';$('cBcc').value='';$('cSubj').value=subj||'';$('cBody').value=body||'';
+  $('cTo').value=to||'';$('cCc').value='';$('cBcc').value='';$('cSep').checked=false;setTimeout(addrHints,0);$('cSubj').value=subj||'';$('cBody').value=body||'';
   composeFiles=(arguments[4]||[]).slice();renderFiles('cFiles',composeFiles,'c');
   composeDraft=arguments[5]||null;$('cTitle').textContent=composeDraft?'Draft':'New email';schedBanner();$('cSigOn').checked=true;$('cSigBox').classList.remove('off');renderSig('cSig','cSigBox',$('cFrom').value);
   $('compose').classList.add('on');setTimeout(function(){(to?$('cBody'):$('cTo')).focus();},50);
@@ -4664,12 +4667,14 @@ document.addEventListener('submit',function(ev){
 $('cForm').addEventListener('submit',function(ev){ev.preventDefault();var from=$('cFrom').value;
   if(totalMB(composeFiles)>MAXMB){toast('Attachments are over Gmail\'s 25 MB limit.');return;}
   var b=$('cSend');b.disabled=true;b.textContent=composeFiles.length?'Preparing…':'Send';
-  var dr=composeDraft,snap={from:from,to:$('cTo').value,cc:$('cCc').value,subj:$('cSubj').value,body:$('cBody').value,files:composeFiles.slice(),draft:dr,sig:$('cSigOn').checked};
+  ['cTo','cCc','cBcc'].forEach(function(k){addrFix($(k));});
+  if($('cSep').checked){b.disabled=false;sepSend(from);return;}
+  var dr=composeDraft,snap={from:from,to:$('cTo').value,cc:$('cCc').value,bcc:$('cBcc').value,subj:$('cSubj').value,body:$('cBody').value,files:composeFiles.slice(),draft:dr,sig:$('cSigOn').checked};
   resolveFiles(composeFiles).then(function(fs){var raw=composeRaw(fs);b.disabled=false;b.textContent='Send';$('compose').classList.remove('on');
     delaySend('Sending…',function(){JOBS.filter(function(j){return dr&&j.kind==='send'&&j.draftId===dr.id;}).forEach(function(j){keeper({action:'job_cancel',id:j.id});JOBS.splice(JOBS.indexOf(j),1);});send(from,raw,dr&&dr.threadId).then(function(){toast('Sent from '+meta(from).name);if(dr){api(from,G+'drafts/'+dr.id,{method:'DELETE'}).catch(function(){}).then(afterDraftChange);}if(folder==='sent')loadInbox();}).catch(function(e){toast(e&&e.expired?'Connect that account again first.':'Not sent. Your email is back on screen.');restoreCompose(snap);});},
       function(){restoreCompose(snap);toast('Sending undone');});
   }).catch(function(){b.disabled=false;b.textContent='Send';toast('Could not prepare the attachments.');});});
-function restoreCompose(sn){openCompose(sn.from,sn.to,sn.subj,sn.body,sn.files,sn.draft);$('cCc').value=sn.cc;$('cSigOn').checked=sn.sig;$('cSigBox').classList.toggle('off',!sn.sig);}
+function restoreCompose(sn){openCompose(sn.from,sn.to,sn.subj,sn.body,sn.files,sn.draft);$('cCc').value=sn.cc;if(sn.bcc!=null)$('cBcc').value=sn.bcc;$('cSigOn').checked=sn.sig;$('cSigBox').classList.toggle('off',!sn.sig);}
 document.addEventListener('change',function(ev){
   var c=ev.target;
   if(c.id==='chkAll'){checked={};if(c.checked)mail.forEach(function(m){checked[rowKey(m)]=1;});renderList();return;}
@@ -6073,6 +6078,42 @@ function attThumbs(m){var els=[].slice.call(document.querySelectorAll('#reader [
         var v=pg.getViewport({scale:1}),sc=440/v.width,vp=pg.getViewport({scale:sc}),c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
         return pg.render({canvasContext:ctx,viewport:vp}).promise.then(function(){try{THUMBC[key]=c.toDataURL('image/jpeg',.8);}catch(e){}show(c);try{doc.destroy();}catch(e){}});});});
     }).catch(function(){});});}
+
+/* ===== Paste many addresses into To / Cc / Bcc, and send separately ===== */
+var ADDR_RE=/(?:"?([^"<>,;\n\r\t]*?)"?\s*<\s*([^<>\s,;]+@[^<>\s,;]+)\s*>)|([A-Z0-9._%+'\-]+@[A-Z0-9.\-]+\.[A-Z]{2,})/gi;
+function addrParse(str){var out=[],seen={},m;ADDR_RE.lastIndex=0;str=String(str||'');while((m=ADDR_RE.exec(str))){var em=(m[2]||m[3]||'').replace(/^mailto:/i,'').replace(/[.)]+$/,''),k=em.toLowerCase();if(!em||seen[k])continue;seen[k]=1;var nm=(m[1]||'').trim();out.push(nm&&nm.toLowerCase()!==k?(/[,;"]/.test(nm)?'"'+nm.replace(/"/g,'')+'"':nm)+' <'+em+'>':em);}return out;}
+function addrLeft(str){ADDR_RE.lastIndex=0;return String(str||'').replace(ADDR_RE,' ').replace(/[,;\s]+/g,' ').trim();}
+function addrFix(el){if(!el||!el.value.trim())return;var list=addrParse(el.value),left=addrLeft(el.value);el.value=list.join(', ')+(left?(list.length?', ':'')+left:'')+(!left&&list.length&&document.activeElement===el?', ':'');addrHints();}
+function addrHints(){var all={};['cTo','cCc','cBcc'].forEach(function(k){var el=$(k);if(!el)return;var lab=el.parentNode,h=lab.querySelector('.addrn');var list=addrParse(el.value),left=addrLeft(el.value);
+    list.forEach(function(a){var e=(/<([^>]+)>/.exec(a)||[0,a])[1].toLowerCase();all[e]=1;});
+    var txt=left?'Not an email address: '+left.slice(0,60):list.length>1?list.length+' addresses':'';
+    if(!txt){if(h)h.remove();return;}if(!h){h=document.createElement('span');h.className='addrn';lab.appendChild(h);}h.textContent=txt;h.classList.toggle('bad',!!left);});
+  var n=Object.keys(all).length,sn=$('cSepN');if(sn)sn.textContent=n>1?'('+n+' emails will go out)':'';}
+['cTo','cCc','cBcc'].forEach(function(k){var el=$(k);if(!el)return;
+  el.addEventListener('paste',function(ev){var t=(ev.clipboardData||window.clipboardData);t=t&&t.getData('text');if(!t)return;var list=addrParse(t);if(list.length<2&&!/[\n\r;\t]/.test(t))return;
+    ev.preventDefault();var cur=el.value.slice(0,el.selectionStart)+' , '+list.join(', ')+' , '+el.value.slice(el.selectionEnd);el.value=cur;addrFix(el);var cl=$(k+'List');if(cl)cl.classList.remove('on');
+    toast(list.length+' address'+(list.length>1?'es':'')+' added');});
+  el.addEventListener('keydown',function(ev){if(ev.key==='Enter'){var cl=$(k+'List');if(cl&&cl.classList.contains('on')&&cl.querySelector('.on,[aria-selected="true"]'))return;ev.preventDefault();addrFix(el);}});
+  el.addEventListener('blur',function(){setTimeout(function(){addrFix(el);},150);});
+  el.addEventListener('input',function(){clearTimeout(el._ah);el._ah=setTimeout(addrHints,300);});});
+$('cSep').addEventListener('change',addrHints);
+function sepSend(from){
+  var all=[],seen={};['cTo','cCc','cBcc'].forEach(function(k){addrParse($(k).value).forEach(function(a){var e=((/<([^>]+)>/.exec(a)||[0,a])[1]).toLowerCase();if(!seen[e]){seen[e]=1;all.push(a);}});});
+  if(!all.length){toast('Add who it goes to first.');return;}
+  if(addrLeft($('cTo').value+' '+$('cCc').value+' '+$('cBcc').value)){toast('Fix the entry that isn\'t an email address first.');return;}
+  if(all.length>150&&!confirm('Send '+all.length+' separate emails? Gmail may pause sending if too many go out in a day.'))return;
+  var b=$('cSend'),dr=composeDraft,subj=$('cSubj').value.trim(),body=$('cBody').value,sig=$('cSigOn').checked?sigOf(from):'',ex=((dr&&dr.extra)||[]).filter(function(x){return !/^(Bcc|In-Reply-To|References):/i.test(x);});
+  var snap={from:from,to:$('cTo').value,cc:$('cCc').value,bcc:$('cBcc').value,subj:$('cSubj').value,body:body,files:composeFiles.slice(),draft:dr,sig:$('cSigOn').checked};
+  b.disabled=true;b.textContent='Preparing…';
+  resolveFiles(composeFiles).then(function(fs){b.disabled=false;b.textContent='Send';$('compose').classList.remove('on');
+    delaySend('Sending '+all.length+' separate emails…',function(){var ok=0,bad=[],i=0;
+      var next=function(){if(i>=all.length){var msg=ok+' of '+all.length+' sent separately from '+meta(from).name;toast(bad.length?msg+'. Not sent: '+bad.slice(0,3).join(', ')+(bad.length>3?'…':''):msg);
+          if(bad.length){snap.to=bad.join(', ');snap.cc='';snap.bcc='';restoreCompose(snap);$('cSep').checked=true;addrHints();}
+          else if(dr){api(from,G+'drafts/'+dr.id,{method:'DELETE'}).catch(function(){}).then(afterDraftChange);}if(folder==='sent')loadInbox();return;}
+        var a=all[i++];if(i%10===0)toast('Sending… '+i+' of '+all.length);
+        send0(from,mime(from,a,'',subj,body,ex,fs,sig)).then(function(){ok++;},function(){bad.push(a);}).then(function(){setTimeout(next,250);});};
+      next();},function(){restoreCompose(snap);$('cSep').checked=true;addrHints();toast('Sending undone');});
+  }).catch(function(){b.disabled=false;b.textContent='Send';toast('Could not prepare the attachments.');});}
 
 window.__ccok=1;
 })();
