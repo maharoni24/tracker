@@ -1383,6 +1383,8 @@ html,body{max-width:100%;overflow-x:clip}
 .rhead #rMode>span{white-space:nowrap;flex-shrink:0}.rhead #rMode small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.rsum .rs .k{margin-right:5px}
 .side .brand>div{white-space:normal!important}.side .brand>div b{display:block;line-height:1.12;font-size:16px}.side .brand>div small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side .brand{gap:8px;padding:0 2px}.side .brand .mark{width:36px;height:36px;font-size:14px;flex-shrink:0}.side .brand .sbref{width:30px;height:30px}.side .brand .ccref{margin-left:4px!important}.side .brand>div b{font-size:15px}
+.rfoot{flex-wrap:nowrap;min-width:0}.rfoot .nudgesel{flex:1 1 0;min-width:0;max-width:190px;margin-left:auto;text-overflow:ellipsis}
+@media (max-width:600px){.rfoot .pill{padding:0 16px;margin-right:2px}.rfoot .icb{width:34px}.rfoot .nudgesel{padding:0 6px}}
 </style>
 </head>
 <body>
@@ -2433,10 +2435,11 @@ function loadThreadDraft(m,t){
     var body=txt?b64urlDecode(txt.body.data):(hb?htmlToText(hb):'');
     body=body.split(/\r?\n(?:On .{5,200}wrote:|-{5,} ?Original Message|-- \r?\n)/)[0].replace(/\s+$/,'');
     if($('replyText').value.trim())return;
+    if(!h.to&&!$('rTo').value.trim()){try{setReply(m,m.parts.length-1,false,true);}catch(e){}}
     m.draftId=d.id;$('replyText').value=body;openReplyQuiet();
-    if(h.to)$('rTo').value=h.to;if(h.cc){$('rCc').value=h.cc;$('rCcRow').style.display='';}if(h.bcc){$('rBcc').value=h.bcc;$('rBccRow').style.display='';}
+    if(h.to)$('rTo').value=h.to;if(h.subject&&$('rSubj'))$('rSubj').value=h.subject;if(h.cc){$('rCc').value=h.cc;$('rCcRow').style.display='';}if(h.bcc){$('rBcc').value=h.bcc;$('rBccRow').style.display='';}
     if(/gmail_signature/.test(hb)&&$('rSigOn')){$('rSigOn').checked=false;$('rSigOn').dispatchEvent(new Event('change',{bubbles:true}));}
-    $('rMode').innerHTML='<span class="tag" style="background:#fdf3dc;color:#8a5a00;font-weight:700">Draft</span> Reply from <b style="color:'+meta(m.acct).c+'">'+esc(m.acct)+'</b> <button type="button" class="addlink" id="rDiscard" style="font-size:12px;color:#b42318">Discard draft</button>';
+    $('rMode').innerHTML='<span class="tag" style="background:#fdf3dc;color:#8a5a00;font-weight:700;flex-shrink:0">Draft</span><span>Reply</span><small>from <b style="color:'+meta(m.acct).c+'">'+esc(meta(m.acct).name)+'</b></small><button type="button" class="icb" id="rDiscard" title="Discard draft" aria-label="Discard draft" style="color:#b42318;width:32px;height:32px;flex-shrink:0;margin-left:auto">'+ms('delete')+'</button>';try{rSummary();}catch(e){}
   }).catch(function(){});
 }
 document.addEventListener('click',function(ev){if(!ev.target.closest||!ev.target.closest('#rDiscard'))return;var m=selected;if(!m||!m.draftId)return;
