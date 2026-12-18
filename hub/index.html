@@ -1135,7 +1135,7 @@ html.tdark .sxst.a{background:#0f3326;color:#7fd9b5}html.tdark .sxst.c,html.tdar
  .sxbox{min-width:0;height:48px;max-width:none}
  .sxchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.sxchips::-webkit-scrollbar{display:none}
  .sxchips button{flex-shrink:0}
- .sxpre{grid-template-columns:1fr}
+ .sxpre{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sxpre button{padding:9px 10px;gap:8px;align-items:flex-start}.sxpre b{font-size:13px}.sxpre .ms{font-size:18px}
  .sxpins{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
@@ -1210,7 +1210,7 @@ html.tdark .sxst.a{background:#0f3326;color:#7fd9b5}html.tdark .sxst.c,html.tdar
   <section class="view" id="v-tracker"></section>
   <section class="view" id="v-search">
     <div class="sxhead"><h1 class="serif" id="sTitle">Search &amp; Web</h1>
-      <form class="sxbox" id="sxForm" role="search" autocomplete="off"><span class="ms">search</span><label class="sr" for="gsearch3">Search everything</label><input id="gsearch3" type="search" placeholder="Search deals, agents, email, Drive, or the web" enterkeyhint="search" autocomplete="off"><button type="button" class="sxclr" id="sxClear" aria-label="Clear search" title="Clear"><span class="ms">close</span></button></form></div>
+      <form class="sxbox" id="sxForm" role="search" autocomplete="off"><span class="ms">search</span><label class="sr" for="gsearch3">Search everything</label><input id="gsearch3" type="search" placeholder="Search deals, people, email, web" enterkeyhint="search" autocomplete="off"><button type="button" class="sxclr" id="sxClear" aria-label="Clear search" title="Clear"><span class="ms">close</span></button></form></div>
     <div class="sxchips" id="sxChips"></div>
     <div id="sxBody" class="sxbody"></div>
   </section>
