@@ -2174,7 +2174,7 @@ function loadInbox(more,quiet){
   var q=tabQuery(),cf=curFolder(),isDraft=folder==='drafts'&&!query,myFolder=folder+'|'+filter+'|'+query+'|'+tab+'|'+(typeof QF!=='undefined'&&QF?QF.join():'');loadInbox.key=myFolder;try{$('q').placeholder=cf.st?'Search '+(filter==='all'?'all ':'')+cf.name.toLowerCase():'Search all mail';}catch(e){}
   return Promise.all(targets.map(function(acct){
     if(more&&!pages[acct])return [];
-    var n=filter==='all'?12:30,pg=more?'&pageToken='+pages[acct]:'';
+    var n=filter==='all'?(cf.st||query?20:12):30,pg=more?'&pageToken='+pages[acct]:'';
     if(isDraft)return api(acct,G+'drafts?maxResults='+n+pg).then(function(r){pages[acct]=r.nextPageToken||null;return Promise.all((r.drafts||[]).map(function(d){return fetchDraftRow(acct,d).catch(function(){return null;});}));}).catch(function(){return [];});
     var url=G+'threads?maxResults='+n+(q?'&q='+encodeURIComponent(q):'')+(cf.label&&!query?'&labelIds='+encodeURIComponent(cf.label):'')+(cf.st?'&includeSpamTrash=true':'')+pg;
     return api(acct,url).then(function(r){pages[acct]=r.nextPageToken||null;return Promise.all((r.threads||[]).map(function(x){return fetchThread(acct,x.id).catch(function(){return null;});}));}).catch(function(){return [];});
@@ -6118,6 +6118,12 @@ function sepSend(from){
         send0(from,mime(from,a,'',subj,body,ex,fs,sig)).then(function(){ok++;},function(){bad.push(a);}).then(function(){setTimeout(next,250);});};
       next();},function(){restoreCompose(snap);$('cSep').checked=true;addrHints();toast('Sending undone');});
   }).catch(function(){b.disabled=false;b.textContent='Send';toast('Could not prepare the attachments.');});}
+
+/* ===== Mail list: load more automatically as you scroll ===== */
+var LMORE={busy:0};
+function lmCheck(){var b=document.getElementById('moreBtn');if(!b||LMORE.busy||current!=='inbox')return;var r=b.getBoundingClientRect();if(!r.height||r.top>innerHeight+400)return;
+  LMORE.busy=1;b.textContent='Loading more…';Promise.resolve(loadInbox(true)).catch(function(){}).then(function(){setTimeout(function(){LMORE.busy=0;lmCheck();},400);});}
+document.addEventListener('scroll',function(){clearTimeout(LMORE.t);LMORE.t=setTimeout(lmCheck,120);},true);
 
 window.__ccok=1;
 })();
