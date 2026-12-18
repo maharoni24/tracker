@@ -1139,6 +1139,14 @@ html.tdark .sxst.a{background:#0f3326;color:#7fd9b5}html.tdark .sxst.c,html.tdar
  .sxpre{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sxpre button{padding:9px 10px;gap:8px;align-items:flex-start}.sxpre b{font-size:13px}.sxpre .ms{font-size:18px}
  .sxpins{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* chat: steadier scrolling */
+.cmsgs{overflow-anchor:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.chlist{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.catimg img:not([src]){display:block;width:220px;max-width:100%;height:160px;border-radius:10px;background:#eef1f6}
+.cmore{display:flex;justify-content:center;padding:6px 0 12px;font-size:13px;color:var(--mute)}.cmore .pill{height:32px;font-size:13px}
+.convo{position:relative}
+.chnew{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;z-index:5;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border:0;border-radius:18px;background:var(--navy);color:#fff;font:inherit;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(11,31,77,.25);cursor:pointer}.chnew .ms{font-size:18px}
 </style>
 </head>
 <body>
@@ -2479,11 +2487,13 @@ function renderSpaces(){if(typeof chatSearchBtn==='function')setTimeout(chatSear
   function sec(key,label,list,limit){if(!list.length)return '';var cl=!q&&secClosed[key],un=list.filter(isUnread).length;
     var shown=cl?list.filter(function(x){return isUnread(x)||curSpace===x.name;}):(limit&&!q&&!secClosed[key+'_all']?list.slice(0,limit):list);
     return '<button class="sec'+(cl?' closed':'')+'" data-sec="'+key+'">'+ms('expand_more')+label+(un?'<span class="cnt">'+un+' unread</span>':'')+'</button>'+shown.map(row).join('')+(!cl&&limit&&!q&&list.length>limit&&!secClosed[key+'_all']?'<button class="sec" data-secall="'+key+'" style="font-weight:600;color:#0b57d0;padding-left:44px">See all '+list.length+'</button>':'');}
-  var keep=$('chq')&&document.activeElement===$('chq');
-  $('spaces').innerHTML='<div class="chhead"><h1 class="serif">Chat</h1><span><button class="icb" id="chatRefresh" title="Refresh" aria-label="Refresh">'+ms('refresh')+'</button><a class="icb" href="https://mail.google.com/chat/u/'+esc(CHAT_ACCT)+'/#chat/home" target="_blank" rel="noopener" title="Open Google Chat" aria-label="Open Google Chat">'+ms('open_in_new')+'</a></span></div>'+
+  var keep=$('chq')&&document.activeElement===$('chq'),ocl=document.querySelector('#spaces .chlist'),ost=ocl?ocl.scrollTop:0;
+  var html='<div class="chhead"><h1 class="serif">Chat</h1><span><button class="icb" id="chatRefresh" title="Refresh" aria-label="Refresh">'+ms('refresh')+'</button><a class="icb" href="https://mail.google.com/chat/u/'+esc(CHAT_ACCT)+'/#chat/home" target="_blank" rel="noopener" title="Open Google Chat" aria-label="Open Google Chat">'+ms('open_in_new')+'</a></span></div>'+
     '<label class="chsearch">'+ms('search')+'<input id="chq" placeholder="Search chats" value="'+esc(chatQ)+'" aria-label="Search chats"></label>'+
     (readOk?'':'<div class="chnote">'+ms('mark_chat_unread')+'<span>Show people\'s names, photos and unread chats</span><button id="chatOnBtn">Turn on</button></div>')+
     '<div class="chlist">'+sec('un','Unread',unread)+sec('pin','Pinned',pinned)+sec('dm','Direct messages',dms,15)+sec('sp','Spaces',grp,20)+(spaces.length?'':'<div class="empty">No chats found.</div>')+'</div>';
+  if(html===renderSpaces._h&&$('spaces').querySelector('.chlist'))return;renderSpaces._h=html;   // nothing changed: leave the list (and where you are in it) alone
+  $('spaces').innerHTML=html;var ncl=document.querySelector('#spaces .chlist');if(ncl&&ost)ncl.scrollTop=ost;
   if(keep){var i=$('chq');i.focus();i.setSelectionRange(i.value.length,i.value.length);}
 }
 function personName(uid){return people[uid]||'';}
@@ -2547,7 +2557,7 @@ function chatAttGet(a){
 function loadChatImgs(box,stick){
   [].forEach.call(box.querySelectorAll('img[data-cimg]'),function(img){var k=img.getAttribute('data-cimg'),pp=k.split('|'),m=CHATMSG[pp[0]],a=m&&m.attachment&&m.attachment[+pp[1]];if(!a)return;
     var key=a.attachmentDataRef&&a.attachmentDataRef.resourceName||a.name;
-    (CHATIMG[key]?Promise.resolve(CHATIMG[key]):chatAttGet(a).then(function(b){CHATIMG[key]=URL.createObjectURL(b);return CHATIMG[key];})).then(function(u){img.src=u;img.removeAttribute('data-cimg');if(stick)img.addEventListener('load',function(){box.scrollTop=box.scrollHeight;},{once:true});}).catch(function(){var b=img.closest('button');if(b)b.innerHTML=ms('image')+'<span>'+esc(a.contentName||'Picture')+'</span>',b.className='att';});});
+    (CHATIMG[key]?Promise.resolve(CHATIMG[key]):chatAttGet(a).then(function(b){CHATIMG[key]=URL.createObjectURL(b);return CHATIMG[key];})).then(function(u){img.src=u;img.removeAttribute('data-cimg');if(stick)img.addEventListener('load',function(){if(box.scrollHeight-box.scrollTop-box.clientHeight<img.offsetHeight+160)box.scrollTop=box.scrollHeight;},{once:true});}).catch(function(){var b=img.closest('button');if(b)b.innerHTML=ms('image')+'<span>'+esc(a.contentName||'Picture')+'</span>',b.className='att';});});
 }
 /* reactions */
 var QUICK_EMO=['👍','❤️','😂','🎉','🙏','👏','🔥','💯','🙌','😮','😢','✅'],EMOCB=null,EMOKEEP=false;
@@ -2581,9 +2591,14 @@ document.addEventListener('click',function(ev){
 });
 document.addEventListener('keydown',function(ev){if(ev.target.id!=='emoAny'||ev.key!=='Enter')return;ev.preventDefault();var v=ev.target.value.trim(),cb=EMOCB;var m=v.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/u);closeEmoPick();if(m&&cb){emoUse(m[0]);cb(m[0]);}else if(v)toast('That isn\'t an emoji.');});
 function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
-function loadMsgs(scroll){if(CEDIT&&!scroll)return;
-  var name=curSpace;if(!name)return;
-  api(CHAT_ACCT,CHATAPI+name+'/messages?pageSize=60&orderBy=createTime%20desc').then(function(r){
+var CHN={size:60,more:true,busy:false,last:''};
+function chNewPill(on){var c=$('convo');if(!c)return;var p=$('chNew');if(!on){if(p)p.remove();return;}if(!p){p=document.createElement('button');p.type='button';p.id='chNew';p.className='chnew';p.innerHTML=ms('arrow_downward')+'New messages';var f=$('csend');if(f)c.insertBefore(p,f);else c.appendChild(p);}}
+function chOlder(){if(CHN.busy||!CHN.more||!curSpace)return;CHN.busy=true;CHN.size=Math.min(1000,CHN.size+60);var b=document.querySelector('#cmsgs .cmore');if(b)b.textContent='Loading earlier messages…';loadMsgs(false,true);}
+document.addEventListener('scroll',function(ev){var b=ev.target;if(!b||b.id!=='cmsgs')return;if(b.scrollTop<80&&CHN.more&&!CHN.busy&&b.scrollHeight>b.clientHeight+40)chOlder();if(b.scrollHeight-b.scrollTop-b.clientHeight<60)chNewPill(false);},true);
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#chNew,[data-cmore]');if(!t)return;if(t.id==='chNew'){var b=$('cmsgs');if(b)b.scrollTo({top:b.scrollHeight,behavior:'smooth'});chNewPill(false);return;}chOlder();});
+function loadMsgs(scroll,older){if(CEDIT&&!scroll&&!older)return;
+  var name=curSpace;if(!name)return;if(scroll){CHN.size=60;CHN.more=true;CHN.last='';}
+  api(CHAT_ACCT,CHATAPI+name+'/messages?pageSize='+CHN.size+'&orderBy=createTime%20desc').then(function(r){CHN.more=!!r.nextPageToken;
     if(name!==curSpace)return;
     var list=(r.messages||[]).slice().reverse();
     var ids=list.map(function(m){return m.sender&&m.sender.name&&m.sender.name.replace('users/','');});
@@ -2591,21 +2606,27 @@ function loadMsgs(scroll){if(CEDIT&&!scroll)return;
       var sp0=spaces.filter(function(x){return x.name===name;})[0];
       if(meId&&sp0&&sp0.spaceType==='DIRECT_MESSAGE'&&!sp0._dm){var other=ids.filter(function(x){return x&&x!==meId;})[0];if(other&&personName(other)){sp0._dm=personName(other);sp0._uid=other;saveDm();renderSpaces();renderHeader();}}
       var box=$('cmsgs');if(!box)return;var atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+      var anc=null,ancTop=0;if(!scroll&&!atBottom){var bt=box.getBoundingClientRect().top;[].some.call(box.querySelectorAll('.cm[data-cm]'),function(el){var r=el.getBoundingClientRect();if(r.bottom>bt+4){anc=el.getAttribute('data-cm');ancTop=r.top-bt;return true;}return false;});}
       var lastDay='',prevUid='',prevT=0;
-      box.innerHTML=list.length?list.map(function(m){
+      var html=(list.length&&CHN.more?'<div class="cmore">'+(older?'Loading earlier messages…':'<button type="button" class="pill ghost" data-cmore="1">Show earlier messages</button>')+'</div>':'')+(list.length?list.map(function(m){
         var uid=(m.sender&&m.sender.name||'').replace('users/',''),me=uid&&uid===meId,nm=me?'You':(personName(uid)||(m.sender&&m.sender.displayName)||(m.sender&&m.sender.type==='BOT'?'App':'Someone'));
         var d=new Date(m.createTime),day=d.toDateString(),sep='';if(day!==lastDay){lastDay=day;prevUid='';sep='<div class="dsep">'+esc(sameDay(d,new Date())?'Today':sameDay(d,addDays(new Date(),-1))?'Yesterday':d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}))+'</div>';}
         var cont=uid===prevUid&&d-prevT<5*60000;prevUid=uid;prevT=d;
         var ph=photos[uid],av=ph?'<span class="av2" style="background-image:url(\''+esc(ph)+'\')"></span>':'<span class="av2" style="background:'+(me?'#e2b04a':colorFor(uid))+'">'+esc((nm[0]||'?').toUpperCase())+'</span>';
         CHATMSG[m.name]=m;
         var atts=(m.attachment||[]).map(function(a,ai){var img=/^image\//.test(a.contentType||'');
-          return img?'<button class="catimg" data-catt="'+esc(m.name)+'" data-ai="'+ai+'" aria-label="Open '+esc(a.contentName||'picture')+'"><img data-cimg="'+esc(m.name)+'|'+ai+'" alt="'+esc(a.contentName||'')+'"></button>':'<button class="att" data-catt="'+esc(m.name)+'" data-ai="'+ai+'">'+ms(/pdf/.test(a.contentType||'')?'picture_as_pdf':'attach_file')+'<span>'+esc(a.contentName||'Attachment')+'</span></button>';}).join('');
+          var ck=a.attachmentDataRef&&a.attachmentDataRef.resourceName||a.name;return img?'<button class="catimg" data-catt="'+esc(m.name)+'" data-ai="'+ai+'" aria-label="Open '+esc(a.contentName||'picture')+'">'+(CHATIMG[ck]?'<img src="'+CHATIMG[ck]+'" alt="'+esc(a.contentName||'')+'">':'<img data-cimg="'+esc(m.name)+'|'+ai+'" alt="'+esc(a.contentName||'')+'">')+'</button>':'<button class="att" data-catt="'+esc(m.name)+'" data-ai="'+ai+'">'+ms(/pdf/.test(a.contentType||'')?'picture_as_pdf':'attach_file')+'<span>'+esc(a.contentName||'Attachment')+'</span></button>';}).join('');
         var reacts=(m.emojiReactionSummaries||[]).map(function(x){var e=x.emoji&&x.emoji.unicode||'';if(!e)return '';return '<button data-creact="'+esc(m.name)+'" data-emo="'+esc(e)+'" title="React with '+esc(e)+'">'+esc(e)+' '+(x.reactionCount||1)+'</button>';}).join('');
         var body=(m.text&&!(m.cardsV2&&m.text===((m.cardsV2[0]||{}).card||{}).fallbackText)?'<div class="tx">'+linkify(m.text)+'</div>':'')+chatCards(m)+atts;
         if(m.threadReply){cont=false;}
         return sep+'<div class="cm'+(cont?' cont':'')+(m.threadReply?' inthr':'')+'" data-cm="'+esc(m.name)+'">'+av+'<div class="w">'+(cont?'':'<span class="who"><b>'+esc(nm)+'</b>'+esc(fmtTime(d))+(m.threadReply?'<span class="thl">'+ms('subdirectory_arrow_right')+'in thread</span>':'')+(m.lastUpdateTime?'<span class="thl">(edited)</span>':'')+'</span>')+body+'<div class="reacts">'+reacts+'<button class="radd" data-cpick="'+esc(m.name)+'" title="Add reaction" aria-label="Add reaction">'+ms('add_reaction')+'</button><button class="radd" data-cmact="reply" data-msg="'+esc(m.name)+'" title="Reply in thread" aria-label="Reply in thread">'+ms('reply')+'</button>'+(me&&m.text?'<button class="radd" data-cmact="edit" data-msg="'+esc(m.name)+'" title="Edit" aria-label="Edit message">'+ms('edit')+'</button>':'')+(me?'<button class="radd" data-cmact="delete" data-msg="'+esc(m.name)+'" title="Delete" aria-label="Delete message">'+ms('delete')+'</button>':'')+'</div></div></div>';
-      }).join(''):'<div class="empty">No messages yet. Say hello.</div>';
+      }).join(''):'<div class="empty">No messages yet. Say hello.</div>');
+      var lastName=list.length?list[list.length-1].name:'',isNew=CHN.last&&lastName!==CHN.last;CHN.last=lastName;CHN.busy=false;
+      if(html===box._h&&box._sp===name){markRead(name);return;}   // nothing new: don't touch the screen
+      box._h=html;box._sp=name;box.innerHTML=html;
       if(scroll||atBottom)box.scrollTop=box.scrollHeight;
+      else if(anc){var el=box.querySelector('.cm[data-cm="'+(window.CSS&&CSS.escape?CSS.escape(anc):anc)+'"]');if(el)box.scrollTop+=(el.getBoundingClientRect().top-box.getBoundingClientRect().top)-ancTop;}
+      if(isNew&&!scroll&&!atBottom)chNewPill(true);
       loadChatImgs(box,scroll||atBottom);
       markRead(name);
     });
@@ -4656,7 +4677,7 @@ function inboxSnapSave(){try{if(filter!=='all'||folder!=='inbox'||query||!mail.l
   function topNow(t){if(window.scrollY>0)return false;for(var n=t;n&&n!==document.body;n=n.parentNode){if(n.scrollTop>0)return false;}return true;}
   function ptrReset(){y0=null;pull=0;ptr.classList.remove('vis','ready');if(!ptr.classList.contains('spin'))ptr.style.transform='';}
   document.addEventListener('touchcancel',ptrReset,{passive:true});document.addEventListener('visibilitychange',ptrReset);
-  document.addEventListener('touchstart',function(ev){if(!PHONE||ev.touches.length!==1||current==='tracker'||document.body.classList.contains('replyopen')||document.querySelector('.modal.on,#ed.on,#reader2.on,.moresheet.on'))return;y0=topNow(ev.target)?ev.touches[0].clientY:null;pull=0;},{passive:true});
+  document.addEventListener('touchstart',function(ev){if(!PHONE||ev.touches.length!==1||current==='tracker'||(current==='chat'&&ev.target.closest&&ev.target.closest('#convo'))||document.body.classList.contains('replyopen')||document.querySelector('.modal.on,#ed.on,#reader2.on,.moresheet.on'))return;y0=topNow(ev.target)?ev.touches[0].clientY:null;pull=0;},{passive:true});
   document.addEventListener('touchmove',function(ev){if(y0===null)return;pull=ev.touches[0].clientY-y0;if(pull<=0){ptr.style.transform='';ptr.classList.remove('vis');return;}
     var d=Math.min(pull*.5,80);ptr.classList.add('vis');ptr.style.transform='translate(-50%,'+d+'px) rotate('+(d*4)+'deg)';ptr.classList.toggle('ready',d>=60);},{passive:true});
   document.addEventListener('touchend',function(){if(y0===null)return;var go2=pull*.5>=60;y0=null;ptr.classList.remove('ready');
