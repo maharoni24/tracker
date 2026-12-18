@@ -1322,6 +1322,19 @@ html.tdark .cb .tx{background:#1d2a4a}html.tdark .sp.on{background:#2a2410}
 .spinfo{display:grid;gap:6px;font-size:14px}.spinfo div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}.spinfo span{color:var(--mute)}
 html.tdark .sptbl tr.fv td{background:#2a2410}
 @media (max-width:900px){.spbody{overflow:visible}#spGame .sheet{width:100%;max-height:100%;height:100%;border-radius:0}#spGame{padding:0}.spgh{border-radius:0;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}.spgrid{grid-template-columns:1fr}.spsb .mid .s{font-size:28px}}
+
+.spbrk{display:flex;flex-direction:column;gap:8px;background:#0b1f4d;color:#fff;border-radius:14px;padding:12px 14px;margin:2px 0 6px}
+.spbrk .hd{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fca5a5}.spbrk .hd:before{content:'';width:8px;height:8px;border-radius:4px;background:#ef4444;animation:sppulse 1.2s infinite}
+.spbrk .hd button{margin-left:auto;border:0;background:none;color:#f3d9a0;font:inherit;font-size:12px;font-weight:800;cursor:pointer;text-transform:none;letter-spacing:0}
+.spbrk a,.spbrk button.it{display:flex;gap:10px;align-items:baseline;color:#fff;text-decoration:none;font:inherit;font-size:14.5px;font-weight:700;background:none;border:0;padding:0;text-align:left;cursor:pointer}.spbrk .it small{color:#c9d3ea;font-weight:700;font-size:11.5px;white-space:nowrap}
+.spnews{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.spn{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:var(--ink);padding:0}
+.spn:hover{border-color:#c9d1e0}.spn img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg);display:block}
+.spn .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}.spn .tg{display:flex;gap:6px;align-items:center;font-size:11px;font-weight:800;color:var(--mute)}
+.spn .tg .b{background:#e11d48;color:#fff;border-radius:6px;padding:1px 6px}.spn .tg .n2{background:#fbefd2;color:#7a5208;border-radius:6px;padding:1px 6px}
+.spn b{font-size:15.5px;line-height:1.3}.spn p{margin:0;font-size:13px;color:var(--mute);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spn.top{grid-column:1/-1;flex-direction:row}.spn.top img{width:50%;aspect-ratio:16/9}.spn.top b{font-size:20px}.spn.top p{-webkit-line-clamp:4}
+@media (max-width:900px){.spn.top{flex-direction:column}.spn.top img{width:100%}.spnews{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1466,7 +1479,7 @@ html.tdark .sptbl tr.fv td{background:#2a2410}
     <div class="nbwrap" id="nbWrap"><aside class="card nbside" id="nbSide"><div class="empty">Loading…</div></aside><section class="card nbmain" id="nbMain"><div class="empty">Choose a note, or start a new one.</div></section></div>
   </section>
   <section class="view" id="v-sports">
-    <div class="ibar vh"><h1 class="serif">Sports</h1><span class="vsp"></span><span class="spseg" id="spSeg"><button type="button" data-sptab="scores" class="on">Scores</button><button type="button" data-sptab="standings">Standings</button></span></div>
+    <div class="ibar vh"><h1 class="serif">Sports</h1><span class="vsp"></span><span class="spseg" id="spSeg"><button type="button" data-sptab="scores" class="on">Scores</button><button type="button" data-sptab="news">News</button><button type="button" data-sptab="standings">Standings</button></span></div>
     <div class="spbar" id="spBar"></div>
     <div class="spbody" id="spBody"><div class="empty">Loading scores…</div></div>
   </section>
@@ -5815,6 +5828,7 @@ function spCard(g){var row=function(t,other){var lose=g.state==='post'&&!t.win&&
 function spSort(a,b){var o={in:0,pre:1,post:2};return (o[a.state]-o[b.state])||(new Date(a.date)-new Date(b.date));}
 function spRender(){var bar=$('spBar'),body=$('spBody');if(!bar||!body)return;document.querySelectorAll('#spSeg [data-sptab]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-sptab')===SP.tab);});
   if(SP.tab==='standings'){spStandings();return;}
+  if(SP.tab==='news'){spNews();return;}
   var days='';for(var i=-3;i<=3;i++){var d=new Date();d.setDate(d.getDate()+i);days+='<button type="button" data-spday="'+i+'" class="'+(SP.day===i?'on':'')+'"><small>'+(i===0?'Today':i===-1?'Yesterday':i===1?'Tomorrow':d.toLocaleDateString([], {weekday:'short'}))+'</small><b>'+d.toLocaleDateString([], {month:'short',day:'numeric'})+'</b></button>';}
   var live=function(k){return spGames(SP.day,k).filter(function(g){return g.state==='in';}).length;};
   var lgs=SPL.filter(function(L){return spGames(SP.day,L[0]).length;});
@@ -5827,10 +5841,11 @@ function spRender(){var bar=$('spBar'),body=$('spBody');if(!bar||!body)return;do
   if(SP.lg!=='fav')(SP.lg==='all'?lgs:SPL.filter(function(L){return L[0]===SP.lg;})).forEach(function(L){var G=spGames(SP.day,L[0]).slice().sort(spSort);
     h+='<div class="splh">'+esc(L[2])+' <small>'+G.length+' game'+(G.length===1?'':'s')+'</small></div>'+(G.length?'<div class="spgrid">'+G.map(spCard).join('')+'</div>':'<div class="spempty">No '+esc(L[2])+' games on this day.</div>');});
   if(!h)h='<div class="spempty">'+(SPL.every(function(L){return SP.data[L[0]+spYmd(SP.day)];})?'No games on this day.':'Loading scores…')+'</div>';
+  var br=spBreaking();if(br)h=br+h;
   var st=body.scrollTop;body.innerHTML=h;body.scrollTop=st;}
 function spTick(){clearTimeout(SP.timer);if(current!=='sports'&&!$('spGame'))return;var anyLive=SPL.some(function(L){return spGames(SP.day,L[0]).some(function(g){return g.state==='in';});});
   SP.timer=setTimeout(function(){if(document.hidden){spTick();return;}if(SP.tab==='scores'&&current==='sports')spLoad(SP.day,true).then(function(){spRender();spTick();});else spTick();},anyLive?20000:120000);}
-window.spShow=function(){spRender();spLoad(SP.day).then(function(){spRender();spTick();});};
+window.spShow=function(){spRender();spLoad(SP.day).then(function(){spRender();spTick();});if(typeof spNewsLoad==='function')spNewsLoad().then(function(){if(SP.tab!=='standings')spRender();});};
 window.spStop=function(){clearTimeout(SP.timer);};
 /* standings */
 var SPCOLS={basketball:['wins','losses','winPercent','gamesBehind','streak'],football:['wins','losses','ties','winPercent','pointsFor','pointsAgainst','streak'],hockey:['gamesPlayed','wins','losses','otLosses','points','streak'],baseball:['wins','losses','winPercent','gamesBehind','streak'],soccer:['gamesPlayed','wins','ties','losses','pointDifferential','points']};
@@ -5901,6 +5916,29 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
 });
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&$('spGame')){clearTimeout(SP.gtimer);SP.game=null;SP.gj=null;$('spGame').remove();}});
 setTimeout(function(){if(current==='sports')spShow();},0);
+
+/* ===== Sports news + breaking ===== */
+var SPN={items:[],at:0,lg:'all',busy:null},SPNL=[['nfl','football/nfl','NFL'],['nba','basketball/nba','NBA'],['nhl','hockey/nhl','NHL'],['mlb','baseball/mlb','MLB'],['ncaaf','football/college-football','College Football'],['ncaam','basketball/mens-college-basketball','College Basketball'],['soccer','soccer/eng.1','Soccer'],['mls','soccer/usa.1','MLS'],['wnba','basketball/wnba','WNBA']];
+function spNewsLoad(force){if(!force&&SPN.items.length&&Date.now()-SPN.at<120000)return Promise.resolve(SPN.items);if(SPN.busy)return SPN.busy;
+  SPN.busy=Promise.all(SPNL.map(function(L){return fetch(ESPN+L[1]+'/news?limit=20').then(function(r){return r.json();}).then(function(j){return (j.articles||[]).map(function(a){var img=(a.images||[]).filter(function(x){return x.url;})[0],teams=(a.categories||[]).filter(function(c){return c.type==='team'&&c.teamId;}).map(function(c){return String(c.teamId);});
+      return {id:String(a.id||a.headline),lg:L[0],lgn:L[2],h:a.headline||'',d:a.description||'',t:Date.parse(a.published||a.lastModified)||0,img:img?img.url:'',url:(a.links&&a.links.web&&a.links.web.href)||'',type:a.type||'',teams:teams};});}).catch(function(){return [];});}))
+    .then(function(ls){var seen={},all=[];[].concat.apply([],ls).forEach(function(a){var k=a.h.toLowerCase();if(!a.h||!a.url||seen[k])return;seen[k]=1;all.push(a);});all.sort(function(a,b){return b.t-a.t;});SPN.items=all;SPN.at=Date.now();SPN.busy=null;return all;},function(){SPN.busy=null;return SPN.items;});
+  return SPN.busy;}
+function spAgo(t){var m=Math.round((Date.now()-t)/6e4);return m<1?'Just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':new Date(t).toLocaleDateString([], {month:'short',day:'numeric'});}
+function spFavTeamIds(){return spFav().map(function(f){return String(f.uid||'').split('~t:')[1]||'';}).filter(Boolean);}
+function spBreaking(){var now=Date.now(),B=SPN.items.filter(function(a){return now-a.t<90*60000;}).slice(0,3);if(!B.length)return '';
+  return '<div class="spbrk"><div class="hd">Breaking<button type="button" data-sptab="news">All news ›</button></div>'+B.map(function(a){return '<button type="button" class="it" data-spart="'+esc(a.id)+'"><small>'+esc(a.lgn)+' · '+esc(spAgo(a.t))+'</small><span>'+esc(a.h)+'</span></button>';}).join('')+'</div>';}
+function spNews(){var bar=$('spBar'),body=$('spBody'),fid=spFavTeamIds();
+  var chip=function(k,l){return '<button type="button" data-spnl="'+k+'" class="'+(SPN.lg===k?'on':'')+'">'+l+'</button>';};
+  bar.innerHTML='<div class="splg">'+chip('all','All')+(fid.length?chip('fav','★ My teams'):'')+SPNL.map(function(L){return chip(L[0],L[2]);}).join('')+'</div>';
+  if(!SPN.items.length)body.innerHTML='<div class="spempty">Loading news…</div>';
+  spNewsLoad().then(function(all){if(SP.tab!=='news')return;var now=Date.now(),L=all.filter(function(a){return SPN.lg==='all'||(SPN.lg==='fav'?a.teams.some(function(t){return fid.indexOf(t)>=0;}):a.lg===SPN.lg);}).slice(0,60);
+    body.innerHTML=L.length?'<div class="spnews">'+L.map(function(a,i){var hot=now-a.t<90*60000,fresh=now-a.t<6*3600000;
+      return '<button type="button" class="spn'+(i===0?' top':'')+'" data-spart="'+esc(a.id)+'">'+(a.img?'<img src="'+esc(a.img)+'" alt="" loading="lazy">':'')+'<span class="bd"><span class="tg">'+(hot?'<span class="b">BREAKING</span>':fresh?'<span class="n2">NEW</span>':'')+esc(a.lgn)+' · '+esc(spAgo(a.t))+'</span><b>'+esc(a.h)+'</b>'+(a.d?'<p>'+esc(a.d)+'</p>':'')+'</span></button>';}).join('')+'</div>':'<div class="spempty">'+(SPN.lg==='fav'?'No recent news about your teams.':'No news right now.')+'</div>';});}
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-spnl],[data-spart]');if(!t)return;
+  if(t.hasAttribute('data-spnl')){SPN.lg=t.getAttribute('data-spnl');spNews();return;}
+  var a=SPN.items.filter(function(x){return x.id===t.getAttribute('data-spart');})[0];if(a&&a.url)readerOpen(a.url);});
+setInterval(function(){if(document.hidden||current!=='sports')return;spNewsLoad(true).then(function(){if(SP.tab==='news')spNews();else if(SP.tab==='scores')spRender();});},120000);
 
 window.__ccok=1;
 })();
