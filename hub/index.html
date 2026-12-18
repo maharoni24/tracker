@@ -5626,6 +5626,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
     if(k!=='open'){var ask=NB.gmP[+k][0]+'\n\n---\n'+txt.trim();try{navigator.clipboard.writeText(ask).then(function(){toast('Copied. Paste it into Gemini.');});}catch(e){}}window.open(url,'_blank','noopener');return;}
 });
 
+setTimeout(function(){if(current==='notes')nbShow();},0);
 /* ===== Quick add: type it once, it becomes a follow-up, an event or a note ===== */
 var QA={type:'',p:null,acct:load('cc_qa_acct','maharoni@cbamhomes.com')};
 function qaParse(raw){var s=' '+raw.trim()+' ',low=s.toLowerCase(),now=new Date(),day=null,hh=null,mm=0,cut=[],m;
