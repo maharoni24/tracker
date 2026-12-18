@@ -1374,6 +1374,7 @@ html.tdark .attth{background:#1b2333;border-color:#2a3447}html.tdark .attth .tb{
 .rib.lbl{width:auto!important;padding:0 14px 0 10px;gap:6px;display:inline-flex;align-items:center;border-radius:18px;background:#0b1f4d;color:#fff;font:inherit;font-size:13px;font-weight:700}.rib.lbl .ms{color:#f3d9a0}.rib.lbl:hover{background:#162f66}
 .reader .mhead{flex-wrap:wrap}.reader .mhead .who{flex:1 1 140px}.reader .mhead .who>b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reader .mhead .who .em{display:block;margin-left:0;word-break:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.reader .mhead .who .em{display:none}}
+.mhead .rcp{cursor:pointer}
 </style>
 </head>
 <body>
@@ -4534,7 +4535,8 @@ document.addEventListener('click',function(ev){
   if(col&&!ev.target.closest('.ev2')){var y=ev.clientY-col.getBoundingClientRect().top,mins=Math.floor(y/HOUR*2)*30+FIRST*60,st=new Date(Number(col.dataset.dcol)+mins*60000);openEvent('','',{start:st.getTime()});return;}
   var cell=ev.target.closest('.month .cell');
   if(cell&&!ev.target.closest('button')){calAnchor=new Date(parseDay(cell.dataset.mday));calView='day';save(CALKEY,calView);loadCal();return;}
-  var hd=ev.target.closest('[data-togd]');if(hd&&!ev.target.closest('button,a')){var ti=hd.getAttribute('data-togd'),tb=$('tb'+ti);if(tb&&selected){var show=tb.style.display==='none';if(show){tb.style.display='block';fillFrame(selected,Number(ti));}else{tb.style.display='none';}}return;}
+  var rcp=ev.target.closest('.mhead .rcp');if(rcp&&!ev.target.closest('a')){var db=rcp.querySelector('[data-mdet]');if(db){var md0=$('md'+db.dataset.mdet);if(md0)md0.style.display=md0.style.display==='none'?'grid':'none';}return;}
+  var hd=ev.target.closest('[data-togd]');if(hd&&!ev.target.closest('button,a,.mdet')){var ti=hd.getAttribute('data-togd'),tb=$('tb'+ti);if(tb&&selected&&!(selected.parts.length<2&&tb.style.display!=='none')){var show=tb.style.display==='none';if(show){tb.style.display='block';fillFrame(selected,Number(ti));}else{tb.style.display='none';}}return;}
   var t=ev.target.closest('button,[data-go]');if(!t)return;
   if(t.dataset.mdet){var md=$('md'+t.dataset.mdet);if(md)md.style.display=md.style.display==='none'?'grid':'none';return;}
   if(t.dataset.mreply){if(selected)setReply(selected,Number(t.dataset.mreply),false);return;}
