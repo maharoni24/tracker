@@ -1335,6 +1335,27 @@ html.tdark .sptbl tr.fv td{background:#2a2410}
 .spn b{font-size:15.5px;line-height:1.3}.spn p{margin:0;font-size:13px;color:var(--mute);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .spn.top{grid-column:1/-1;flex-direction:row}.spn.top img{width:50%;aspect-ratio:16/9}.spn.top b{font-size:20px}.spn.top p{-webkit-line-clamp:4}
 @media (max-width:900px){.spn.top{flex-direction:column}.spn.top img{width:100%}.spnews{grid-template-columns:1fr}}
+
+/* ===== News (Dec 2026) ===== */
+#v-news{gap:12px}
+.nwupd{font-size:12px;color:var(--mute);font-weight:600}
+.nwmkt{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.nwmkt::-webkit-scrollbar{display:none}
+.nwm{flex-shrink:0;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
+.nwm small{font-size:11.5px;font-weight:800;color:var(--mute)}.nwm b{font-size:16px}.nwm .c{font-size:12px;font-weight:800}.nwm .c.up{color:#0b7a55}.nwm .c.dn{color:#b42318}.nwm svg{width:100%;height:22px;display:block;margin-top:2px}
+.nwfront{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.nwhero{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:block;text-align:left;font:inherit;color:var(--ink);padding:0;width:100%}
+.nwhero img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--bg)}.nwhero .bd{padding:14px 16px}.nwhero b{display:block;font-family:'Fraunces',Georgia,serif;font-size:26px;line-height:1.2;font-weight:700}.nwhero p{margin:8px 0 0;color:var(--mute);font-size:14.5px;line-height:1.5}
+.nwsrc{font-size:11.5px;font-weight:800;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}.nwsrc .bk{background:#e11d48;color:#fff;border-radius:6px;padding:1px 6px}.nwsrc .nw{background:#fbefd2;color:#7a5208;border-radius:6px;padding:1px 6px}
+.nwlist{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px}
+.nwi{display:flex;gap:12px;align-items:flex-start;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.nwi:last-child{border-bottom:0}
+.nwi .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.nwi b{font-size:15px;line-height:1.32;font-weight:700}.nwi p{margin:0;font-size:13px;color:var(--mute);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nwi img{width:92px;height:62px;object-fit:cover;border-radius:10px;flex-shrink:0;background:var(--bg)}
+.nwi:hover b{color:#1d4ed8}
+.nwsecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:16px}
+.nwsec h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px}.nwsec h3 .ms{color:#c9921b;font-size:20px}.nwsec h3 button{margin-left:auto;border:0;background:none;color:#1f5fd6;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.nwmort{background:#fff8e6;border-color:#f3d9a0}
+html.tdark .nwmort{background:#2a2410;border-color:#5c4a1a}
+@media (max-width:900px){.nwfront{grid-template-columns:1fr}.nwhero b{font-size:22px}.nwsecs{grid-template-columns:1fr}#nwBody{overflow:visible}.nwm{min-width:132px}}
 </style>
 </head>
 <body>
@@ -1397,6 +1418,7 @@ html.tdark .sptbl tr.fv td{background:#2a2410}
       </section>
       <section class="card"><div class="hd"><h2>Needs you</h2><button class="link" data-go="inbox">All mail</button></div><div id="tMail"></div></section>
       <section class="card" id="tBriefCard"><div class="hd"><h2>Morning briefing</h2><button class="link" id="briefRef" style="border:0;background:none;color:#1f5fd6;font-weight:700;cursor:pointer">Refresh</button></div><div id="tBrief"><div class="empty">Loading…</div></div></section>
+      <section class="card" id="tNewsCard"><div class="hd"><h2>Top headlines</h2><button class="link" type="button" data-go="news" style="border:0;background:none;color:#1f5fd6;font-weight:700;cursor:pointer">All news</button></div><div id="tNews"><div class="empty">Loading…</div></div></section>
       <section class="card" id="tSportsCard"><div class="hd"><h2>Your teams</h2><button class="link" type="button" data-go="sports" style="border:0;background:none;color:#1f5fd6;font-weight:700;cursor:pointer">All scores</button></div><div id="tSports"><div class="empty">Loading…</div></div></section>
       <section class="card" id="tQuoteCard" style="display:none"><div class="hd"><h2>Today's quote</h2><button class="link" id="dqCopy" type="button" style="border:0;background:none;color:#1f5fd6;font-weight:700;cursor:pointer">Copy</button></div><div id="tQuote"></div></section>
       <section class="card" id="tWeekCard"><div class="hd"><h2 id="wkTitle">This week</h2><span class="wktog"><button type="button" data-wk="this" class="on">This week</button><button type="button" data-wk="last">Last week</button></span></div><div id="tWeek"></div></section>
@@ -1477,6 +1499,12 @@ html.tdark .sptbl tr.fv td{background:#2a2410}
   <section class="view" id="v-notes">
     <div class="ibar vh"><h1 class="serif">Notes</h1><span class="vsp"></span><button class="pill gold vact" type="button" data-nbnew="1"><span class="ms">edit_square</span>New note</button></div>
     <div class="nbwrap" id="nbWrap"><aside class="card nbside" id="nbSide"><div class="empty">Loading…</div></aside><section class="card nbmain" id="nbMain"><div class="empty">Choose a note, or start a new one.</div></section></div>
+  </section>
+  <section class="view" id="v-news">
+    <div class="ibar vh"><h1 class="serif">News</h1><span class="vsp"></span><span class="nwupd" id="nwUpd"></span><button class="icb" type="button" id="nwRef" title="Refresh" aria-label="Refresh news"><span class="ms">refresh</span></button></div>
+    <div class="nwmkt" id="nwMkt"></div>
+    <div class="splg" id="nwSec"></div>
+    <div class="spbody" id="nwBody"><div class="empty">Loading the news…</div></div>
   </section>
   <section class="view" id="v-sports">
     <div class="ibar vh"><h1 class="serif">Sports</h1><span class="vsp"></span><span class="spseg" id="spSeg"><button type="button" data-sptab="scores" class="on">Scores</button><button type="button" data-sptab="news">News</button><button type="button" data-sptab="standings">Standings</button></span></div>
@@ -1860,6 +1888,7 @@ var C='https://www.googleapis.com/calendar/v3/';
 
 /* ---------- nav ---------- */
 var ICONS={
+ news:'<rect x="3" y="4" width="14" height="16" rx="2"/><path d="M17 8h3v10a2 2 0 0 1-2 2M7 8h6M7 12h6M7 16h4"/>',
  sports:'<circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9M12 3C9.5 5.5 8.2 8.5 8.2 12s1.3 6.5 3.8 9M3.5 9h17M3.5 15h17"/>',
  notes:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 11h8M8 15h8M8 19h5"/>',
  today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -1878,7 +1907,7 @@ var ICONS={
  pipeline:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',
  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
 };
-var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['agents','Agents','Agents'],['pipeline','Pipeline','Pipeline'],['inbox','Inbox','Inbox'],['calendar','Calendar','Calendar'],['chat','Google Chat','Chat'],['meet','Google Meet','Meet'],['drive','Google Drive','Drive'],['docs','Docs, Sheets & Slides','Docs'],['notes','Notes','Notes'],['sports','Sports','Sports'],['search','Search & Web','Search'],['contacts','Contacts','Contacts']];
+var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['agents','Agents','Agents'],['pipeline','Pipeline','Pipeline'],['inbox','Inbox','Inbox'],['calendar','Calendar','Calendar'],['chat','Google Chat','Chat'],['meet','Google Meet','Meet'],['drive','Google Drive','Drive'],['docs','Docs, Sheets & Slides','Docs'],['notes','Notes','Notes'],['news','News','News'],['sports','Sports','Sports'],['search','Search & Web','Search'],['contacts','Contacts','Contacts']];
 var current=(location.hash||'#today').slice(1);if(current==='web')current='search';if(!ICONS[current])current='today';
 function svg(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+ICONS[k]+'</svg>';}
 function renderNav(){
@@ -1894,7 +1923,7 @@ function preloadTracker(){if($('v-tracker').firstChild)return;var f=document.cre
 window.addEventListener('message',function(ev){if(!/-script\.googleusercontent\.com$/.test(ev.origin))return;var fr=$('v-tracker').firstChild;try{if(fr&&fr.contentWindow&&fr.contentWindow.dtHandle)fr.contentWindow.dtHandle(ev,function(m,o){ev.source.postMessage(m,o);});}catch(e){}});
 /* the Deal Tracker (a Google Apps Script app) takes a while to start, so it loads in the background right away and stays open */
 setTimeout(preloadTracker,1200);
-function setFab(v){var f=$('fab');if(!f)return;var map={inbox:['edit','Compose'],calendar:['add','New event'],contacts:['person_add','Create contact']},x=map[v]||(['tracker','settings','web','search','chat','sports'].indexOf(v)<0?['add','New']:null);if(x&&!map[v])v='new';f.classList.toggle('hide',!x);if(x){f.querySelector('.ms').textContent=x[0];$('fabT').textContent=x[1];f.dataset.v=v;}}
+function setFab(v){var f=$('fab');if(!f)return;var map={inbox:['edit','Compose'],calendar:['add','New event'],contacts:['person_add','Create contact']},x=map[v]||(['tracker','settings','web','search','chat','sports','news'].indexOf(v)<0?['add','New']:null);if(x&&!map[v])v='new';f.classList.toggle('hide',!x);if(x){f.querySelector('.ms').textContent=x[0];$('fabT').textContent=x[1];f.dataset.v=v;}}
 function go(v){if(v==='web')v='search';document.body.classList.remove('replyopen');if(typeof closeMore==='function')closeMore();
   current=v;setFab(v);if(v!=='chat')document.body.classList.remove('chatopen');history.replaceState(null,'','#'+v);document.body.classList.remove('reading');
   document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});
@@ -1910,6 +1939,7 @@ function go(v){if(v==='web')v='search';document.body.classList.remove('replyopen
   if(v==='web')renderWeb();
   if(v==='notes'&&typeof nbShow==='function')nbShow();
   if(typeof spShow==='function'){if(v==='sports')spShow();else spStop();}
+  if(v==='news'&&typeof nwShow==='function')nwShow();
   if(v==='search'&&typeof sxShow==='function')sxShow();
   if(v==='settings')setTimeout(renderSettings,0);
   if(v==='agents')setTimeout(renderAgents,0);
@@ -4225,7 +4255,7 @@ function renderAlertSet(){
   var h='<b style="display:flex;align-items:center;gap:8px"><span class="ms">notifications</span>Alerts on this device</b>';
   if(!ok3){h+='<div style="font-size:13px;color:var(--mute)">'+(isIOS()&&!standalone()?'On iPhone or iPad: tap Share, then <b>Add to Home Screen</b>. Open the Command Center from that new icon and turn alerts on here.':'This browser can\'t show alerts.')+'</div>';el.innerHTML=h;return;}
   if(isIOS()&&!standalone()){h+='<div style="font-size:13px">On iPhone or iPad, alerts only work from the Home Screen icon: tap Share, then <b>Add to Home Screen</b>, open it from there, and turn alerts on here.</div>';el.innerHTML=h;return;}
-  h+='<label class="chkrow"><input type="checkbox" id="alOn"'+(ALERT.on?' checked':'')+'> Send me alerts on this device</label><div class="opts">'+accounts.map(function(e){return '<label class="chkrow"><input type="checkbox" data-almail="'+esc(e)+'"'+(ALERT.mail.indexOf(e)>=0?' checked':'')+'> '+esc(meta(e).name)+' email</label>';}).join('')+'<label class="chkrow"><input type="checkbox" id="alChat"'+(ALERT.chat?' checked':'')+'> Google Chat</label><label class="chkrow"><input type="checkbox" id="alMeet"'+(ALERT.meet?' checked':'')+'> Meetings 10 minutes before</label><label class="chkrow"><input type="checkbox" id="alRemind"'+(ALERT.remind!==false?' checked':'')+'> Follow-up reminders</label><label class="chkrow"><input type="checkbox" id="alBrief"'+(ALERT.brief!==false?' checked':'')+'> 6 AM morning briefing</label><label class="chkrow"><input type="checkbox" id="alRecap"'+(ALERT.recap!==false?' checked':'')+'> Monday weekly recap</label></div>'+(ALERT.on?'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pill ghost" id="alTest" style="height:34px">Send a test alert</button><button type="button" class="pill ghost" id="alBriefNow" style="height:34px">Send today\'s briefing now</button><button type="button" class="pill ghost" id="alRecapNow" style="height:34px">Send the weekly recap now</button></div>':'');
+  h+='<label class="chkrow"><input type="checkbox" id="alOn"'+(ALERT.on?' checked':'')+'> Send me alerts on this device</label><div class="opts">'+accounts.map(function(e){return '<label class="chkrow"><input type="checkbox" data-almail="'+esc(e)+'"'+(ALERT.mail.indexOf(e)>=0?' checked':'')+'> '+esc(meta(e).name)+' email</label>';}).join('')+'<label class="chkrow"><input type="checkbox" id="alChat"'+(ALERT.chat?' checked':'')+'> Google Chat</label><label class="chkrow"><input type="checkbox" id="alMeet"'+(ALERT.meet?' checked':'')+'> Meetings 10 minutes before</label><label class="chkrow"><input type="checkbox" id="alRemind"'+(ALERT.remind!==false?' checked':'')+'> Follow-up reminders</label><label class="chkrow"><input type="checkbox" id="alBrief"'+(ALERT.brief!==false?' checked':'')+'> 6 AM morning briefing</label><label class="chkrow"><input type="checkbox" id="alRecap"'+(ALERT.recap!==false?' checked':'')+'> Monday weekly recap</label><label class="chkrow"><input type="checkbox" id="alNews"'+(ALERT.news!==false?' checked':'')+'> Breaking news alerts (national and Long Island, 6 AM–10 PM)</label></div>'+(ALERT.on?'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pill ghost" id="alTest" style="height:34px">Send a test alert</button><button type="button" class="pill ghost" id="alBriefNow" style="height:34px">Send today\'s briefing now</button><button type="button" class="pill ghost" id="alRecapNow" style="height:34px">Send the weekly recap now</button></div>':'');
   el.innerHTML=h;
 }
 function b64uToU8(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
@@ -4235,7 +4265,7 @@ function alertSync(){
     .then(function(){return navigator.serviceWorker.ready;}).then(function(reg){return keeper({action:'vapid_pub'}).then(function(v){if(!v||!v.key)throw {keeper:1};
       return reg.pushManager.getSubscription().then(function(old){if(old&&old.options&&old.options.applicationServerKey){var a=new Uint8Array(old.options.applicationServerKey),b=b64uToU8(v.key);if(a.length===b.length&&a.every(function(x,i){return x===b[i];}))return old;return old.unsubscribe().then(function(){return null;});}return old;})
         .then(function(sub){return sub||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToU8(v.key)});});});})
-    .then(function(sub){return keeper({action:'push_sub',sub:sub.toJSON(),prefs:{mail:ALERT.mail,chat:ALERT.chat,meet:ALERT.meet,remind:ALERT.remind!==false,brief:ALERT.brief!==false,recap:ALERT.recap!==false},chatMe:meId||''});});
+    .then(function(sub){return keeper({action:'push_sub',sub:sub.toJSON(),prefs:{mail:ALERT.mail,chat:ALERT.chat,meet:ALERT.meet,remind:ALERT.remind!==false,brief:ALERT.brief!==false,recap:ALERT.recap!==false,news:ALERT.news!==false},chatMe:meId||''});});
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&ev.data.cc==='go'&&ev.data.hash)go(ev.data.hash);
   if(ev.data&&ev.data.cc==='update'){var busy=document.querySelector('.modal.on,#compose.on,#ed.on')||document.body.classList.contains('replyopen');   // a newer Command Center is ready
@@ -4463,8 +4493,8 @@ $('gateCancel').addEventListener('click',function(){keeper({action:'signout_all'
 document.addEventListener('click',function(ev){if(ev.target.id==='lockRedo'){asked=false;askLock(true);}});
 $('lockNow').addEventListener('click',function(){lockNow();});
 document.addEventListener('change',function(ev){
-  var at2=ev.target;if(at2.id==='alOn'||at2.id==='alChat'||at2.id==='alMeet'||at2.id==='alRemind'||at2.id==='alBrief'||at2.id==='alRecap'||(at2.dataset&&at2.dataset.almail)){
-    if(at2.id==='alOn'){ALERT.on=at2.checked;if(ALERT.on&&!ALERT.mail.length)ALERT.mail=accounts.slice();}else if(at2.id==='alChat')ALERT.chat=at2.checked;else if(at2.id==='alMeet')ALERT.meet=at2.checked;else if(at2.id==='alRemind')ALERT.remind=at2.checked;else if(at2.id==='alRecap')ALERT.recap=at2.checked;else if(at2.id==='alBrief')ALERT.brief=at2.checked;else{var e3=at2.dataset.almail;ALERT.mail=ALERT.mail.filter(function(x){return x!==e3;});if(at2.checked)ALERT.mail.push(e3);}
+  var at2=ev.target;if(at2.id==='alOn'||at2.id==='alChat'||at2.id==='alMeet'||at2.id==='alRemind'||at2.id==='alBrief'||at2.id==='alRecap'||at2.id==='alNews'||(at2.dataset&&at2.dataset.almail)){
+    if(at2.id==='alOn'){ALERT.on=at2.checked;if(ALERT.on&&!ALERT.mail.length)ALERT.mail=accounts.slice();}else if(at2.id==='alChat')ALERT.chat=at2.checked;else if(at2.id==='alMeet')ALERT.meet=at2.checked;else if(at2.id==='alRemind')ALERT.remind=at2.checked;else if(at2.id==='alRecap')ALERT.recap=at2.checked;else if(at2.id==='alNews')ALERT.news=at2.checked;else if(at2.id==='alBrief')ALERT.brief=at2.checked;else{var e3=at2.dataset.almail;ALERT.mail=ALERT.mail.filter(function(x){return x!==e3;});if(at2.checked)ALERT.mail.push(e3);}
     save('cc_alert',ALERT);alertSync().then(function(){toast(ALERT.on?'Alerts are on for this device':'Alerts are off for this device');renderAlertSet();}).catch(function(e){if(e&&e.perm){ALERT.on=false;save('cc_alert',ALERT);toast('Allow notifications for this site in your browser settings, then try again.');}else toast('Could not turn on alerts. Try again.');renderAlertSet();});return;}
   if(ev.target.id==='lockOn'){if(ev.target.checked){if(LOCK.cred||LOCK.kind==='google'||(LOCK.kind==='pin'&&LOCK.pin)){LOCK.on=true;saveLock();renderLockSet();toast('Lock is on');}else{ev.target.checked=false;asked=false;askLock();}}else{LOCK.on=false;saveLock();renderLockSet();toast('Lock is off');}}
   if(ev.target.id==='lockMins'){LOCK.mins=Number(ev.target.value);saveLock();}
@@ -4781,7 +4811,7 @@ function undoToast(msg,fn){var el=$('toast');el.innerHTML=esc(msg)+' <button typ
   el.querySelector('.undob').onclick=function(){el.classList.remove('on');Promise.resolve().then(fn).then(function(){toast('Undone');},function(){toast('Could not undo that.');});};}
 
 /* ---- More sheet (phone) ---- */
-var MORE=[['tracker','Deals'],['pipeline','Pipeline'],['agents','Agents'],['meet','Meet'],['drive','Drive'],['docs','Docs'],['notes','Notes'],['sports','Sports'],['search','Search & Web'],['contacts','Contacts'],['settings','Settings']];
+var MORE=[['tracker','Deals'],['pipeline','Pipeline'],['agents','Agents'],['meet','Meet'],['drive','Drive'],['docs','Docs'],['notes','Notes'],['news','News'],['sports','Sports'],['search','Search & Web'],['contacts','Contacts'],['settings','Settings']];
 function openMore(){$('msTiles').innerHTML=MORE.map(function(x){return '<button '+(x[0]==='search'?'data-moresearch="1"':'data-go="'+x[0]+'"')+' class="'+(current===x[0]?'on':'')+'"><span class="mti">'+svg(x[0])+'</span>'+x[1]+'</button>';}).join('');$('moreSheet').classList.add('on');document.body.classList.add('moreopen');}
 function closeMore(){var m=$('moreSheet');if(m)m.classList.remove('on');document.body.classList.remove('moreopen');}
 
@@ -5263,7 +5293,7 @@ function chatSearch(q){var my=++CSR.n,box=$('convo');document.body.classList.add
     el.innerHTML=res.length?res.map(function(x){var who=x.m.sender&&(people[x.m.sender.name]||x.m.sender.displayName)||'';return '<button class="csr" data-csrspace="'+esc(x.sp.name)+'"><b>'+esc(spaceLabel(x.sp))+'</b><small>'+esc((who?who+' · ':'')+new Date(x.m.createTime).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</small><span>'+hi(x.m.text)+'</span></button>';}).join('')+'<p class="fthelp">Searched the last 4 months of your 40 most active chats.</p>':'<div class="empty">No messages found in the last 4 months of your 40 most active chats.</div>';});}
 
 /* ---- Today layout (choose and reorder cards) + week wrap-up ---- */
-var TCARDS=[['attn','Needs your attention'],['stats','Quick numbers'],['tBriefCard','Morning briefing'],['tSportsCard','Your teams'],['tQuoteCard','Today\'s quote'],['tWeekCard','Week wrap-up'],['tc-day','Your day'],['tc-fu','Follow-ups'],['tc-mail','Needs you (email)'],['tDealsCard','Deals'],['tLicCard','Licenses expiring'],['tBdayCard','Birthdays']];
+var TCARDS=[['attn','Needs your attention'],['stats','Quick numbers'],['tBriefCard','Morning briefing'],['tNewsCard','Top headlines'],['tSportsCard','Your teams'],['tQuoteCard','Today\'s quote'],['tWeekCard','Week wrap-up'],['tc-day','Your day'],['tc-fu','Follow-ups'],['tc-mail','Needs you (email)'],['tDealsCard','Deals'],['tLicCard','Licenses expiring'],['tBdayCard','Birthdays']];
 function tId(){var p=function(inner,id){var e=$(inner);var s=e&&e.closest('section.card');if(s&&!s.id)s.id=id;};p('tEvents','tc-day');p('tTodos','tc-fu');p('tMail','tc-mail');var st=document.querySelector('#v-today .stats');if(st&&!st.id)st.id='stats';}
 function todayPref(){var t=prefsGet('today',null)||{};return {order:Array.isArray(t.order)?t.order:[],hide:Array.isArray(t.hide)?t.hide:[],weekAlways:!!t.weekAlways};}
 function tOrder(){var t=todayPref(),o=t.order.filter(function(k){return TCARDS.some(function(c){return c[0]===k;});});TCARDS.forEach(function(c,i){if(o.indexOf(c[0])<0){var prev=i?o.indexOf(TCARDS[i-1][0]):-1;o.splice(prev+1,0,c[0]);}});return o;}
@@ -5926,19 +5956,54 @@ function spNewsLoad(force){if(!force&&SPN.items.length&&Date.now()-SPN.at<120000
   return SPN.busy;}
 function spAgo(t){var m=Math.round((Date.now()-t)/6e4);return m<1?'Just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':new Date(t).toLocaleDateString([], {month:'short',day:'numeric'});}
 function spFavTeamIds(){return spFav().map(function(f){return String(f.uid||'').split('~t:')[1]||'';}).filter(Boolean);}
-function spBreaking(){var now=Date.now(),B=SPN.items.filter(function(a){return now-a.t<90*60000;}).slice(0,3);if(!B.length)return '';
+function spBreaking(){var now=Date.now(),B=SPN.items.filter(function(a){return now-a.t<90*60000&&!/\/fantasy\//.test(a.url)&&!/^fantasy/i.test(a.h);}).slice(0,3);if(!B.length)return '';
   return '<div class="spbrk"><div class="hd">Breaking<button type="button" data-sptab="news">All news ›</button></div>'+B.map(function(a){return '<button type="button" class="it" data-spart="'+esc(a.id)+'"><small>'+esc(a.lgn)+' · '+esc(spAgo(a.t))+'</small><span>'+esc(a.h)+'</span></button>';}).join('')+'</div>';}
 function spNews(){var bar=$('spBar'),body=$('spBody'),fid=spFavTeamIds();
   var chip=function(k,l){return '<button type="button" data-spnl="'+k+'" class="'+(SPN.lg===k?'on':'')+'">'+l+'</button>';};
   bar.innerHTML='<div class="splg">'+chip('all','All')+(fid.length?chip('fav','★ My teams'):'')+SPNL.map(function(L){return chip(L[0],L[2]);}).join('')+'</div>';
   if(!SPN.items.length)body.innerHTML='<div class="spempty">Loading news…</div>';
   spNewsLoad().then(function(all){if(SP.tab!=='news')return;var now=Date.now(),L=all.filter(function(a){return SPN.lg==='all'||(SPN.lg==='fav'?a.teams.some(function(t){return fid.indexOf(t)>=0;}):a.lg===SPN.lg);}).slice(0,60);
-    body.innerHTML=L.length?'<div class="spnews">'+L.map(function(a,i){var hot=now-a.t<90*60000,fresh=now-a.t<6*3600000;
+    body.innerHTML=L.length?'<div class="spnews">'+L.map(function(a,i){var hot=now-a.t<90*60000&&!/\/fantasy\//.test(a.url),fresh=now-a.t<6*3600000;
       return '<button type="button" class="spn'+(i===0?' top':'')+'" data-spart="'+esc(a.id)+'">'+(a.img?'<img src="'+esc(a.img)+'" alt="" loading="lazy">':'')+'<span class="bd"><span class="tg">'+(hot?'<span class="b">BREAKING</span>':fresh?'<span class="n2">NEW</span>':'')+esc(a.lgn)+' · '+esc(spAgo(a.t))+'</span><b>'+esc(a.h)+'</b>'+(a.d?'<p>'+esc(a.d)+'</p>':'')+'</span></button>';}).join('')+'</div>':'<div class="spempty">'+(SPN.lg==='fav'?'No recent news about your teams.':'No news right now.')+'</div>';});}
 document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-spnl],[data-spart]');if(!t)return;
   if(t.hasAttribute('data-spnl')){SPN.lg=t.getAttribute('data-spnl');spNews();return;}
   var a=SPN.items.filter(function(x){return x.id===t.getAttribute('data-spart');})[0];if(a&&a.url)readerOpen(a.url);});
 setInterval(function(){if(document.hidden||current!=='sports')return;spNewsLoad(true).then(function(){if(SP.tab==='news')spNews();else if(SP.tab==='scores')spRender();});},120000);
+
+/* ===== News: Commack to the world, markets, breaking ===== */
+var NWS=[['front','Front page','newspaper'],['local','Commack & Long Island','home_pin'],['nyc','New York City','location_city'],['nys','New York State','account_balance'],['us','U.S.','flag'],['world','World','public'],['business','Business & markets','trending_up'],['realestate','Real estate','real_estate_agent'],['entertainment','Entertainment','theater_comedy'],['tech','Technology','memory'],['health','Health','favorite'],['science','Science','science']];
+var NW={sec:'front',data:{},at:{},mkt:null,mort:null,mat:0,t:0};
+function nwGet(sec,force){if(!force&&NW.data[sec]&&Date.now()-NW.at[sec]<5*60000)return Promise.resolve(NW.data[sec]);return keeper({action:'news',sec:sec}).then(function(r){if(r&&r.items){NW.data[sec]=r.items;NW.at[sec]=Date.now();}return NW.data[sec]||[];}).catch(function(){return NW.data[sec]||[];});}
+function nwMkt(force){if(!force&&NW.mkt&&Date.now()-NW.mat<120000)return Promise.resolve();return keeper({action:'markets'}).then(function(r){if(r&&r.m){NW.mkt=r.m;NW.mort=r.mort;NW.mat=Date.now();}}).catch(function(){});}
+function nwAgo(t){if(!t)return '';var m=Math.round((Date.now()-t)/6e4);return m<1?'Just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':new Date(t).toLocaleDateString([], {month:'short',day:'numeric'});}
+function nwSrc(a){var age=Date.now()-a.p;return '<span class="nwsrc">'+(age<60*60000?'<span class="bk">BREAKING</span>':age<3*3600000?'<span class="nw">NEW</span>':'')+esc(a.s||'')+(a.s?' · ':'')+esc(nwAgo(a.p))+'</span>';}
+function nwItem(a,i,img){return '<button type="button" class="nwi" data-nwl="'+esc(a.l)+'"><span class="tx">'+nwSrc(a)+'<b>'+esc(a.t)+'</b>'+(a.d?'<p>'+esc(a.d)+'</p>':'')+'</span>'+(img&&a.i?'<img src="'+esc(a.i)+'" alt="" loading="lazy">':'')+'</button>';}
+function nwSpark(sp,up){if(!sp||sp.length<2)return '';var mn=Math.min.apply(null,sp),mx=Math.max.apply(null,sp),w=120,h=22,r=mx-mn||1;var pts=sp.map(function(v,i){return (i/(sp.length-1)*w).toFixed(1)+','+(h-(v-mn)/r*(h-2)-1).toFixed(1);}).join(' ');return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+(up?'#0b7a55':'#b42318')+'" stroke-width="1.6"/></svg>';}
+function nwFmt(m){var p=m.p;if(m.sym==='^TNX')return p.toFixed(2)+'%';return p>=1000?p.toLocaleString(undefined,{maximumFractionDigits:0}):p.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+function nwMktHtml(compact){var h='';(NW.mkt||[]).forEach(function(m){if(m.err||m.p==null)return;var up=m.ch>=0;h+='<div class="nwm"><small>'+esc(m.n)+'</small><b>'+esc(nwFmt(m))+'</b><span class="c '+(up?'up':'dn')+'">'+(up?'▲ ':'▼ ')+(m.sym==='^TNX'?Math.abs(m.ch).toFixed(2):Math.abs(m.ch).toLocaleString(undefined,{maximumFractionDigits:2}))+' ('+Math.abs(m.pct).toFixed(2)+'%)</span>'+(compact?'':nwSpark(m.sp,up))+'</div>';});
+  if(NW.mort&&NW.mort.r30){var d=NW.mort.p30!=null?NW.mort.r30-NW.mort.p30:0;h+='<div class="nwm nwmort"><small>30-yr mortgage</small><b>'+NW.mort.r30.toFixed(2)+'%</b><span class="c '+(d<=0?'up':'dn')+'">'+(d===0?'Unchanged':(d<0?'▼ ':'▲ ')+Math.abs(d).toFixed(2))+' · 15-yr '+NW.mort.r15.toFixed(2)+'%</span><small style="font-weight:600">Freddie Mac · '+esc(NW.mort.d)+'</small></div>';}
+  return h;}
+function nwRender(){var b=$('nwBody');if(!b)return;var sc=$('nwSec');sc.innerHTML=NWS.map(function(x){return '<button type="button" data-nws="'+x[0]+'" class="'+(NW.sec===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'<button type="button" data-go="sports">Sports ›</button>';
+  $('nwMkt').innerHTML=nwMktHtml(false);var up=NW.at[NW.sec==='front'?'top':NW.sec];$('nwUpd').textContent=up?'Updated '+fmtTime(new Date(up)):'';
+  var st=b.scrollTop;
+  if(NW.sec==='front'){var T=NW.data.top||[];if(!T.length){b.innerHTML='<div class="spempty">Loading the news…</div>';return;}
+    var hero=T.filter(function(a){return a.i;})[0]||T[0],rest=T.filter(function(a){return a!==hero;}).slice(0,8);
+    var h='<div class="nwfront"><button type="button" class="nwhero" data-nwl="'+esc(hero.l)+'">'+(hero.i?'<img src="'+esc(hero.i)+'" alt="">':'')+'<span class="bd">'+nwSrc(hero)+'<b>'+esc(hero.t)+'</b>'+(hero.d?'<p>'+esc(hero.d)+'</p>':'')+'</span></button><div class="nwlist">'+rest.map(function(a,i){return nwItem(a,i,false);}).join('')+'</div></div><div class="nwsecs">';
+    NWS.slice(1).forEach(function(x){var L=(NW.data[x[0]]||[]).slice(0,5);h+='<section class="nwsec"><h3><span class="ms">'+x[2]+'</span>'+esc(x[1])+'<button type="button" data-nws="'+x[0]+'">More ›</button></h3><div class="nwlist">'+(L.length?L.map(function(a,i){return nwItem(a,i,i===0);}).join(''):'<div class="empty" style="padding:14px 0">Loading…</div>')+'</div></section>';});
+    b.innerHTML=h+'</div>';}
+  else{var L=NW.data[NW.sec];b.innerHTML=!L?'<div class="spempty">Loading…</div>':L.length?'<div class="nwlist">'+L.map(function(a,i){return nwItem(a,i,true);}).join('')+'</div>':'<div class="spempty">No stories right now.</div>';}
+  b.scrollTop=st;}
+function nwLoad(force){var secs=NW.sec==='front'?['top'].concat(NWS.slice(1).map(function(x){return x[0];})):[NW.sec];
+  nwMkt(force).then(nwRender);secs.forEach(function(k,i){setTimeout(function(){nwGet(k,force).then(nwRender);},i*120);});}
+window.nwShow=function(){nwRender();nwLoad(false);clearInterval(NW.t);NW.t=setInterval(function(){if(!document.hidden&&current==='news')nwLoad(true);},5*60000);};
+function renderNewsCard(){var el=$('tNews');if(!el)return;Promise.all([nwGet('top'),nwMkt()]).then(function(){var T=(NW.data.top||[]).slice(0,5);
+  el.innerHTML=(NW.mkt?'<div class="nwmkt" style="margin-bottom:6px">'+nwMktHtml(true)+'</div>':'')+(T.length?'<div class="nwlist" style="border:0;padding:0">'+T.map(function(a,i){return nwItem(a,i,false);}).join('')+'</div>':'<div class="empty">Headlines will show here.</div>');});}
+setTimeout(renderNewsCard,3000);setInterval(function(){if(!document.hidden&&current==='today')renderNewsCard();},10*60000);
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-nws],[data-nwl],#nwRef');if(!t)return;
+  if(t.id==='nwRef'){nwLoad(true);toast('Refreshing the news…');return;}
+  if(t.hasAttribute('data-nws')){NW.sec=t.getAttribute('data-nws');var b=$('nwBody');if(b)b.scrollTop=0;window.scrollTo(0,0);nwRender();nwLoad(false);return;}
+  var u=t.getAttribute('data-nwl');if(u)window.open(u,'_blank','noopener');});
+setTimeout(function(){if(current==='news')nwShow();},0);
 
 window.__ccok=1;
 })();
