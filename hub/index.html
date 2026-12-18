@@ -1149,6 +1149,7 @@ html.tdark .sxst.a{background:#0f3326;color:#7fd9b5}html.tdark .sxst.c,html.tdar
 .chnew{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;z-index:5;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border:0;border-radius:18px;background:var(--navy);color:#fff;font:inherit;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(11,31,77,.25);cursor:pointer}.chnew .ms{font-size:18px}
 
 /* ===== Chat v2 (Dec 2026) ===== */
+.cthr[hidden],.cment[hidden],.cpend:empty{display:none!important}
 .chhead{padding:16px 16px 8px}.chhead .cha{display:flex;align-items:center;gap:4px}
 .chnewb{height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;font-size:13px}.chnewb .ms{font-size:18px}
 .chsearch{height:42px;border-radius:21px;background:var(--bg);margin:0 12px 8px}
@@ -2615,7 +2616,7 @@ function openSpace(name){
   document.body.classList.add('chatopen');
   curSpace=name;var sp=spaces.filter(function(x){return x.name===name;})[0];if(!sp)return;renderSpaces();
   var nm=spaceLabel(sp);
-  $('convo').innerHTML='<header id="chHead"></header><div class="cmsgs" id="cmsgs"><div class="empty">Loading…</div></div><form class="csend" id="csend"><div class="box"><label class="sr" for="ctext">Message</label><input id="ctext" placeholder="'+(sp.spaceType==='DIRECT_MESSAGE'?'Message '+esc(nm):'History is on')+'" autocomplete="off"><button class="sendb" type="submit" id="csendBtn" title="Send" aria-label="Send" disabled>'+ms('arrow_upward')+'</button></div></form>';CPEND=[];CTHREAD=null;CMENT={};chatComposerExtras();
+  $('convo').innerHTML='<header id="chHead"></header><div class="cmsgs" id="cmsgs"><div class="empty">Loading…</div></div><form class="csend" id="csend"><div class="box"><label class="sr" for="ctext">Message</label><input id="ctext" placeholder="Message '+esc(nm.length>28?nm.slice(0,26)+'…':nm)+'" autocomplete="off"><button class="sendb" type="submit" id="csendBtn" title="Send" aria-label="Send" disabled>'+ms('arrow_upward')+'</button></div></form>';CPEND=[];CTHREAD=null;CMENT={};chatComposerExtras();
   renderHeader();loadMsgs(true);
   clearInterval(chatTimer);chatTimer=setInterval(function(){if(current==='chat'&&!document.hidden)loadMsgs(false);},5000);
 }
