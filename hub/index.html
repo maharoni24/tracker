@@ -2139,7 +2139,7 @@ function textToHtml(t){return esc(t||'').replace(/\r?\n/g,'<br>').replace(/(http
 var TABS=[{id:'primary',name:'Primary'},{id:'promotions',name:'Promotions'},{id:'social',name:'Social'},{id:'updates',name:'Updates'},{id:'forums',name:'Forums'}],catUnread={};
 function catCount(id){var t=0;(filter==='all'?accounts:[filter]).forEach(function(e){t+=id==='primary'?(unread[e]||0):((catUnread[e]&&catUnread[e][id])||0);});return t;}
 function renderTabs(){var el=$('itabs');if(!el)return;el.style.display='none';return;el.innerHTML=TABS.filter(function(x){return x.id!=='forums'||catCount('forums')||tab==='forums';}).map(function(x){var n=catCount(x.id);return '<button data-tab="'+x.id+'" class="'+(tab===x.id?'on':'')+'">'+x.name+(n?' <span style="display:inline-block;margin-left:4px;padding:1px 7px;border-radius:9px;font-size:11px;background:'+(x.id==='primary'?'var(--navy)':'#e2b04a')+';color:#fff">'+n+(x.id==='primary'?'':' new')+'</span>':'')+'</button>';}).join('');}
-function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' '+NOTMAIN;else q+=' category:'+tab;if(folder!=='inbox')q=curFolder().q;var b=query?query:q;var x=typeof qfExtra==='function'&&QF&&QF.length?qfExtra():'';return x?((b||'')+x).trim():b;}
+function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' '+NOTMAIN;else q+=' category:'+tab;if(folder!=='inbox')q=curFolder().q;var b=query?(curFolder().st?curFolder().q+' '+query:query):q;var x=typeof qfExtra==='function'&&QF&&QF.length?qfExtra():'';return x?((b||'')+x).trim():b;}
 function loadUnread(){   // like Gmail: the badge counts unread conversations in Primary; other tabs show "N new"
   var cnt=function(e,q){return api(e,G+'threads?maxResults=100&q='+encodeURIComponent('in:inbox is:unread '+q)).then(function(r){return (r.threads||[]).length;});};
   accounts.filter(ok).forEach(function(e){
@@ -2171,12 +2171,12 @@ function loadInbox(more,quiet){
     if(INBOX_SNAP&&filter==='all'&&folder==='inbox'&&!query){try{mail=INBOX_SNAP.map(function(m){m.date=+m.date||Date.parse(m.date)||0;return m;});renderList();}catch(e){}mail=[];INBOX_SNAP=null;}}
   if(!targets.length){$('msgs').innerHTML='<div class="empty">'+(accounts.length?'Connect your accounts again to load mail.':'Connect an account to see your mail.')+'</div>';renderNeeds();return Promise.resolve();}
   if(!more){renderFolders();loadFolderCounts();}
-  var q=tabQuery(),cf=curFolder(),isDraft=folder==='drafts'&&!query,myFolder=folder+'|'+filter+'|'+query+'|'+tab+'|'+(typeof QF!=='undefined'&&QF?QF.join():'');loadInbox.key=myFolder;
+  var q=tabQuery(),cf=curFolder(),isDraft=folder==='drafts'&&!query,myFolder=folder+'|'+filter+'|'+query+'|'+tab+'|'+(typeof QF!=='undefined'&&QF?QF.join():'');loadInbox.key=myFolder;try{$('q').placeholder=cf.st?'Search '+(filter==='all'?'all ':'')+cf.name.toLowerCase():'Search all mail';}catch(e){}
   return Promise.all(targets.map(function(acct){
     if(more&&!pages[acct])return [];
     var n=filter==='all'?12:30,pg=more?'&pageToken='+pages[acct]:'';
     if(isDraft)return api(acct,G+'drafts?maxResults='+n+pg).then(function(r){pages[acct]=r.nextPageToken||null;return Promise.all((r.drafts||[]).map(function(d){return fetchDraftRow(acct,d).catch(function(){return null;});}));}).catch(function(){return [];});
-    var url=G+'threads?maxResults='+n+(q?'&q='+encodeURIComponent(q):'')+(cf.label&&!query?'&labelIds='+encodeURIComponent(cf.label):'')+(cf.st&&!query?'&includeSpamTrash=true':'')+pg;
+    var url=G+'threads?maxResults='+n+(q?'&q='+encodeURIComponent(q):'')+(cf.label&&!query?'&labelIds='+encodeURIComponent(cf.label):'')+(cf.st?'&includeSpamTrash=true':'')+pg;
     return api(acct,url).then(function(r){pages[acct]=r.nextPageToken||null;return Promise.all((r.threads||[]).map(function(x){return fetchThread(acct,x.id).catch(function(){return null;});}));}).catch(function(){return [];});
   }).concat(folder==='scheduled'&&!query&&!more?[loadJobs().then(function(js){return Promise.all(js.filter(function(j){return j.kind==='send'&&targets.indexOf(j.email)>=0;}).map(function(j){return fetchDraftRow(j.email,{id:j.draftId}).then(function(r){r.schedAt=j.at;r.date=j.at;r.people='Sends '+fmtAt(j.at)+' · '+r.people;return r;}).catch(function(){return null;});}));})]:[]).concat(folder==='snoozed'&&!more?[loadJobs().then(function(){return [];})]:[])).then(function(lists){
     if(loadInbox.key!==myFolder)return;   // the person switched folders while this was loading
