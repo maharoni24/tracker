@@ -1511,6 +1511,12 @@ html.tdark .ar2-s polyline{stroke:#e8ecf5}html.tdark .ar2-s polygon{fill:#e8ecf5
 .gm-bar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .sxwarn{padding:16px 18px!important;border:1px solid #f0d58a;background:#fffaf0}.sxwarn .pill{display:inline-flex;align-items:center;gap:6px}
 .wkrange{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:2px;font-family:inherit}
+.txto{font-size:14px;background:var(--bg);border-radius:12px;padding:10px 12px}.txhint{font-size:12px;color:var(--mute);margin-top:4px}
+.txprev{margin:10px 0 0}.txprev small{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}.txprev div{background:#e9f1ff;border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:14px;white-space:pre-wrap;max-width:85%}
+#txm textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+#txGo.arm{background:#b42318;border-color:#b42318}.txprog{height:8px;border-radius:4px;background:#e6eaf2;overflow:hidden}.txprog span{display:block;height:100%;background:#2e9e5b;transition:width .4s}
+.txvia button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.txvia .ms{font-size:18px}#txAll.arm{background:#b42318;border-color:#b42318}.txsetup{width:100%;margin-top:6px;font-size:13.5px}.txsetup summary{cursor:pointer;font-weight:700;color:#2e5bba;display:flex;align-items:center;gap:6px;list-style:none}.txsetup ol{margin:8px 0 0;padding-left:20px;line-height:1.55}
+.txfail{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto;margin-bottom:10px}.txfail>div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.txfail span{flex:1;min-width:0}.txfail small{display:block;color:var(--mute);font-size:12px}
 </style>
 </head>
 <body>
@@ -5368,10 +5374,11 @@ function agToolbar(){var el=$('agTools');if(!el)return;var offs={},teams={};AG.r
   el.innerHTML='<select id="agOff" aria-label="Office"><option value="">All offices</option>'+opt(offs,AGSEL.office)+'</select><select id="agTeam" aria-label="Team"><option value="">All teams</option>'+opt(teams,AGSEL.team)+'</select>'+
     '<label class="agchk"><input type="checkbox" id="agLic"'+(AGSEL.lic?' checked':'')+'>License expiring (60 days)</label>'+
     '<button class="pill '+(AGSEL.on?'dark':'ghost')+'" id="agSelOn">'+ms(AGSEL.on?'close':'checklist')+(AGSEL.on?'Done selecting':'Select to message')+'</button>'+
-    (AGSEL.on?'<div class="agbar"><button class="pill ghost" id="agAll">Select all shown</button><b>'+n+' selected</b><button class="pill gold" data-grp="mail"'+(n?'':' disabled')+'>'+ms('mail')+'Email (Bcc)</button><button class="pill ghost" data-grp="sms"'+(n?'':' disabled')+'>'+ms('sms')+'Group text</button><button class="pill ghost" data-grp="emails"'+(n?'':' disabled')+'>'+ms('content_copy')+'Copy emails</button><button class="pill ghost" data-grp="phones"'+(n?'':' disabled')+'>'+ms('content_copy')+'Copy numbers</button></div>':'');}
+    (AGSEL.on?'<div class="agbar"><button class="pill ghost" id="agAll">Select all shown</button><b>'+n+' selected</b><button class="pill gold" data-grp="mail"'+(n?'':' disabled')+'>'+ms('mail')+'Email (Bcc)</button><button class="pill ghost" data-grp="sms"'+(n?'':' disabled')+'>'+ms('sms')+'Group text</button><button class="pill ghost" data-grp="txeach"'+(n?'':' disabled')+'>'+ms('forward_to_inbox')+'Text each separately</button><button class="pill ghost" data-grp="emails"'+(n?'':' disabled')+'>'+ms('content_copy')+'Copy emails</button><button class="pill ghost" data-grp="phones"'+(n?'':' disabled')+'>'+ms('content_copy')+'Copy numbers</button></div>':'');}
 function agSelected(){return AG.rows.filter(function(a){return AGSEL.ids[a.email||a.name];});}
 function groupAct(k){var l=agSelected();if(!l.length)return;
   if(k==='mail'){var em=l.map(function(a){return a.email;}).filter(Boolean);openCompose();$('cTo').value=$('cFrom').value;$('cBcc').value=em.join(', ');toast(em.length+' agents added as Bcc, so nobody sees the others\' addresses');}
+  else if(k==='txeach'){txOpen(l);}
   else if(k==='sms'){var ph=l.map(function(a){return String(a.phone||'').replace(/[^\d+]/g,'');}).filter(Boolean).map(function(p){return p.length===10?'+1'+p:p;});if(!ph.length){toast('None of them have a phone number on file.');return;}if(ph.length<l.length)toast((l.length-ph.length)+' had no phone number on file');location.href='sms://open?addresses='+ph.join(',');}
   else{var txt=l.map(function(a){return k==='emails'?a.email:a.phone;}).filter(Boolean).join(k==='emails'?', ':'\n');navigator.clipboard.writeText(txt).then(function(){toast('Copied');},function(){prompt('Copy these:',txt);});}}
 
@@ -6348,6 +6355,87 @@ function gmShow(){var GMV='g13';window.GMV=GMV;var root=$('gmRoot');if(window.CC
   sc.onerror=function(){gmShow.loading=0;root.innerHTML='<div class="empty">Couldn\'t load the games. Check your connection and try again.</div>';};
   document.head.appendChild(sc);}
 window.ccToast=function(t){try{toast(t);}catch(e){}};
+
+/* ===== Text each agent separately (same sender as the Deal Tracker: the Mac mini's Messages, from Mac's own number) ===== */
+var TXQ={me:{name:'Michael Aharoni',phone:'6316128556'},blast:null,timer:null};
+function txNY(d){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d||new Date()).forEach(function(x){p[x.type]=x.value;});
+  return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+':'+p.second;}
+function txDigits(p){var d=String(p||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?d:'';}
+function txFirst(n){return String(n||'').trim().split(/\s+/)[0]||'';}
+function txBody(msg,name){return String(msg).replace(/\{first\}/gi,txFirst(name)).replace(/\{name\}/gi,String(name||'').trim());}
+function txOpen(list){
+  var ok=list.filter(function(a){return txDigits(a.phone);}),miss=list.filter(function(a){return !txDigits(a.phone);});
+  var m=$('txm');if(m)m.remove();
+  document.body.insertAdjacentHTML('beforeend','<div class="modal on" id="txm" role="dialog" aria-modal="true" aria-labelledby="txT"><div class="sheet" style="width:min(560px,100%)"><h3 class="serif" id="txT">Text each agent separately</h3>'+
+    '<p class="sub" style="margin:0 0 10px">Each agent gets their own private text from your number, (631) 612‑8556. Nobody sees anyone else.</p>'+
+    '<div class="xw-seg txvia" style="margin-bottom:10px"><button type="button" data-txvia="phone">'+ms('smartphone')+' This iPhone</button><button type="button" data-txvia="mac">'+ms('computer')+' Mac mini</button></div>'+
+    '<div id="txBody"><div class="txto"><b>'+ok.length+'</b> agent'+(ok.length===1?'':'s')+(miss.length?' <span style="color:#b42318">· '+miss.length+' without a cell number on file: '+esc(miss.slice(0,4).map(function(a){return a.name;}).join(', '))+(miss.length>4?'…':'')+'</span>':'')+'</div>'+
+    '<label style="display:block;margin:10px 0 4px;font-weight:700;font-size:13px">Message</label><textarea id="txMsg" rows="5" style="width:100%;box-sizing:border-box" placeholder="Hi {first}, …">'+esc(load('cc_tx_draft',''))+'</textarea>'+
+    '<div class="txhint">Type <b>{first}</b> and each agent sees their own first name.</div><div class="txprev" id="txPrev"></div>'+
+    '<div id="txMacB" class="btns" style="flex-wrap:wrap;gap:8px"><p class="sub" style="width:100%;margin:0">Sent by Messages on your Mac mini, about one every 3 seconds. The Mac mini needs to be on.</p><button type="button" class="pill ghost" data-close>Cancel</button><span style="flex:1"></span><button type="button" class="pill ghost" id="txTest">'+ms('person')+'Send a test to me</button><button type="button" class="pill" id="txGo"'+(ok.length?'':' disabled')+'>'+ms('send')+'Send to '+ok.length+'</button></div>'+
+    '<div id="txPhB" class="btns" style="flex-wrap:wrap;gap:8px"><p class="sub" style="width:100%;margin:0"><b>Send all</b> runs your “'+TXI.name+'” shortcut, which texts each agent one after another on its own. <b>One at a time</b> needs no setup: you tap send for each.</p><button type="button" class="pill ghost" id="txPhTest">'+ms('person')+'Test to me</button><span style="flex:1"></span><button type="button" class="pill ghost" id="txStep">One at a time</button><button type="button" class="pill" id="txAll"'+(ok.length?'':' disabled')+'>'+ms('send')+'Send all '+ok.length+'</button>'+txSetupHtml()+'</div></div></div></div>');
+  var via=function(v){save('cc_tx_via',v);document.querySelectorAll('#txm [data-txvia]').forEach(function(b){b.classList.toggle('on',b.dataset.txvia===v);});$('txMacB').style.display=v==='mac'?'':'none';$('txPhB').style.display=v==='phone'?'':'none';};
+  document.querySelectorAll('#txm [data-txvia]').forEach(function(b){b.onclick=function(){via(b.dataset.txvia);};});via(txPhoneMode());
+  var need=function(){var s=$('txMsg').value.trim();if(!s)toast('Type your message first.');return s;};
+  $('txPhTest').onclick=function(){var s=need();if(s)txShortcut([TXQ.me],s);};
+  $('txStep').onclick=function(){var s=need();if(!s)return;save('cc_tx_draft','');txStep(ok,s);};
+  $('txAll').onclick=function(){var s=need(),b=this;if(!s)return;if(!b.dataset.arm){b.dataset.arm='1';b.classList.add('arm');b.innerHTML=ms('warning')+'Tap again to text '+ok.length;setTimeout(function(){if(b.isConnected){delete b.dataset.arm;b.classList.remove('arm');b.innerHTML=ms('send')+'Send all '+ok.length;}},5000);return;}
+    save('cc_tx_draft','');txShortcut(ok,s);$('txBody').innerHTML='<p style="font-size:15px;margin:6px 0 8px"><b>Handed '+ok.length+' texts to your shortcut.</b></p><p class="sub">They go out from Messages one after another. If the shortcut didn\'t open, set it up below and tap Send all again.</p>'+txSetupHtml()+'<div class="btns"><span style="flex:1"></span><button type="button" class="pill" data-close>Done</button></div>';};
+  TXQ.list=ok;var msgEl=$('txMsg'),prev=function(){var s=msgEl.value.trim();save('cc_tx_draft',msgEl.value);$('txPrev').innerHTML=s&&ok[0]?'<small>'+esc(txFirst(ok[0].name))+' will see:</small><div>'+esc(txBody(s,ok[0].name))+'</div>':'';var g=$('txGo');if(g&&!g.dataset.arm)g.innerHTML=ms('send')+'Send to '+ok.length;};
+  msgEl.addEventListener('input',prev);prev();setTimeout(function(){msgEl.focus();},50);
+  $('txTest').onclick=function(){var s=msgEl.value.trim();if(!s){toast('Type your message first.');return;}txQueue([TXQ.me],s,'Test to me',true);};
+  $('txGo').onclick=function(){var s=msgEl.value.trim(),b=this;if(!s){toast('Type your message first.');return;}
+    if(!b.dataset.arm){b.dataset.arm='1';b.innerHTML=ms('warning')+'Tap again to text '+ok.length;b.classList.add('arm');setTimeout(function(){if(b.isConnected){delete b.dataset.arm;b.classList.remove('arm');b.innerHTML=ms('send')+'Send to '+ok.length;}},5000);return;}
+    txQueue(ok,s,ok.length===AG.rows.filter(function(a){return txDigits(a.phone);}).length?'All agents':'Selected agents',false);};
+}
+function txQueue(list,msg,aud,isTest){
+  var now=new Date(),id='T'+txNY(now).replace(/[-:T]/g,'').slice(2)+'-'+Math.random().toString(36).slice(2,6).toUpperCase()+(isTest?'-TEST':''),stamp=txNY(now);
+  var rows=list.map(function(a,i){return [id+'-'+(i+1),id,stamp,'maharoni@cbamhomes.com','mac',aud,msg,a.name,txDigits(a.phone),a.office||'',txBody(msg,a.name),'Queued','',stamp,''];});
+  var b=$('txGo'),t=$('txTest');if(b)b.disabled=true;if(t)t.disabled=true;
+  sheetApi('/values/'+encodeURIComponent('Text Queue!A:O')+':append?valueInputOption=RAW&insertDataOption=INSERT_ROWS',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({values:rows})})
+    .then(function(){if(isTest){toast('Test queued. It should reach your phone within a minute or two.');if(b)b.disabled=false;if(t)t.disabled=false;TXQ.blast={id:id,n:1,test:true};txWatch();return;}
+      save('cc_tx_draft','');TXQ.blast={id:id,n:rows.length};txWatch();})
+    .catch(function(e){if(b)b.disabled=false;if(t)t.disabled=false;toast(e&&e.nosheet?'Command Center can\'t reach the Deal Tracker sheet. Allow Google Drive access for Personal Gmail first.':'Could not queue the texts. Nothing was sent.');});
+}
+function txWatch(){clearTimeout(TXQ.timer);var B=TXQ.blast;if(!B)return;
+  sheetApi('/values/'+encodeURIComponent('Text Queue!A:M')).then(function(r){var v=(r.values||[]).filter(function(x){return x[1]===B.id;}),st={Sent:0,Failed:0,Queued:0,Sending:0},fail=[];
+    var age=Date.now()-(B.at||(B.at=Date.now()));
+    v.forEach(function(x){var s=x[11]||'Queued';if(age>45*60000&&(s==='Queued'||s==='Sending'))s='Failed';st[s]=(st[s]||0)+1;if(s==='Failed')fail.push(x);});
+    var done=st.Sent+st.Failed>=B.n,body=$('txBody');
+    if(B.test){if(st.Sent){toast('Test text sent to your phone.');TXQ.blast=null;return;}if(st.Failed){toast('The test text failed: '+((fail[0]||[])[12]||'check the Mac mini'));TXQ.blast=null;return;}TXQ.timer=setTimeout(txWatch,8000);return;}
+    if(body){var pct=Math.round((st.Sent+st.Failed)/B.n*100);
+      body.innerHTML='<div class="txprog"><span style="width:'+pct+'%"></span></div><p style="margin:10px 0 4px;font-size:15px"><b>'+st.Sent+'</b> of '+B.n+' sent'+(st.Failed?' · <b style="color:#b42318">'+st.Failed+' failed</b>':'')+'</p>'+
+        '<p class="sub" style="margin:0 0 12px">'+(done?(st.Failed?'Finished. Send the ones below yourself:':'All done.'):(age>3*60000&&!st.Sent?'Still waiting on the Mac mini. Make sure it\'s on and Messages is open.':'Sending from your Mac mini… you can close this; it keeps going.'))+'</p>'+
+        (fail.length?'<div class="txfail">'+fail.map(function(x){return '<div><span><b>'+esc(x[7])+'</b><small>'+esc(x[12]||'')+'</small></span><a class="pill ghost" href="sms:+1'+esc(x[8])+'&body='+encodeURIComponent(x[10]||'')+'">'+ms('sms')+'Text</a></div>';}).join('')+'</div>':'')+
+        '<div class="btns"><span style="flex:1"></span><button type="button" class="pill" data-close>'+(done?'Done':'Close')+'</button></div>';}
+    if(!done)TXQ.timer=setTimeout(txWatch,8000);else if(!body)toast(st.Failed?st.Failed+' texts failed. Open the Agents texting window to send them yourself.':'All '+st.Sent+' texts sent.');
+  }).catch(function(){TXQ.timer=setTimeout(txWatch,15000);});}
+
+/* ---- sending from the iPhone itself: an iPhone Shortcut sends them all, or step through one at a time ---- */
+var TXI={name:'Text Each Agent'};
+function txPhoneMode(){return load('cc_tx_via',/iPhone|iPad|Android/i.test(navigator.userAgent)?'phone':'mac');}
+function txPayload(list,msg){return list.map(function(a){return {p:'+1'+txDigits(a.phone),b:txBody(msg,a.name),n:a.name};});}
+function txShortcut(list,msg){var data=JSON.stringify(txPayload(list,msg));
+  var go=function(){location.href='shortcuts://run-shortcut?name='+encodeURIComponent(TXI.name)+'&input=clipboard';};
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(data):Promise.reject()).then(go,function(){prompt('Copy this, then run the "'+TXI.name+'" shortcut:',data);});}
+function txStep(list,msg){TXI.q=txPayload(list,msg);TXI.i=0;txStepDraw();}
+function txStepDraw(){var b=$('txBody');if(!b||!TXI.q)return;var q=TXI.q,i=TXI.i;
+  if(i>=q.length){b.innerHTML='<p style="font-size:15px;margin:6px 0 12px"><b>All '+q.length+' done.</b></p><div class="btns"><span style="flex:1"></span><button type="button" class="pill" data-close>Done</button></div>';TXI.q=null;return;}
+  var x=q[i];b.innerHTML='<div class="txprog"><span style="width:'+Math.round(i/q.length*100)+'%"></span></div><p style="margin:10px 0 2px;font-size:13px;color:var(--mute)">'+(i+1)+' of '+q.length+'</p><p style="margin:0 0 8px;font-size:17px"><b>'+esc(x.n)+'</b></p><div class="txprev"><div>'+esc(x.b)+'</div></div>'+
+    '<p class="sub" style="margin:10px 0">Tap <b>Open text</b>, hit send in Messages, then come back here. The next agent comes up on its own.</p>'+
+    '<div class="btns" style="gap:8px"><button type="button" class="pill ghost" id="txSkip">Skip</button><span style="flex:1"></span><button type="button" class="pill" id="txOpenSms">'+ms('sms')+'Open text</button></div>';
+  $('txOpenSms').onclick=function(){TXI.waiting=1;location.href='sms:'+x.p+'&body='+encodeURIComponent(x.b);};
+  $('txSkip').onclick=function(){TXI.i++;txStepDraw();};}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&TXI.waiting&&TXI.q){TXI.waiting=0;TXI.i++;setTimeout(txStepDraw,250);}});
+function txSetupHtml(){return '<details class="txsetup"><summary>'+ms('help')+'Set up the iPhone shortcut (one time, about 2 minutes)</summary><ol>'+
+  '<li>Open the <b>Shortcuts</b> app → tap <b>+</b>. Name it exactly <b>'+TXI.name+'</b>.</li>'+
+  '<li>Add <b>Get Clipboard</b>.</li>'+
+  '<li>Add <b>Get Dictionary from</b> → Clipboard.</li>'+
+  '<li>Add <b>Repeat with Each</b> → item in Dictionary.</li>'+
+  '<li>Inside the repeat, add <b>Get Dictionary Value</b> for key <b>p</b> in Repeat Item. Add another for key <b>b</b>.</li>'+
+  '<li>Still inside, add <b>Send Message</b>: message = the <b>b</b> value, recipient = the <b>p</b> value. Tap the arrow on that step and turn <b>Show When Run</b> off.</li>'+
+  '<li>Optional: add <b>Wait 2 seconds</b> inside the repeat.</li>'+
+  '<li>Save. The first time it runs, iPhone asks to allow sending messages; tap <b>Always Allow</b>.</li></ol></details>';}
 
 window.__ccok=1;
 })();
