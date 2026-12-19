@@ -1498,6 +1498,7 @@ html.tdark .gm-over{background:rgba(15,20,32,.88)}html.tdark .sd-board,html.tdar
 @media (min-width:901px){.xw-wrap .gk{display:none}}
 html.tdark .gk-k{background:#2a3447;color:#e8ecf5}html.tdark .wl-t{color:#e8ecf5;border-color:#3a4560}html.tdark .xw-clue{background:#1c2638}html.tdark .xw-li.on{background:#1c2638}
 @media (max-width:600px){.gk-k{height:46px}.gk{gap:5px;margin-top:10px}.xw-clue{margin-bottom:8px;min-height:44px}.xw-clue span{font-size:14px}}
+#v-games{overscroll-behavior:contain}.gm-root .ws-board,.gm-root .ar-board,.gm-root .sd-board,.gm-root .xw-grid,.gm-root .sl-wrap,.gm-root .gk{touch-action:manipulation}.gm-root .ws-board{touch-action:none}
 </style>
 </head>
 <body>
@@ -5123,7 +5124,7 @@ function inboxSnapSave(){try{if(filter!=='all'||folder!=='inbox'||query||!mail.l
   function topNow(t){if(window.scrollY>0)return false;for(var n=t;n&&n!==document.body;n=n.parentNode){if(n.scrollTop>0)return false;}return true;}
   function ptrReset(){y0=null;pull=0;ptr.classList.remove('vis','ready');if(!ptr.classList.contains('spin'))ptr.style.transform='';}
   document.addEventListener('touchcancel',ptrReset,{passive:true});document.addEventListener('visibilitychange',ptrReset);
-  document.addEventListener('touchstart',function(ev){if(!PHONE||ev.touches.length!==1||current==='tracker'||(current==='chat'&&ev.target.closest&&ev.target.closest('#convo'))||document.body.classList.contains('replyopen')||document.querySelector('.modal.on,#ed.on,#reader2.on,.moresheet.on'))return;y0=topNow(ev.target)?ev.touches[0].clientY:null;pull=0;},{passive:true});
+  document.addEventListener('touchstart',function(ev){if(!PHONE||ev.touches.length!==1||current==='tracker'||current==='games'||(current==='chat'&&ev.target.closest&&ev.target.closest('#convo'))||document.body.classList.contains('replyopen')||document.querySelector('.modal.on,#ed.on,#reader2.on,.moresheet.on'))return;y0=topNow(ev.target)?ev.touches[0].clientY:null;pull=0;},{passive:true});
   document.addEventListener('touchmove',function(ev){if(y0===null)return;pull=ev.touches[0].clientY-y0;if(pull<=0){ptr.style.transform='';ptr.classList.remove('vis');return;}
     var d=Math.min(pull*.5,80);ptr.classList.add('vis');ptr.style.transform='translate(-50%,'+d+'px) rotate('+(d*4)+'deg)';ptr.classList.toggle('ready',d>=60);},{passive:true});
   document.addEventListener('touchend',function(){if(y0===null)return;var go2=pull*.5>=60;y0=null;ptr.classList.remove('ready');
@@ -6316,7 +6317,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){VER
 setInterval(function(){if(!document.hidden)verCheck();},15*60000);
 
 /* ===== Games (Arrows, Sudoku, Word Search, Solitaire) — code lives in games.js, loaded the first time ===== */
-var GMV='g8';window.GMV=GMV;
+var GMV='g9';window.GMV=GMV;
 function gmShow(){var root=$('gmRoot');if(window.CCGames){window.CCGames.mount(root);return;}
   if(gmShow.loading)return;gmShow.loading=1;var sc=document.createElement('script');sc.src='/hub/games.js?v='+GMV;
   sc.onload=function(){gmShow.loading=0;if(window.CCGames)window.CCGames.mount(root);};

@@ -133,7 +133,7 @@ function sudoku(st){
     else if(a==='new'){if(S&&!done()&&!confirm('Start a new puzzle? This one will be lost.'))return;stopTimer();sv('save_sudoku',null);sudoku(null);}
     else common(t);};
   ROOT.onkeydown=null;
-  document.onkeydown=function(ev){if(!ROOT||!ROOT.querySelector('.sd-board'))return;var k=ev.key;
+  document.onkeydown=function(ev){if(!keysOn()||!ROOT.querySelector('.sd-board'))return;var k=ev.key;
     if(/^[1-9]$/.test(k)){put(+k);ev.preventDefault();}
     else if(k==='Backspace'||k==='Delete'||k==='0'){var e=ROOT.querySelector('[data-sd="erase"]');e&&e.click();ev.preventDefault();}
     else if(/^Arrow/.test(k)&&S.sel>=0){var r=Math.floor(S.sel/9),c=S.sel%9;if(k==='ArrowUp')r=(r+8)%9;if(k==='ArrowDown')r=(r+1)%9;if(k==='ArrowLeft')c=(c+8)%9;if(k==='ArrowRight')c=(c+1)%9;S.sel=r*9+c;draw();ev.preventDefault();}
@@ -317,7 +317,7 @@ function wordle(){
       var grid=S.rows.map(function(w){return score(w,S.ans).map(function(x){return ['⬜','🟨','🟩'][x];}).join('');}).join('\n');
       ROOT.querySelector('.wl-wrap').insertAdjacentHTML('beforeend','<div class="gm-over'+(won?' win':'')+'"><b>'+(won?['Genius!','Magnificent!','Impressive!','Splendid!','Great!','Phew!'][S.rows.length-1]:'The word was '+S.ans.toUpperCase())+'</b><p>'+(won?'Solved in '+S.rows.length+'/6':'Better luck next time')+'</p>'+wlStatsHtml()+
         '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="gm-btn" data-wl="free">Play Unlimited</button><button type="button" class="gm-btn ghost" data-wl="copy">Copy result</button></div></div>');
-      S._grid='Word Guess '+(S.mode==='daily'?'#'+(today+1):'')+' '+(won?S.rows.length:'X')+'/6\n\n'+grid;}
+      S._grid='Word Guess '+(S.mode==='daily'?'#'+Math.max(1,today+1):'')+' '+(won?S.rows.length:'X')+'/6\n\n'+grid;}
     function key(k){if(done())return;if(k==='Enter'){if(S.cur.length<5){S.shake=1;toast('Not enough letters');draw();return;}
         if(!OK.has(S.cur)){S.shake=1;toast('Not in word list');buzz();draw();return;}S.rows.push(S.cur);S.cur='';sv('save_wordle',S);draw();return;}
       if(k==='Backspace'){S.cur=S.cur.slice(0,-1);draw();return;}if(/^[a-z]$/i.test(k)&&S.cur.length<5){S.cur+=k.toLowerCase();draw();}}
@@ -327,7 +327,7 @@ function wordle(){
         if(t.dataset.wl==='free'){S=newGame('free');play();return;}
         if(t.dataset.wl==='copy'){try{navigator.clipboard.writeText(S._grid);toast('Result copied');}catch(e){}return;}
         common(t);};
-      document.onkeydown=function(ev){if(!ROOT.querySelector('.wl-board')||ev.metaKey||ev.ctrlKey||ev.altKey)return;if(ev.key==='Enter'||ev.key==='Backspace'||/^[a-z]$/i.test(ev.key)){ev.preventDefault();key(ev.key);}};
+      document.onkeydown=function(ev){if(!keysOn()||!ROOT.querySelector('.wl-board')||ev.metaKey||ev.ctrlKey||ev.altKey)return;if(ev.key==='Enter'||ev.key==='Backspace'||/^[a-z]$/i.test(ev.key)){ev.preventDefault();key(ev.key);}};
       draw();}
   }).catch(function(){ROOT.innerHTML=bar('Word Guess')+'<div class="empty">Couldn\'t load the word list. Check your connection and try again.</div>';ROOT.onclick=function(ev){var t=ev.target.closest('button');if(t)common(t);};});
 }
@@ -417,7 +417,7 @@ function crossword(){
         var j=i+step;if(j>=0&&j<cs.length)S.sel=cs[j];}
       function jump(d){var i=X.P.indexOf(curWord());var n=X.P[(i+d+X.P.length)%X.P.length];S.dir=n.dir;var cs=cells(n),e=cs.filter(function(x){return !S.cur[x[0]][x[1]];})[0]||cs[0];S.sel=e;}
       function type(L){var r=S.sel[0],c=S.sel[1];S.cur[r][c]=L;delete S.bad[r+','+c];var w=curWord(),cs=cells(w),i=cs.findIndex(function(x){return x[0]===r&&x[1]===c;});
-        var nx=cs.slice(i+1).filter(function(x){return !S.cur[x[0]][x[1]];})[0];if(nx)S.sel=nx;else if(i===cs.length-1||cs.every(function(x){return S.cur[x[0]][x[1]];})){if(cs.every(function(x){return S.cur[x[0]][x[1]];}))jump(1);}else move(1);
+        var nx=cs.slice(i+1).filter(function(x){return !S.cur[x[0]][x[1]];})[0]||cs.filter(function(x){return !S.cur[x[0]][x[1]];})[0];if(nx)S.sel=nx;else if(i<cs.length-1)move(1);else jump(1);
         sv('save_xw',S);draw();}
       function back(){var r=S.sel[0],c=S.sel[1];if(S.cur[r][c]){S.cur[r][c]='';}else{move(-1);S.cur[S.sel[0]][S.sel[1]]='';}sv('save_xw',S);draw();}
       function key(k){if(k==='Enter'){jump(1);draw();return;}if(k==='Backspace'){back();return;}if(/^[a-z]$/i.test(k))type(k.toUpperCase());}
@@ -433,7 +433,7 @@ function crossword(){
         if(a==='revw'){cells(curWord()).forEach(function(x){S.cur[x[0]][x[1]]=X.sol[x[0]][x[1]];S.rev[x[0]+','+x[1]]=1;});sv('save_xw',S);draw();return;}
         if(a==='new'){if(!solved()&&!ROOT.querySelector('.gm-over')&&!confirm('Start a new crossword? This one will be lost.'))return;stopTimer();sv('save_xw',null);S=null;pick();return;}
         common(t);};
-      document.onkeydown=function(ev){if(!ROOT.querySelector('.xw-grid')||ev.metaKey||ev.ctrlKey||ev.altKey)return;var k=ev.key;
+      document.onkeydown=function(ev){if(!keysOn()||!ROOT.querySelector('.xw-grid')||ev.metaKey||ev.ctrlKey||ev.altKey)return;var k=ev.key;
         if(/^Arrow/.test(k)){var d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];var nd=d[0]?'d':'a';if(S.dir!==nd&&wordAt(S.sel[0],S.sel[1],nd)){S.dir=nd;}else{var r=S.sel[0]+d[0],c=S.sel[1]+d[1];while(r>=0&&c>=0&&r<X.rows&&c<X.cols&&!X.sol[r][c]){r+=d[0];c+=d[1];}if(r>=0&&c>=0&&r<X.rows&&c<X.cols)S.sel=[r,c];}draw();ev.preventDefault();return;}
         if(k==='Tab'){jump(ev.shiftKey?-1:1);draw();ev.preventDefault();return;}
         if(k===' '){var o=S.dir==='a'?'d':'a';if(wordAt(S.sel[0],S.sel[1],o)){S.dir=o;draw();}ev.preventDefault();return;}
@@ -442,10 +442,13 @@ function crossword(){
   }).catch(function(){ROOT.innerHTML=bar('Crossword')+'<div class="empty">Couldn\'t load the clues. Check your connection and try again.</div>';ROOT.onclick=function(ev){var t=ev.target.closest('button');if(t)common(t);};});
 }
 
+function keysOn(){if(!ROOT||!ROOT.offsetParent)return false;var a=document.activeElement;if(a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return false;if(document.querySelector('.modal.on'))return false;return true;}
 function common(t){if(t.hasAttribute('data-gback')){document.onkeydown=null;ROOT.onpointerdown=ROOT.onpointermove=ROOT.onpointerup=null;home();bindHome();return;}}
-function bindHome(){ROOT.onclick=function(ev){var t=ev.target.closest('button');if(!t)return;var g=t.dataset.gopen;if(!g)return;open(g);};}
+function bindHome(){try{localStorage.setItem('ccg_open','');}catch(e){}ROOT.onclick=function(ev){var t=ev.target.closest('button');if(!t)return;var g=t.dataset.gopen;if(!g)return;open(g);};}
 function open(g){document.onkeydown=null;ROOT.onpointerdown=ROOT.onpointermove=ROOT.onpointerup=null;
   if(g==='arrows')arrows();else if(g==='sudoku')sudoku();else if(g==='words')words();else if(g==='solitaire')solitaire();else if(g==='wordle')wordle();else if(g==='crossword')crossword();
-  try{localStorage.setItem('ccg_last',g);}catch(e){}}
-window.CCGames={mount:function(root){ROOT=root;if(!ROOT.dataset.ready){ROOT.dataset.ready='1';home();bindHome();}},stop:function(){stopTimer();}};
+  try{localStorage.setItem('ccg_last',g);localStorage.setItem('ccg_open',g);}catch(e){}}
+window.CCGames={mount:function(root){ROOT=root;if(!ROOT.dataset.ready){ROOT.dataset.ready='1';var g0='';try{g0=localStorage.getItem('ccg_open')||'';}catch(e){}
+    var has={arrows:1,sudoku:ld('save_sudoku',null),words:ld('save_words',null),solitaire:ld('save_solitaire',null),wordle:ld('save_wordle',null),crossword:ld('save_xw',null)};
+    if(g0&&has[g0]){open(g0);}else{home();bindHome();}}},stop:function(){stopTimer();}};
 })();
