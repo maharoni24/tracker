@@ -178,7 +178,7 @@ function words(st){
     S.found.forEach(function(w,i){var p=S.pos[w];h+='<line x1="'+(p[1]+.5)+'" y1="'+(p[0]+.5)+'" x2="'+(p[3]+.5)+'" y2="'+(p[2]+.5)+'" stroke="'+COLS[i%COLS.length]+'" stroke-width=".78" stroke-linecap="round" opacity=".75"/>';});
     if(extra)h+='<line x1="'+(extra[1]+.5)+'" y1="'+(extra[0]+.5)+'" x2="'+(extra[3]+.5)+'" y2="'+(extra[2]+.5)+'" stroke="#0b1f4d" stroke-width=".7" stroke-linecap="round" opacity=".28"/>';
     svg.innerHTML=h;}
-  function cellAt(x,y){var b=ROOT.querySelector('.ws-board');if(!b)return null;var R=b.getBoundingClientRect(),c=Math.floor((x-R.left)/R.width*S.size),r=Math.floor((y-R.top)/R.height*S.size);if(r<0||c<0||r>=S.size||c>=S.size)return null;return [r,c];}
+  function cellAt(x,y){var b=ROOT.querySelector('.ws-board');if(!b)return null;var R=b.getBoundingClientRect(),P=8,c=Math.floor((x-R.left-P)/(R.width-2*P)*S.size),r=Math.floor((y-R.top-P)/(R.height-2*P)*S.size);if(r<0||c<0||r>=S.size||c>=S.size)return null;return [r,c];}
   function snap(a,b){var dr=b[0]-a[0],dc=b[1]-a[1],adr=Math.abs(dr),adc=Math.abs(dc);
     if(adr&&adc&&adr!==adc){if(adr>adc*2)dc=0;else if(adc>adr*2)dr=0;else{var m=Math.max(adr,adc);dr=Math.sign(dr)*m;dc=Math.sign(dc)*m;}}
     var r2=a[0]+dr,c2=a[1]+dc;r2=Math.max(0,Math.min(S.size-1,r2));c2=Math.max(0,Math.min(S.size-1,c2));
@@ -234,6 +234,7 @@ function solitaire(st){
     S.moves++;return true;}
   function auto(src){var P=pick(src),c=P.cards[0];if(!c)return false;
     if(P.cards.length===1)for(var i=0;i<4;i++)if(canFound(c,i))return moveTo(src,'f'+i);
+    if(src[0]==='t'&&P.k>0){var par=S.tab[P.ci][P.k-1];if(par.up&&red(par)!==red(c)&&par.r===c.r+1)return false;} // already sitting on a good card: moving it gains nothing
     var order=[0,1,2,3,4,5,6].filter(function(i){return S.tab[i].length;}).concat([0,1,2,3,4,5,6].filter(function(i){return !S.tab[i].length;}));
     for(var j=0;j<order.length;j++){var ti=order[j];if(src[0]==='t'&&+src.slice(1).split(':')[0]===ti)continue;
       if(c.r===13&&!S.tab[ti].length&&src[0]==='t'&&P.k===0)continue; // king already at bottom of a column
