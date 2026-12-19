@@ -1517,6 +1517,7 @@ html.tdark .ar2-s polyline{stroke:#e8ecf5}html.tdark .ar2-s polygon{fill:#e8ecf5
 #txGo.arm{background:#b42318;border-color:#b42318}.txprog{height:8px;border-radius:4px;background:#e6eaf2;overflow:hidden}.txprog span{display:block;height:100%;background:#2e9e5b;transition:width .4s}
 .txvia button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.txvia .ms{font-size:18px}#txAll.arm{background:#b42318;border-color:#b42318}.txsetup{width:100%;margin-top:6px;font-size:13.5px}.txsetup summary{cursor:pointer;font-weight:700;color:#2e5bba;display:flex;align-items:center;gap:6px;list-style:none}.txsetup ol{margin:8px 0 0;padding-left:20px;line-height:1.55}
 .txfail{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto;margin-bottom:10px}.txfail>div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.txfail span{flex:1;min-width:0}.txfail small{display:block;color:var(--mute);font-size:12px}
+#txm .sheet{position:relative}.txx{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
 </style>
 </head>
 <body>
@@ -6366,14 +6367,14 @@ function txBody(msg,name){return String(msg).replace(/\{first\}/gi,txFirst(name)
 function txOpen(list){
   var ok=list.filter(function(a){return txDigits(a.phone);}),miss=list.filter(function(a){return !txDigits(a.phone);});
   var m=$('txm');if(m)m.remove();
-  document.body.insertAdjacentHTML('beforeend','<div class="modal on" id="txm" role="dialog" aria-modal="true" aria-labelledby="txT"><div class="sheet" style="width:min(560px,100%)"><h3 class="serif" id="txT">Text each agent separately</h3>'+
+  document.body.insertAdjacentHTML('beforeend','<div class="modal on" id="txm" role="dialog" aria-modal="true" aria-labelledby="txT"><div class="sheet" style="width:min(560px,100%)"><button type="button" class="txx" data-close aria-label="Close">'+ms('close')+'</button><h3 class="serif" id="txT" style="padding-right:40px">Text each agent separately</h3>'+
     '<p class="sub" style="margin:0 0 10px">Each agent gets their own private text from your number, (631) 612‑8556. Nobody sees anyone else.</p>'+
     '<div class="xw-seg txvia" style="margin-bottom:10px"><button type="button" data-txvia="phone">'+ms('smartphone')+' This iPhone</button><button type="button" data-txvia="mac">'+ms('computer')+' Mac mini</button></div>'+
     '<div id="txBody"><div class="txto"><b>'+ok.length+'</b> agent'+(ok.length===1?'':'s')+(miss.length?' <span style="color:#b42318">· '+miss.length+' without a cell number on file: '+esc(miss.slice(0,4).map(function(a){return a.name;}).join(', '))+(miss.length>4?'…':'')+'</span>':'')+'</div>'+
     '<label style="display:block;margin:10px 0 4px;font-weight:700;font-size:13px">Message</label><textarea id="txMsg" rows="5" style="width:100%;box-sizing:border-box" placeholder="Hi {first}, …">'+esc(load('cc_tx_draft',''))+'</textarea>'+
     '<div class="txhint">Type <b>{first}</b> and each agent sees their own first name.</div><div class="txprev" id="txPrev"></div>'+
     '<div id="txMacB" class="btns" style="flex-wrap:wrap;gap:8px"><p class="sub" style="width:100%;margin:0">Sent by Messages on your Mac mini, about one every 3 seconds. The Mac mini needs to be on.</p><button type="button" class="pill ghost" data-close>Cancel</button><span style="flex:1"></span><button type="button" class="pill ghost" id="txTest">'+ms('person')+'Send a test to me</button><button type="button" class="pill" id="txGo"'+(ok.length?'':' disabled')+'>'+ms('send')+'Send to '+ok.length+'</button></div>'+
-    '<div id="txPhB" class="btns" style="flex-wrap:wrap;gap:8px"><p class="sub" style="width:100%;margin:0"><b>Send all</b> runs your “'+TXI.name+'” shortcut, which texts each agent one after another on its own. <b>One at a time</b> needs no setup: you tap send for each.</p><button type="button" class="pill ghost" id="txPhTest">'+ms('person')+'Test to me</button><span style="flex:1"></span><button type="button" class="pill ghost" id="txStep">One at a time</button><button type="button" class="pill" id="txAll"'+(ok.length?'':' disabled')+'>'+ms('send')+'Send all '+ok.length+'</button>'+txSetupHtml()+'</div></div></div></div>');
+    '<div id="txPhB" class="btns" style="flex-wrap:wrap;gap:8px"><button type="button" class="pill ghost" data-close style="order:9">Cancel</button><p class="sub" style="width:100%;margin:0"><b>Send all</b> runs your “'+TXI.name+'” shortcut, which texts each agent one after another on its own. <b>One at a time</b> needs no setup: you tap send for each.</p><button type="button" class="pill ghost" id="txPhTest">'+ms('person')+'Test to me</button><span style="flex:1"></span><button type="button" class="pill ghost" id="txStep">One at a time</button><button type="button" class="pill" id="txAll"'+(ok.length?'':' disabled')+'>'+ms('send')+'Send all '+ok.length+'</button>'+txSetupHtml()+'</div></div></div></div>');
   var via=function(v){save('cc_tx_via',v);document.querySelectorAll('#txm [data-txvia]').forEach(function(b){b.classList.toggle('on',b.dataset.txvia===v);});$('txMacB').style.display=v==='mac'?'':'none';$('txPhB').style.display=v==='phone'?'':'none';};
   document.querySelectorAll('#txm [data-txvia]').forEach(function(b){b.onclick=function(){via(b.dataset.txvia);};});via(txPhoneMode());
   var need=function(){var s=$('txMsg').value.trim();if(!s)toast('Type your message first.');return s;};
@@ -6427,15 +6428,16 @@ function txStepDraw(){var b=$('txBody');if(!b||!TXI.q)return;var q=TXI.q,i=TXI.i
   $('txOpenSms').onclick=function(){TXI.waiting=1;location.href='sms:'+x.p+'&body='+encodeURIComponent(x.b);};
   $('txSkip').onclick=function(){TXI.i++;txStepDraw();};}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&TXI.waiting&&TXI.q){TXI.waiting=0;TXI.i++;setTimeout(txStepDraw,250);}});
-function txSetupHtml(){return '<details class="txsetup"><summary>'+ms('help')+'Set up the iPhone shortcut (one time, about 2 minutes)</summary><ol>'+
-  '<li>Open the <b>Shortcuts</b> app → tap <b>+</b>. Name it exactly <b>'+TXI.name+'</b>.</li>'+
-  '<li>Add <b>Get Clipboard</b>.</li>'+
-  '<li>Add <b>Get Dictionary from</b> → Clipboard.</li>'+
-  '<li>Add <b>Repeat with Each</b> → item in Dictionary.</li>'+
-  '<li>Inside the repeat, add <b>Get Dictionary Value</b> for key <b>p</b> in Repeat Item. Add another for key <b>b</b>.</li>'+
-  '<li>Still inside, add <b>Send Message</b>: message = the <b>b</b> value, recipient = the <b>p</b> value. Tap the arrow on that step and turn <b>Show When Run</b> off.</li>'+
-  '<li>Optional: add <b>Wait 2 seconds</b> inside the repeat.</li>'+
-  '<li>Save. The first time it runs, iPhone asks to allow sending messages; tap <b>Always Allow</b>.</li></ol></details>';}
+function txSetupHtml(){return '<details class="txsetup"><summary>'+ms('help')+'Set up the iPhone shortcut (one time)</summary><ol>'+
+  '<li>Open the <b>Shortcuts</b> app. On the <b>Shortcuts</b> tab, tap <b>+</b> (top right).</li>'+
+  '<li>Tap the title at the top (it says <b>New Shortcut</b>) → <b>Rename</b> → type <b>'+TXI.name+'</b> → Done.</li>'+
+  '<li>In the <b>Search Actions</b> bar at the bottom, type <b>dictionary</b> and tap <b>Get Dictionary from Input</b>. Tap the blue <b>Input</b> word → <b>Clipboard</b>.</li>'+
+  '<li>Search <b>repeat</b> and tap <b>Repeat with Each</b>.</li>'+
+  '<li>Search <b>send message</b> and tap <b>Send Message</b>. It must sit between <b>Repeat</b> and <b>End Repeat</b>; drag it there if it landed below.</li>'+
+  '<li>In Send Message, tap <b>Message</b> → <b>Repeat Item</b>. Tap the blue <b>Repeat Item</b> you just added → <b>Value for key</b>… type <b>b</b>.</li>'+
+  '<li>Tap <b>Recipients</b> → <b>Repeat Item</b>, tap it → type key <b>p</b>.</li>'+
+  '<li>Tap the arrow on Send Message and turn <b>Show When Run</b> off. Tap <b>Done</b>.</li>'+
+  '<li>Back here, tap <b>Test to me</b>. When the iPhone asks, choose <b>Always Allow</b>.</li></ol><p class="sub" style="margin:6px 0 0">Stuck? Send Claude a screenshot of your Shortcuts screen.</p></details>';}
 
 window.__ccok=1;
 })();
