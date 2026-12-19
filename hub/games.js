@@ -46,9 +46,12 @@ function arrGen(level){
   var inB=function(r,c){return r>=0&&c>=0&&r<n&&c<n;};
   var rayClear=function(r,c,d){var v=DV[d];r+=v[0];c+=v[1];while(inB(r,c)){if(own[r][c]>=0)return false;r+=v[0];c+=v[1];}return true;};
   var onRay=function(r,c,hr,hc,d){var v=DV[d];if(v[0]===0)return r===hr&&(v[1]>0?c>hc:c<hc);return c===hc&&(v[0]>0?r>hr:r<hr);};
-  var target=Math.round(n*n*.9),filled=0,fails=0;
-  while(filled<target&&fails<n*n*6){
-    var hr=rnd(n),hc=rnd(n);if(own[hr][hc]>=0){fails++;continue;}
+  var target=Math.round(n*n*.92),filled=0,fails=0,sweep=null;
+  while(filled<target&&(fails<n*n*4||sweep===null||sweep.length)){
+    var hr,hc;
+    if(fails>=n*n*4){if(sweep===null){sweep=[];for(i=0;i<n;i++)for(j=0;j<n;j++)if(own[i][j]<0)sweep.push([i,j]);shuffle(sweep);}if(!sweep.length)break;var sp=sweep.pop();hr=sp[0];hc=sp[1];}
+    else{hr=rnd(n);hc=rnd(n);}
+    if(own[hr][hc]>=0){fails++;continue;}
     var ds=shuffle(DK.slice()).filter(function(d){return rayClear(hr,hc,d);});if(!ds.length){fails++;continue;}
     var d=ds[0],v=DV[d],br=hr-v[0],bc=hc-v[1];
     if(!inB(br,bc)||own[br][bc]>=0){fails++;continue;}
@@ -56,7 +59,7 @@ function arrGen(level){
     var want=2+rnd(maxLen-1),cr=br,cc=bc,pd=[-v[0],-v[1]];
     while(cells.length<want){var opts=[[pd[0],pd[1]],[pd[0],pd[1]],[pd[1],pd[0]],[-pd[1],-pd[0]]].filter(function(s){var r=cr+s[0],c=cc+s[1];return inB(r,c)&&own[r][c]<0&&!used[r+','+c]&&!onRay(r,c,hr,hc,d);});
       if(!opts.length)break;var s=opts[rnd(opts.length)];cr+=s[0];cc+=s[1];pd=s;cells.push([cr,cc]);used[cr+','+cc]=1;}
-    var id=snakes.length;cells.forEach(function(x){own[x[0]][x[1]]=id;});snakes.push({d:d,cells:cells.reverse()});filled+=cells.length;fails=0;
+    var id=snakes.length;cells.forEach(function(x){own[x[0]][x[1]]=id;});snakes.push({d:d,cells:cells.reverse()});filled+=cells.length;if(sweep===null)fails=0;
   }
   return {n:n,snakes:snakes,gone:[],level:level,lives:3,start:Date.now(),hints:0};
 }
