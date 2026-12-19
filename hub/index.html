@@ -6315,7 +6315,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){VER
 setInterval(function(){if(!document.hidden)verCheck();},15*60000);
 
 /* ===== Games (Arrows, Sudoku, Word Search, Solitaire) — code lives in games.js, loaded the first time ===== */
-var GMV='g6';window.GMV=GMV;
+var GMV='g7';window.GMV=GMV;
 function gmShow(){var root=$('gmRoot');if(window.CCGames){window.CCGames.mount(root);return;}
   if(gmShow.loading)return;gmShow.loading=1;var sc=document.createElement('script');sc.src='/hub/games.js?v='+GMV;
   sc.onload=function(){gmShow.loading=0;if(window.CCGames)window.CCGames.mount(root);};

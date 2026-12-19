@@ -388,7 +388,7 @@ function crossword(){
         themes.map(function(t){return '<button type="button" class="gm-btn wide" data-xnew="'+esc(t)+'">'+esc(t)+'</button>';}).join('')+'</div>';
       ROOT.onclick=function(ev){var t=ev.target.closest('button');if(!t)return;
         if(t.dataset.xsz){sv('xw_size',t.dataset.xsz);pick();return;}
-        if(t.dataset.xnew){var full=ld('xw_size','mini')==='full',bank=xwParse(t.dataset.xnew),X=xwBuild(bank,full?16:8,full?15:9);
+        if(t.dataset.xnew){var full=ld('xw_size','mini')==='full',bank=xwParse(t.dataset.xnew),X=xwBuild(bank,full?22:9,full?15:9);
           S={theme:t.dataset.xnew,size:full?'full':'mini',X:X,cur:X.sol.map(function(r){return r.map(function(){return '';});}),bad:{},rev:{},sel:null,dir:'a',secs:0};
           var f=X.P[0];S.sel=[f.r,f.col];S.dir=f.dir;recordPlay('crossword');sv('save_xw',S);play();return;}
         common(t);};}
