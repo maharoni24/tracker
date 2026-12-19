@@ -3458,7 +3458,7 @@ function driveItems(){
   return DR.files.filter(function(f){return f.mimeType!==FOLDER;}).map(function(f){var tr=f.trashed;
     return {acct:acct,name:f.name+(gExport(f)?'':''),mime:f.mimeType,size:f.size,sub:meta(acct).name+' Drive',open:f.webViewLink?drAuth(f.webViewLink):'',f:f,
       get:function(){return driveGet(acct,f);},
-      actions:tr?[{k:'restore',icon:'restore_from_trash',label:'Restore',run:function(it){driveAct('restore',it.f);closePreview();}}]:[{k:'share',icon:'person_add',label:'Share',run:function(it){openShare(it.f);}},{k:'trash',icon:'delete',label:'Delete',run:function(it){driveAct('trash',it.f);closePreview();}}]};});
+      actions:tr?[{k:'restore',icon:'restore_from_trash',label:'Restore',run:function(it){driveAct('restore',it.f);closePreview();}}]:(kindOf(f.mimeType)?[{k:'edit',icon:'edit',label:'Edit',run:function(it){closePreview();openEditor(acct,it.f);}}]:[]).concat([{k:'share',icon:'person_add',label:'Share',run:function(it){openShare(it.f);}},{k:'trash',icon:'delete',label:'Delete',run:function(it){driveAct('trash',it.f);closePreview();}}])};});
 }
 function driveOpen(f){
   if(f.mimeType===FOLDER){if(DR.q||DR.view==='recent'||DR.view==='starred'){DR.view='my';DR.q='';DR.stack=[{id:'root',name:'My Drive'},{id:f.id,name:f.name}];renderDriveSide();}else DR.stack.push({id:f.id,name:f.name});driveList();return;}
