@@ -1547,6 +1547,19 @@ table.sg thead th.cn{left:0;z-index:3;position:sticky}
 @media (max-width:900px){.pvbody{padding:0 0 calc(env(safe-area-inset-bottom,0px))}.pvdoc,.pvsheet{border-radius:0}.pvbody iframe{border-radius:0}}
 .pvbar .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.pvbar{gap:4px;padding-left:8px;padding-right:8px}.pvbar .pvtxt{padding:0 10px}.pvbar .t b{font-size:14px}}
+#compose .chead{display:flex;align-items:center;gap:10px;position:sticky;top:-22px;margin:-22px -22px 0;padding:16px 14px 8px 22px;background:#fff;z-index:3;border-radius:22px 22px 0 0}
+#compose .chead h3{flex:1;margin:0}
+#compose .cx{width:40px;height:40px;border:0;border-radius:50%;background:var(--bg,#eef1f7);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+#cForm .btns{flex-wrap:wrap;align-items:center;position:sticky;bottom:-22px;margin:0 -22px -22px;padding:10px 22px 14px;background:#fff;border-top:1px solid #eef1f6;z-index:3}
+#cForm .cbrk{display:none}
+#compose .sigbox iframe{pointer-events:none}
+@media (max-width:900px){
+ #cForm .cbrk{display:block;flex-basis:100%;height:0}
+ #cForm .btns{justify-content:flex-end;row-gap:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ #cForm #cDrive{margin-right:0!important}
+ #cForm .rted{max-height:none}
+}
+html.tdark #compose .chead,html.tdark #cForm .btns{background:var(--card)}
 </style>
 </head>
 <body>
@@ -1805,7 +1818,7 @@ table.sg thead th.cn{left:0;z-index:3;position:sticky}
 </div>
 <div class="modal" id="compose" role="dialog" aria-modal="true" aria-labelledby="cTitle">
   <form class="sheet" id="cForm">
-    <h3 class="serif" id="cTitle">New email</h3>
+    <div class="chead"><h3 class="serif" id="cTitle">New email</h3><button type="button" class="cx" id="cX" title="Close (keeps your draft)" aria-label="Close"><span class="ms">close</span></button></div>
     <div class="schedbar" id="cSched" style="display:none"></div>
     <label>From<select id="cFrom"></select></label>
     <label style="position:relative">To<textarea id="cTo" class="growta" rows="1" placeholder="name@example.com, another@example.com" required autocomplete="off"></textarea><div class="acl" id="cToList"></div></label>
@@ -1815,7 +1828,7 @@ table.sg thead th.cn{left:0;z-index:3;position:sticky}
     <label>Message<textarea id="cBody"></textarea></label>
     <div class="sigbox" id="cSigBox"><label class="sigtog"><input type="checkbox" id="cSigOn" checked> Add my Gmail signature</label><iframe id="cSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>
     <div class="files" id="cFiles"></div>
-    <div class="btns"><select id="cNudge" class="nudgesel" title="Remind me if nobody replies" aria-label="Remind me if nobody replies"><option value="">No reply nudge</option><option value="1">Nudge if no reply in 1 day</option><option value="2">… in 2 days</option><option value="3">… in 3 days</option><option value="7">… in 1 week</option></select><button type="button" class="emoins" data-emoins="cBody" title="Insert emoji" aria-label="Insert emoji"><span class="ms">mood</span></button><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach files<input type="file" id="cPick" multiple class="sr"></label><button type="button" class="attach" id="cTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button type="button" class="attach" id="cDrive" style="margin-right:auto"><span class="ms" style="font-size:18px">add_to_drive</span>Drive</button><button type="button" class="pill ghost" id="cDiscard">Discard</button><button type="button" class="pill ghost" id="cDraft">Save draft</button><button type="button" class="pill ghost" id="cSchedule" title="Schedule send"><span class="ms" style="font-size:18px;vertical-align:-4px">schedule_send</span></button><button class="pill dark" type="submit" id="cSend">Send</button></div>
+    <div class="btns"><select id="cNudge" class="nudgesel" title="Remind me if nobody replies" aria-label="Remind me if nobody replies"><option value="">No reply nudge</option><option value="1">Nudge if no reply in 1 day</option><option value="2">… in 2 days</option><option value="3">… in 3 days</option><option value="7">… in 1 week</option></select><button type="button" class="emoins" data-emoins="cBody" title="Insert emoji" aria-label="Insert emoji"><span class="ms">mood</span></button><label class="attach"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7L14 4.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5"/></svg>Attach files<input type="file" id="cPick" multiple class="sr"></label><button type="button" class="attach" id="cTpl"><span class="ms" style="font-size:18px">article</span>Saved replies</button><button type="button" class="attach" id="cDrive" style="margin-right:auto"><span class="ms" style="font-size:18px">add_to_drive</span>Drive</button><span class="cbrk" aria-hidden="true"></span><button type="button" class="pill ghost" id="cDiscard">Discard</button><button type="button" class="pill ghost" id="cDraft">Save draft</button><button type="button" class="pill ghost" id="cSchedule" title="Schedule send"><span class="ms" style="font-size:18px;vertical-align:-4px">schedule_send</span></button><button class="pill dark" type="submit" id="cSend">Send</button></div>
   </form>
 </div>
 <div class="modal" id="evm" role="dialog" aria-modal="true" aria-labelledby="eTitle">
@@ -6542,6 +6555,11 @@ function pvXlsx(X,wb){
     if(grid.length)grid[0].forEach(function(x){if(x)x.st='font-weight:700;';});
     return sgTable(grid,{widths:widths});});
 }
+
+// ✕ on the email window: keeps what you wrote as a draft, then closes
+document.addEventListener('click',function(ev){if(!(ev.target.closest&&ev.target.closest('#cX')))return;
+  var b=$('cBody'),txt=((b&&b.value)||'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').trim(),has=($('cTo').value||'').trim()||($('cSubj').value||'').trim()||txt||(composeFiles&&composeFiles.length);
+  if(has){$('cDraft').click();}else{$('compose').classList.remove('on');composeDraft=null;composeFiles=[];}});
 
 window.__ccok=1;
 })();
