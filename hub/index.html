@@ -1877,7 +1877,7 @@ function askLock(force){
     });
   });
 }
-function lockNow(){if(!LOCK.on||(LOCK.kind==='key'&&!LOCK.cred)||locked)return;locked=true;$('lockErr').textContent='';lockBtns();$('lockScr').classList.add('on');document.querySelectorAll('.modal.on').forEach(function(m){if(m.id!=='lockScr')m.classList.remove('on');});}
+function lockNow(){if(!LOCK.on||(LOCK.kind==='key'&&!LOCK.cred)||locked)return;locked=true;try{localStorage.setItem('cc_lastact','0');}catch(e){}$('lockErr').textContent='';lockBtns();$('lockScr').classList.add('on');document.querySelectorAll('.modal.on').forEach(function(m){if(m.id!=='lockScr')m.classList.remove('on');});}
 function lockBtns(){var pin=LOCK.kind==='pin'&&LOCK.pin,k=LOCK.kind==='key'||(pin&&!!LOCK.cred);$('lockScr').classList.toggle('haspin',!!pin);try{pinUnlockUI();}catch(e){}$('unlockBtn').style.display=k?'':'none';$('unlockTxt').textContent=LOCK.plat===false?'Unlock with my phone or key':'Unlock with '+lockWord();$('unlockG').style.display='';}   // Google sign-in is always offered as a way back in
 function unlockGoogle(){
   if(!gisReady()){$('lockErr').textContent='Google sign-in is still loading. Try again in a moment.';return;}
@@ -1885,20 +1885,25 @@ function unlockGoogle(){
     if(!r.access_token){$('lockErr').textContent='Not unlocked. Try again.';return;}
     fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+r.access_token}}).then(function(x){return x.json();}).then(function(u){
       fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(r.access_token),{method:'POST'}).catch(function(){});
-      if(String(u.email||'').toLowerCase()===OWNER&&u.email_verified!==false){locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');}else $('lockErr').textContent='Only your Personal Gmail can unlock this.';
+      if(String(u.email||'').toLowerCase()===OWNER&&u.email_verified!==false){locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');actSave();}else $('lockErr').textContent='Only your Personal Gmail can unlock this.';
     }).catch(function(){$('lockErr').textContent='Not unlocked. Try again.';});
   }}).requestAccessToken();
 }
 function unlock(){
   if(!LOCK.cred){lockBtns();$('lockErr').textContent=LOCK.kind==='pin'?'Enter your PIN above, or use Google.':'Use Unlock with Google.';return;}
   navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:b64d(LOCK.cred),transports:['internal','hybrid']}],userVerification:'required',timeout:60000}})
-    .then(function(){locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');})
+    .then(function(){locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');actSave();})
     .catch(function(){$('lockErr').textContent='Not unlocked. Try again.';});
 }
 ['mousemove','keydown','touchstart','scroll','click'].forEach(function(n){document.addEventListener(n,function(){if(!locked)lastAct=Date.now();},{passive:true,capture:true});});
 setInterval(function(){if(LOCK.on&&!locked&&Date.now()-lastAct>LOCK.mins*60000)lockNow();},15000);
 document.addEventListener('visibilitychange',function(){if(document.hidden)return;if(LOCK.on&&!locked&&Date.now()-lastAct>LOCK.mins*60000)lockNow();});
-if(LOCK.on&&(LOCK.cred||LOCK.kind==='google'||(LOCK.kind==='pin'&&LOCK.pin))){locked=true;}
+/* keep the last-activity time on this device, so a refresh or reopen within the idle window doesn't ask for the PIN again */
+if(!LOCK.m30){LOCK.m30=1;if(!LOCK.mins||LOCK.mins<30)LOCK.mins=30;try{saveLock();}catch(e){}}
+function actSave(){try{localStorage.setItem('cc_lastact',String(locked?0:lastAct));}catch(e){}}
+var ACTSV=0;['mousemove','keydown','touchstart','scroll','click'].forEach(function(n){document.addEventListener(n,function(){if(!locked&&Date.now()-ACTSV>10000){ACTSV=Date.now();actSave();}},{passive:true,capture:true});});
+window.addEventListener('pagehide',actSave);document.addEventListener('visibilitychange',function(){if(document.hidden)actSave();});setInterval(function(){if(!document.hidden&&!locked)actSave();},30000);
+(function(){var la=Number(localStorage.getItem('cc_lastact')||0);if(LOCK.on&&(LOCK.cred||LOCK.kind==='google'||(LOCK.kind==='pin'&&LOCK.pin))){if(la&&Date.now()-la<(LOCK.mins||30)*60000)lastAct=la;else locked=true;}})();
 function ago(t){var s=(Date.now()-t)/1000;return s<900?'Active now':s<3600*20?Math.round(s/3600)+' h ago':s<86400*45?Math.round(s/86400)+' days ago':new Date(t).toLocaleDateString();}
 function renderDevices(){
   var el=$('devSet');if(!el)return;if(!device){el.innerHTML='';return;}
@@ -5468,7 +5473,7 @@ function pinUnlockUI(){var box=$('lockPin');if(!box)return;var on=LOCK.kind==='p
   if(box._key)document.removeEventListener('keydown',box._key);
   if(wait){setTimeout(function(){if(locked)pinUnlockUI();},30000);return;}
   var pad=box.querySelector('.pinpad');bindPad(pad,{len:LOCK.pin.len,done:function(p,cb){pinHash(p,LOCK.pin.salt).then(function(h){
-    if(h===LOCK.pin.h){LOCK.tries=0;saveLock();document.removeEventListener('keydown',pad._key);cb(true);locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');return;}
+    if(h===LOCK.pin.h){LOCK.tries=0;saveLock();document.removeEventListener('keydown',pad._key);cb(true);locked=false;lastAct=Date.now();$('lockScr').classList.remove('on');actSave();return;}
     LOCK.tries=(LOCK.tries||0)+1;var left=5-LOCK.tries;if(left<=0){LOCK.tries=0;LOCK.pinWait=Date.now()+5*60000;saveLock();document.removeEventListener('keydown',pad._key);pinUnlockUI();return;}
     saveLock();$('lockErr').textContent='Wrong PIN. '+left+' tr'+(left===1?'y':'ies')+' left.';cb(false);});}});box._key=pad._key;}
 
