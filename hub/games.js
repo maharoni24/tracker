@@ -232,7 +232,7 @@ function solitaire(st){
     if(dst[0]==='f'){if(P.cards.length!==1||!canFound(c,+dst[1]))return false;snap();remove(src);S.found[+dst[1]].push(c);}
     else{var ti=+dst[1];if(src[0]==='t'&&+src.slice(1).split(':')[0]===ti)return false;if(!canTab(c,ti))return false;snap();remove(src);P.cards.forEach(function(x){S.tab[ti].push(x);});}
     S.moves++;return true;}
-  function auto(src){var P=pick(src),c=P.cards[0];if(!c)return false;
+  function auto(src){if(src[0]==='f')return false;var P=pick(src),c=P.cards[0];if(!c)return false;
     if(P.cards.length===1)for(var i=0;i<4;i++)if(canFound(c,i))return moveTo(src,'f'+i);
     if(src[0]==='t'&&P.k>0){var par=S.tab[P.ci][P.k-1];if(par.up&&red(par)!==red(c)&&par.r===c.r+1)return false;} // already sitting on a good card: moving it gains nothing
     var order=[0,1,2,3,4,5,6].filter(function(i){return S.tab[i].length;}).concat([0,1,2,3,4,5,6].filter(function(i){return !S.tab[i].length;}));
