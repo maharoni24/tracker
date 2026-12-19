@@ -2330,12 +2330,14 @@ function loadInbox(more,quiet){
     var n=filter==='all'?(cf.st||query?20:12):30,pg=more?'&pageToken='+pages[acct]:'';
     if(isDraft)return api(acct,G+'drafts?maxResults='+n+pg).then(function(r){pages[acct]=r.nextPageToken||null;return Promise.all((r.drafts||[]).map(function(d){return fetchDraftRow(acct,d).catch(function(){return null;});}));}).catch(function(){return [];});
     var url=G+'threads?maxResults='+n+(q?'&q='+encodeURIComponent(q):'')+(cf.label&&!query?'&labelIds='+encodeURIComponent(cf.label):'')+(cf.st?'&includeSpamTrash=true':'')+pg;
-    return api(acct,url).then(function(r){pages[acct]=r.nextPageToken||null;return Promise.all((r.threads||[]).map(function(x){return fetchThread(acct,x.id).catch(function(){return null;});}));}).catch(function(){return [];});
+    return api(acct,url).then(function(r){pages[acct]=r.nextPageToken||null;return Promise.all((r.threads||[]).map(function(x){return fetchThread(acct,x.id).catch(function(){return {_fail:acct};});}));}).catch(function(){return [{_fail:acct}];});
   }).concat(folder==='scheduled'&&!query&&!more?[loadJobs().then(function(js){return Promise.all(js.filter(function(j){return j.kind==='send'&&targets.indexOf(j.email)>=0;}).map(function(j){return fetchDraftRow(j.email,{id:j.draftId}).then(function(r){r.schedAt=j.at;r.date=j.at;r.people='Sends '+fmtAt(j.at)+' · '+r.people;return r;}).catch(function(){return null;});}));})]:[]).concat(folder==='snoozed'&&!more?[loadJobs().then(function(){return [];})]:[])).then(function(lists){
     if(loadInbox.key!==myFolder)return;   // the person switched folders while this was loading
     if(folder==='snoozed')lists.forEach(function(l){(l||[]).forEach(function(m){var j=m&&JOBS.filter(function(x){return x.kind==='snooze'&&x.threadId===m.id;})[0];if(j)m.people='Until '+fmtAt(j.at)+' · '+m.people;});});
-    var add=[].concat.apply([],lists).filter(Boolean).filter(mailKeep),have={};
-    if(quiet&&!more)mail=[];   // quiet refresh: swap in the fresh list (drops anything archived or deleted elsewhere)
+    var flat=[].concat.apply([],lists).filter(Boolean),failed={};flat.forEach(function(m){if(m._fail)failed[m._fail]=1;});
+    var add=flat.filter(function(m){return !m._fail;}).filter(mailKeep),have={};
+    // quiet refresh: swap in the fresh list (drops anything archived or deleted elsewhere), but keep what we had for any account that didn't answer this time
+    if(quiet&&!more)mail=mail.filter(function(m){return failed[m.acct]&&mailKeep(m);});   // quiet refresh: swap in the fresh list (drops anything archived or deleted elsewhere)
     mail.forEach(function(m){have[m.acct+m.id]=1;});
     mail=mail.concat(add.filter(function(m){return !have[m.acct+m.id];})).sort(function(a,b){return b.date-a.date;});
     renderList();if(!more){inboxSnapSave();clearTimeout(loadInbox.uc);loadInbox.uc=setTimeout(loadUnread,1500);}
@@ -2376,8 +2378,7 @@ var GONE=load('cc_gone',{});function goneMark(m,kind){if(!m)return;GONE[m.acct+'
 function mailKeep(m){if(!m||m.isDraftRow)return true;var g=GONE[m.acct+'|'+m.id],q=typeof query!=='undefined'&&query;
   if(g&&Date.now()-g.t<30*60000&&folder!=='trash'&&!(g.k==='restore'||g.k==='untrash'||g.k==='notspam'||g.k==='read'||g.k==='unread'||g.k==='star'||g.k==='unstar'))return false;
   var L=m.labels;if(!L||!Object.keys(L).length)return true;
-  if(folder==='inbox'&&!q&&!L.INBOX)return false;
-  if(folder!=='trash'&&folder!=='spam'&&!q&&(L.TRASH||L.SPAM))return false;
+  if(folder==='inbox'&&!q&&!L.INBOX)return false;   // a conversation is in the Inbox if any message in it is
   return true;}
 function runBulk(kind,items,retry){
   if(!items.length)return;if(/^(trash|archive|forever|spam|discard)$/.test(kind))items.forEach(function(m){goneMark(m,kind);});else if(/^(restore|notspam)$/.test(kind))items.forEach(function(m){delete GONE[m.acct+'|'+m.id];});
