@@ -155,8 +155,9 @@ function wsGen(theme,size){
   var pool=shuffle(WS_THEMES[theme].filter(function(w){return w.length<=size;}).slice()),words=[],g=[],i,j;
   for(i=0;i<size;i++){g.push([]);for(j=0;j<size;j++)g[i].push('');}
   var dirs=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],want=size<13?12:15,pos={};
+  var DW=[[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,1],[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1],[1,-1]]; // diagonals twice as likely
   for(var w=0;w<pool.length&&words.length<want;w++){var word=pool[w],ok=false;
-    for(var t=0;t<300&&!ok;t++){var d=dirs[words.length<3?rnd(4):(Math.random()<.6?4+rnd(4):rnd(8))],r=rnd(size),c=rnd(size),er=r+d[0]*(word.length-1),ec=c+d[1]*(word.length-1);
+    for(var t=0;t<300&&!ok;t++){var d=words.length<2?dirs[rnd(2)]:DW[rnd(DW.length)],r=rnd(size),c=rnd(size),er=r+d[0]*(word.length-1),ec=c+d[1]*(word.length-1);
       if(er<0||er>=size||ec<0||ec>=size)continue;var fit=true;
       for(var k=0;k<word.length;k++){var ch=g[r+d[0]*k][c+d[1]*k];if(ch&&ch!==word[k]){fit=false;break;}}
       if(!fit)continue;for(k=0;k<word.length;k++)g[r+d[0]*k][c+d[1]*k]=word[k];words.push(word);pos[word]=[r,c,er,ec];ok=true;}}
