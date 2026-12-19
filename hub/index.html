@@ -1500,7 +1500,7 @@ html.tdark .gk-k{background:#2a3447;color:#e8ecf5}html.tdark .wl-t{color:#e8ecf5
 @media (max-width:600px){.gk-k{height:46px}.gk{gap:5px;margin-top:10px}.xw-clue{margin-bottom:8px;min-height:44px}.xw-clue span{font-size:14px}}
 #v-games{overscroll-behavior:contain}.gm-root .ws-board,.gm-root .ar-board,.gm-root .sd-board,.gm-root .xw-grid,.gm-root .sl-wrap,.gm-root .gk{touch-action:manipulation}.gm-root .ws-board{touch-action:none}
 
-.ar2{display:block;width:100%;max-width:min(640px,100%);aspect-ratio:1;margin:0 auto;background:var(--card);border-radius:16px;border:1px solid var(--line);touch-action:manipulation;cursor:pointer}
+.ar2{display:block;width:100%;max-width:min(640px,100%,calc(100vh - 230px));aspect-ratio:1;margin:0 auto;background:var(--card);border-radius:16px;border:1px solid var(--line);touch-action:manipulation;cursor:pointer}
 .ar2-s polyline{fill:none;stroke:#141c33;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
 .ar2-s polygon{fill:#141c33;stroke:#141c33;stroke-width:.06;stroke-linejoin:round}
 .ar2-s.bad polyline{stroke:#d23f4a}.ar2-s.bad polygon{fill:#d23f4a;stroke:#d23f4a}
@@ -6327,7 +6327,7 @@ setInterval(function(){if(!document.hidden)verCheck();},15*60000);
 
 /* ===== Games (Arrows, Sudoku, Word Search, Solitaire) — code lives in games.js, loaded the first time ===== */
 
-function gmShow(){var GMV='g12';window.GMV=GMV;var root=$('gmRoot');if(window.CCGames){window.CCGames.mount(root);return;}
+function gmShow(){var GMV='g13';window.GMV=GMV;var root=$('gmRoot');if(window.CCGames){window.CCGames.mount(root);return;}
   if(gmShow.loading)return;gmShow.loading=1;var sc=document.createElement('script');sc.src='/hub/games.js?v='+GMV;
   sc.onload=function(){gmShow.loading=0;if(window.CCGames)window.CCGames.mount(root);};
   sc.onerror=function(){gmShow.loading=0;root.innerHTML='<div class="empty">Couldn\'t load the games. Check your connection and try again.</div>';};

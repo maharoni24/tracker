@@ -81,7 +81,7 @@ function arrows(st){
     ROOT.innerHTML=bar('Arrows · Level '+S.level,'<span class="gm-lives">'+[0,1,2].map(function(i){return ms(i<S.lives?'favorite':'heart_broken');}).join('')+'</span><button type="button" class="gm-ib" data-ar="hint" title="Show an arrow that can go">'+ms('lightbulb')+'</button><button type="button" class="gm-ib" data-ar="restart" title="Restart level">'+ms('restart_alt')+'</button>')+
       '<div class="ar2-prog"><span style="width:'+Math.round((tot-left)/tot*100)+'%"></span></div><div class="gm-sub">'+left+' of '+tot+' arrows left · tap an arrow whose path out is clear</div>'+
       '<div class="ar-wrap"><svg class="ar2" viewBox="-0.2 -0.2 '+(S.n+.4)+' '+(S.n+.4)+'" preserveAspectRatio="xMidYMid meet"></svg></div>';
-    var svg=ROOT.querySelector('svg.ar2'),sw=Math.max(.14,Math.min(.2,2.6/S.n));
+    var svg=ROOT.querySelector('svg.ar2'),sw=Math.max(.1,Math.min(.17,2.1/S.n));
     S.snakes.forEach(function(s,k){if(S.gone.indexOf(k)>=0)return;var g=document.createElementNS(NS,'g');g.setAttribute('data-snake',k);g.setAttribute('class','ar2-s');
       var pl=document.createElementNS(NS,'polyline');pl.setAttribute('points',pts(s,.18));pl.setAttribute('stroke-width',sw);g.appendChild(pl);
       var tri=document.createElementNS(NS,'polygon');tri.setAttribute('points',head(s));g.appendChild(tri);svg.appendChild(g);});
