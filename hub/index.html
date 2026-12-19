@@ -1518,6 +1518,11 @@ html.tdark .ar2-s polyline{stroke:#e8ecf5}html.tdark .ar2-s polygon{fill:#e8ecf5
 .txvia button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.txvia .ms{font-size:18px}#txAll.arm{background:#b42318;border-color:#b42318}.txsetup{width:100%;margin-top:6px;font-size:13.5px}.txsetup summary{cursor:pointer;font-weight:700;color:#2e5bba;display:flex;align-items:center;gap:6px;list-style:none}.txsetup ol{margin:8px 0 0;padding-left:20px;line-height:1.55}
 .txfail{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto;margin-bottom:10px}.txfail>div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.txfail span{flex:1;min-width:0}.txfail small{display:block;color:var(--mute);font-size:12px}
 #txm .sheet{position:relative}.txx{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.csend .box{align-items:flex-end}.csend textarea#ctext{flex:1;min-width:0;min-height:42px;max-height:35vh;resize:none;border:1px solid var(--line);border-radius:21px;padding:10px 16px;background:var(--card);font:inherit;font-size:16px;line-height:1.35;color:var(--ink);outline:0;overflow-y:hidden;display:block}
+.csend textarea#ctext:focus{border-color:#a8c7fa}
+.cm .cb .tx.editing,.cm.me .cb .tx.editing{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line);width:min(560px,88vw);max-width:100%;padding:10px}
+.tx.editing .cedit{display:block;width:100%;min-height:120px;max-height:50vh;color:var(--ink);background:var(--card);font-size:16px;line-height:1.4;resize:vertical;box-sizing:border-box}
+.tx.editing .cedb .pill{height:36px;font-size:14px;padding:0 16px}.tx.editing .cedb .pill.dark{background:var(--navy);color:#fff}
 </style>
 </head>
 <body>
@@ -2987,7 +2992,7 @@ function openSpace(name){
   document.body.classList.add('chatopen');
   curSpace=name;var sp=spaces.filter(function(x){return x.name===name;})[0];if(!sp)return;renderSpaces();
   var nm=spaceLabel(sp);
-  $('convo').innerHTML='<header id="chHead"></header><div class="cmsgs" id="cmsgs"><div class="empty">Loading…</div></div><form class="csend" id="csend"><div class="box"><label class="sr" for="ctext">Message</label><input id="ctext" placeholder="Message '+esc(nm.length>28?nm.slice(0,26)+'…':nm)+'" autocomplete="off"><button class="sendb" type="submit" id="csendBtn" title="Send" aria-label="Send" disabled>'+ms('arrow_upward')+'</button></div></form>';CPEND=[];CTHREAD=null;CMENT={};chatComposerExtras();
+  $('convo').innerHTML='<header id="chHead"></header><div class="cmsgs" id="cmsgs"><div class="empty">Loading…</div></div><form class="csend" id="csend"><div class="box"><label class="sr" for="ctext">Message</label><textarea id="ctext" rows="1" placeholder="Message '+esc(nm.length>28?nm.slice(0,26)+'…':nm)+'" autocomplete="off"></textarea><button class="sendb" type="submit" id="csendBtn" title="Send" aria-label="Send" disabled>'+ms('arrow_upward')+'</button></div></form>';CPEND=[];CTHREAD=null;CMENT={};chatComposerExtras();
   renderHeader();loadMsgs(true);
   clearInterval(chatTimer);chatTimer=setInterval(function(){if(current==='chat'&&!document.hidden)loadMsgs(false);},5000);
 }
@@ -4135,7 +4140,7 @@ function chatSend(){
   var txt=$('ctext').value.trim(),sp=curSpace,files=CPEND.slice(),thr=CTHREAD;if((!txt&&!files.length)||!sp)return;
   Object.keys(CMENT).sort(function(a,b){return b.length-a.length;}).forEach(function(nm){if(String(CMENT[nm]).indexOf('email:')===0)return;txt=txt.split('@'+nm).join('<users/'+CMENT[nm]+'>');});
   txt=txt.replace(/(^|\s)@(all|everyone)\b/gi,'$1<users/all>');
-  $('ctext').value='';CPEND=[];renderCPend();setThread(null);CMENT={};$('csendBtn').disabled=true;
+  $('ctext').value='';chGrow($('ctext'));CPEND=[];renderCPend();setThread(null);CMENT={};$('csendBtn').disabled=true;
   var q=thr&&thr.name?'?messageReplyOption=REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD':'';
   var post=function(body){if(thr&&thr.name)body.thread={name:thr.name};return api(CHAT_ACCT,CHATAPI+sp+'/messages'+q,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});};
   if(files.length)toast('Sending '+files.length+' file'+(files.length>1?'s':'')+'…');
@@ -4163,11 +4168,11 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
     if(a==='reply'){m._who=cmEl?cmEl.getAttribute('data-who'):'';if(m._who==='You')m._who='';setThread(m);return;}
     if(a==='copy'){var ct=m.text||'';try{navigator.clipboard.writeText(ct).then(function(){toast('Copied');});}catch(e){}return;}
     if(a==='delete'){if(!confirm('Delete this message for everyone?'))return;api(CHAT_ACCT,CHATAPI+m.name,{method:'DELETE'}).then(function(){toast('Message deleted');loadMsgs(false);}).catch(function(){toast('Could not delete that message.');});return;}
-    if(a==='edit'){var cm=cmEl,tx=cm&&cm.querySelector('.tx');if(!tx)return;var old=m.text||'';tx.innerHTML='<textarea class="cedit" rows="2">'+esc(old)+'</textarea><div class="cedb"><button type="button" class="pill ghost" data-cedx>Cancel</button><button type="button" class="pill dark" data-cedok>Save</button></div>';
-      var ta=tx.querySelector('textarea');ta.focus();ta.setSelectionRange(old.length,old.length);CEDIT=m.name;
+    if(a==='edit'){var cm=cmEl,tx=cm&&cm.querySelector('.tx');if(!tx)return;var old=m.text||'';tx.classList.add('editing');tx.innerHTML='<textarea class="cedit" rows="5">'+esc(old)+'</textarea><div class="cedb"><button type="button" class="pill ghost" data-cedx>Cancel</button><button type="button" class="pill dark" data-cedok>Save</button></div>';
+      var ta=tx.querySelector('textarea');chGrow(ta);ta.oninput=function(){chGrow(ta);};ta.focus();ta.setSelectionRange(old.length,old.length);CEDIT=m.name;
       tx.querySelector('[data-cedx]').onclick=function(){CEDIT=null;loadMsgs(false);};
       tx.querySelector('[data-cedok]').onclick=function(){var v=ta.value.trim();if(!v||v===old){CEDIT=null;loadMsgs(false);return;}api(CHAT_ACCT,CHATAPI+m.name+'?updateMask=text',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:v})}).then(function(){CEDIT=null;toast('Edited');loadMsgs(false);}).catch(function(){toast('Could not edit that message.');});};
-      ta.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();tx.querySelector('[data-cedok]').click();}if(e.key==='Escape')tx.querySelector('[data-cedx]').click();};}
+      ta.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey&&!chTouch()){e.preventDefault();tx.querySelector('[data-cedok]').click();}if(e.key==='Escape')tx.querySelector('[data-cedx]').click();};}
   }});
 var CEDIT=null;
 document.addEventListener('change',function(ev){if(ev.target.id!=='cfile')return;[].forEach.call(ev.target.files,function(f){var o={file:f};CPEND.push(o);if(/^image\//.test(f.type))o.thumb=URL.createObjectURL(f);});ev.target.value='';renderCPend();});
@@ -6440,6 +6445,11 @@ function txSetupHtml(){return '<details class="txsetup"><summary>'+ms('help')+'S
   '<li>Back here, tap <b>Test to me</b>. When the iPhone asks, choose <b>Always Allow</b>.</li></ol><p class="sub" style="margin:6px 0 0">Stuck? Send Claude a screenshot of your Shortcuts screen.</p></details>';}
 
 document.addEventListener('click',function(ev){var m=ev.target;if(m&&m.id==='txm'&&m.classList.contains('modal'))m.classList.remove('on');});
+function chTouch(){return window.matchMedia&&matchMedia('(pointer:coarse)').matches;}
+function chGrow(el){if(!el)return;el.style.height='auto';var mx=el.classList.contains('cedit')?Math.round(innerHeight*.5):Math.round(innerHeight*.35);el.style.height=Math.min(el.scrollHeight+2,mx)+'px';el.style.overflowY=el.scrollHeight+2>mx?'auto':'hidden';}
+document.addEventListener('input',function(ev){if(ev.target.id==='ctext')chGrow(ev.target);});
+document.addEventListener('keydown',function(ev){if(ev.target.id!=='ctext'||ev.key!=='Enter'||ev.shiftKey||ev.isComposing||chTouch())return;if($('cment')&&$('cment').offsetParent&&$('cment').querySelector('.on'))return;ev.preventDefault();var f=$('csend');if(f&&f.requestSubmit)f.requestSubmit();else chatSend();});
+
 window.__ccok=1;
 })();
 </script>
