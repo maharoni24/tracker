@@ -1523,6 +1523,8 @@ html.tdark .ar2-s polyline{stroke:#e8ecf5}html.tdark .ar2-s polygon{fill:#e8ecf5
 .cm .cb .tx.editing,.cm.me .cb .tx.editing{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line);width:min(560px,88vw);max-width:100%;padding:10px}
 .tx.editing .cedit{display:block;width:100%;min-height:120px;max-height:50vh;color:var(--ink);background:var(--card);font-size:16px;line-height:1.4;resize:vertical;box-sizing:border-box}
 .tx.editing .cedb .pill{height:36px;font-size:14px;padding:0 16px}.tx.editing .cedb .pill.dark{background:var(--navy);color:#fff}
+.sheet textarea.growta{height:auto;min-height:42px;padding:10px 12px;line-height:1.35;resize:none;overflow-y:hidden;font:inherit;font-size:14px;font-weight:500;word-break:break-word}
+@media (pointer:coarse){.sheet textarea.growta{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1784,10 +1786,10 @@ html.tdark .ar2-s polyline{stroke:#e8ecf5}html.tdark .ar2-s polygon{fill:#e8ecf5
     <h3 class="serif" id="cTitle">New email</h3>
     <div class="schedbar" id="cSched" style="display:none"></div>
     <label>From<select id="cFrom"></select></label>
-    <label style="position:relative">To<input id="cTo" type="text" placeholder="name@example.com, another@example.com" required autocomplete="off"><div class="acl" id="cToList"></div></label>
-    <div class="row"><label style="position:relative">Cc<input id="cCc" type="text" autocomplete="off"><div class="acl" id="cCcList"></div></label><label style="position:relative">Bcc<input id="cBcc" type="text" autocomplete="off"><div class="acl" id="cBccList"></div></label></div>
+    <label style="position:relative">To<textarea id="cTo" class="growta" rows="1" placeholder="name@example.com, another@example.com" required autocomplete="off"></textarea><div class="acl" id="cToList"></div></label>
+    <div class="row"><label style="position:relative">Cc<textarea id="cCc" class="growta" rows="1" autocomplete="off"></textarea><div class="acl" id="cCcList"></div></label><label style="position:relative">Bcc<textarea id="cBcc" class="growta" rows="1" autocomplete="off"></textarea><div class="acl" id="cBccList"></div></label></div>
     <label class="csep"><input type="checkbox" id="cSep"> <span>Send separately: each person gets their own email <small id="cSepN"></small></span></label>
-    <label>Subject<input id="cSubj" type="text"></label>
+    <label>Subject<textarea id="cSubj" class="growta oneline" rows="1"></textarea></label>
     <label>Message<textarea id="cBody"></textarea></label>
     <div class="sigbox" id="cSigBox"><label class="sigtog"><input type="checkbox" id="cSigOn" checked> Add my Gmail signature</label><iframe id="cSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>
     <div class="files" id="cFiles"></div>
@@ -4581,7 +4583,7 @@ function openCompose(from,to,subj,body){
   $('cTo').value=to||'';$('cCc').value='';$('cBcc').value='';$('cSep').checked=false;setTimeout(addrHints,0);$('cSubj').value=subj||'';$('cBody').value=body||'';
   composeFiles=(arguments[4]||[]).slice();renderFiles('cFiles',composeFiles,'c');
   composeDraft=arguments[5]||null;$('cTitle').textContent=composeDraft?'Draft':'New email';schedBanner();$('cSigOn').checked=true;$('cSigBox').classList.remove('off');renderSig('cSig','cSigBox',$('cFrom').value);
-  $('compose').classList.add('on');setTimeout(function(){(to?$('cBody'):$('cTo')).focus();},50);
+  $('compose').classList.add('on');setTimeout(function(){growAll();(to?$('cBody'):$('cTo')).focus();},50);
 }
 var composeDraft=null;
 function openDraft(acct,id){
@@ -6297,7 +6299,7 @@ function addrHints(){var all={};['cTo','cCc','cBcc'].forEach(function(k){var el=
   el.addEventListener('paste',function(ev){var t=(ev.clipboardData||window.clipboardData);t=t&&t.getData('text');if(!t)return;var list=addrParse(t);if(list.length<2&&!/[\n\r;\t]/.test(t))return;
     ev.preventDefault();var cur=el.value.slice(0,el.selectionStart)+' , '+list.join(', ')+' , '+el.value.slice(el.selectionEnd);el.value=cur;addrFix(el);var cl=$(k+'List');if(cl)cl.classList.remove('on');
     toast(list.length+' address'+(list.length>1?'es':'')+' added');});
-  el.addEventListener('keydown',function(ev){if(ev.key==='Enter'){var cl=$(k+'List');if(cl&&cl.classList.contains('on')&&cl.querySelector('.on,[aria-selected="true"]'))return;ev.preventDefault();addrFix(el);}});
+  el.addEventListener('keydown',function(ev){if(ev.key==='Enter'){var cl=$(k+'List');if(cl&&cl.classList.contains('on')&&cl.querySelector('.on,[aria-selected="true"]'))return;ev.preventDefault();addrFix(el);growTa(el);}});
   el.addEventListener('blur',function(){setTimeout(function(){addrFix(el);},150);});
   el.addEventListener('input',function(){clearTimeout(el._ah);el._ah=setTimeout(addrHints,300);});});
 $('cSep').addEventListener('change',addrHints);
@@ -6449,6 +6451,13 @@ function chTouch(){return window.matchMedia&&matchMedia('(pointer:coarse)').matc
 function chGrow(el){if(!el)return;el.style.height='auto';var mx=el.classList.contains('cedit')?Math.round(innerHeight*.5):Math.round(innerHeight*.35);el.style.height=Math.min(el.scrollHeight+2,mx)+'px';el.style.overflowY=el.scrollHeight+2>mx?'auto':'hidden';}
 document.addEventListener('input',function(ev){if(ev.target.id==='ctext')chGrow(ev.target);});
 document.addEventListener('keydown',function(ev){if(ev.target.id!=='ctext'||ev.key!=='Enter'||ev.shiftKey||ev.isComposing||chTouch())return;if($('cment')&&$('cment').offsetParent&&$('cment').querySelector('.on'))return;ev.preventDefault();var f=$('csend');if(f&&f.requestSubmit)f.requestSubmit();else chatSend();});
+
+function growTa(el){if(!el||!el.isConnected)return;el.style.height='auto';var mx=Math.round(innerHeight*.3);el.style.height=Math.min(el.scrollHeight+2,mx)+'px';el.style.overflowY=el.scrollHeight+2>mx?'auto':'hidden';}
+function growAll(){[].forEach.call(document.querySelectorAll('textarea.growta'),growTa);}
+document.addEventListener('input',function(ev){if(ev.target.classList&&ev.target.classList.contains('growta')){if(ev.target.classList.contains('oneline')&&/\n/.test(ev.target.value))ev.target.value=ev.target.value.replace(/\s*\n\s*/g,' ');growTa(ev.target);}});
+document.addEventListener('focusin',function(ev){if(ev.target.classList&&ev.target.classList.contains('growta'))growTa(ev.target);});document.addEventListener('focusout',function(ev){if(ev.target.classList&&ev.target.classList.contains('growta'))setTimeout(function(){growTa(ev.target);},60);});document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.acl'))setTimeout(growAll,60);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.classList&&ev.target.classList.contains('oneline'))ev.preventDefault();});
+addEventListener('resize',function(){growAll();});
 
 window.__ccok=1;
 })();
