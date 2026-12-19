@@ -2390,7 +2390,7 @@ function isScopeErr(e){return e&&e.status===403&&/insufficient|scope|PERMISSION/
 /* mail you just moved out of a folder stays gone, even while Gmail's search catches up */
 var GONE=load('cc_gone',{});function goneMark(m,kind){if(!m)return;GONE[m.acct+'|'+m.id]={t:Date.now(),k:kind};var cut=Date.now()-30*60000;Object.keys(GONE).forEach(function(k){if(GONE[k].t<cut)delete GONE[k];});save('cc_gone',GONE);}
 function mailKeep(m){if(!m||m.isDraftRow)return true;var g=GONE[m.acct+'|'+m.id],q=typeof query!=='undefined'&&query;
-  if(g&&Date.now()-g.t<30*60000&&folder!=='trash'&&!(g.k==='restore'||g.k==='untrash'||g.k==='notspam'||g.k==='read'||g.k==='unread'||g.k==='star'||g.k==='unstar'))return false;
+  if(g&&!((m.date||0)>g.t-5000)&&Date.now()-g.t<30*60000&&folder!=='trash'&&!(g.k==='restore'||g.k==='untrash'||g.k==='notspam'||g.k==='read'||g.k==='unread'||g.k==='star'||g.k==='unstar'))return false;
   var L=m.labels;if(!L||!Object.keys(L).length)return true;
   if(folder==='inbox'&&!q&&!L.INBOX)return false;   // a conversation is in the Inbox if any message in it is
   return true;}
