@@ -1569,6 +1569,7 @@ table.sg thead th.cn{left:0;z-index:3;position:sticky}
  #cForm .btns #cSchedule{width:40px;padding:0;justify-content:center}
 }
 html.tdark #compose .chead,html.tdark #cForm .btns{background:var(--card)}
+.qfoldb{display:inline-flex;align-items:center;gap:8px;margin:4px 0 8px;border:0;border-radius:10px;background:#eef1f7;color:#56617a;font-weight:700;font-size:13px;padding:6px 12px;cursor:pointer;min-height:34px}.qfoldb .dots{letter-spacing:2px}.qfoldb[aria-expanded=true]{background:#e3e8f2}
 </style>
 </head>
 <body>
@@ -2716,11 +2717,11 @@ function fillFrame(m,i){
 function frameFit(fr,thread){var d=fr.contentDocument;if(!d||!d.body)return;
   try{var cw=d.documentElement.clientWidth,sw=d.body.scrollWidth;if(cw>200&&sw>cw+8)d.body.style.zoom=String(Math.max(.45,cw/sw));}catch(e){}
   var fit=function(){try{fr.style.height=Math.min(60000,Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+16)+'px';}catch(e){}};
-  try{quoteFold(d,thread,fit);}catch(e){}
+  try{quoteFold(d,thread,fit,fr);}catch(e){}
   fit();[].forEach.call(d.images,function(im){if(!im.complete)im.addEventListener('load',fit);});
   try{if(window.ResizeObserver){var ro=new ResizeObserver(function(){fit();});ro.observe(d.body);fr._ro=ro;}}catch(e){}
   setTimeout(fit,600);setTimeout(fit,2000);}
-function quoteFold(d,thread,fit){
+function quoteFold(d,thread,fit,fr){
   var fwd=function(el){return /-{3,}\s*Forwarded message|Begin forwarded message|Original Message-{3,}/i.test((el.textContent||'').slice(0,400));};
   var q=d.querySelector('.gmail_quote_container')||d.querySelector('div.gmail_quote:not(.gmail_quote .gmail_quote)')||d.querySelector('blockquote[type="cite"]')||d.querySelector('.yahoo_quoted')||d.querySelector('[id^="mail-editor-reference-message"]');
   var nodes=[];
@@ -2730,10 +2731,11 @@ function quoteFold(d,thread,fit){
   if(!nodes.length||!thread&&!nodes.some(function(n){return /wrote:|^\s*From:/im.test((n.textContent||'').slice(0,300));}))return;
   if(!nodes.some(function(n){return (n.textContent||'').trim().length>0;}))return;
   nodes.forEach(function(n){n.dataset.ccq=n.style.display||'';n.style.display='none';});
-  var b=d.createElement('button');b.type='button';b.textContent='•••';b.title='Show quoted text';b.setAttribute('aria-label','Show quoted text');
-  b.style.cssText='display:inline-block;margin:6px 0;border:0;border-radius:8px;background:#e8ebf2;color:#56617a;font:700 13px/1 -apple-system,sans-serif;padding:4px 10px;cursor:pointer;letter-spacing:1px';
-  nodes[0].parentNode.insertBefore(b,nodes[0]);
-  b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var hid=nodes[0].style.display==='none';nodes.forEach(function(n){n.style.display=hid?n.dataset.ccq:'none';});b.title=hid?'Hide quoted text':'Show quoted text';setTimeout(fit,30);});}
+  // the ••• button lives outside the email frame so a tap always works (iPhone ignores taps inside locked-down email frames)
+  if(fr&&fr.nextElementSibling&&fr.nextElementSibling.classList.contains('qfoldb'))fr.nextElementSibling.remove();
+  var b=document.createElement('button');b.type='button';b.className='qfoldb';b.innerHTML='<span class="dots">•••</span><span class="qt">Show earlier messages</span>';b.setAttribute('aria-expanded','false');
+  if(fr)fr.insertAdjacentElement('afterend',b);
+  b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var hid=nodes[0].style.display==='none';nodes.forEach(function(n){n.style.display=hid?n.dataset.ccq:'none';});b.setAttribute('aria-expanded',hid?'true':'false');b.querySelector('.qt').textContent=hid?'Hide earlier messages':'Show earlier messages';if(hid)fr.insertAdjacentElement('afterend',b);fit();setTimeout(fit,60);setTimeout(fit,400);});}
 /* files waiting to go out: {name,type,size,b64} or {name,type,size,get:function()->Promise(b64)} for forwarded ones */
 var composeFiles=[],replyFiles=[],MAXMB=25;
 function wrap76(b){return b.replace(/(.{76})/g,'$1\r\n');}
