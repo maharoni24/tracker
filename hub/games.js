@@ -19,9 +19,11 @@ function buzz(){try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
 
 var GAMES=[
  {id:'arrows',name:'Arrows',tag:'Clear the board. Tap an arrow to send it flying, but only if its path is clear.',icon:'north_east',col:'#2e5bba'},
- {id:'sudoku',name:'Sudoku',tag:'The classic 9×9 number puzzle. Easy to expert.',icon:'grid_on',col:'#0b7a55'},
- {id:'words',name:'Word Search',tag:'Find the hidden words. Real estate, Long Island, sports and more.',icon:'search',col:'#a35a00'},
- {id:'solitaire',name:'Solitaire',tag:'Klondike. Tap a card to move it. Draw 1 or 3.',icon:'style',col:'#7a2e8e'}
+ {id:'sudoku',name:'Sudoku',tag:'The classic 9×9 number puzzle. Easy to expert.',icon:'grid_on',col:'#1f7a8c'},
+ {id:'words',name:'Word Search',tag:'Find the hidden words, forward, backward and diagonal. Real estate, Long Island, sports and more.',icon:'search',col:'#a35a00'},
+ {id:'solitaire',name:'Solitaire',tag:'Klondike. Tap a card to move it. Draw 1 or 3.',icon:'style',col:'#7a2e8e'},
+ {id:'wordle',name:'Word Guess',tag:'Guess the 5-letter word in 6 tries. A daily word plus unlimited play.',icon:'spellcheck',col:'#0b7a55'},
+ {id:'crossword',name:'Crossword',tag:'Mini or full puzzles. Real estate, Long Island, sports and more.',icon:'border_all',col:'#0b1f4d'}
 ];
 
 function home(){
@@ -149,16 +151,21 @@ var WS_THEMES={
  'Holidays':['SNOWFLAKE','REINDEER','MISTLETOE','GARLAND','CANDLE','COCOA','SLEIGH','WREATH','ORNAMENT','STOCKING','GINGERBREAD','CAROLS','TINSEL','MENORAH','DREIDEL','LATKES','PRESENTS','NEWYEAR','CONFETTI','SNOWMAN','HOLLY','EGGNOG']
 };
 function wsGen(theme,size){
-  size=size||(window.innerWidth<600?10:12);
+  size=size||(window.innerWidth<600?12:14);
   var pool=shuffle(WS_THEMES[theme].filter(function(w){return w.length<=size;}).slice()),words=[],g=[],i,j;
   for(i=0;i<size;i++){g.push([]);for(j=0;j<size;j++)g[i].push('');}
-  var dirs=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],want=size<11?10:13,pos={};
+  var dirs=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],want=size<13?12:15,pos={};
   for(var w=0;w<pool.length&&words.length<want;w++){var word=pool[w],ok=false;
-    for(var t=0;t<200&&!ok;t++){var d=dirs[words.length<4?rnd(4):rnd(8)],r=rnd(size),c=rnd(size),er=r+d[0]*(word.length-1),ec=c+d[1]*(word.length-1);
+    for(var t=0;t<300&&!ok;t++){var d=dirs[words.length<3?rnd(4):(Math.random()<.6?4+rnd(4):rnd(8))],r=rnd(size),c=rnd(size),er=r+d[0]*(word.length-1),ec=c+d[1]*(word.length-1);
       if(er<0||er>=size||ec<0||ec>=size)continue;var fit=true;
       for(var k=0;k<word.length;k++){var ch=g[r+d[0]*k][c+d[1]*k];if(ch&&ch!==word[k]){fit=false;break;}}
       if(!fit)continue;for(k=0;k<word.length;k++)g[r+d[0]*k][c+d[1]*k]=word[k];words.push(word);pos[word]=[r,c,er,ec];ok=true;}}
-  var A='ABCDEFGHIJKLMNOPRSTUVWY';for(i=0;i<size;i++)for(j=0;j<size;j++)if(!g[i][j])g[i][j]=A[rnd(A.length)];
+  // decoys: short starts of the hidden words, so near-misses show up around the board
+  var dec=words.slice(),dn=0;for(var q=0;q<60&&dn<Math.round(size*0.9);q++){var src=dec[rnd(dec.length)],len=Math.min(3+rnd(2),src.length-2),frag=src.slice(0,len);if(frag.length<3)continue;
+    var d2=dirs[rnd(8)],r2=rnd(size),c2=rnd(size),ok2=true;for(var k2=0;k2<frag.length;k2++){var rr=r2+d2[0]*k2,cc=c2+d2[1]*k2;if(rr<0||rr>=size||cc<0||cc>=size||g[rr][cc]){ok2=false;break;}}
+    if(ok2){for(k2=0;k2<frag.length;k2++)g[r2+d2[0]*k2][c2+d2[1]*k2]=frag[k2];dn++;}}
+  // filler drawn from the same letters as the hidden words, so nothing stands out
+  var A=words.join('')+'ESTRANIOL';for(i=0;i<size;i++)for(j=0;j<size;j++)if(!g[i][j])g[i][j]=A[rnd(A.length)];
   return {theme:theme,size:size,g:g,words:words.sort(),pos:pos,found:[],secs:0};
 }
 function words(st){
@@ -268,10 +275,176 @@ function solitaire(st){
   save();draw();startT();
 }
 
+/* ================= shared: on-screen keyboard + lazy data ================= */
+function needScript(src,test){return new Promise(function(res,rej){if(test())return res();var sc=document.createElement('script');sc.src=src;sc.onload=function(){test()?res():rej();};sc.onerror=rej;document.head.appendChild(sc);});}
+function kbd(states){var rows=['QWERTYUIOP','ASDFGHJKL','+ZXCVBNM-'];
+  return '<div class="gk">'+rows.map(function(r){return '<div class="gk-r">'+r.split('').map(function(k){
+    if(k==='+')return '<button type="button" class="gk-k wide" data-key="Enter">Enter</button>';
+    if(k==='-')return '<button type="button" class="gk-k wide" data-key="Backspace" aria-label="Delete">'+ms('backspace')+'</button>';
+    return '<button type="button" class="gk-k '+((states&&states[k])||'')+'" data-key="'+k+'">'+k+'</button>';}).join('')+'</div>';}).join('')+'</div>';}
+
+/* ================= WORD GUESS (Wordle-style) ================= */
+function dayIdx(){var d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,19))/864e5);}
+function wordle(){
+  ROOT.innerHTML=bar('Word Guess')+'<div class="gm-sub">Loading words…</div>';
+  needScript('/hub/words5.js?v='+(window.GMV||'1'),function(){return !!window.WL_ANS||typeof WL_ANS!=='undefined';}).then(function(){
+    var A=window.WL_ANS||WL_ANS,OK=new Set((window.WL_OK||WL_OK).split(' '));A.forEach(function(w){OK.add(w);});
+    var S=ld('save_wordle',null),today=dayIdx();
+    if(S&&S.mode==='daily'&&S.day!==today)S=null;
+    if(!S)return pick();play();
+    function pick(){var st=stats('wordle'),dDone=ld('wordle_daily_done',-1)===today;
+      ROOT.innerHTML=bar('Word Guess')+'<div class="gm-pick"><p>Guess the 5-letter word in 6 tries.<br><span style="font-weight:500">Green = right spot · Gold = in the word, wrong spot · Gray = not in the word</span></p>'+
+        '<button type="button" class="gm-btn wide" data-wl="daily">Today\'s word'+(dDone?'<small>Done ✓</small>':'<small>Same word for everyone today</small>')+'</button>'+
+        '<button type="button" class="gm-btn wide" data-wl="free">Unlimited<small>A new word every game</small></button>'+
+        '<div class="wl-stats">'+wlStatsHtml()+'</div></div>';
+      ROOT.onclick=function(ev){var t=ev.target.closest('button');if(!t)return;
+        if(t.dataset.wl==='daily'){if(dDone){toast('You already played today\'s word. Try Unlimited.');return;}S=newGame('daily');play();}
+        else if(t.dataset.wl==='free'){S=newGame('free');play();}else common(t);};}
+    function newGame(mode){var ans=mode==='daily'?A[((today%A.length)+A.length)%A.length]:A[rnd(A.length)];recordPlay('wordle');var g={mode:mode,day:today,ans:ans,rows:[],cur:''};sv('save_wordle',g);return g;}
+    function score(g,ans){var res=[0,0,0,0,0],cnt={},i;for(i=0;i<5;i++){if(g[i]===ans[i])res[i]=2;else cnt[ans[i]]=(cnt[ans[i]]||0)+1;}
+      for(i=0;i<5;i++)if(res[i]!==2&&cnt[g[i]]){res[i]=1;cnt[g[i]]--;}return res;}
+    function keyStates(){var k={};S.rows.forEach(function(w){var sc=score(w,S.ans);for(var i=0;i<5;i++){var L=w[i].toUpperCase(),v=['no','in','ok'][sc[i]];if(k[L]==='ok')continue;if(k[L]==='in'&&v==='no')continue;k[L]=v;}});return k;}
+    function done(){return S.rows.length&&(S.rows[S.rows.length-1]===S.ans||S.rows.length>=6);}
+    function draw(){
+      var h=bar('Word Guess · '+(S.mode==='daily'?'Today':'Unlimited'),'<button type="button" class="gm-ib" data-wl="menu" title="Modes and stats">'+ms('leaderboard')+'</button>')+'<div class="wl-wrap"><div class="wl-board">';
+      for(var r=0;r<6;r++){var w=S.rows[r],cur=r===S.rows.length?S.cur:'';var sc=w?score(w,S.ans):null;h+='<div class="wl-row'+(r===S.rows.length&&S.shake?' shake':'')+'">';
+        for(var c=0;c<5;c++){var L=w?w[c]:(cur[c]||'');h+='<span class="wl-t'+(sc?' '+['no','in','ok'][sc[c]]:(L?' fill':''))+'"'+(sc?' style="animation-delay:'+(c*90)+'ms"':'')+'>'+(L?L.toUpperCase():'')+'</span>';}h+='</div>';}
+      h+='</div>'+kbd(keyStates())+'</div>';ROOT.innerHTML=h;S.shake=0;
+      if(done())finish();}
+    function finish(){var won=S.rows[S.rows.length-1]===S.ans;if(!S.recorded){S.recorded=1;var st=ld('wordle_meta',{streak:0,max:0,dist:[0,0,0,0,0,0]});
+        if(won){st.streak++;st.max=Math.max(st.max,st.streak);st.dist[S.rows.length-1]++;recordWin('wordle',null,null);}else st.streak=0;sv('wordle_meta',st);if(S.mode==='daily')sv('wordle_daily_done',today);sv('save_wordle',S);}
+      var grid=S.rows.map(function(w){return score(w,S.ans).map(function(x){return ['⬜','🟨','🟩'][x];}).join('');}).join('\n');
+      ROOT.querySelector('.wl-wrap').insertAdjacentHTML('beforeend','<div class="gm-over'+(won?' win':'')+'"><b>'+(won?['Genius!','Magnificent!','Impressive!','Splendid!','Great!','Phew!'][S.rows.length-1]:'The word was '+S.ans.toUpperCase())+'</b><p>'+(won?'Solved in '+S.rows.length+'/6':'Better luck next time')+'</p>'+wlStatsHtml()+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="gm-btn" data-wl="free">Play Unlimited</button><button type="button" class="gm-btn ghost" data-wl="copy">Copy result</button></div></div>');
+      S._grid='Word Guess '+(S.mode==='daily'?'#'+(today+1):'')+' '+(won?S.rows.length:'X')+'/6\n\n'+grid;}
+    function key(k){if(done())return;if(k==='Enter'){if(S.cur.length<5){S.shake=1;toast('Not enough letters');draw();return;}
+        if(!OK.has(S.cur)){S.shake=1;toast('Not in word list');buzz();draw();return;}S.rows.push(S.cur);S.cur='';sv('save_wordle',S);draw();return;}
+      if(k==='Backspace'){S.cur=S.cur.slice(0,-1);draw();return;}if(/^[a-z]$/i.test(k)&&S.cur.length<5){S.cur+=k.toLowerCase();draw();}}
+    function play(){ROOT.onclick=function(ev){var t=ev.target.closest('button');if(!t)return;
+        if(t.dataset.key){key(t.dataset.key);return;}
+        if(t.dataset.wl==='menu'){pick();return;}
+        if(t.dataset.wl==='free'){S=newGame('free');play();return;}
+        if(t.dataset.wl==='copy'){try{navigator.clipboard.writeText(S._grid);toast('Result copied');}catch(e){}return;}
+        common(t);};
+      document.onkeydown=function(ev){if(!ROOT.querySelector('.wl-board')||ev.metaKey||ev.ctrlKey||ev.altKey)return;if(ev.key==='Enter'||ev.key==='Backspace'||/^[a-z]$/i.test(ev.key)){ev.preventDefault();key(ev.key);}};
+      draw();}
+  }).catch(function(){ROOT.innerHTML=bar('Word Guess')+'<div class="empty">Couldn\'t load the word list. Check your connection and try again.</div>';ROOT.onclick=function(ev){var t=ev.target.closest('button');if(t)common(t);};});
+}
+function wlStatsHtml(){var s=stats('wordle'),m=ld('wordle_meta',{streak:0,max:0,dist:[0,0,0,0,0,0]}),mx=Math.max.apply(null,m.dist.concat([1]));
+  return '<div class="wl-st"><span><b>'+s.played+'</b>Played</span><span><b>'+(s.played?Math.round(s.won/s.played*100):0)+'%</b>Won</span><span><b>'+m.streak+'</b>Streak</span><span><b>'+m.max+'</b>Best</span></div>'+
+    '<div class="wl-dist">'+m.dist.map(function(n,i){return '<div><i>'+(i+1)+'</i><span style="width:'+Math.max(8,Math.round(n/mx*100))+'%">'+n+'</span></div>';}).join('')+'</div>';}
+
+/* ================= CROSSWORD ================= */
+function xwParse(theme){var B=window.XW_BANK,out=[],seen={};var themes=theme==='Mix'?Object.keys(B):[theme];
+  themes.forEach(function(t){B[t].split('\n').forEach(function(l){var p=l.split('|');if(p.length<2)return;var w=p[0].trim().toUpperCase().replace(/[^A-Z]/g,'');if(w.length<3||seen[w])return;seen[w]=1;out.push({w:w,c:p.slice(1).join('|').trim()});});});
+  if(theme!=='Mix'&&theme!=='Everyday'){B['Everyday'].split('\n').forEach(function(l){var p=l.split('|');var w=(p[0]||'').trim().toUpperCase();if(w.length>=3&&w.length<=6&&!seen[w]){seen[w]=1;out.push({w:w,c:p[1],filler:1});}});}
+  return out;}
+function xwBuild(bank,want,maxDim){
+  var best=null;
+  for(var attempt=0;attempt<40;attempt++){
+    var pool=shuffle(bank.filter(function(e){return e.w.length<=maxDim;}).slice());
+    var themed=pool.filter(function(e){return !e.filler;}),filler=pool.filter(function(e){return e.filler;});
+    pool=themed.concat(filler);
+    var G={},P=[],minR=0,maxR=0,minC=0,maxC=0;
+    var get=function(r,c){return G[r+','+c];};
+    var first=pool.filter(function(e){return e.w.length>=5&&e.w.length<=Math.min(maxDim,9);})[0]||pool[0];
+    var fits=function(w,r,c,dir){var dr=dir==='d'?1:0,dc=dir==='a'?1:0,x=0;
+      var R0=Math.min(minR,r),R1=Math.max(maxR,r+dr*(w.length-1)),C0=Math.min(minC,c),C1=Math.max(maxC,c+dc*(w.length-1));
+      if(P.length&&(R1-R0+1>maxDim||C1-C0+1>maxDim))return -1;
+      if(get(r-dr,c-dc)||get(r+dr*w.length,c+dc*w.length))return -1;
+      for(var i=0;i<w.length;i++){var rr=r+dr*i,cc=c+dc*i,e=get(rr,cc);
+        if(e){if(e.ch!==w[i]||e[dir])return -1;x++;}
+        else{if(get(rr+dc,cc+dr)||get(rr-dc,cc-dr))return -1;}}
+      return x;};
+    var put=function(e,r,c,dir){var dr=dir==='d'?1:0,dc=dir==='a'?1:0;for(var i=0;i<e.w.length;i++){var k=(r+dr*i)+','+(c+dc*i);G[k]=G[k]||{ch:e.w[i]};G[k][dir]=1;}
+      P.push({w:e.w,c:e.c,r:r,col:c,dir:dir});minR=Math.min(minR,r);maxR=Math.max(maxR,r+dr*(e.w.length-1));minC=Math.min(minC,c);maxC=Math.max(maxC,c+dc*(e.w.length-1));};
+    put(first,0,0,'a');var inter=0;
+    for(var pass=0;pass<2;pass++)for(var k=0;k<pool.length&&P.length<want;k++){var e=pool[k];if(P.some(function(p){return p.w===e.w;}))continue;
+      var cands=[];
+      Object.keys(G).forEach(function(key){var cell=G[key],pr=+key.split(',')[0],pc=+key.split(',')[1];
+        for(var i=0;i<e.w.length;i++){if(e.w[i]!==cell.ch)continue;
+          ['a','d'].forEach(function(dir){if(cell[dir])return;var r=dir==='d'?pr-i:pr,c=dir==='a'?pc-i:pc,x=fits(e.w,r,c,dir);if(x>0)cands.push({r:r,c:c,dir:dir,x:x});});}});
+      if(!cands.length)continue;cands.sort(function(a,b){return b.x-a.x||Math.random()-.5;});var ch=cands[0];inter+=ch.x;put(e,ch.r,ch.c,ch.dir);}
+    var area=(maxR-minR+1)*(maxC-minC+1),score=P.length*12+inter*3-area*.15;
+    if(!best||score>best.score)best={score:score,P:P,minR:minR,minC:minC,rows:maxR-minR+1,cols:maxC-minC+1};
+    if(P.length>=want&&attempt>8)break;}
+  var P2=best.P.map(function(p){return {w:p.w,c:p.c,r:p.r-best.minR,col:p.col-best.minC,dir:p.dir};});
+  // number the starts
+  var starts={};P2.forEach(function(p){starts[p.r+','+p.col]=1;});
+  var keys=Object.keys(starts).sort(function(a,b){var x=a.split(',').map(Number),y=b.split(',').map(Number);return x[0]-y[0]||x[1]-y[1];});
+  var num={};keys.forEach(function(k,i){num[k]=i+1;});P2.forEach(function(p){p.n=num[p.r+','+p.col];});
+  P2.sort(function(a,b){return a.n-b.n;});
+  var sol=[];for(var r=0;r<best.rows;r++){sol.push([]);for(var c=0;c<best.cols;c++)sol[r].push('');}
+  P2.forEach(function(p){for(var i=0;i<p.w.length;i++){var rr=p.r+(p.dir==='d'?i:0),cc=p.col+(p.dir==='a'?i:0);sol[rr][cc]=p.w[i];}});
+  return {rows:best.rows,cols:best.cols,sol:sol,P:P2,num:num};}
+function crossword(){
+  ROOT.innerHTML=bar('Crossword')+'<div class="gm-sub">Loading clues…</div>';
+  needScript('/hub/xwclues.js?v='+(window.GMV||'1'),function(){return !!window.XW_BANK;}).then(function(){
+    var S=ld('save_xw',null);
+    if(S)return play();
+    pick();
+    function pick(){var themes=Object.keys(window.XW_BANK).concat(['Mix']);
+      ROOT.innerHTML=bar('Crossword')+'<div class="gm-pick"><p>Size</p><div class="xw-seg"><button type="button" data-xsz="mini" class="'+(ld('xw_size','mini')==='mini'?'on':'')+'">Mini</button><button type="button" data-xsz="full" class="'+(ld('xw_size','mini')==='full'?'on':'')+'">Full</button></div><p style="margin-top:8px">Theme</p>'+
+        themes.map(function(t){return '<button type="button" class="gm-btn wide" data-xnew="'+esc(t)+'">'+esc(t)+'</button>';}).join('')+'</div>';
+      ROOT.onclick=function(ev){var t=ev.target.closest('button');if(!t)return;
+        if(t.dataset.xsz){sv('xw_size',t.dataset.xsz);pick();return;}
+        if(t.dataset.xnew){var full=ld('xw_size','mini')==='full',bank=xwParse(t.dataset.xnew),X=xwBuild(bank,full?16:8,full?15:9);
+          S={theme:t.dataset.xnew,size:full?'full':'mini',X:X,cur:X.sol.map(function(r){return r.map(function(){return '';});}),bad:{},rev:{},sel:null,dir:'a',secs:0};
+          var f=X.P[0];S.sel=[f.r,f.col];S.dir=f.dir;recordPlay('crossword');sv('save_xw',S);play();return;}
+        common(t);};}
+    function play(){var X=S.X;
+      function wordAt(r,c,dir){return X.P.filter(function(p){if(p.dir!==dir)return false;for(var i=0;i<p.w.length;i++){if(p.r+(dir==='d'?i:0)===r&&p.col+(dir==='a'?i:0)===c)return true;}return false;})[0];}
+      function cells(p){var a=[];for(var i=0;i<p.w.length;i++)a.push([p.r+(p.dir==='d'?i:0),p.col+(p.dir==='a'?i:0)]);return a;}
+      function curWord(){var w=wordAt(S.sel[0],S.sel[1],S.dir);if(!w){S.dir=S.dir==='a'?'d':'a';w=wordAt(S.sel[0],S.sel[1],S.dir);}return w;}
+      function solved(){for(var r=0;r<X.rows;r++)for(var c=0;c<X.cols;c++)if(X.sol[r][c]&&S.cur[r][c]!==X.sol[r][c])return false;return true;}
+      function full(){for(var r=0;r<X.rows;r++)for(var c=0;c<X.cols;c++)if(X.sol[r][c]&&!S.cur[r][c])return false;return true;}
+      function draw(){var w=curWord(),inW={};if(w)cells(w).forEach(function(x){inW[x[0]+','+x[1]]=1;});
+        var cw=Math.min(44,Math.floor((Math.min(ROOT.clientWidth||360,620)-8)/X.cols));
+        var h=bar('Crossword · '+esc(S.theme),'<span class="gm-time" id="gmTime">'+fmt(S.secs)+'</span><button type="button" class="gm-ib" data-xw="menu" title="Check, reveal, new">'+ms('more_vert')+'</button>')+
+          '<div class="xw-wrap"><div class="xw-clue"><button type="button" class="gm-ib" data-xw="prev" aria-label="Previous clue">'+ms('chevron_left')+'</button><span><b>'+(w?w.n+(w.dir==='a'?'A':'D'):'')+'</b> '+(w?esc(w.c):'')+'</span><button type="button" class="gm-ib" data-xw="next" aria-label="Next clue">'+ms('chevron_right')+'</button></div>'+
+          '<div class="xw-main"><div class="xw-grid" style="grid-template-columns:repeat('+X.cols+','+cw+'px);grid-auto-rows:'+cw+'px;font-size:'+Math.round(cw*.55)+'px">';
+        for(var r=0;r<X.rows;r++)for(var c=0;c<X.cols;c++){var k=r+','+c;if(!X.sol[r][c]){h+='<span class="xw-b"></span>';continue;}
+          var cls='xw-c'+(inW[k]?' inw':'')+(S.sel[0]===r&&S.sel[1]===c?' sel':'')+(S.bad[k]&&S.cur[r][c]&&S.cur[r][c]!==X.sol[r][c]?' bad':'')+(S.rev[k]?' rev':'');
+          h+='<button type="button" class="'+cls+'" data-xc="'+k+'">'+(X.num[k]?'<i>'+X.num[k]+'</i>':'')+(S.cur[r][c]||'')+'</button>';}
+        h+='</div><div class="xw-lists">'+['a','d'].map(function(dir){return '<div><h4>'+(dir==='a'?'Across':'Down')+'</h4>'+X.P.filter(function(p){return p.dir===dir;}).map(function(p){var don=cells(p).every(function(x){return S.cur[x[0]][x[1]];});return '<button type="button" class="xw-li'+(w===p?' on':'')+(don?' done':'')+'" data-xl="'+X.P.indexOf(p)+'"><b>'+p.n+'</b>'+esc(p.c)+'</button>';}).join('')+'</div>';}).join('')+'</div></div>'+
+          kbd()+'</div>';
+        ROOT.innerHTML=h;
+        if(solved()){stopTimer();if(!S.won){S.won=1;recordWin('crossword',S.size,S.secs);}sv('save_xw',null);
+          ROOT.querySelector('.xw-wrap').insertAdjacentHTML('beforeend','<div class="gm-over win"><b>Solved!</b><p>'+fmt(S.secs)+'</p><button type="button" class="gm-btn" data-xw="new">New crossword</button></div>');}
+        else if(full()&&!S.toldFull){S.toldFull=1;toast('Every square is filled, but something isn\'t right yet.');}}
+      function move(step){var w=curWord();if(!w)return;var cs=cells(w),i=cs.findIndex(function(x){return x[0]===S.sel[0]&&x[1]===S.sel[1];});
+        var j=i+step;if(j>=0&&j<cs.length)S.sel=cs[j];}
+      function jump(d){var i=X.P.indexOf(curWord());var n=X.P[(i+d+X.P.length)%X.P.length];S.dir=n.dir;var cs=cells(n),e=cs.filter(function(x){return !S.cur[x[0]][x[1]];})[0]||cs[0];S.sel=e;}
+      function type(L){var r=S.sel[0],c=S.sel[1];S.cur[r][c]=L;delete S.bad[r+','+c];var w=curWord(),cs=cells(w),i=cs.findIndex(function(x){return x[0]===r&&x[1]===c;});
+        var nx=cs.slice(i+1).filter(function(x){return !S.cur[x[0]][x[1]];})[0];if(nx)S.sel=nx;else if(i===cs.length-1||cs.every(function(x){return S.cur[x[0]][x[1]];})){if(cs.every(function(x){return S.cur[x[0]][x[1]];}))jump(1);}else move(1);
+        sv('save_xw',S);draw();}
+      function back(){var r=S.sel[0],c=S.sel[1];if(S.cur[r][c]){S.cur[r][c]='';}else{move(-1);S.cur[S.sel[0]][S.sel[1]]='';}sv('save_xw',S);draw();}
+      function key(k){if(k==='Enter'){jump(1);draw();return;}if(k==='Backspace'){back();return;}if(/^[a-z]$/i.test(k))type(k.toUpperCase());}
+      ROOT.onclick=function(ev){var t=ev.target.closest('button');if(!t)return;
+        if(t.dataset.xc){var p=t.dataset.xc.split(',').map(Number);if(S.sel[0]===p[0]&&S.sel[1]===p[1]){var o=S.dir==='a'?'d':'a';if(wordAt(p[0],p[1],o))S.dir=o;}else{S.sel=p;if(!wordAt(p[0],p[1],S.dir))S.dir=S.dir==='a'?'d':'a';}draw();return;}
+        if(t.dataset.xl){var q=X.P[+t.dataset.xl];S.dir=q.dir;S.sel=cells(q).filter(function(x){return !S.cur[x[0]][x[1]];})[0]||[q.r,q.col];draw();return;}
+        if(t.dataset.key){key(t.dataset.key);return;}
+        var a=t.dataset.xw;
+        if(a==='prev'){jump(-1);draw();return;}if(a==='next'){jump(1);draw();return;}
+        if(a==='menu'){var m=ROOT.querySelector('.sl-menu');if(m){m.remove();return;}ROOT.querySelector('.gm-bar').insertAdjacentHTML('afterend','<div class="sl-menu"><button type="button" data-xw="chkw">Check word</button><button type="button" data-xw="chk">Check puzzle</button><button type="button" data-xw="revl">Reveal letter</button><button type="button" data-xw="revw">Reveal word</button><button type="button" data-xw="new">'+ms('add_box')+'New crossword</button></div>');return;}
+        if(a==='chk'||a==='chkw'){var list=a==='chk'?X.P:[curWord()],nb=0;list.forEach(function(p){cells(p).forEach(function(x){if(S.cur[x[0]][x[1]]&&S.cur[x[0]][x[1]]!==X.sol[x[0]][x[1]]){S.bad[x[0]+','+x[1]]=1;nb++;}});});toast(nb?nb+' wrong letter'+(nb>1?'s':'')+' marked in red':'Looking good so far');sv('save_xw',S);draw();return;}
+        if(a==='revl'){var r=S.sel[0],c=S.sel[1];S.cur[r][c]=X.sol[r][c];S.rev[r+','+c]=1;sv('save_xw',S);draw();return;}
+        if(a==='revw'){cells(curWord()).forEach(function(x){S.cur[x[0]][x[1]]=X.sol[x[0]][x[1]];S.rev[x[0]+','+x[1]]=1;});sv('save_xw',S);draw();return;}
+        if(a==='new'){if(!solved()&&!ROOT.querySelector('.gm-over')&&!confirm('Start a new crossword? This one will be lost.'))return;stopTimer();sv('save_xw',null);S=null;pick();return;}
+        common(t);};
+      document.onkeydown=function(ev){if(!ROOT.querySelector('.xw-grid')||ev.metaKey||ev.ctrlKey||ev.altKey)return;var k=ev.key;
+        if(/^Arrow/.test(k)){var d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];var nd=d[0]?'d':'a';if(S.dir!==nd&&wordAt(S.sel[0],S.sel[1],nd)){S.dir=nd;}else{var r=S.sel[0]+d[0],c=S.sel[1]+d[1];while(r>=0&&c>=0&&r<X.rows&&c<X.cols&&!X.sol[r][c]){r+=d[0];c+=d[1];}if(r>=0&&c>=0&&r<X.rows&&c<X.cols)S.sel=[r,c];}draw();ev.preventDefault();return;}
+        if(k==='Tab'){jump(ev.shiftKey?-1:1);draw();ev.preventDefault();return;}
+        if(k===' '){var o=S.dir==='a'?'d':'a';if(wordAt(S.sel[0],S.sel[1],o)){S.dir=o;draw();}ev.preventDefault();return;}
+        if(k==='Enter'||k==='Backspace'||/^[a-z]$/i.test(k)){ev.preventDefault();key(k);}};
+      draw();stopTimer();TIMER=setInterval(function(){if(document.hidden||!ROOT.offsetParent||!ROOT.querySelector('.xw-grid')||ROOT.querySelector('.gm-over'))return;S.secs++;var e=document.getElementById('gmTime');if(e)e.textContent=fmt(S.secs);if(S.secs%15===0)sv('save_xw',S);},1000);}
+  }).catch(function(){ROOT.innerHTML=bar('Crossword')+'<div class="empty">Couldn\'t load the clues. Check your connection and try again.</div>';ROOT.onclick=function(ev){var t=ev.target.closest('button');if(t)common(t);};});
+}
+
 function common(t){if(t.hasAttribute('data-gback')){document.onkeydown=null;ROOT.onpointerdown=ROOT.onpointermove=ROOT.onpointerup=null;home();bindHome();return;}}
 function bindHome(){ROOT.onclick=function(ev){var t=ev.target.closest('button');if(!t)return;var g=t.dataset.gopen;if(!g)return;open(g);};}
 function open(g){document.onkeydown=null;ROOT.onpointerdown=ROOT.onpointermove=ROOT.onpointerup=null;
-  if(g==='arrows')arrows();else if(g==='sudoku')sudoku();else if(g==='words')words();else if(g==='solitaire')solitaire();
+  if(g==='arrows')arrows();else if(g==='sudoku')sudoku();else if(g==='words')words();else if(g==='solitaire')solitaire();else if(g==='wordle')wordle();else if(g==='crossword')crossword();
   try{localStorage.setItem('ccg_last',g);}catch(e){}}
 window.CCGames={mount:function(root){ROOT=root;if(!ROOT.dataset.ready){ROOT.dataset.ready='1';home();bindHome();}},stop:function(){stopTimer();}};
 })();
