@@ -1499,6 +1499,15 @@ html.tdark .gm-over{background:rgba(15,20,32,.88)}html.tdark .sd-board,html.tdar
 html.tdark .gk-k{background:#2a3447;color:#e8ecf5}html.tdark .wl-t{color:#e8ecf5;border-color:#3a4560}html.tdark .xw-clue{background:#1c2638}html.tdark .xw-li.on{background:#1c2638}
 @media (max-width:600px){.gk-k{height:46px}.gk{gap:5px;margin-top:10px}.xw-clue{margin-bottom:8px;min-height:44px}.xw-clue span{font-size:14px}}
 #v-games{overscroll-behavior:contain}.gm-root .ws-board,.gm-root .ar-board,.gm-root .sd-board,.gm-root .xw-grid,.gm-root .sl-wrap,.gm-root .gk{touch-action:manipulation}.gm-root .ws-board{touch-action:none}
+
+.ar2{display:block;width:100%;max-width:min(640px,100%);aspect-ratio:1;margin:0 auto;background:var(--card);border-radius:16px;border:1px solid var(--line);touch-action:manipulation;cursor:pointer}
+.ar2-s polyline{fill:none;stroke:#141c33;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
+.ar2-s polygon{fill:#141c33;stroke:#141c33;stroke-width:.06;stroke-linejoin:round}
+.ar2-s.bad polyline{stroke:#d23f4a}.ar2-s.bad polygon{fill:#d23f4a;stroke:#d23f4a}
+.ar2-s.blk polyline{stroke:#e0a21b}.ar2-s.blk polygon{fill:#e0a21b;stroke:#e0a21b}
+.ar2-s.hint polyline{stroke:#2e9e5b}.ar2-s.hint polygon{fill:#2e9e5b;stroke:#2e9e5b}
+.ar2-prog{height:6px;border-radius:3px;background:#e6eaf2;overflow:hidden;margin:4px 0 8px}.ar2-prog span{display:block;height:100%;background:#2e5bba;transition:width .3s}
+html.tdark .ar2-s polyline{stroke:#e8ecf5}html.tdark .ar2-s polygon{fill:#e8ecf5;stroke:#e8ecf5}
 </style>
 </head>
 <body>
@@ -6317,7 +6326,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){VER
 setInterval(function(){if(!document.hidden)verCheck();},15*60000);
 
 /* ===== Games (Arrows, Sudoku, Word Search, Solitaire) — code lives in games.js, loaded the first time ===== */
-var GMV='g9';window.GMV=GMV;
+var GMV='g10';window.GMV=GMV;
 function gmShow(){var root=$('gmRoot');if(window.CCGames){window.CCGames.mount(root);return;}
   if(gmShow.loading)return;gmShow.loading=1;var sc=document.createElement('script');sc.src='/hub/games.js?v='+GMV;
   sc.onload=function(){gmShow.loading=0;if(window.CCGames)window.CCGames.mount(root);};

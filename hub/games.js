@@ -18,7 +18,7 @@ function toast(t){if(window.ccToast)return window.ccToast(t);}
 function buzz(){try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
 
 var GAMES=[
- {id:'arrows',name:'Arrows',tag:'Clear the board. Tap an arrow to send it flying, but only if its path is clear.',icon:'north_east',col:'#2e5bba'},
+ {id:'arrows',name:'Arrows',tag:'Untangle the maze. Tap an arrow to slide it out, but only if its path is clear.',icon:'north_east',col:'#2e5bba'},
  {id:'sudoku',name:'Sudoku',tag:'The classic 9×9 number puzzle. Easy to expert.',icon:'grid_on',col:'#1f7a8c'},
  {id:'words',name:'Word Search',tag:'Find the hidden words, forward, backward and diagonal. Real estate, Long Island, sports and more.',icon:'search',col:'#a35a00'},
  {id:'solitaire',name:'Solitaire',tag:'Klondike. Tap a card to move it. Draw 1 or 3.',icon:'style',col:'#7a2e8e'},
@@ -28,48 +28,82 @@ var GAMES=[
 
 function home(){
   stopTimer();
-  var h='<div class="gm-home"><div class="gm-grid">'+GAMES.map(function(g){var s=stats(g.id),cont=ld('save_'+g.id,null);
+  var h='<div class="gm-home"><div class="gm-grid">'+GAMES.map(function(g){var s=stats(g.id),cont=ld('save_'+({arrows:'arrows2',crossword:'xw'}[g.id]||g.id),null);
     return '<button type="button" class="gm-card" data-gopen="'+g.id+'"><span class="gm-ic" style="background:'+g.col+'">'+ms(g.icon)+'</span><b>'+g.name+'</b><small>'+g.tag+'</small><span class="gm-meta">'+(cont?'<em>Continue game</em> · ':'')+(s.won?s.won+' won':'New')+'</span></button>';}).join('')+'</div></div>';
   ROOT.innerHTML=h;
 }
 function bar(title,btns){return '<div class="gm-bar"><button type="button" class="gm-ib" data-gback title="All games" aria-label="All games">'+ms('arrow_back')+'</button><b>'+title+'</b><span class="gm-sp"></span>'+(btns||'')+'</div>';}
 
-/* ================= ARROWS ================= */
-var DIRS={u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]},DIRK=['u','d','l','r'],ARW={u:'arrow_upward',d:'arrow_downward',l:'arrow_back',r:'arrow_forward'};
+/* ================= ARROWS (snake-style maze arrows) ================= */
+/* Each arrow is a bent line of cells. Tap it and it slides out the way its head points,
+   but only if nothing is in the head's path all the way to the edge. Boards are built so
+   they can always be cleared. */
+var DV={u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]},DK=['u','d','l','r'];
+function arrSize(level){return Math.min(22,6+Math.floor((level-1)*1.1));}
 function arrGen(level){
-  var n=Math.min(9,5+Math.floor((level-1)/3)),fill=Math.min(.86,.68+level*.015),target=Math.round(n*n*fill),b=[],i,j;
-  for(i=0;i<n;i++){b.push([]);for(j=0;j<n;j++)b[i].push(null);}
-  var clear=function(r,c,d){var v=DIRS[d];r+=v[0];c+=v[1];while(r>=0&&r<n&&c>=0&&c<n){if(b[r][c])return false;r+=v[0];c+=v[1];}return true;};
-  var placed=0,tries=0;
-  while(placed<target&&tries<5000){tries++;var r=rnd(n),c=rnd(n);if(b[r][c])continue;var ds=shuffle(DIRK.slice());
-    // prefer directions that make the puzzle interesting: blocked-later is fine, just must be clear now
-    var dist=function(d){return d==='u'?r:d==='d'?n-1-r:d==='l'?c:n-1-c;};
-    var ok=ds.filter(function(d){return clear(r,c,d);});if(!ok.length)continue;
-    ok.sort(function(x,y){return dist(y)-dist(x);});b[r][c]=(Math.random()<.75?ok[0]:ok[rnd(ok.length)]);placed++;}
-  return {n:n,b:b,level:level,lives:3,moves:0,start:Date.now()};
+  var n=arrSize(level),maxLen=Math.min(16,3+Math.floor(level/2)),own=[],snakes=[],i,j;
+  for(i=0;i<n;i++){own.push([]);for(j=0;j<n;j++)own[i].push(-1);}
+  var inB=function(r,c){return r>=0&&c>=0&&r<n&&c<n;};
+  var rayClear=function(r,c,d){var v=DV[d];r+=v[0];c+=v[1];while(inB(r,c)){if(own[r][c]>=0)return false;r+=v[0];c+=v[1];}return true;};
+  var onRay=function(r,c,hr,hc,d){var v=DV[d];if(v[0]===0)return r===hr&&(v[1]>0?c>hc:c<hc);return c===hc&&(v[0]>0?r>hr:r<hr);};
+  var target=Math.round(n*n*.9),filled=0,fails=0;
+  while(filled<target&&fails<n*n*6){
+    var hr=rnd(n),hc=rnd(n);if(own[hr][hc]>=0){fails++;continue;}
+    var ds=shuffle(DK.slice()).filter(function(d){return rayClear(hr,hc,d);});if(!ds.length){fails++;continue;}
+    var d=ds[0],v=DV[d],br=hr-v[0],bc=hc-v[1];
+    if(!inB(br,bc)||own[br][bc]>=0){fails++;continue;}
+    var cells=[[hr,hc],[br,bc]],used={};used[hr+','+hc]=1;used[br+','+bc]=1;
+    var want=2+rnd(maxLen-1),cr=br,cc=bc,pd=[-v[0],-v[1]];
+    while(cells.length<want){var opts=[[pd[0],pd[1]],[pd[0],pd[1]],[pd[1],pd[0]],[-pd[1],-pd[0]]].filter(function(s){var r=cr+s[0],c=cc+s[1];return inB(r,c)&&own[r][c]<0&&!used[r+','+c]&&!onRay(r,c,hr,hc,d);});
+      if(!opts.length)break;var s=opts[rnd(opts.length)];cr+=s[0];cc+=s[1];pd=s;cells.push([cr,cc]);used[cr+','+cc]=1;}
+    var id=snakes.length;cells.forEach(function(x){own[x[0]][x[1]]=id;});snakes.push({d:d,cells:cells.reverse()});filled+=cells.length;fails=0;
+  }
+  return {n:n,snakes:snakes,gone:[],level:level,lives:3,start:Date.now(),hints:0};
 }
 function arrows(st){
-  st=st||ld('save_arrows',null);var lvl=ld('arrows_level',1);
-  if(!st){st=arrGen(lvl);recordPlay('arrows');}
-  var S=st;sv('save_arrows',S);
-  function left(){var k=0;S.b.forEach(function(r){r.forEach(function(x){if(x)k++;});});return k;}
+  var S=st||ld('save_arrows2',null),lvl=ld('arrows_level2',1);
+  if(!S){S=arrGen(lvl);recordPlay('arrows');}
+  sv('save_arrows2',S);
+  var NS='http://www.w3.org/2000/svg',busy=false;
+  function alive(){return S.snakes.filter(function(s,i){return S.gone.indexOf(i)<0;});}
+  function ownAt(){var o=[];for(var i=0;i<S.n;i++){o.push([]);for(var j=0;j<S.n;j++)o[i].push(-1);}S.snakes.forEach(function(s,k){if(S.gone.indexOf(k)>=0)return;s.cells.forEach(function(x){o[x[0]][x[1]]=k;});});return o;}
+  function blocker(k){var s=S.snakes[k],h=s.cells[s.cells.length-1],v=DV[s.d],o=ownAt(),r=h[0]+v[0],c=h[1]+v[1];
+    while(r>=0&&c>=0&&r<S.n&&c<S.n){if(o[r][c]>=0)return o[r][c];r+=v[0];c+=v[1];}return -1;}
+  function pts(s,extra){var a=s.cells.map(function(x){return (x[1]+.5)+','+(x[0]+.5);});if(extra){var h=s.cells[s.cells.length-1],v=DV[s.d];a.push((h[1]+.5+v[1]*extra)+','+(h[0]+.5+v[0]*extra));}return a.join(' ');}
+  function head(s){var h=s.cells[s.cells.length-1],v=DV[s.d],x=h[1]+.5+v[1]*.38,y=h[0]+.5+v[0]*.38,px=-v[0],py=v[1];
+    // triangle pointing along v
+    var bx=x-v[1]*.42,by=y-v[0]*.42;return x+','+y+' '+(bx+v[0]*.26)+','+(by-v[1]*.26)+' '+(bx-v[0]*.26)+','+(by+v[1]*.26);}
   function draw(){
-    ROOT.innerHTML=bar('Arrows · Level '+S.level,'<span class="gm-lives">'+[0,1,2].map(function(i){return ms(i<S.lives?'favorite':'heart_broken');}).join('')+'</span><button type="button" class="gm-ib" data-ar="restart" title="Restart level">'+ms('restart_alt')+'</button>')+
-      '<div class="gm-sub">'+left()+' arrows left · tap one whose path to the edge is clear</div><div class="ar-wrap"><div class="ar-board" style="grid-template-columns:repeat('+S.n+',1fr)">'+
-      S.b.map(function(row,r){return row.map(function(d,c){return d?'<button type="button" class="ar-c on" data-arc="'+r+','+c+'" aria-label="Arrow pointing '+({u:'up',d:'down',l:'left',r:'right'})[d]+'">'+ms(ARW[d])+'</button>':'<span class="ar-c"></span>';}).join('');}).join('')+'</div></div>';
+    var left=alive().length,tot=S.snakes.length;
+    ROOT.innerHTML=bar('Arrows · Level '+S.level,'<span class="gm-lives">'+[0,1,2].map(function(i){return ms(i<S.lives?'favorite':'heart_broken');}).join('')+'</span><button type="button" class="gm-ib" data-ar="hint" title="Show an arrow that can go">'+ms('lightbulb')+'</button><button type="button" class="gm-ib" data-ar="restart" title="Restart level">'+ms('restart_alt')+'</button>')+
+      '<div class="ar2-prog"><span style="width:'+Math.round((tot-left)/tot*100)+'%"></span></div><div class="gm-sub">'+left+' of '+tot+' arrows left · tap an arrow whose path out is clear</div>'+
+      '<div class="ar-wrap"><svg class="ar2" viewBox="-0.2 -0.2 '+(S.n+.4)+' '+(S.n+.4)+'" preserveAspectRatio="xMidYMid meet"></svg></div>';
+    var svg=ROOT.querySelector('svg.ar2'),sw=Math.max(.14,Math.min(.2,2.6/S.n));
+    S.snakes.forEach(function(s,k){if(S.gone.indexOf(k)>=0)return;var g=document.createElementNS(NS,'g');g.setAttribute('data-snake',k);g.setAttribute('class','ar2-s');
+      var pl=document.createElementNS(NS,'polyline');pl.setAttribute('points',pts(s,.18));pl.setAttribute('stroke-width',sw);g.appendChild(pl);
+      var tri=document.createElementNS(NS,'polygon');tri.setAttribute('points',head(s));g.appendChild(tri);svg.appendChild(g);});
   }
-  function tap(r,c,btn){var d=S.b[r][c];if(!d)return;var v=DIRS[d],rr=r+v[0],cc=c+v[1],blk=null;
-    while(rr>=0&&rr<S.n&&cc>=0&&cc<S.n){if(S.b[rr][cc]){blk=[rr,cc];break;}rr+=v[0];cc+=v[1];}
-    if(blk){S.lives--;buzz();btn.classList.add('bad');var bb=ROOT.querySelector('[data-arc="'+blk[0]+','+blk[1]+'"]');if(bb)bb.classList.add('blk');
-      setTimeout(function(){if(S.lives<=0){sv('save_arrows',null);ROOT.querySelector('.ar-wrap').insertAdjacentHTML('beforeend','<div class="gm-over"><b>Out of hearts</b><p>That arrow was blocked. Try the level again.</p><button type="button" class="gm-btn" data-ar="restart">Try again</button></div>');}else{sv('save_arrows',S);draw();}},450);return;}
-    S.b[r][c]=null;S.moves++;btn.style.setProperty('--dx',(v[1]*120)+'vw');btn.style.setProperty('--dy',(v[0]*120)+'vh');btn.classList.add('fly');sv('save_arrows',S);
-    setTimeout(function(){if(!left()){var secs=(Date.now()-S.start)/1000;recordWin('arrows','L'+S.level,secs);sv('arrows_level',S.level+1);sv('save_arrows',null);
-      ROOT.querySelector('.ar-wrap').insertAdjacentHTML('beforeend','<div class="gm-over win"><b>Level '+S.level+' cleared!</b><p>'+fmt(secs)+' · '+S.lives+' heart'+(S.lives===1?'':'s')+' left</p><button type="button" class="gm-btn" data-ar="next">Next level</button></div>');}
-      else draw();},260);}
-  ROOT.onclick=function(ev){var t=ev.target.closest('button');if(!t)return;
-    if(t.dataset.arc){var p=t.dataset.arc.split(',');tap(+p[0],+p[1],t);}
-    else if(t.dataset.ar==='restart'){S=arrGen(S.level);sv('save_arrows',S);draw();}
-    else if(t.dataset.ar==='next'){S=arrGen(ld('arrows_level',1));recordPlay('arrows');sv('save_arrows',S);draw();}
+  function cellFrom(ev){var svg=ROOT.querySelector('svg.ar2');if(!svg)return null;var R=svg.getBoundingClientRect(),size=S.n+.4,sc=Math.min(R.width,R.height)/size,ox=R.left+(R.width-size*sc)/2,oy=R.top+(R.height-size*sc)/2;
+    return [(ev.clientY-oy)/sc-.2,(ev.clientX-ox)/sc-.2];}
+  function pickSnake(ev){var p=cellFrom(ev);if(!p)return -1;var o=ownAt(),r=Math.floor(p[0]),c=Math.floor(p[1]);if(r>=0&&c>=0&&r<S.n&&c<S.n&&o[r][c]>=0)return o[r][c];
+    // forgiving taps: nearest arrow within ~0.8 of a square
+    var best=-1,bd=.8;for(var i=Math.max(0,r-1);i<=Math.min(S.n-1,r+1);i++)for(var j=Math.max(0,c-1);j<=Math.min(S.n-1,c+1);j++){if(o[i][j]<0)continue;var dd=Math.hypot(i+.5-p[0],j+.5-p[1]);if(dd<bd){bd=dd;best=o[i][j];}}return best;}
+  function fly(k){var g=ROOT.querySelector('[data-snake="'+k+'"]'),s=S.snakes[k];if(!g)return;var pl=g.querySelector('polyline'),tri=g.querySelector('polygon');
+    var ext=S.n+2,full=pts(s,ext);pl.setAttribute('points',full);var L=0,a=full.split(' ').map(function(p){return p.split(',').map(Number);});for(var i=1;i<a.length;i++)L+=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]);
+    var vis=L-ext+.18;pl.style.strokeDasharray=vis+' '+(L+5);pl.style.strokeDashoffset='0';tri.style.display='none';pl.getBoundingClientRect();
+    pl.style.transition='stroke-dashoffset .45s ease-in';pl.style.strokeDashoffset=String(-(L-vis+.5));setTimeout(function(){g.remove();},470);}
+  function tap(k){if(busy||k<0)return;var b=blocker(k);
+    if(b>=0){S.lives--;buzz();var g=ROOT.querySelector('[data-snake="'+k+'"]'),gb=ROOT.querySelector('[data-snake="'+b+'"]');if(g)g.classList.add('bad');if(gb)gb.classList.add('blk');busy=true;
+      setTimeout(function(){busy=false;if(S.lives<=0){sv('save_arrows2',null);ROOT.querySelector('.ar-wrap').insertAdjacentHTML('beforeend','<div class="gm-over"><b>Out of hearts</b><p>That arrow was blocked. Try the level again.</p><button type="button" class="gm-btn" data-ar="restart">Try again</button></div>');}else{sv('save_arrows2',S);if(g)g.classList.remove('bad');if(gb)gb.classList.remove('blk');var lv=ROOT.querySelector('.gm-lives');if(lv)lv.innerHTML=[0,1,2].map(function(i){return ms(i<S.lives?'favorite':'heart_broken');}).join('');}},600);return;}
+    S.gone.push(k);sv('save_arrows2',S);fly(k);
+    var left=alive().length,tot=S.snakes.length,pb=ROOT.querySelector('.ar2-prog span');if(pb)pb.style.width=Math.round((tot-left)/tot*100)+'%';var sb=ROOT.querySelector('.gm-sub');if(sb)sb.textContent=left+' of '+tot+' arrows left · tap an arrow whose path out is clear';
+    if(!left){var secs=(Date.now()-S.start)/1000;recordWin('arrows','L'+S.level,secs);sv('arrows_level2',S.level+1);sv('save_arrows2',null);
+      setTimeout(function(){ROOT.querySelector('.ar-wrap').insertAdjacentHTML('beforeend','<div class="gm-over win"><b>Level '+S.level+' cleared!</b><p>'+fmt(secs)+' · '+S.lives+' heart'+(S.lives===1?'':'s')+' left</p><button type="button" class="gm-btn" data-ar="next">Next level</button></div>');},480);}}
+  ROOT.onclick=function(ev){var t=ev.target.closest('button');
+    if(!t){if(ev.target.closest('svg.ar2'))tap(pickSnake(ev));return;}
+    if(t.dataset.ar==='restart'){S=arrGen(S.level);sv('save_arrows2',S);draw();}
+    else if(t.dataset.ar==='next'){S=arrGen(ld('arrows_level2',1));recordPlay('arrows');sv('save_arrows2',S);draw();}
+    else if(t.dataset.ar==='hint'){var free=-1;S.snakes.some(function(s,k){if(S.gone.indexOf(k)<0&&blocker(k)<0){free=k;return true;}return false;});var g=free>=0&&ROOT.querySelector('[data-snake="'+free+'"]');if(g){g.classList.add('hint');S.hints++;setTimeout(function(){g.classList.remove('hint');},1400);}}
     else common(t);};
   draw();
 }
