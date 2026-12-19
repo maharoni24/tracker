@@ -4366,7 +4366,7 @@ $('ooForm').addEventListener('submit',function(ev){ev.preventDefault();var a=OOO
 /* ---------- keyboard shortcuts (like Gmail) ---------- */
 var gPending=0;
 document.addEventListener('keydown',function(ev){
-  if(locked||ev.metaKey||ev.ctrlKey||ev.altKey)return;var t=ev.target,tag=(t.tagName||'').toLowerCase();
+  if(locked||ev.metaKey||ev.ctrlKey||ev.altKey||current==='games')return;var t=ev.target,tag=(t.tagName||'').toLowerCase();
   if(tag==='input'||tag==='textarea'||tag==='select'||t.isContentEditable)return;
   if(document.querySelector('.modal.on')||$('pvm').classList.contains('on'))return;
   var k=ev.key;
@@ -6315,7 +6315,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){VER
 setInterval(function(){if(!document.hidden)verCheck();},15*60000);
 
 /* ===== Games (Arrows, Sudoku, Word Search, Solitaire) — code lives in games.js, loaded the first time ===== */
-var GMV='g5';window.GMV=GMV;
+var GMV='g6';window.GMV=GMV;
 function gmShow(){var root=$('gmRoot');if(window.CCGames){window.CCGames.mount(root);return;}
   if(gmShow.loading)return;gmShow.loading=1;var sc=document.createElement('script');sc.src='/hub/games.js?v='+GMV;
   sc.onload=function(){gmShow.loading=0;if(window.CCGames)window.CCGames.mount(root);};
