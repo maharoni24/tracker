@@ -2294,7 +2294,9 @@ function tabQuery(){var q='in:inbox';if(tab==='primary')q+=' '+NOTMAIN;else q+='
 function loadUnread(){   // like Gmail: the badge counts unread conversations in Primary; other tabs show "N new"
   var cnt=function(e,q){return api(e,G+'threads?maxResults=100&q='+encodeURIComponent('in:inbox is:unread '+q)).then(function(r){return (r.threads||[]).length;});};
   accounts.filter(ok).forEach(function(e){
-    api(e,G+'labels/INBOX').then(function(l){unread[e]=l.threadsUnread||0;renderAccts();renderFolders();$('sUnread').textContent=totalUnread();}).catch(function(){});
+    api(e,G+'labels/INBOX').then(function(l){var was=unread[e]||0;unread[e]=l.threadsUnread||0;renderAccts();renderFolders();$('sUnread').textContent=totalUnread();
+      // the count and the list come from Gmail separately; if the count went up, pull the list now so they match
+      if(unread[e]>was&&current==='inbox'&&!query&&folder==='inbox'&&Date.now()-(window.INBOX_AT||0)>4000&&!document.body.classList.contains('replyopen')){window.INBOX_AT=Date.now();loadInbox(false,true);}}).catch(function(){});
   });
 }
 function fetchMeta(acct,id){
@@ -2336,7 +2338,7 @@ function loadInbox(more,quiet){
     if(quiet&&!more)mail=[];   // quiet refresh: swap in the fresh list (drops anything archived or deleted elsewhere)
     mail.forEach(function(m){have[m.acct+m.id]=1;});
     mail=mail.concat(add.filter(function(m){return !have[m.acct+m.id];})).sort(function(a,b){return b.date-a.date;});
-    renderList();if(!more)inboxSnapSave();
+    renderList();if(!more){inboxSnapSave();clearTimeout(loadInbox.uc);loadInbox.uc=setTimeout(loadUnread,1500);}
   });
 }
 function fetchDraftRow(acct,d){
