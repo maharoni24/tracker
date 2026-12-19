@@ -1388,7 +1388,7 @@ html,body{max-width:100%;overflow-x:clip}
 @media (max-width:600px){.rfoot #rSaved{display:none}.rfoot #rTrash{flex-shrink:0}}
 
 /* ===== Games ===== */
-.gm-root{max-width:760px;margin:0 auto;padding:0 0 30px;position:relative;user-select:none;-webkit-user-select:none}
+.gm-root{width:100%;max-width:760px;margin:0 auto;padding:0 0 30px;position:relative;user-select:none;-webkit-user-select:none}
 .gm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .gm-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 1px 2px rgba(11,31,77,.05);transition:transform .15s,box-shadow .15s}
 .gm-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,31,77,.1)}
@@ -1397,7 +1397,7 @@ html,body{max-width:100%;overflow-x:clip}
 .gm-bar{display:flex;align-items:center;gap:8px;margin:0 0 4px}.gm-bar b{font-size:17px}.gm-sp{flex:1}
 .gm-ib{width:38px;height:38px;border:0;border-radius:12px;background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--line);flex-shrink:0}
 .gm-time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--mute);font-size:14px;margin-right:4px}
-.gm-lives{display:inline-flex;gap:1px;color:#d23f4a;margin-right:4px}.gm-lives .ms{font-size:20px}
+.gm-lives{display:inline-flex;gap:1px;color:#d23f4a;margin-right:4px}.gm-lives .ms{font-size:20px;font-variation-settings:'FILL' 1}
 .gm-sub{font-size:13px;color:var(--mute);margin:0 0 12px}
 .gm-link{border:0;background:none;color:#2e5bba;font:inherit;font-weight:700;cursor:pointer;padding:0}
 .gm-pick{display:flex;flex-direction:column;gap:10px;max-width:360px;margin:20px auto}.gm-pick p{margin:0 0 4px;color:var(--mute);font-weight:600;text-align:center}
@@ -6275,7 +6275,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){VER
 setInterval(function(){if(!document.hidden)verCheck();},15*60000);
 
 /* ===== Games (Arrows, Sudoku, Word Search, Solitaire) — code lives in games.js, loaded the first time ===== */
-var GMV='g1';
+var GMV='g2';
 function gmShow(){var root=$('gmRoot');if(window.CCGames){window.CCGames.mount(root);return;}
   if(gmShow.loading)return;gmShow.loading=1;var sc=document.createElement('script');sc.src='/hub/games.js?v='+GMV;
   sc.onload=function(){gmShow.loading=0;if(window.CCGames)window.CCGames.mount(root);};

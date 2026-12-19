@@ -35,13 +35,15 @@ function bar(title,btns){return '<div class="gm-bar"><button type="button" class
 /* ================= ARROWS ================= */
 var DIRS={u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]},DIRK=['u','d','l','r'],ARW={u:'arrow_upward',d:'arrow_downward',l:'arrow_back',r:'arrow_forward'};
 function arrGen(level){
-  var n=Math.min(9,5+Math.floor((level-1)/3)),fill=Math.min(.82,.55+level*.02),target=Math.round(n*n*fill),b=[],i,j;
+  var n=Math.min(9,5+Math.floor((level-1)/3)),fill=Math.min(.86,.68+level*.015),target=Math.round(n*n*fill),b=[],i,j;
   for(i=0;i<n;i++){b.push([]);for(j=0;j<n;j++)b[i].push(null);}
   var clear=function(r,c,d){var v=DIRS[d];r+=v[0];c+=v[1];while(r>=0&&r<n&&c>=0&&c<n){if(b[r][c])return false;r+=v[0];c+=v[1];}return true;};
   var placed=0,tries=0;
   while(placed<target&&tries<5000){tries++;var r=rnd(n),c=rnd(n);if(b[r][c])continue;var ds=shuffle(DIRK.slice());
     // prefer directions that make the puzzle interesting: blocked-later is fine, just must be clear now
-    for(var k=0;k<4;k++){if(clear(r,c,ds[k])){b[r][c]=ds[k];placed++;break;}}}
+    var dist=function(d){return d==='u'?r:d==='d'?n-1-r:d==='l'?c:n-1-c;};
+    var ok=ds.filter(function(d){return clear(r,c,d);});if(!ok.length)continue;
+    ok.sort(function(x,y){return dist(y)-dist(x);});b[r][c]=(Math.random()<.75?ok[0]:ok[rnd(ok.length)]);placed++;}
   return {n:n,b:b,level:level,lives:3,moves:0,start:Date.now()};
 }
 function arrows(st){
