@@ -6439,6 +6439,7 @@ function txSetupHtml(){return '<details class="txsetup"><summary>'+ms('help')+'S
   '<li>Tap the arrow on Send Message and turn <b>Show When Run</b> off. Tap <b>Done</b>.</li>'+
   '<li>Back here, tap <b>Test to me</b>. When the iPhone asks, choose <b>Always Allow</b>.</li></ol><p class="sub" style="margin:6px 0 0">Stuck? Send Claude a screenshot of your Shortcuts screen.</p></details>';}
 
+document.addEventListener('click',function(ev){var m=ev.target;if(m&&m.id==='txm'&&m.classList.contains('modal'))m.classList.remove('on');});
 window.__ccok=1;
 })();
 </script>
