@@ -2716,7 +2716,7 @@ function fillFrame(m,i){
 /* fit the email frame to its content (keeps up as pictures load) and tuck away the quoted earlier messages behind ••• like Gmail */
 function frameFit(fr,thread){var d=fr.contentDocument;if(!d||!d.body)return;
   try{var cw=d.documentElement.clientWidth,sw=d.body.scrollWidth;if(cw>200&&sw>cw+8)d.body.style.zoom=String(Math.max(.45,cw/sw));}catch(e){}
-  var fit=function(){try{fr.style.height=Math.min(60000,Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+16)+'px';}catch(e){}};
+  var fit=function(){try{var bs=d.defaultView.getComputedStyle(d.body),h=d.body.getBoundingClientRect().bottom+(parseFloat(bs.marginBottom)||0)+(d.documentElement.scrollTop||0);if(!(h>20))h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);fr.style.height=Math.min(60000,Math.ceil(h)+16)+'px';}catch(e){}};
   try{quoteFold(d,thread,fit,fr);}catch(e){}
   fit();[].forEach.call(d.images,function(im){if(!im.complete)im.addEventListener('load',fit);});
   try{if(window.ResizeObserver){var ro=new ResizeObserver(function(){fit();});ro.observe(d.body);fr._ro=ro;}}catch(e){}
