@@ -6865,7 +6865,7 @@ function finLoad(){
         if(t==='Dropdown options'){FIN.opts=[0,1,2].map(function(c){return v.map(function(r){return r[c]||'';}).filter(Boolean);});}else FIN.d[t]={v:v,f:f};});
       FIN.busy=false;FIN.err='';FIN.at=Date.now();
     });
-  }).catch(function(e){FIN.busy=false;FIN.err=e&&e.noacct?'noacct':'fail';throw e;});
+  }).catch(function(e){FIN.busy=false;FIN.err=e&&e.noacct?'noacct':(e&&(e.status===401||e.status===403)?'scope':'fail');throw e;});
 }
 /* blocks of filled rows: one lone cell is a title or note; several rows are a table whose first row is its header */
 function finBlocks(t){var D=FIN.d[t];if(!D)return [];var v=D.v,f=D.f,out=[],cur=null,prevBlank=true;
@@ -6885,6 +6885,7 @@ function finCell(t,r,c,head){var D=FIN.d[t],val=((D.v[r]||[])[c]);val=val==null?
   return '<td><input data-fa="'+a+'" value="'+esc(val)+'" aria-label="'+esc(head)+' row '+(r+1)+'" autocomplete="off" spellcheck="false"></td>';}
 function finRender(){var el=$('finMain');if(!el)return;
   if(FIN.err==='noacct'){el.innerHTML='<div class="empty">Finance uses your Personal Gmail (mike.aharoni@gmail.com). Connect it in Settings to open your Finance Hub.</div>';return;}
+  if(FIN.err==='scope'){el.innerHTML='<div class="sxwarn card" style="box-shadow:none;margin:0"><b>Finance couldn\'t open.</b><div style="font-size:13px;color:var(--mute);margin:4px 0 10px">Command Center needs Google Drive permission for your Personal Gmail to open the Finance Hub sheet.</div><button type="button" class="pill" data-allowscope="drive:'+OWNER+'">'+ms('key')+'Allow access</button></div>';return;}
   if(FIN.err&&!FIN.tabs.length){el.innerHTML='<div class="empty">Couldn\'t open your Finance Hub sheet. <button class="pill ghost" type="button" id="finRetry" style="height:34px;margin-left:6px">Try again</button></div>';return;}
   if(!FIN.tabs.length){el.innerHTML='<div class="empty">Loading your Finance Hub…</div>';return;}
   $('finTabs').innerHTML=FIN.tabs.map(function(x){return '<button type="button" data-fintab="'+esc(x)+'" class="'+(x===FIN.tab?'on':'')+'">'+esc(x)+'</button>';}).join('');
