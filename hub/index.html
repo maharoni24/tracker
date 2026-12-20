@@ -1838,7 +1838,7 @@ html.tdark .setback{color:#cfd8ea}
   </section>
   <section class="view" id="v-finance">
     <div class="ibar vh"><h1 class="serif">Finance</h1><span class="vsp"></span><span class="finupd" id="finUpd"></span><button class="icb" type="button" id="finRef" title="Refresh" aria-label="Refresh finance"><span class="ms">refresh</span></button><a class="pill ghost vact" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1O2fH50-23FR5tHTSGXMikKr_fYN7PqoTTfj3VS_q6dI/edit?authuser=mike.aharoni@gmail.com" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none"><span class="ms">table_view</span>Google Sheets</a><a class="pill ghost vact" target="_blank" rel="noopener" href="https://claude.ai/artifact/AGifqodEkwUVVvHe6k4e6o" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none"><span class="ms">open_in_new</span>Claude version</a></div>
-    <section class="card finmain"><div class="fintabs" id="finTabs"></div><div id="finMain"><div class="empty">Loading your Finance Hub…</div></div></section>
+    <section class="card finmain"><div class="fintabs" id="finTabs"></div><div id="finMain"><div class="empty">Opening Finance…</div></div></section>
   </section>
   <section class="view" id="v-news">
     <div class="ibar vh"><h1 class="serif">News</h1><span class="vsp"></span><span class="nwupd" id="nwUpd"></span><button class="icb" type="button" id="nwRef" title="Refresh" aria-label="Refresh news"><span class="ms">refresh</span></button></div>
@@ -6851,22 +6851,23 @@ window.__ccok=1;
 /* ---------- Finance: the Finance Hub Google Sheet (Personal Gmail), viewed and edited here ---------- */
 var FIN={id:'1O2fH50-23FR5tHTSGXMikKr_fYN7PqoTTfj3VS_q6dI',claude:'https://claude.ai/artifact/AGifqodEkwUVVvHe6k4e6o',hide:['Dropdown options'],tabs:[],sids:{},tab:load('cc_fin_tab','Bills'),d:{},opts:[[],[],[]],busy:false,at:0,err:''};
 FIN.base='https://sheets.googleapis.com/v4/spreadsheets/'+FIN.id;
+function finStep(t){FIN.step=t;if(!FIN.tabs.length&&typeof current!=='undefined'&&current==='finance'){var el=$('finMain');if(el&&!FIN.err)el.innerHTML='<div class="empty">'+esc(t)+'<br><small>'+Math.round((Date.now()-(FIN.t0||Date.now()))/1000)+' s</small></div>';}}
 function finApi(path,opt){   /* at start-up the accounts may still be loading: wait up to 15 s for Personal Gmail */
-  var n=0;return new Promise(function(res,rej){(function w(){if(typeof accounts!=='undefined'&&accounts.indexOf(OWNER)>=0)return res();if(++n>30)return rej({noacct:1});setTimeout(w,500);})();}).then(function(){return api(OWNER,FIN.base+path,opt);});}
+  var n=0;return new Promise(function(res,rej){(function w(){if(typeof accounts!=='undefined'&&accounts.indexOf(OWNER)>=0)return res();if(n===2)finStep('Waiting for your Personal Gmail to connect…');if(++n>30)return rej({noacct:1});setTimeout(w,500);})();}).then(function(){return api(OWNER,FIN.base+path,opt);});}
 function finCol(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
 function finQ(t){return "'"+String(t).replace(/'/g,"''")+"'";}
 function finLoad(){
-  FIN.busy=true;FIN.t0=Date.now();
+  FIN.busy=true;FIN.t0=Date.now();FIN.step='Connecting to your Personal Gmail…';
   var to=new Promise(function(_,rej){setTimeout(function(){rej({slow:1});},25000);});
   return Promise.race([to,finLoad0()]).then(function(){FIN.busy=false;FIN.err='';FIN.why='';},function(e){FIN.busy=false;FIN.err=e&&e.noacct?'noacct':e&&e.slow?'slow':(e&&(e.status===401||e.status===403)?'scope':'fail');FIN.why=finWhy(e);throw e;});
 }
 function finWhy(e){if(!e)return '';if(e.slow)return 'Google took more than 25 seconds to answer.';if(e.expired)return 'Your Personal Gmail sign-in has expired.';if(e.offline)return 'Couldn\'t reach the sign-in service.';if(e.status)return 'Google said '+e.status+(e.text?': '+String(e.text).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,140):'');if(e.message)return e.message;return '';}
 function finLoad0(){
-  return finApi('?fields=sheets.properties(sheetId,title,hidden)').then(function(m){
+  return finStep('Reading your sheet\'s tabs…');finApi('?fields=sheets.properties').then(function(m){
     FIN.tabs=[];(m.sheets||[]).forEach(function(s){var p=s.properties;FIN.sids[p.title]=p.sheetId;if(!p.hidden&&FIN.hide.indexOf(p.title)<0)FIN.tabs.push(p.title);});
     if(FIN.tabs.indexOf(FIN.tab)<0)FIN.tab=FIN.tabs[0]||'';
     var all=FIN.tabs.concat(FIN.sids['Dropdown options']!=null?['Dropdown options']:[]),q=all.map(function(t){return 'ranges='+encodeURIComponent(finQ(t));}).join('&');
-    return Promise.all([finApi('/values:batchGet?'+q+'&valueRenderOption=FORMATTED_VALUE'),finApi('/values:batchGet?'+q+'&valueRenderOption=FORMULA')]).then(function(rr){
+    finStep('Reading your numbers…');return Promise.all([finApi('/values:batchGet?'+q+'&valueRenderOption=FORMATTED_VALUE'),finApi('/values:batchGet?'+q+'&valueRenderOption=FORMULA')]).then(function(rr){
       all.forEach(function(t,i){var v=(rr[0].valueRanges[i]||{}).values||[],f=(rr[1].valueRanges[i]||{}).values||[];
         if(t==='Dropdown options'){FIN.opts=[0,1,2].map(function(c){return v.map(function(r){return r[c]||'';}).filter(Boolean);});}else FIN.d[t]={v:v,f:f};});
       FIN.at=Date.now();
@@ -6895,7 +6896,7 @@ function finRender0(){var el=$('finMain');if(!el)return;
   if(FIN.err==='noacct'){el.innerHTML='<div class="empty">Finance uses your Personal Gmail (mike.aharoni@gmail.com). Connect it in Settings to open your Finance Hub.</div>';return;}
   if(FIN.err==='scope'){el.innerHTML='<div class="sxwarn card" style="box-shadow:none;margin:0"><b>Finance couldn\'t open.</b><div style="font-size:13px;color:var(--mute);margin:4px 0 10px">Command Center needs Google Drive permission for your Personal Gmail to open the Finance Hub sheet.</div><button type="button" class="pill" data-allowscope="drive:'+OWNER+'">'+ms('key')+'Allow access</button></div>';return;}
   if(FIN.err&&!FIN.tabs.length){el.innerHTML='<div class="empty">Couldn\'t open your Finance Hub sheet.'+(FIN.why?'<br><small>'+esc(FIN.why)+'</small><br>':' ')+'<button class="pill ghost" type="button" id="finRetry" style="height:34px;margin-left:6px">Try again</button></div>';return;}
-  if(!FIN.tabs.length){el.innerHTML='<div class="empty">'+(FIN.at?'No tabs found in the Finance Hub sheet.':'Loading your Finance Hub…')+'</div>';return;}
+  if(!FIN.tabs.length){el.innerHTML='<div class="empty">'+(FIN.at?'No tabs found in the Finance Hub sheet.':(FIN.step||'Starting Finance…'))+'</div>';return;}
   $('finTabs').innerHTML=FIN.tabs.map(function(x){return '<button type="button" data-fintab="'+esc(x)+'" class="'+(x===FIN.tab?'on':'')+'">'+esc(x)+'</button>';}).join('');
   var t=FIN.tab,D=FIN.d[t];if(!D){el.innerHTML='<div class="empty">This tab is empty.</div>';return;}
   var bl=finBlocks(t),h='',first=true;
