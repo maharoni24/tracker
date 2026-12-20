@@ -1570,6 +1570,11 @@ table.sg thead th.cn{left:0;z-index:3;position:sticky}
 }
 html.tdark #compose .chead,html.tdark #cForm .btns{background:var(--card)}
 .qfoldb{display:inline-flex;align-items:center;gap:8px;margin:4px 0 8px;border:0;border-radius:10px;background:#eef1f7;color:#56617a;font-weight:700;font-size:13px;padding:6px 12px;cursor:pointer;min-height:34px}.qfoldb .dots{letter-spacing:2px}.qfoldb[aria-expanded=true]{background:#e3e8f2}
+.fldcard{overflow:visible}.fldhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:15px}.fldhd img{width:26px;height:26px;object-fit:contain}.fldhd .dd{background:var(--navy,#14213d);color:#fff;border-radius:8px;padding:3px 9px;font-weight:800;font-size:13.5px}.fldhd .rz{background:#dc2626;color:#fff;border-radius:8px;padding:3px 8px;font-weight:800;font-size:12px}
+.fldsvg{display:block;width:100%;height:auto;border-radius:12px}
+.fldleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:var(--mute,#56617a)}.fldleg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.fldleg .dv{margin-left:auto}
+.fldlast{margin-top:10px;font-size:14px;line-height:1.45;background:var(--bg,#f3f5fa);border-radius:10px;padding:10px 12px}.fldlast b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute,#56617a);margin-bottom:2px}
+.flddrv{margin-top:8px;font-size:13.5px}.flddrv summary{cursor:pointer;font-weight:700;padding:6px 0}.flddrv ol{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.4}.flddrv li b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -6166,7 +6171,7 @@ function spStandings(){var bar=$('spBar'),body=$('spBody'),L=spL(SP.stl)||SPL[0]
 function spGameOpen(lg,id){SP.game={lg:lg,id:id};SP.gtab='';var m=$('spGame');if(!m){m=document.createElement('div');m.className='modal on';m.id='spGame';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.body.appendChild(m);}
   m.innerHTML='<div class="sheet"><div class="spgh"><div class="tp"><span>'+esc((spL(lg)||[])[2]||'')+'</span><button type="button" data-spx="1" aria-label="Close">'+ms('close')+'</button></div><div class="spempty" style="color:#c9d3ea">Loading game…</div></div></div>';spGameLoad();}
 function spGameLoad(){var g=SP.game;if(!g)return;var L=spL(g.lg),my=g;clearTimeout(SP.gtimer);
-  fetch(ESPN+L[1]+'/summary?event='+g.id).then(function(r){return r.json();}).then(function(j){if(SP.game!==my)return;SP.gj=j;spGameRender();var st=(((j.header||{}).competitions||[])[0]||{}).status||{};if((st.type||{}).state==='in')SP.gtimer=setTimeout(spGameLoad,15000);}).catch(function(){var m=$('spGame');if(m&&!SP.gj)m.querySelector('.spempty').textContent='Could not load this game.';});}
+  fetch(ESPN+L[1]+'/summary?event='+g.id).then(function(r){return r.json();}).then(function(j){if(SP.game!==my)return;SP.gj=j;spGameRender();var st=(((j.header||{}).competitions||[])[0]||{}).status||{};if((st.type||{}).state==='in')SP.gtimer=setTimeout(spGameLoad,/football/.test(L[1])?8000:15000);}).catch(function(){var m=$('spGame');if(m&&!SP.gj)m.querySelector('.spempty').textContent='Could not load this game.';});}
 function spGameRender(){var m=$('spGame'),j=SP.gj,g=SP.game;if(!m||!j)return;var comp=((j.header||{}).competitions||[])[0]||{},cs=comp.competitors||[],st=(comp.status||{}).type||{},L=spL(g.lg);
   var home=cs.filter(function(x){return x.homeAway==='home';})[0]||cs[0]||{},away=cs.filter(function(x){return x.homeAway==='away';})[0]||cs[1]||{},A=spTeam(away),H=spTeam(home);
   var tcol=function(t){return '<div class="t">'+(t.logo?'<img src="'+esc(t.logo)+'" alt="">':'')+'<b>'+esc(t.short)+'</b><small>'+esc(t.rec)+'</small><button type="button" class="flw'+(spIsFav(t.uid)?' on':'')+'" data-spfav="'+esc(JSON.stringify({uid:t.uid,lg:g.lg,name:t.name,abbr:t.abbr,logo:t.logo}))+'">'+(spIsFav(t.uid)?'★ Following':'☆ Follow')+'</button></div>';};
@@ -6178,6 +6183,7 @@ function spGameRender(){var m=$('spGame'),j=SP.gj,g=SP.game;if(!m||!j)return;var
   if(ls&&st.state!=='pre'){var per=g.lg==='mlb'?function(i){return i+1;}:/soccer/.test(L[1])?function(i){return i===0?'1H':i===1?'2H':'ET'+(i-1);}:function(i){return i<4||(/hockey/.test(L[1])&&i<3)?(i+1):'OT'+(i>=(/hockey/.test(L[1])?3:4)+1?i-(/hockey/.test(L[1])?2:3):'');};
     var row=function(c,t){return '<tr><td><span class="tn">'+(t.logo?'<img src="'+esc(t.logo)+'" alt="">':'')+esc(t.abbr)+'</span></td>'+Array.from({length:ls},function(_,i){var x=(c.linescores||[])[i];return '<td>'+esc(x?(x.displayValue!=null?x.displayValue:x.value):'')+'</td>';}).join('')+'<td><b>'+esc(t.score)+'</b></td></tr>';};
     line='<div class="spcard" style="margin:12px 14px 0"><table class="sptbl"><thead><tr><th></th>'+Array.from({length:ls},function(_,i){return '<th>'+per(i)+'</th>';}).join('')+'<th>T</th></tr></thead><tbody>'+row(away,A)+row(home,H)+'</tbody></table></div>';}
+  if(/football/.test(L[1])&&st.state==='in'){try{line=spField(j,comp,away,home,A,H)+line;}catch(e){}}
   var mid='<div class="mid"><div class="s">'+(st.state==='pre'?'vs':esc(A.score)+' – '+esc(H.score))+'</div><small>'+(st.state==='pre'?esc(new Date(comp.date).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})):esc(st.shortDetail||st.detail||''))+'</small></div>';
   var keepTop=(m.querySelector('.sheet')||{}).scrollTop||0;
   m.innerHTML='<div class="sheet"><div class="spgh"><div class="tp"><span>'+esc(L[2])+(st.state==='in'?' · <span style="color:#fca5a5">LIVE</span>':'')+'</span><button type="button" data-spx="1" aria-label="Close">'+ms('close')+'</button></div><div class="spsb">'+tcol(A)+mid+tcol(H)+'</div></div>'+line+
@@ -6572,6 +6578,44 @@ document.addEventListener('click',function(ev){if(!(ev.target.closest&&ev.target
   var b=$('cBody'),txt=((b&&b.value)||'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').trim(),has=($('cTo').value||'').trim()||($('cSubj').value||'').trim()||txt||(composeFiles&&composeFiles.length);
   if(has){$('cDraft').click();}else{$('compose').classList.remove('on');composeDraft=null;composeFiles=[];}});
 
+/* ---- Live field (football): where the ball is, down & distance, last play, current drive ---- */
+function fldYtez(txt,possAbbr){var m=String(txt||'').trim().match(/^([A-Za-z&.]+)?\s*(\d{1,2})$/);if(!m)return null;var n=+m[2];if(n===50||!m[1])return 50;return m[1].toUpperCase()===String(possAbbr||'').toUpperCase()?100-n:n;}
+function spField(j,comp,away,home,A,H){
+  var byId={};byId[String(A.id)]={t:A,c:away,side:'away'};byId[String(H.id)]={t:H,c:home,side:'home'};
+  var drv=(j.drives||{}).current||null,prev=(j.drives||{}).previous||[];var d=drv||prev[prev.length-1]||null;var plays=(d&&d.plays)||[];var lp=plays[plays.length-1]||null;
+  var sit=j.situation||comp.situation||null,possId='',ytez=null,ddt='',red=false,last='';
+  if(sit){possId=String(sit.possession||'');var pa=byId[possId]&&byId[possId].t.abbr;ytez=fldYtez(sit.possessionText,pa);if(ytez==null&&sit.yardLine!=null)ytez=null;ddt=sit.shortDownDistanceText||sit.downDistanceText||'';red=!!sit.isRedZone;last=(sit.lastPlay&&sit.lastPlay.text)||'';}
+  if((!possId||ytez==null)&&lp&&lp.end){var e=lp.end;possId=String((e.team&&e.team.id)||(d.team&&d.team.id)||possId);if(e.yardsToEndzone!=null)ytez=e.yardsToEndzone;else{var pa2=byId[possId]&&byId[possId].t.abbr;ytez=fldYtez(e.possessionText,pa2);}if(!ddt)ddt=e.shortDownDistanceText||e.downDistanceText||'';}
+  if(!last&&lp)last=lp.text||'';
+  var P=byId[possId];if(!P||ytez==null)return last?'<div class="spcard fldcard" style="margin:12px 14px 0"><div class="fldlast"><b>Last play</b> '+esc(last)+'</div></div>':'';
+  var dist=null;var mm=String(ddt).match(/&\s*(\d+|Goal)/i);if(mm)dist=/goal/i.test(mm[1])?ytez:+mm[1];
+  // away attacks to the right, home to the left; x measured in yards from the left goal line
+  var toX=function(y){return P.side==='away'?100-y:y;};var bx=toX(ytez),fx=dist!=null?toX(Math.max(0,ytez-dist)):null;
+  var sx=null;if(drv&&drv.start){var sy=fldYtez(drv.start.text,P.t.abbr);if(sy!=null)sx=toX(sy);}
+  var col=function(c){var h=(c.team&&(c.team.color||c.team.alternateColor))||'';return /^[0-9a-f]{6}$/i.test(h)?'#'+h:'#1f2a44';};
+  var W=1200,E=100,Y=W-2*E,HH=300,X=function(v){return E+v/100*Y;};
+  var g='<svg class="fldsvg" viewBox="0 0 '+W+' '+HH+'" role="img" aria-label="Ball on '+esc(P.t.abbr)+' side, '+esc(ddt)+'">';
+  g+='<rect width="'+W+'" height="'+HH+'" rx="18" fill="#2f7d3b"/>';for(var i=0;i<10;i++)if(i%2)g+='<rect x="'+X(i*10)+'" y="0" width="'+(Y/10)+'" height="'+HH+'" fill="#2b7236"/>';
+  g+='<rect x="0" y="0" width="'+E+'" height="'+HH+'" rx="18" fill="'+col(away)+'"/><rect x="'+(E-18)+'" y="0" width="18" height="'+HH+'" fill="'+col(away)+'"/>';
+  g+='<rect x="'+(W-E)+'" y="0" width="'+E+'" height="'+HH+'" rx="18" fill="'+col(home)+'"/><rect x="'+(W-E)+'" y="0" width="18" height="'+HH+'" fill="'+col(home)+'"/>';
+  g+='<text x="'+(E/2)+'" y="'+(HH/2)+'" fill="#fff" font-size="34" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 '+(E/2)+' '+(HH/2)+')" font-family="system-ui,sans-serif">'+esc(A.abbr)+'</text>';
+  g+='<text x="'+(W-E/2)+'" y="'+(HH/2)+'" fill="#fff" font-size="34" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(90 '+(W-E/2)+' '+(HH/2)+')" font-family="system-ui,sans-serif">'+esc(H.abbr)+'</text>';
+  for(i=0;i<=10;i++){var lx=X(i*10);g+='<line x1="'+lx+'" y1="0" x2="'+lx+'" y2="'+HH+'" stroke="rgba(255,255,255,'+(i===0||i===10?.9:.55)+')" stroke-width="'+(i===0||i===10?4:2.5)+'"/>';if(i>0&&i<10){var lab=i<=5?i*10:100-i*10;g+='<text x="'+lx+'" y="40" fill="rgba(255,255,255,.75)" font-size="26" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">'+lab+'</text><text x="'+lx+'" y="'+(HH-22)+'" fill="rgba(255,255,255,.75)" font-size="26" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">'+lab+'</text>';}}
+  for(i=1;i<100;i++)if(i%10)g+='<line x1="'+X(i)+'" y1="'+(HH/2-50)+'" x2="'+X(i)+'" y2="'+(HH/2-40)+'" stroke="rgba(255,255,255,.35)" stroke-width="2"/><line x1="'+X(i)+'" y1="'+(HH/2+40)+'" x2="'+X(i)+'" y2="'+(HH/2+50)+'" stroke="rgba(255,255,255,.35)" stroke-width="2"/>';
+  if(sx!=null&&Math.abs(sx-bx)>0.5)g+='<rect x="'+X(Math.min(sx,bx))+'" y="'+(HH/2-16)+'" width="'+(Math.abs(bx-sx)/100*Y)+'" height="32" rx="6" fill="rgba(255,255,255,.22)"/>';
+  g+='<line x1="'+X(bx)+'" y1="0" x2="'+X(bx)+'" y2="'+HH+'" stroke="#3b82f6" stroke-width="6"/>';
+  if(fx!=null&&fx!==bx)g+='<line x1="'+X(fx)+'" y1="0" x2="'+X(fx)+'" y2="'+HH+'" stroke="#facc15" stroke-width="6"/>';
+  var dir=P.side==='away'?1:-1,cx=X(bx),cy=HH/2;
+  g+='<g transform="translate('+cx+' '+cy+')"><ellipse rx="30" ry="18" fill="#7a3e12" stroke="#fff" stroke-width="3"/><line x1="-12" y1="0" x2="12" y2="0" stroke="#fff" stroke-width="3"/><line x1="-6" y1="-5" x2="-6" y2="5" stroke="#fff" stroke-width="2.5"/><line x1="0" y1="-5" x2="0" y2="5" stroke="#fff" stroke-width="2.5"/><line x1="6" y1="-5" x2="6" y2="5" stroke="#fff" stroke-width="2.5"/><path d="M'+(dir*40)+' -12 L'+(dir*58)+' 0 L'+(dir*40)+' 12 Z" fill="#fff"/></g>';
+  g+='</svg>';
+  var head='<div class="fldhd">'+(P.t.logo?'<img src="'+esc(P.t.logo)+'" alt="">':'')+'<b>'+esc(P.t.short||P.t.abbr)+' ball</b>'+(ddt?'<span class="dd">'+esc(ddt)+'</span>':'')+(red?'<span class="rz">Red zone</span>':'')+'</div>';
+  var leg='<div class="fldleg"><span><i style="background:#3b82f6"></i>Line of scrimmage</span>'+(fx!=null&&fx!==bx?'<span><i style="background:#facc15"></i>First down</span>':'')+(d&&d.description&&drv?'<span class="dv">Drive: '+esc(d.description)+'</span>':'')+'</div>';
+  var lst=last?'<div class="fldlast"><b>Last play</b> '+esc(last)+'</div>':'';
+  var dl='';if(drv&&plays.length){dl='<details class="flddrv"'+(SP.drvOpen?' open':'')+'><summary>This drive · '+plays.length+' play'+(plays.length===1?'':'s')+'</summary><ol>'+plays.slice().reverse().slice(0,12).map(function(p){var dd=(p.start&&(p.start.shortDownDistanceText||p.start.downDistanceText))||'';return '<li>'+(dd?'<b>'+esc(dd)+'</b> ':'')+esc(p.text||'')+'</li>';}).join('')+'</ol></details>';}
+  return '<div class="spcard fldcard" style="margin:12px 14px 0">'+head+g+leg+lst+dl+'</div>';
+}
+
+document.addEventListener('toggle',function(ev){if(ev.target.classList&&ev.target.classList.contains('flddrv'))SP.drvOpen=ev.target.open;},true);
 window.__ccok=1;
 })();
 </script>
