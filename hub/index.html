@@ -18,7 +18,17 @@
 <link rel="apple-touch-icon" href="/hub/cc-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/hub/cc-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block"><style>html:not(.msok) .ms,html:not(.msok) .tk{color:transparent!important;width:1em!important;max-width:1em!important;overflow:hidden!important;display:inline-block}</style>
+<script>/* icons: never show their names as words while the icon font is still loading; retry the font if it fails */
+(function(){var F='24px "Material Symbols Outlined"',H=document.documentElement,n=0;
+function ok(){H.classList.add('msok');}
+function chk(){try{if(document.fonts&&document.fonts.check(F,'home')){ok();return true;}}catch(e){}return false;}
+function retry(){if(chk())return;n++;if(n>6){ok();return;}var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block&r='+n;document.head.appendChild(l);
+  setTimeout(function(){if(document.fonts)document.fonts.load(F,'home').then(function(){chk()||setTimeout(retry,2500);},function(){setTimeout(retry,2500);});else ok();},300);}
+if(!document.fonts){ok();return;}
+document.fonts.load(F,'home').then(function(){if(!chk())setTimeout(retry,2000);},function(){setTimeout(retry,2000);});
+setTimeout(function(){if(!chk())retry();},4000);
+window.addEventListener('online',function(){if(!H.classList.contains('msok'))retry();});})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
