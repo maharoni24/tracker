@@ -2293,7 +2293,7 @@ function go(v){if(v==='web')v='search';document.body.classList.remove('replyopen
   if(v==='docs')loadDocs();
   if(v==='web')renderWeb();
   if(v==='notes'&&typeof nbShow==='function')nbShow();
-  if(v==='finance'&&typeof finShow==='function')finShow();
+  if(v==='finance'&&typeof finShow==='function'){if(typeof FIN!=='undefined'&&FIN)finShow();}
   if(typeof spShow==='function'){if(v==='sports')spShow();else spStop();}
   if(v==='news'&&typeof nwShow==='function')nwShow();
   if(v==='games')gmShow();
@@ -6851,11 +6851,17 @@ window.__ccok=1;
 /* ---------- Finance: the Finance Hub Google Sheet (Personal Gmail), viewed and edited here ---------- */
 var FIN={id:'1O2fH50-23FR5tHTSGXMikKr_fYN7PqoTTfj3VS_q6dI',claude:'https://claude.ai/artifact/AGifqodEkwUVVvHe6k4e6o',hide:['Dropdown options'],tabs:[],sids:{},tab:load('cc_fin_tab','Bills'),d:{},opts:[[],[],[]],busy:false,at:0,err:''};
 FIN.base='https://sheets.googleapis.com/v4/spreadsheets/'+FIN.id;
-function finApi(path,opt){if(accounts.indexOf(OWNER)<0)return Promise.reject({noacct:1});return api(OWNER,FIN.base+path,opt);}
+function finApi(path,opt){   /* at start-up the accounts may still be loading: wait up to 15 s for Personal Gmail */
+  var n=0;return new Promise(function(res,rej){(function w(){if(typeof accounts!=='undefined'&&accounts.indexOf(OWNER)>=0)return res();if(++n>30)return rej({noacct:1});setTimeout(w,500);})();}).then(function(){return api(OWNER,FIN.base+path,opt);});}
 function finCol(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
 function finQ(t){return "'"+String(t).replace(/'/g,"''")+"'";}
 function finLoad(){
-  FIN.busy=true;
+  FIN.busy=true;FIN.t0=Date.now();
+  var to=new Promise(function(_,rej){setTimeout(function(){rej({slow:1});},25000);});
+  return Promise.race([to,finLoad0()]).then(function(){FIN.busy=false;FIN.err='';FIN.why='';},function(e){FIN.busy=false;FIN.err=e&&e.noacct?'noacct':e&&e.slow?'slow':(e&&(e.status===401||e.status===403)?'scope':'fail');FIN.why=finWhy(e);throw e;});
+}
+function finWhy(e){if(!e)return '';if(e.slow)return 'Google took more than 25 seconds to answer.';if(e.expired)return 'Your Personal Gmail sign-in has expired.';if(e.offline)return 'Couldn\'t reach the sign-in service.';if(e.status)return 'Google said '+e.status+(e.text?': '+String(e.text).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,140):'');if(e.message)return e.message;return '';}
+function finLoad0(){
   return finApi('?fields=sheets.properties(sheetId,title,hidden)').then(function(m){
     FIN.tabs=[];(m.sheets||[]).forEach(function(s){var p=s.properties;FIN.sids[p.title]=p.sheetId;if(!p.hidden&&FIN.hide.indexOf(p.title)<0)FIN.tabs.push(p.title);});
     if(FIN.tabs.indexOf(FIN.tab)<0)FIN.tab=FIN.tabs[0]||'';
@@ -6863,9 +6869,10 @@ function finLoad(){
     return Promise.all([finApi('/values:batchGet?'+q+'&valueRenderOption=FORMATTED_VALUE'),finApi('/values:batchGet?'+q+'&valueRenderOption=FORMULA')]).then(function(rr){
       all.forEach(function(t,i){var v=(rr[0].valueRanges[i]||{}).values||[],f=(rr[1].valueRanges[i]||{}).values||[];
         if(t==='Dropdown options'){FIN.opts=[0,1,2].map(function(c){return v.map(function(r){return r[c]||'';}).filter(Boolean);});}else FIN.d[t]={v:v,f:f};});
-      FIN.busy=false;FIN.err='';FIN.at=Date.now();
+      FIN.at=Date.now();
+      try{save('cc_fin_cache',{at:FIN.at,tabs:FIN.tabs,sids:FIN.sids,d:FIN.d,opts:FIN.opts});}catch(x){}
     });
-  }).catch(function(e){FIN.busy=false;FIN.err=e&&e.noacct?'noacct':(e&&(e.status===401||e.status===403)?'scope':'fail');throw e;});
+  });
 }
 /* blocks of filled rows: one lone cell is a title or note; several rows are a table whose first row is its header */
 function finBlocks(t){var D=FIN.d[t];if(!D)return [];var v=D.v,f=D.f,out=[],cur=null,prevBlank=true;
@@ -6883,11 +6890,12 @@ function finCell(t,r,c,head){var D=FIN.d[t],val=((D.v[r]||[])[c]);val=val==null?
   var dd=finDrop(t,head);
   if(dd){var o=dd.slice();if(val&&o.indexOf(val)<0)o.unshift(val);return '<td><select data-fa="'+a+'" aria-label="'+esc(head)+'"><option value=""></option>'+o.map(function(x){return '<option'+(x===val?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select></td>';}
   return '<td><input data-fa="'+a+'" value="'+esc(val)+'" aria-label="'+esc(head)+' row '+(r+1)+'" autocomplete="off" spellcheck="false"></td>';}
-function finRender(){var el=$('finMain');if(!el)return;
+function finRender(){try{finRender0();}catch(x){var el=$('finMain');if(el)el.innerHTML='<div class="empty">Finance hit a problem showing your sheet ('+esc(x&&x.message||x)+'). <button class="pill ghost" type="button" id="finRetry" style="height:34px;margin-left:6px">Try again</button></div>';}}
+function finRender0(){var el=$('finMain');if(!el)return;
   if(FIN.err==='noacct'){el.innerHTML='<div class="empty">Finance uses your Personal Gmail (mike.aharoni@gmail.com). Connect it in Settings to open your Finance Hub.</div>';return;}
   if(FIN.err==='scope'){el.innerHTML='<div class="sxwarn card" style="box-shadow:none;margin:0"><b>Finance couldn\'t open.</b><div style="font-size:13px;color:var(--mute);margin:4px 0 10px">Command Center needs Google Drive permission for your Personal Gmail to open the Finance Hub sheet.</div><button type="button" class="pill" data-allowscope="drive:'+OWNER+'">'+ms('key')+'Allow access</button></div>';return;}
-  if(FIN.err&&!FIN.tabs.length){el.innerHTML='<div class="empty">Couldn\'t open your Finance Hub sheet. <button class="pill ghost" type="button" id="finRetry" style="height:34px;margin-left:6px">Try again</button></div>';return;}
-  if(!FIN.tabs.length){el.innerHTML='<div class="empty">Loading your Finance Hub…</div>';return;}
+  if(FIN.err&&!FIN.tabs.length){el.innerHTML='<div class="empty">Couldn\'t open your Finance Hub sheet.'+(FIN.why?'<br><small>'+esc(FIN.why)+'</small><br>':' ')+'<button class="pill ghost" type="button" id="finRetry" style="height:34px;margin-left:6px">Try again</button></div>';return;}
+  if(!FIN.tabs.length){el.innerHTML='<div class="empty">'+(FIN.at?'No tabs found in the Finance Hub sheet.':'Loading your Finance Hub…')+'</div>';return;}
   $('finTabs').innerHTML=FIN.tabs.map(function(x){return '<button type="button" data-fintab="'+esc(x)+'" class="'+(x===FIN.tab?'on':'')+'">'+esc(x)+'</button>';}).join('');
   var t=FIN.tab,D=FIN.d[t];if(!D){el.innerHTML='<div class="empty">This tab is empty.</div>';return;}
   var bl=finBlocks(t),h='',first=true;
@@ -6908,7 +6916,10 @@ function finPatch(){var t=FIN.tab,D=FIN.d[t];if(!D)return;var act=document.activ
   document.querySelectorAll('#finMain [data-fa]').forEach(function(x){var m=/^([A-Z]+)(\d+)$/.exec(x.dataset.fa);if(!m)return;var c=0;for(var i=0;i<m[1].length;i++)c=c*26+m[1].charCodeAt(i)-64;c--;var r=+m[2]-1,val=((D.v[r]||[])[c]);val=val==null?'':val;
     if(x===act)return;if(x.tagName==='TD'){var s=x.querySelector('span');if(s)s.textContent=val;var hd=((D.v[finBlockHead(t,r)]||[])[c])||'';x.className='ff'+finTone(t,hd,val);}else if(x.value!==val)x.value=val;});}
 function finBlockHead(t,r){var b=finBlocks(t).filter(function(b){return b.rows.indexOf(r)>=0;})[0];return b?b.start:0;}
-function finShow(){finRender();if(!FIN.busy&&(!FIN.at||Date.now()-FIN.at>60000))finLoad().then(finRender,finRender);}
+function finShow(){
+  if(!FIN.tabs.length){var c=load('cc_fin_cache',null);if(c&&c.tabs&&c.tabs.length){FIN.tabs=c.tabs;FIN.sids=c.sids||{};FIN.d=c.d||{};FIN.opts=c.opts||FIN.opts;FIN.at=c.at||0;if(FIN.tabs.indexOf(FIN.tab)<0)FIN.tab=FIN.tabs[0];}}
+  if(FIN.busy&&Date.now()-(FIN.t0||0)>30000)FIN.busy=false;   // an earlier load never came back
+  finRender();if(!FIN.busy&&(!FIN.at||Date.now()-FIN.at>60000||FIN.err))finLoad().then(finRender,finRender);}
 function finSave(el){var a=el.dataset.fa,t=FIN.tab,v=el.value;el.classList.add('saving');
   finApi('/values/'+encodeURIComponent(finQ(t)+'!'+a)+'?valueInputOption=USER_ENTERED',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({values:[[v]]})})
     .then(function(){return finLoad();}).then(function(){el.classList.remove('saving');el.classList.add('saved');setTimeout(function(){el.classList.remove('saved');},1200);finPatch();})
@@ -6934,7 +6945,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
   if(t.dataset.fintab){FIN.tab=t.dataset.fintab;save('cc_fin_tab',FIN.tab);finRender();return;}
   if(t.dataset.finadd){finAdd(+t.dataset.finadd);return;}
   if(t.dataset.findel){finDel(+t.dataset.findel);return;}
-  FIN.err='';if(!FIN.tabs.length)finRender();finLoad().then(function(){finRender();toast('Finance updated');},finRender);});
+  FIN.err='';FIN.busy=false;if(!FIN.tabs.length)finRender();finLoad().then(function(){finRender();toast('Finance updated');},finRender);});
 setTimeout(function(){if(current==='finance')finShow();},0);
 </script>
 <script>/* safety net: if the app ever fails to start, offer a clean reload instead of a blank screen */
