@@ -2266,7 +2266,7 @@ var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['agents',
 var current=(location.hash||'#today').slice(1);if(current==='web')current='search';if(!ICONS[current])current='today';
 function svg(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+ICONS[k]+'</svg>';}
 function renderNav(){
-  $('nav').innerHTML=NAV.map(function(n){return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+'">'+svg(n[0])+n[1]+'<span class="badge" id="nb-'+n[0]+'"></span></button>';}).join('');
+  $('nav').innerHTML=NAV.slice(0,1).concat(NAV.slice(1).sort(function(x,y){return x[1].localeCompare(y[1]);})).map(function(n){   /* Today first, then A to Z like the phone's More menu */return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+'">'+svg(n[0])+n[1]+'<span class="badge" id="nb-'+n[0]+'"></span></button>';}).join('');
   var MAIN=['today','inbox','calendar','chat'];
   $('tabbar').innerHTML=NAV.filter(function(n){return MAIN.indexOf(n[0])>=0;}).map(function(n){return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+'">'+svg(n[0])+n[2]+'<span class="badge" id="tb-'+n[0]+'"></span></button>';}).join('')+
     '<button data-more="1" class="'+(MAIN.indexOf(current)<0?'on':'')+'">'+svg('more')+'More<span class="badge" id="tb-more"></span></button>';
