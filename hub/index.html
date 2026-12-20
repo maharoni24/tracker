@@ -5326,8 +5326,8 @@ function snapLoad(){var o=load('cc_snap',null);if(!o||Date.now()-o.at>3*864e5)re
 var INBOX_SNAP=load('cc_inbox_snap',null);
 function inboxSnapSave(){try{if(filter!=='all'||folder!=='inbox'||query||!mail.length)return;var s=JSON.stringify(mail.slice(0,40));if(s.length<500000)localStorage.setItem('cc_inbox_snap',s);}catch(e){}}
 
-/* ---- Pull to refresh (phone) ---- */
-(function(){var y0=null,pull=0,ptr=$('ptr');
+/* ---- Pull to refresh (phone) — turned off at Mac's request; the refresh button on top does it ---- */
+(function(){return;var y0=null,pull=0,ptr=$('ptr');
   function topNow(t){if(window.scrollY>0)return false;for(var n=t;n&&n!==document.body;n=n.parentNode){if(n.scrollTop>0)return false;}return true;}
   function ptrReset(){y0=null;pull=0;ptr.classList.remove('vis','ready');if(!ptr.classList.contains('spin'))ptr.style.transform='';}
   document.addEventListener('touchcancel',ptrReset,{passive:true});document.addEventListener('visibilitychange',ptrReset);
