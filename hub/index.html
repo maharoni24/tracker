@@ -6845,9 +6845,6 @@ function setShow(id){var secs=document.querySelectorAll('#v-settings .setsec');i
   var main=$('v-settings');try{(document.scrollingElement||document.documentElement).scrollTop=0;if(main)main.scrollTop=0;var b=document.querySelector('#v-settings .setbody');if(b)b.scrollTop=0;}catch(e){}}
 document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('#setBack')){setShow('');}});
 
-window.__ccok=1;
-})();
-
 /* ---------- Finance: the Finance Hub Google Sheet (Personal Gmail), viewed and edited here ---------- */
 var FIN={id:'1O2fH50-23FR5tHTSGXMikKr_fYN7PqoTTfj3VS_q6dI',claude:'https://claude.ai/artifact/AGifqodEkwUVVvHe6k4e6o',hide:['Dropdown options'],tabs:[],sids:{},tab:load('cc_fin_tab','Bills'),d:{},opts:[[],[],[]],busy:false,at:0,err:''};
 FIN.base='https://sheets.googleapis.com/v4/spreadsheets/'+FIN.id;
@@ -6948,6 +6945,10 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
   if(t.dataset.findel){finDel(+t.dataset.findel);return;}
   FIN.err='';FIN.busy=false;if(!FIN.tabs.length)finRender();finLoad().then(function(){finRender();toast('Finance updated');},finRender);});
 setTimeout(function(){if(current==='finance')finShow();},0);
+
+window.__ccok=1;
+})();
+
 </script>
 <script>/* safety net: if the app ever fails to start, offer a clean reload instead of a blank screen */
 setTimeout(function(){if(window.__ccok)return;var d=document.createElement('div');d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#0b1f4d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:16px system-ui;padding:24px;text-align:center');d.innerHTML='<b style="font-size:20px">Command Center didn\'t start</b><span>Tap below to load a fresh copy.</span><button style="height:48px;padding:0 28px;border:0;border-radius:24px;background:#e2b04a;color:#0b1f4d;font-weight:800;font-size:16px">Reload</button>';d.querySelector('button').onclick=function(){var p=[];try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).catch(function(){}).then(function(){location.replace('/hub/?fresh='+Date.now());});};document.body.appendChild(d);},9000);</script>
