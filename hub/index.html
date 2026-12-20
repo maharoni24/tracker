@@ -1658,6 +1658,16 @@ html.tdark .calvbtn{background:var(--card);border-color:var(--line)}
 }
 html.tdark .setnav a.on{background:#243049;color:#fff}
 html.tdark .setback{color:#cfd8ea}
+
+@media (max-width:900px){
+ .calstrip{flex-wrap:wrap;position:relative}
+ .cstog{flex:1 1 100%;height:18px;border:0;background:none;color:var(--mute);display:flex;align-items:center;justify-content:center;padding:0;margin-top:-2px}.cstog .ms{font-size:22px}
+ .calstrip.mo{display:block}
+ .csmonth{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 4px}
+ .csmhd{display:flex;align-items:center;justify-content:space-between;padding:0 2px}.csmhd b{font-size:15px}
+ .csmonth .mphg{padding:2px 2px 4px;border:0;gap:0}
+ .csmonth .mpc{padding:2px 0 3px;gap:1px}.csmonth .mpc b{width:30px;height:30px;font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -2895,14 +2905,14 @@ function doAction(kind){
 
 /* ---------- Calendar ---------- */
 var HOUR=48,FIRST=6,LAST=23;
-var PHONE=window.matchMedia&&matchMedia('(max-width:900px)').matches,CALKEY=PHONE?'cc_calview_m':'cc_calview';var calView=load(CALKEY,PHONE?'schedule':'week'),calAnchor=new Date(),calList=[],calOff=load('cc_caloff',{}),calEvents=[],calsLoaded=false,calBusy=0;
+var CALMO=load('cc_calmo',false);var PHONE=window.matchMedia&&matchMedia('(max-width:900px)').matches,CALKEY=PHONE?'cc_calview_m':'cc_calview';var calView=load(CALKEY,PHONE?'schedule':'week'),calAnchor=new Date(),calList=[],calOff=load('cc_caloff',{}),calEvents=[],calsLoaded=false,calBusy=0;
 function sod(d){var x=new Date(d);x.setHours(0,0,0,0);return x;}
 function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
 function sameDay(a,b){return new Date(a).toDateString()===new Date(b).toDateString();}
 function ymd(d){d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function hm(d){d=new Date(d);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function parseDay(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getTime();}
-function calRange(){var a=sod(calAnchor);if(calView==='schedule'){var a0=PHONE?addDays(a,-a.getDay()):a;return [a0,addDays(a0,31)];}if(calView==='day')return [a,addDays(a,1)];if(calView==='week'){var s=addDays(a,-a.getDay());return [s,addDays(s,7)];}var m=new Date(a.getFullYear(),a.getMonth(),1),s2=addDays(m,-m.getDay());return [s2,addDays(s2,42)];}
+function calRange(){var a=sod(calAnchor);if(calView==='schedule'){if(PHONE&&CALMO){var m0=new Date(a.getFullYear(),a.getMonth(),1),g0=addDays(m0,-m0.getDay());return [g0,addDays(g0,42)];}var a0=PHONE?addDays(a,-a.getDay()):a;return [a0,addDays(a0,31)];}if(calView==='day')return [a,addDays(a,1)];if(calView==='week'){var s=addDays(a,-a.getDay());return [s,addDays(s,7)];}var m=new Date(a.getFullYear(),a.getMonth(),1),s2=addDays(m,-m.getDay());return [s2,addDays(s2,42)];}
 function calKey(c){return c.acct+'|'+c.id;}
 var SPLIT_COLORS={'mike.aharoni@gmail.com':1};   // accounts whose calendars each keep their own Google Calendar color
 function hexMix(h,w){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(x){return x+x;}).join('');var n=parseInt(h,16),r=n>>16&255,g=n>>8&255,b=n&255;return '#'+[r,g,b].map(function(v){return Math.round(v+(255-v)*w).toString(16).padStart(2,'0');}).join('');}
@@ -2959,7 +2969,7 @@ function schedTime(e,d){
 }
 function renderSchedule(){
   var r=calRange(),now=Date.now(),h='<div class="sched sched2">',any=false,anc=sod(calAnchor).getTime();
-  for(var k=0;k<31;k++){var d=addDays(r[0],k),ds=d.getTime(),de=addDays(d,1).getTime(),today=sameDay(d,now),isA=ds===anc;
+  var nDays=Math.round((r[1]-r[0])/864e5);for(var k=0;k<nDays;k++){var d=addDays(r[0],k),ds=d.getTime(),de=addDays(d,1).getTime(),today=sameDay(d,now),isA=ds===anc;
     if(PHONE&&de<=sod(now).getTime()&&!isA&&ds<anc)continue; // earlier days of this week stay off the list (the strip still shows them)
     var evs=calEvents.filter(function(e){return e.start<de&&(e.end>ds||(e.end===e.start&&e.start>=ds));}).sort(function(a,b){return (b.allDay-a.allDay)||(a.start-b.start);});
     if(!evs.length&&!today&&!isA)continue;any=true;
@@ -6722,18 +6732,27 @@ function bellNews(o){var local=/local/i.test(o.t||''),sec=local?'local':'front';
 
 /* ---- Calendar on the phone: week strip, view menu, swipe, month dots ---- */
 function calStrip(){var el=$('calStrip');if(!el)return;if(!PHONE||calView==='month'){el.innerHTML='';el.style.display='none';return;}el.style.display='';
+  var tog='<button type="button" class="cstog" data-calmo="1" aria-label="'+(CALMO&&calView==='schedule'?'Show the week only':'Show the whole month')+'">'+ms(CALMO&&calView==='schedule'?'expand_less':'expand_more')+'</button>';
+  if(calView==='schedule'&&CALMO){var a1=sod(calAnchor),m1=new Date(a1.getFullYear(),a1.getMonth(),1),g1=addDays(m1,-m1.getDay()),nw=new Date(),hm2='<div class="csmonth"><div class="mphg">';['S','M','T','W','T','F','S'].forEach(function(x){hm2+='<div class="wd">'+x+'</div>';});
+    for(var q=0;q<42;q++){var dq=addDays(g1,q),dqs=dq.getTime(),dqe=addDays(dq,1).getTime(),cq=[];calEvents.forEach(function(e){if(e.start<dqe&&e.end>dqs){var c=calColor(e.cal).dot;if(cq.indexOf(c)<0&&cq.length<3)cq.push(c);}});
+      if(q===35&&addDays(g1,35).getMonth()!==m1.getMonth())break;
+      hm2+='<button type="button" class="mpc'+(dq.getMonth()!==m1.getMonth()?' out':'')+(sameDay(dq,nw)?' today':'')+(sameDay(dq,a1)?' sel':'')+'" data-calday="'+ymd(dq)+'"><b>'+dq.getDate()+'</b><span class="cdots">'+cq.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</span></button>';}
+    el.innerHTML='<div class="csmhd"><button type="button" class="cswk" data-calmon="-1" aria-label="Previous month">'+ms('chevron_left')+'</button><b>'+esc(m1.toLocaleDateString([], {month:'long',year:'numeric'}))+'</b><button type="button" class="cswk" data-calmon="1" aria-label="Next month">'+ms('chevron_right')+'</button></div>'+hm2+'</div></div>'+tog;el.classList.add('mo');return;}
+  el.classList.remove('mo');
   var a=sod(calAnchor),s0=addDays(a,-a.getDay()),now=new Date(),h='<button type="button" class="cswk" data-calstrip="-7" aria-label="Previous week">'+ms('chevron_left')+'</button><div class="csdays">';
   for(var i=0;i<7;i++){var d=addDays(s0,i),ds=d.getTime(),de=addDays(d,1).getTime(),evs=calEvents.filter(function(e){return e.start<de&&e.end>ds;}),cols=[];
     evs.forEach(function(e){var c=calColor(e.cal).dot;if(cols.indexOf(c)<0&&cols.length<3)cols.push(c);});
     h+='<button type="button" class="csd'+(sameDay(d,a)?' sel':'')+(sameDay(d,now)?' today':'')+'" data-calday="'+ymd(d)+'"><small>'+d.toLocaleDateString([], {weekday:'narrow'})+'</small><b>'+d.getDate()+'</b><span class="cdots">'+cols.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</span></button>';}
-  el.innerHTML=h+'</div><button type="button" class="cswk" data-calstrip="7" aria-label="Next week">'+ms('chevron_right')+'</button>';}
+  el.innerHTML=h+'</div><button type="button" class="cswk" data-calstrip="7" aria-label="Next week">'+ms('chevron_right')+'</button>'+(calView==='schedule'?tog:'');}
 function calMonthPhone(){var a=sod(calAnchor),r=calRange(),now=Date.now(),h='<div class="mph"><div class="mphg">';['S','M','T','W','T','F','S'].forEach(function(d){h+='<div class="wd">'+d+'</div>';});
   for(var i=0;i<42;i++){var d=addDays(r[0],i),ds=d.getTime(),de=addDays(d,1).getTime(),evs=calEvents.filter(function(e){return e.start<de&&e.end>ds;}),cols=[];evs.forEach(function(e){var c=calColor(e.cal).dot;if(cols.indexOf(c)<0&&cols.length<3)cols.push(c);});
     h+='<button type="button" class="mpc'+(d.getMonth()!==calAnchor.getMonth()?' out':'')+(sameDay(d,now)?' today':'')+(sameDay(d,a)?' sel':'')+'" data-mpday="'+ymd(d)+'"><b>'+d.getDate()+'</b><span class="cdots">'+cols.map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</span></button>';}
   var ds2=a.getTime(),de2=addDays(a,1).getTime(),list=calEvents.filter(function(e){return e.start<de2&&e.end>ds2;}).sort(function(x,y){return (y.allDay-x.allDay)||(x.start-y.start);});
   h+='</div><div class="mpag"><div class="mpagh">'+esc(a.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}))+'</div>'+(list.length?list.map(function(e){var m=calColor(e.cal),tt=e.isTask?'Task':schedTime(e,a);return '<button class="sev sev2'+(e.done?' done':'')+'" data-calev="'+calEvents.indexOf(e)+'" style="--c:'+m.dot+';--t:'+m.t+';--k:'+m.c+'"><span class="tm2"><b>'+esc(tt==='All day'?'All day':tt.split(' – ')[0])+'</b>'+(tt.indexOf(' – ')>0?'<small>'+esc(tt.split(' – ')[1])+'</small>':'')+'</span><span class="crd"><span class="ti">'+esc(e.title)+'</span><span class="sub">'+esc([e.where,(e.cal&&!e.cal.primary?e.cal.name:meta(e.acct).name)].filter(Boolean).join(' · '))+'</span></span></button>';}).join(''):'<div class="snone">Nothing planned</div>')+'</div></div>';
   $('calMain').innerHTML=h;}
-document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-calstrip],[data-mpday],#calViewBtn,[data-calvpick]');if(!t)return;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-calstrip],[data-mpday],#calViewBtn,[data-calvpick],[data-calmo],[data-calmon]');if(!t)return;
+  if(t.dataset.calmo){CALMO=!CALMO;save('cc_calmo',CALMO);loadCal();return;}
+  if(t.dataset.calmon){var n2=Number(t.dataset.calmon),c2=new Date(calAnchor.getFullYear(),calAnchor.getMonth()+n2,1),td=new Date();calAnchor=(c2.getMonth()===td.getMonth()&&c2.getFullYear()===td.getFullYear())?td:c2;loadCal();return;}
   if(t.dataset.calstrip){calAnchor=addDays(calAnchor,Number(t.dataset.calstrip));loadCal();return;}
   if(t.dataset.mpday){var nd=new Date(parseDay(t.dataset.mpday));var sameM=nd.getMonth()===calAnchor.getMonth();calAnchor=nd;if(sameM)calMonthPhone();else loadCal();return;}
   if(t.id==='calViewBtn'){var o=[['day','view_day','Day'],['week','view_week','Week'],['month','calendar_month','Month'],['schedule','view_agenda','Schedule']];
@@ -6744,7 +6763,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
   document.addEventListener('touchstart',function(ev){if(!PHONE||current!=='calendar'||ev.touches.length!==1||!on(ev.target)||ev.target.closest('.ev2.dragging'))return;x0=ev.touches[0].clientX;y0=ev.touches[0].clientY;t0=Date.now();},{passive:true});
   document.addEventListener('touchend',function(ev){if(x0===null)return;var t=ev.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0,strip=ev.target.closest&&ev.target.closest('#calStrip');x0=null;
     if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.6||Date.now()-t0>800)return;var n=dx<0?1:-1;
-    if(strip||calView==='schedule')calAnchor=addDays(calAnchor,7*n);else if(calView==='month')calAnchor=new Date(calAnchor.getFullYear(),calAnchor.getMonth()+n,1);else calAnchor=addDays(calAnchor,n*(calView==='week'?7:1));loadCal();},{passive:true});
+    if(strip&&calView==='schedule'&&CALMO)calAnchor=new Date(calAnchor.getFullYear(),calAnchor.getMonth()+n,1);else if(strip||calView==='schedule')calAnchor=addDays(calAnchor,7*n);else if(calView==='month')calAnchor=new Date(calAnchor.getFullYear(),calAnchor.getMonth()+n,1);else calAnchor=addDays(calAnchor,n*(calView==='week'?7:1));loadCal();},{passive:true});
 })();
 
 /* Settings: one section at a time (desktop: side list; phone: list → section) */
