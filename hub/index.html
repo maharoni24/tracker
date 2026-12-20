@@ -5159,9 +5159,10 @@ function openBell(btn){var p=$('bellPanel');if(p.classList.contains('on')){p.cla
 function bellGo(o){$('bellPanel').classList.remove('on');
   if(o.k==='mail'){go('inbox');var ab=document.querySelector('#chips [data-filter="all"]');if(filter!=='all'&&ab)ab.click();setTimeout(function(){loadInbox().then(function(){openMsg(o.thread);});},300);}
   else if(o.k==='chat'){go('chat');setTimeout(function(){try{openSpace(o.space);}catch(e){}},400);}
-  else if(o.k==='event')go('calendar');else if(o.k==='brief'){go('today');setTimeout(function(){var c=$('tBriefCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},200);}else if(o.k==='rem'){go('today');setTimeout(function(){var tt=$('tTodos');if(tt)tt.scrollIntoView({behavior:'smooth',block:'center'});},200);}else if(o.k==='deal')go('tracker');else if(o.k==='lic'){go('today');var c=$('tLicCard');if(c)c.scrollIntoView({behavior:'smooth'});}}
+  else if(o.k==='event'){go('calendar');setTimeout(function(){bellEvent(o);},500);}
+  else if(o.k==='news'){bellNews(o);}else if(o.k==='brief'){go('today');setTimeout(function(){var c=$('tBriefCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},200);}else if(o.k==='rem'){go('today');setTimeout(function(){var tt=$('tTodos');if(tt)tt.scrollIntoView({behavior:'smooth',block:'center'});},200);}else if(o.k==='deal')go('tracker');else if(o.k==='lic'){go('today');var c=$('tLicCard');if(c)c.scrollIntoView({behavior:'smooth'});}}
 var evWarned={};
-function eventSoon(){var now=Date.now();(typeof events!=='undefined'?events:[]).forEach(function(x){if(x.allDay||!x.start)return;var d=x.start-now;if(d>0&&d<=10*60000)bellAdd({k:'event',id:'e'+x.title+x.start,t:x.title,s:'Starts at '+fmtTime(new Date(x.start)),icon:'event'});});}
+function eventSoon(){var now=Date.now();(typeof events!=='undefined'?events:[]).forEach(function(x){if(x.allDay||!x.start)return;var d=x.start-now;if(d>0&&d<=10*60000)bellAdd({k:'event',id:'e'+x.title+x.start,t:x.title,st:x.start,acct2:x.acct,s:'Starts at '+fmtTime(new Date(x.start)),icon:'event'});});}
 
 /* ---- One New button ---- */
 var NEWOPTS=[['mail','edit','New email'],['event','event','New event'],['task','task_alt','New task'],['todo','checklist','New follow-up'],['chat','chat_add_on','New chat'],['meet','video_call','New meeting'],['doc','description','New document'],['sheet','table_chart','New spreadsheet'],['slides','slideshow','New presentation'],['drive','upload_file','Upload to Drive'],['contact','person_add','New contact'],['note','sticky_note_2','New note'],['scan','document_scanner','Scan a document']];
@@ -6616,6 +6617,16 @@ function spField(j,comp,away,home,A,H){
 }
 
 document.addEventListener('toggle',function(ev){if(ev.target.classList&&ev.target.classList.contains('flddrv'))SP.drvOpen=ev.target.open;},true);
+/* notification → open the exact thing it's about */
+function bellEvent(o){var pick=function(){return (typeof events!=='undefined'?events:[]).filter(function(x){return x.title===o.t&&(!o.st||Math.abs(x.start-o.st)<60000);})[0];};
+  var x=pick();if(x){openEvent(x.acct,'',{ev:x});return;}var n=0,iv=setInterval(function(){x=pick();if(x||++n>10){clearInterval(iv);if(x)openEvent(x.acct,'',{ev:x});}},500);}
+function bellNews(o){var local=/local/i.test(o.t||''),sec=local?'local':'front';go('news');NW.sec=sec;try{nwRender();}catch(e){}
+  var norm=function(t){return String(t||'').toLowerCase().replace(/[^a-z0-9 ]/g,'').slice(0,60);},want=norm(o.s);
+  var find=function(){var keys=Object.keys(NW.data);for(var i=0;i<keys.length;i++){var L=NW.data[keys[i]]||[];for(var j=0;j<L.length;j++){if(norm(L[j].t)===want||norm(L[j].t).indexOf(want.slice(0,40))===0)return L[j];}}return null;};
+  var openIt=function(a){var u=o.l||(a&&a.l);if(u){window.open(u,'_blank','noopener');return true;}return false;};
+  if(o.l){openIt(null);return;}var a=find();if(a){openIt(a);return;}
+  Promise.all([nwGet(local?'local':'top',true),local?Promise.resolve():nwGet('local',true)]).then(function(){try{nwRender();}catch(e){}var a2=find();if(!openIt(a2))toast('That story has rolled off the feed. Here\'s the latest.');});}
+
 window.__ccok=1;
 })();
 </script>
