@@ -6860,7 +6860,7 @@ function finLoad(){
 }
 function finWhy(e){if(!e)return '';if(e.slow)return 'Google took more than 25 seconds to answer.';if(e.expired)return 'Your Personal Gmail sign-in has expired.';if(e.offline)return 'Couldn\'t reach the sign-in service.';if(e.status)return 'Google said '+e.status+(e.text?': '+String(e.text).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,140):'');if(e.message)return e.message;return '';}
 function finLoad0(){
-  return finStep('Reading your sheet\'s tabs…');finApi('?fields=sheets.properties').then(function(m){
+  finStep('Reading your sheet\'s tabs…');return finApi('?fields=sheets.properties').then(function(m){
     FIN.tabs=[];(m.sheets||[]).forEach(function(s){var p=s.properties;FIN.sids[p.title]=p.sheetId;if(!p.hidden&&FIN.hide.indexOf(p.title)<0)FIN.tabs.push(p.title);});
     if(FIN.tabs.indexOf(FIN.tab)<0)FIN.tab=FIN.tabs[0]||'';
     var all=FIN.tabs.concat(FIN.sids['Dropdown options']!=null?['Dropdown options']:[]),q=all.map(function(t){return 'ranges='+encodeURIComponent(finQ(t));}).join('&');
