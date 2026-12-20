@@ -2991,7 +2991,7 @@ function renderSchedule(){
   }
   if(!any)h+='<div class="empty">Nothing on your calendars for these 31 days.</div>';
   $('calMain').innerHTML=h+'</div>';
-  if(PHONE){var tg=document.querySelector('.sched2 [data-sday="'+ymd(calAnchor)+'"]'),stp=$('calStrip');if(tg){var sb=stp?stp.getBoundingClientRect().bottom:120,y=window.scrollY+tg.getBoundingClientRect().top-sb-8;if(sameDay(calAnchor,now)&&!CALMO)y=0;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}}
+  if(PHONE){var tg=document.querySelector('.sched2 [data-sday="'+ymd(calAnchor)+'"]'),stp=$('calStrip');if(tg&&!(sameDay(calAnchor,now)&&!CALMO)){var sb=stp?stp.getBoundingClientRect().bottom:120;tg.style.scrollMarginTop=(sb+8)+'px';setTimeout(function(){try{tg.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},30);}}
   calStrip();
 }
 function renderCal(){
