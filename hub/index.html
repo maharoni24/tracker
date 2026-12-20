@@ -5199,7 +5199,7 @@ function undoToast(msg,fn){var el=$('toast');el.innerHTML=esc(msg)+' <button typ
   el.querySelector('.undob').onclick=function(){el.classList.remove('on');Promise.resolve().then(fn).then(function(){toast('Undone');},function(){toast('Could not undo that.');});};}
 
 /* ---- More sheet (phone) ---- */
-var MORE=[['tracker','Deals'],['pipeline','Pipeline'],['agents','Agents'],['meet','Meet'],['drive','Drive'],['docs','Docs'],['notes','Notes'],['news','News'],['sports','Sports'],['games','Games'],['search','Search & Web'],['contacts','Contacts'],['settings','Settings']];
+var MORE=[['agents','Agents'],['contacts','Contacts'],['tracker','Deals'],['docs','Docs'],['drive','Drive'],['games','Games'],['meet','Meet'],['news','News'],['notes','Notes'],['pipeline','Pipeline'],['search','Search & Web'],['settings','Settings'],['sports','Sports']];
 function openMore(){$('msTiles').innerHTML=MORE.map(function(x){return '<button '+(x[0]==='search'?'data-moresearch="1"':'data-go="'+x[0]+'"')+' class="'+(current===x[0]?'on':'')+'"><span class="mti">'+svg(x[0])+'</span>'+x[1]+'</button>';}).join('');$('moreSheet').classList.add('on');document.body.classList.add('moreopen');}
 function closeMore(){var m=$('moreSheet');if(m)m.classList.remove('on');document.body.classList.remove('moreopen');}
 
