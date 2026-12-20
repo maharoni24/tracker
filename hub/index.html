@@ -5280,27 +5280,41 @@ function bellGo(o){$('bellPanel').classList.remove('on');
   else if(o.k==='news'){bellNews(o);}else if(o.k==='brief'){go('today');setTimeout(function(){var c=$('tBriefCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},200);}else if(o.k==='rem'){go('today');setTimeout(function(){var tt=$('tTodos');if(tt)tt.scrollIntoView({behavior:'smooth',block:'center'});},200);}else if(o.k==='deal')go('tracker');else if(o.k==='lic'){go('today');var c=$('tLicCard');if(c)c.scrollIntoView({behavior:'smooth'});}}
 /* ---- Claude automations panel (separate from the bell; reads the Deal Tracker "Command Center" tab) ---- */
 var AI={rows:[],at:0,busy:false,err:''},aiT=null;
+var SQ='https://sheets.googleapis.com/v4/spreadsheets/1TVLEPTckUHd0xb2bARgRQh0tOZz76LEt20CXsWXIYJU',BQ='https://sheets.googleapis.com/v4/spreadsheets/1zpkkMSIClrOJBFjS76b9IWyZTJup8Pg5IEhR06zj2xs',BQTAB='Untitled',AP={items:[]};
+function apLoad(){
+  var a=sheetApi('/values/'+encodeURIComponent('Queue!A1:R500'),null,SQ).then(function(r){return (r.values||[]).map(function(v,i){return {src:'sq',row:i+1,id:v[1]||'',type:v[3]||'',office:v[4]||'',addr:v[6]||'',agent:v[7]||'',preview:v[8]||'',text:v[9]||'',status:v[10]||'',ok:String(v[0]).toUpperCase()==='TRUE'};}).filter(function(x){return x.id&&x.status==='Awaiting approval'&&!x.ok;});},function(){return [];});
+  var b=sheetApi('/values/'+encodeURIComponent(BQTAB+'!A1:H300'),null,BQ).then(function(r){var v=r.values||[];return v.slice(1).map(function(x,i){return {src:'bq',row:i+2,id:x[0]||'',type:'Business Profile post',addr:x[1]||'',text:x[2]||'',preview:x[3]||'',status:x[4]||''};}).filter(function(x){return x.status==='Awaiting approval';});},function(){return [];});
+  return Promise.all([a,b]).then(function(r){AP.items=r[0].concat(r[1]);});}
+function apAct(src,row,id,approve,btn){btn.disabled=true;btn.textContent='Saving…';
+  var base=src==='sq'?SQ:BQ,chk=src==='sq'?('Queue!A'+row+':K'+row):(BQTAB+'!A'+row+':E'+row);
+  sheetApi('/values/'+encodeURIComponent(chk),null,base).then(function(r){var v=(r.values||[[]])[0]||[];
+    if(src==='sq'){if(v[1]!==id||v[10]!=='Awaiting approval')throw {moved:1};}else{if(v[0]!==id||v[4]!=='Awaiting approval')throw {moved:1};}
+    var rng,val;if(src==='sq'){if(approve){rng='Queue!A'+row;val=[[true]];}else{rng='Queue!K'+row;val=[['Skipped by Mac']];}}else{rng=BQTAB+'!E'+row;val=[[approve?'Approved':'Skipped']];}
+    return sheetApi('/values/'+encodeURIComponent(rng)+'?valueInputOption=USER_ENTERED',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({values:val})},base);})
+  .then(function(){AP.items=AP.items.filter(function(x){return !(x.src===src&&x.row===row);});aiCount();renderAi();toast(approve?(src==='sq'?'Approved. It posts at the next social run (10 AM, 2 PM or 5 PM weekdays).':'Approved. It posts at the next 2:31 PM weekday run.'):'Skipped.');},
+   function(e){btn.disabled=false;btn.textContent=approve?'Approve':'Skip';toast(e&&e.moved?'This one was already handled. Refreshing.':'Could not save that. Try again.');if(e&&e.moved)aiLoad();});}
 function aiLoad(){if(AI.busy)return Promise.resolve();AI.busy=true;
-  return sheetApi('/values/'+encodeURIComponent("'Command Center'!A2:G2000")).then(function(r){AI.busy=false;AI.err='';AI.at=Date.now();
+  return Promise.all([sheetApi('/values/'+encodeURIComponent("'Command Center'!A2:G2000")),apLoad()]).then(function(rr){var r=rr[0];AI.busy=false;AI.err='';AI.at=Date.now();
     AI.rows=(r.values||[]).map(function(v,i){return {row:i+2,time:v[0]||'',name:v[1]||'',status:v[2]||'',what:v[3]||'',link:v[4]||'',done:String(v[5]).toUpperCase()==='TRUE'};})
       .filter(function(x){return !x.done&&(x.status==='Needs you'||x.status==='Failed');}).reverse();
     aiCount();if($('aiPanel').classList.contains('on'))renderAi();},function(e){AI.busy=false;AI.err='Could not read the Command Center tab.';if($('aiPanel').classList.contains('on'))renderAi();});}
-function aiCount(){var n=AI.rows.length;document.querySelectorAll('.an').forEach(function(b){b.textContent=n?(n>9?'9+':n):'';});}
+function aiCount(){var n=AI.rows.length+AP.items.length;document.querySelectorAll('.an').forEach(function(b){b.textContent=n?(n>9?'9+':n):'';});}
 function aiWhen(t){var m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(t||'');if(!m)return t||'';return new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
 function renderAi(){var p=$('aiPanel');
   p.innerHTML='<div class="bhd"><b>Automations</b><button class="icb" id="aiRef" aria-label="Refresh">'+ms('refresh')+'</button><button class="icb" id="aiX" aria-label="Close">'+ms('close')+'</button></div>'+
-   (AI.err?'<div class="empty" style="padding:20px 14px">'+esc(AI.err)+'</div>':'')+
+   (AI.err?'<div class="empty" style="padding:20px 14px">'+esc(AI.err)+'</div>':'')+(AP.items.length?'<div class="blist" style="border-bottom:2px solid var(--line)"><div style="padding:10px 16px 4px;font-size:12px;font-weight:700;color:var(--mute)">WAITING FOR YOUR APPROVAL</div>'+AP.items.map(function(x){var pv=/^https:\/\//.test(x.preview)?x.preview:'';
+     return '<div class="ait"><span class="bic ai">'+ms(x.src==='sq'?'campaign':'storefront')+'</span><span class="btx"><b>'+esc(x.src==='sq'?(x.type+' · '+x.addr):('Business Profile · '+x.addr))+'</b><small>'+esc((x.src==='sq'?x.agent+' · '+x.office+' · ':'')+x.text.slice(0,180)+(x.text.length>180?'…':''))+'</small><span class="aiacts">'+(pv?'<a href="'+esc(pv)+'" target="_blank" rel="noopener">'+(x.src==='sq'?'See post':'See link')+'</a>':'')+'<button data-apok="'+x.src+'|'+x.row+'|'+esc(x.id)+'" style="background:#188038;color:#fff;border-color:#188038">Approve</button><button data-apno="'+x.src+'|'+x.row+'|'+esc(x.id)+'">Skip</button></span></span></div>';}).join('')+'</div>':'')+
    (AI.rows.length?'<div class="blist">'+AI.rows.map(function(x){var f=x.status==='Failed',link=/^https:\/\//.test(x.link)?x.link:'https://claude.ai/scheduled-task';
      return '<div class="ait"><span class="bic '+(f?'aifail':'ai')+'">'+ms(f?'error':'smart_toy')+'</span><span class="btx"><b>'+esc(x.name)+'</b><small>'+esc((f?'Failed · ':'')+x.what)+'</small><small>'+esc(aiWhen(x.time))+'</small><span class="aiacts"><a href="'+esc(link)+'" target="_blank" rel="noopener">Go to chat</a><button data-aidone="'+x.row+'">Done</button></span></span></div>';}).join('')+'</div>'
-   :(AI.err?'':'<div class="empty" style="padding:30px 10px">Nothing from your automations needs you.</div>'));}
+   :(AI.err||AP.items.length?'':'<div class="empty" style="padding:30px 10px">Nothing from your automations needs you.</div>'));}
 function openAi(btn){var p=$('aiPanel');if(p.classList.contains('on')){p.classList.remove('on');return;}$('bellPanel').classList.remove('on');renderAi();
   var r=btn.getBoundingClientRect();if(!PHONE){p.style.left=Math.min(r.left,window.innerWidth-380)+'px';p.style.top=(r.bottom+8)+'px';}p.classList.add('on');aiLoad();}
 function aiDone(row,b){b.disabled=true;b.textContent='Saving…';
   sheetApi('/values/'+encodeURIComponent("'Command Center'!F"+row)+'?valueInputOption=USER_ENTERED',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({values:[[true]]})})
    .then(function(){AI.rows=AI.rows.filter(function(x){return x.row!==row;});aiCount();renderAi();},function(){b.disabled=false;b.textContent='Done';toast('Could not mark it done. Try again.');});}
-document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('.aib,#aiX,#aiRef,[data-aidone]');var p=$('aiPanel');
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('.aib,#aiX,#aiRef,[data-aidone],[data-apok],[data-apno]');var p=$('aiPanel');
   if(!t){if(p&&p.classList.contains('on')&&!ev.target.closest('#aiPanel'))p.classList.remove('on');return;}
-  if(t.classList.contains('aib'))openAi(t);else if(t.id==='aiX')p.classList.remove('on');else if(t.id==='aiRef')aiLoad();else if(t.dataset.aidone)aiDone(+t.dataset.aidone,t);});
+  if(t.classList.contains('aib'))openAi(t);else if(t.id==='aiX')p.classList.remove('on');else if(t.id==='aiRef')aiLoad();else if(t.dataset.aidone)aiDone(+t.dataset.aidone,t);else if(t.dataset.apok||t.dataset.apno){var q=(t.dataset.apok||t.dataset.apno).split('|');apAct(q[0],+q[1],q.slice(2).join('|'),!!t.dataset.apok,t);}});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var p=$('aiPanel');if(p)p.classList.remove('on');}});
 function aiTick(){clearTimeout(aiT);if(!document.hidden&&typeof accounts!=='undefined'&&accounts.length)aiLoad();aiT=setTimeout(aiTick,120000);}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)aiTick();});setTimeout(aiTick,4000);
