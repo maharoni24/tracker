@@ -28,6 +28,8 @@
 .csres{padding:6px 0}.csres .cshd{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:14px 18px 6px}.csres .sevs{padding:0 18px 6px}
 .csres .sevs{display:flex;flex-direction:column;gap:6px}.csr{display:flex!important;flex-direction:row!important;align-items:stretch;width:100%;border:0!important;background:none!important;box-shadow:none!important;text-align:left;cursor:pointer;padding:0!important;font:inherit;color:inherit}.csr .tm2{width:74px}.csr .tm2 small{white-space:normal}
 @media (max-width:900px){.calsrch{width:38px;height:38px}.calsearch{margin:8px 0 6px}.csres .sevs{padding:0 12px 6px}.csres .cshd{padding:12px 12px 6px}}
+.oooneed{background:#fff7e6;border:1px solid #f0d08a;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45}.oooneed .pill{align-self:flex-start;height:36px}
+html.tdark .oooneed{background:#3a2f17;border-color:#6b5420}
 </style>
 <script>/* icons: never show their names as words while the icon font is still loading; retry the font if it fails */
 (function(){var F='24px "Material Symbols Outlined"',H=document.documentElement,n=0;
@@ -4586,7 +4588,7 @@ function insertAt(el,text){var a=el.selectionStart||0,b=el.selectionEnd||0,v=el.
 var OOO={acct:null};
 var OOO_SCOPE='https://www.googleapis.com/auth/gmail.settings.basic';
 function openOOO(acct){
-  OOO.acct=acct;$('ooT').textContent='Out of office · '+meta(acct).name;
+  OOO.acct=acct;$('ooT').textContent='Out of office · '+meta(acct).name;var on0=$('ooNeed');if(on0)on0.remove();
   api(acct,G+'settings/vacation').then(function(v){
     $('ooOn').checked=!!v.enableAutoReply;$('ooSubj').value=v.responseSubject||'';$('ooMsg').value=v.responseBodyPlainText||htmlToText(v.responseBodyHtml||'');$('ooContacts').checked=!!v.restrictToContacts;
     $('ooStart').value=v.startTime?ymd(new Date(Number(v.startTime))):ymd(new Date());$('ooEnd').value=v.endTime?ymd(new Date(Number(v.endTime))):'';$('oom').classList.add('on');
@@ -4596,7 +4598,11 @@ $('ooForm').addEventListener('submit',function(ev){ev.preventDefault();var a=OOO
   var body={enableAutoReply:on,responseSubject:$('ooSubj').value.trim(),responseBodyPlainText:$('ooMsg').value,responseBodyHtml:textToHtml($('ooMsg').value)+(sigOf(a)?'<br><br>'+sigOf(a):''),restrictToContacts:$('ooContacts').checked,restrictToDomain:false};
   if($('ooStart').value)body.startTime=String(parseDay($('ooStart').value));if($('ooEnd').value)body.endTime=String(parseDay($('ooEnd').value)+86400000-1);
   if(on&&!body.responseBodyPlainText.trim()){toast('Write the auto-reply message first.');return;}
-  sv.disabled=true;api(a,G+'settings/vacation',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(){$('oom').classList.remove('on');toast(on?'Out of office is on for '+meta(a).name:'Out of office is off for '+meta(a).name);renderManage();}).catch(function(){toast('Could not save it. Try again.');}).then(function(){sv.disabled=false;});});
+  sv.disabled=true;api(a,G+'settings/vacation',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(){$('oom').classList.remove('on');toast(on?'Out of office is on for '+meta(a).name:'Out of office is off for '+meta(a).name);renderManage();}).catch(function(e){if(e&&(e.status===403||e.status===401))oooNeedOk(a);else toast('Could not save it ('+((e&&e.status)||'no connection')+'). Try again.');}).then(function(){sv.disabled=false;});});
+function oooNeedOk(a){var f=$('ooForm'),n=$('ooNeed');if(!n){n=document.createElement('div');n.id='ooNeed';n.className='oooneed';f.insertBefore(n,f.firstChild);}
+  n.innerHTML='<b>One more okay from Google</b><span>'+esc(meta(a).name)+' hasn\'t allowed Command Center to change its out-of-office yet. Tap below, choose <b>'+esc(a)+'</b>, tick the box and Continue. Then tap Save again. Nothing you typed is lost.</span><button type="button" class="pill dark" id="ooOk">Give the okay</button>';
+  $('ooOk').onclick=function(){connect(a,OOO_SCOPE);n.querySelector('span').innerHTML='When Google\'s window closes, tap <b>Save</b>.';};}
+
 
 /* ---------- keyboard shortcuts (like Gmail) ---------- */
 var gPending=0;
