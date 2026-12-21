@@ -2833,8 +2833,13 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
 });
 function forwardPart(m,i){
   var pt=m.parts[i],fw=(pt.atts||[]).map(function(x){return {name:x.name,type:x.type,size:x.size,get:function(){return api(m.acct,G+'messages/'+x.msg+'/attachments/'+x.id).then(function(r){return r.data.replace(/-/g,'+').replace(/_/g,'/');});}};});
-  var body=pt.text||(pt.html?htmlToText(pt.html):'');
-  openCompose(m.acct,'','Fwd: '+String(pt.h.subject||m.subject).replace(/^(fwd?:\s*)+/i,''),'\n\n---------- Forwarded message ----------\nFrom: '+(pt.h.from||'')+'\nDate: '+new Date(pt.date).toLocaleString()+'\nSubject: '+(pt.h.subject||m.subject)+'\nTo: '+(pt.to||'')+(pt.cc?'\nCc: '+pt.cc:'')+'\n\n'+body,fw);
+  // the whole conversation goes along: this message, then every earlier one (newest first).
+  // Each message's own quoted copy of the history is trimmed so nothing repeats; the oldest keeps everything it quoted.
+  var txtOf=function(p){return p.text||(p.html?htmlToText(p.html):'');};
+  var trim=function(t){return String(t||'').split(/\r?\n(?:>?\s*On [\s\S]{5,240}?wrote:|-{5,} ?Original Message|From: .{3,200}\r?\n(?:Sent|Date): )/)[0].replace(/\s+$/,'');};
+  var blocks=[];for(var j=i;j>=0;j--){var p=m.parts[j];if(!p)continue;var bt=j===0?txtOf(p).replace(/\s+$/,''):trim(txtOf(p));
+    blocks.push('---------- Forwarded message ----------\nFrom: '+(p.h.from||'')+'\nDate: '+new Date(p.date).toLocaleString()+'\nSubject: '+(p.h.subject||m.subject)+'\nTo: '+(p.to||'')+(p.cc?'\nCc: '+p.cc:'')+'\n\n'+bt);}
+  openCompose(m.acct,'','Fwd: '+String(pt.h.subject||m.subject).replace(/^(fwd?:\s*)+/i,''),'\n\n'+blocks.join('\n\n'),fw);
 }
 /* pictures sent inside the email itself (cid:) — e.g. USPS Informed Delivery scans */
 function collectCids(p,out){if(!p)return out;var hs=p.headers||[],cid='';hs.forEach(function(x){if(/^content-id$/i.test(x.name))cid=x.value.replace(/^<|>$/g,'').trim();});
