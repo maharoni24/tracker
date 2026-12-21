@@ -3033,7 +3033,7 @@ function renderSchedule(){
   if(PHONE){var tg=document.querySelector('.sched2 [data-sday="'+ymd(calAnchor)+'"]'),stp=$('calStrip');if(tg&&!(sameDay(calAnchor,now)&&!CALMO)){var sb=stp?stp.getBoundingClientRect().bottom:120;tg.style.scrollMarginTop=(sb+8)+'px';setTimeout(function(){try{tg.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},30);}}
   calStrip();
 }
-function renderCal(){
+function renderCal(){if(typeof CS!=='undefined'&&CS.on)return;
   if(calView==='schedule'){renderSchedule();return;}
   var r=calRange(),now=Date.now();
   if(calView==='month'&&PHONE){calMonthPhone();calStrip();return;}
