@@ -19,6 +19,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/hub/cc-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block"><style>html:not(.msok) .ms,html:not(.msok) .tk{color:transparent!important;width:1em!important;max-width:1em!important;overflow:hidden!important;display:inline-block}.cols>.tcfull{grid-column:1/-1}
+
+.calsrch{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.calsearch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:0 6px 0 14px;height:46px;margin:0 0 12px}
+.calsearch[hidden]{display:none}
+.calsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink)}
+.calsearch button{width:36px;height:36px;border:0;border-radius:18px;background:none;color:var(--mute);display:inline-flex;align-items:center;justify-content:center}
+.csres{padding:6px 0}.csres .cshd{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:14px 18px 6px}.csres .sevs{padding:0 18px 6px}
+.csr .tm2{width:74px}.csr .tm2 small{white-space:normal}
+@media (max-width:900px){.calsrch{width:38px;height:38px}.calsearch{margin:8px 0 6px}.csres .sevs{padding:0 12px 6px}.csres .cshd{padding:12px 12px 6px}}
 </style>
 <script>/* icons: never show their names as words while the icon font is still loading; retry the font if it fails */
 (function(){var F='24px "Material Symbols Outlined"',H=document.documentElement,n=0;
@@ -1793,11 +1802,12 @@ html.tdark .setback{color:#cfd8ea}
   <section class="view" id="v-calendar">
     <div class="calbar">
       <h1 class="serif" id="calTitle">Calendar</h1>
-      <button class="navbtn" data-calnav="-1" aria-label="Previous">‹</button><button class="pill ghost" data-calnav="0">Today</button><button class="navbtn" data-calnav="1" aria-label="Next">›</button>
+      <button class="navbtn" data-calnav="-1" aria-label="Previous">‹</button><button type="button" class="calsrch" id="calSBtn" aria-label="Search your calendars" title="Search your calendars"><span class="ms">search</span></button><button class="pill ghost" data-calnav="0">Today</button><button class="navbtn" data-calnav="1" aria-label="Next">›</button>
       <span style="flex:1"></span>
       <div class="seg" id="calSeg"><button data-calview="day">Day</button><button data-calview="week">Week</button><button data-calview="month">Month</button><button data-calview="schedule">Schedule</button></div>
       <button class="pill ghost" id="calFind" style="height:46px;border-radius:23px"><span class="ms" style="font-size:18px;vertical-align:-4px">event_available</span> Find a time</button><button class="pill gold" data-act="event" style="height:46px;border-radius:23px">+ New event</button><button type="button" class="calvbtn" id="calViewBtn" aria-label="Change calendar view"><span id="calViewLbl">Schedule</span><span class="ms">expand_more</span></button>
     </div>
+    <div class="calsearch" id="calSearch" hidden><span class="ms">search</span><input id="calQ" type="search" placeholder="Search all your calendars" autocomplete="off" enterkeyhint="search"><button type="button" id="calQx" aria-label="Close search"><span class="ms">close</span></button></div>
     <div class="calstrip" id="calStrip"></div>
     <div class="calwrap">
       <aside class="calside"><div class="card" id="mini"></div><div class="card" id="calPick"></div></aside><div class="rsz" data-rsz="calside" title="Drag to resize · double-click to reset"></div>
@@ -2959,6 +2969,7 @@ function loadCalList(){
   })).then(function(ls){calList=[].concat.apply([],ls).sort(function(a,b){var i=ORDER.indexOf(a.acct)-ORDER.indexOf(b.acct);return i||(b.primary-a.primary)||a.name.localeCompare(b.name);});calsLoaded=true;});
 }
 function loadCal(){
+  if(CS&&CS.on){CS.on=false;CS.n++;var _cs=$('calSearch');if(_cs)_cs.hidden=true;}
   $('calTitle').textContent=calTitle();
   document.querySelectorAll('#calSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.calview===calView);});
   renderMini();try{calStrip();var vl=$('calViewLbl');if(vl)vl.textContent={day:'Day',week:'Week',month:'Month',schedule:'Schedule'}[calView];}catch(e){}
@@ -6945,6 +6956,32 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
   if(t.dataset.findel){finDel(+t.dataset.findel);return;}
   FIN.err='';FIN.busy=false;if(!FIN.tabs.length)finRender();finLoad().then(function(){finRender();toast('Finance updated');},finRender);});
 setTimeout(function(){if(current==='finance')finShow();},0);
+
+/* ---- Calendar search: every calendar, a year back and two years ahead ---- */
+var CS={on:false,t:0,n:0,res:[]};
+function csOpen(){CS.on=true;$('calSearch').hidden=false;var st=$('calStrip');if(st)st.style.display='none';var q=$('calQ');q.value='';q.focus();$('calMain').innerHTML='<div class="empty">Type a name, place or word to search every calendar.</div>';}
+function csClose(){CS.on=false;CS.n++;$('calSearch').hidden=true;loadCal();}
+function csRun(){var q=$('calQ').value.trim(),my=++CS.n;if(q.length<2){$('calMain').innerHTML='<div class="empty">Type a name, place or word to search every calendar.</div>';return;}
+  $('calMain').innerHTML='<div class="empty">Searching your calendars…</div>';
+  var now=new Date(),a0=addDays(now,-365).toISOString(),a1=addDays(now,730).toISOString();
+  (calsLoaded?Promise.resolve():loadCalList()).then(function(){return Promise.all(calList.map(function(c){
+    return api(c.acct,C+'calendars/'+encodeURIComponent(c.id)+'/events?singleEvents=true&orderBy=startTime&maxResults=50&q='+encodeURIComponent(q)+'&timeMin='+encodeURIComponent(a0)+'&timeMax='+encodeURIComponent(a1))
+      .then(function(x){return (x.items||[]).filter(function(e){return e.status!=='cancelled'&&e.start;}).map(function(e){var all=!e.start.dateTime;return {id:e.id,cal:c,acct:c.acct,title:e.summary||'(No title)',start:all?parseDay(e.start.date):Date.parse(e.start.dateTime),end:all?parseDay(e.end.date):Date.parse(e.end.dateTime),allDay:all,where:e.location||'',notes:e.description||'',link:e.hangoutLink||'',attendees:e.attendees||[],self:!e.organizer||!!e.organizer.self,rec:e.recurringEventId||'',origStart:e.originalStartTime?Date.parse(e.originalStartTime.dateTime||e.originalStartTime.date):0,editable:(c.role==='owner'||c.role==='writer')};});}).catch(function(){return [];});}));})
+  .then(function(ls){if(my!==CS.n||!CS.on)return;var seen={},all=[].concat.apply([],ls||[]).filter(function(e){var k=e.title+'|'+e.start;if(seen[k])return false;seen[k]=1;return true;});
+    var t0=sod(now).getTime(),up=all.filter(function(e){return e.end>t0;}).sort(function(a,b){return a.start-b.start;}),past=all.filter(function(e){return e.end<=t0;}).sort(function(a,b){return b.start-a.start;});
+    CS.res=up.concat(past);
+    if(!CS.res.length){$('calMain').innerHTML='<div class="empty">Nothing on your calendars matches “'+esc(q)+'”.</div>';return;}
+    var row=function(e){var i=CS.res.indexOf(e),m=calColor(e.cal),d=new Date(e.start),tt=e.allDay?'All day':fmtTime(d);
+      return '<button class="sev sev2 csr" data-calsr="'+i+'" style="--c:'+m.dot+';--t:'+m.t+';--k:'+m.c+'"><span class="tm2"><b>'+esc(d.toLocaleDateString([], {month:'short',day:'numeric'}))+'</b><small>'+esc(d.getFullYear()!==now.getFullYear()?String(d.getFullYear()):d.toLocaleDateString([], {weekday:'short'}))+' · '+esc(tt)+'</small></span><span class="crd"><span class="ti">'+esc(e.title)+'</span><span class="sub">'+esc([e.where,(e.cal&&!e.cal.primary?e.cal.name:meta(e.acct).name)].filter(Boolean).join(' · '))+'</span></span></button>';};
+    var h='<div class="sched sched2 csres">';
+    if(up.length)h+='<div class="cshd">Upcoming · '+up.length+'</div><div class="sevs">'+up.map(row).join('')+'</div>';
+    if(past.length)h+='<div class="cshd">Past year · '+past.length+'</div><div class="sevs">'+past.map(row).join('')+'</div>';
+    $('calMain').innerHTML=h+'</div>';});}
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#calSBtn,#calQx,[data-calsr]');if(!t)return;
+  if(t.id==='calSBtn'){CS.on?csClose():csOpen();return;}if(t.id==='calQx'){csClose();return;}
+  var e=CS.res[Number(t.dataset.calsr)];if(e)openEvent(e.acct,'',{ev:e});});
+document.addEventListener('input',function(ev){if(ev.target.id!=='calQ')return;clearTimeout(CS.t);CS.t=setTimeout(csRun,350);});
+document.addEventListener('keydown',function(ev){if(ev.target.id==='calQ'&&ev.key==='Escape')csClose();if(ev.target.id==='calQ'&&ev.key==='Enter'){ev.preventDefault();clearTimeout(CS.t);csRun();}});
 
 window.__ccok=1;
 })();
