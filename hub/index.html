@@ -2686,7 +2686,7 @@ function renderNeeds(){
 }
 function findPart(p,type){if(!p)return null;if(p.mimeType===type&&p.body&&p.body.data)return p;var parts=p.parts||[];for(var i=0;i<parts.length;i++){var r=findPart(parts[i],type);if(r)return r;}return null;}
 function collectAtts(p,out,msgId){if(!p)return out;if(p.filename&&p.body&&p.body.attachmentId)out.push({name:p.filename,type:p.mimeType,size:p.body.size,id:p.body.attachmentId,msg:msgId});(p.parts||[]).forEach(function(x){collectAtts(x,out,msgId);});return out;}
-var FRAMECSS='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src https: http: data: cid:; style-src \'unsafe-inline\' https:; font-src https: data:"><base target="_blank"><style>body{margin:0;font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#2b364d;word-wrap:break-word}img{max-width:100%;height:auto}@media (max-width:600px){body{padding:0 4px}body *{max-width:100%!important}table{width:100%!important}td,th{word-break:break-word}}</style>';
+var FRAMECSS='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src https: http: data: cid:; style-src \'unsafe-inline\' https:; font-src https: data:"><base target="_blank"><style>body{margin:0;font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#2b364d;word-wrap:break-word}img{max-width:100%;height:auto}@media (max-width:600px){body{padding:0 4px;font-size:16px}p,li,div,span,td,font,a,blockquote{-webkit-text-size-adjust:110%}body *{max-width:100%!important}table{width:100%!important}td,th{word-break:break-word}}</style>';
 function openMsg(id){document.body.classList.remove('replyopen');
   var m=mail.filter(function(x){return x.id===id;})[0];if(!m)return;
   if(m.isDraftRow){openDraft(m.acct,m.draftId);return;}
@@ -2868,7 +2868,15 @@ function fillFrame(m,i){
 function frameFit(fr,thread){var d=fr.contentDocument;if(!d||!d.body)return;
   // pictures that can't load (e.g. Gmail signature pictures only Gmail itself may show) are hidden instead of showing a broken ? box
   try{[].forEach.call(d.images,function(im){var gone=function(){im.style.display='none';var a=im.parentNode;if(a&&a.tagName==='A'&&!(a.textContent||'').trim()&&a.querySelectorAll('img').length===1)a.style.display='none';};if(im.complete&&im.getAttribute('src')&&im.naturalWidth===0)gone();else im.addEventListener('error',gone);});}catch(e){}
-  try{var cw=d.documentElement.clientWidth,sw=d.body.scrollWidth;if(cw>200&&sw>cw+8)d.body.style.zoom=String(Math.max(.45,cw/sw));}catch(e){}
+  // wide emails: shrink only the parts that are too wide (signatures, banners, big tables) so the words you read stay full size
+  try{var cw=d.documentElement.clientWidth;if(cw>200&&d.body.scrollWidth>cw+8){
+    var wide=function(el){return Math.max(el.scrollWidth,el.getBoundingClientRect().width)>cw+8;};
+    var walk=function(el,depth){if(!wide(el))return;var tag=el.tagName;
+      if(depth>12||!el.children.length||tag==='TABLE'||tag==='IMG'||tag==='PRE'||tag==='svg'){el.style.zoom=String(Math.max(.45,cw/Math.max(el.scrollWidth,el.getBoundingClientRect().width)));return;}
+      [].forEach.call(el.children,function(c){walk(c,depth+1);});
+      if(wide(el)&&!el.style.zoom)el.style.zoom=String(Math.max(.45,cw/el.scrollWidth));};
+    [].forEach.call(d.body.children,function(c){walk(c,0);});
+    var sw=d.body.scrollWidth;if(sw>cw+8)d.body.style.zoom=String(Math.max(.45,cw/sw));}}catch(e){}
   var fit=function(){try{var bs=d.defaultView.getComputedStyle(d.body),h=d.body.getBoundingClientRect().bottom+(parseFloat(bs.marginBottom)||0);var all=d.body.getElementsByTagName('*');for(var k=0;k<all.length&&k<4000;k++){var rb=all[k].getBoundingClientRect().bottom;if(rb>h)h=rb;}h+=(d.documentElement.scrollTop||0);if(!(h>20))h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);fr.style.height=Math.min(60000,Math.ceil(h)+16)+'px';}catch(e){}};
   try{quoteFold(d,thread,fit,fr);}catch(e){}
   fit();[].forEach.call(d.images,function(im){if(!im.complete)im.addEventListener('load',fit);});
