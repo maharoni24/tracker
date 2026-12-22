@@ -3512,6 +3512,7 @@ function showPreview(){
     if(PV.items[PV.i]!==it||my!==PV.i)return;PV.blob=blob;
     var type=(blob.type||it.mime||'').toLowerCase(),ext=extOf(it.name),url=PV.url=URL.createObjectURL(blob),el;
     if(/^image\//.test(type)||/^(png|jpe?g|gif|webp|bmp|heic)$/.test(ext)){el=document.createElement('img');el.src=url;el.alt=it.name;put(el);return;}
+    if(/^(pptx?|pps[xm]?|pptm|potx?|odp|key|rtf|odt|docm|doc)$/.test(ext)||/presentationml|ms-powerpoint|opendocument\.presentation|rtf/.test(type)){var kind=/^(rtf|odt|docm)$/.test(ext)||/rtf/.test(type)?'document':'presentation';put(Object.assign(document.createElement('div'),{className:'pvmsg',textContent:'Getting the preview ready…'}));return pvOffice(it,blob,kind).then(function(pdf){if(!(PV.items[PV.i]===it&&my===PV.i))return;return pvPdf(pdf,put,function(){return PV.items[PV.i]===it&&my===PV.i;});}).catch(function(){put(Object.assign(document.createElement('div'),{className:'pvmsg',textContent:ext==='key'?'Keynote files can\'t be previewed here. Tap Open or Download.':'Could not make a preview of this file. Tap Open or Download.'}));});}
     if(type==='application/pdf'||ext==='pdf'){return pvPdf(blob,put,function(){return PV.items[PV.i]===it&&my===PV.i;}).catch(function(){el=document.createElement('iframe');el.src=url;el.title=it.name;put(el);});}
     if(/^video\//.test(type)||/^(mp4|mov|webm|m4v)$/.test(ext)){el=document.createElement('video');el.src=url;el.controls=true;put(el);return;}
     if(/^audio\//.test(type)||/^(mp3|m4a|wav|ogg)$/.test(ext)){el=document.createElement('audio');el.src=url;el.controls=true;put(el);return;}
@@ -6995,6 +6996,13 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
   var e=CS.res[Number(t.dataset.calsr)];if(e)openEvent(e.acct,'',{ev:e});});
 document.addEventListener('input',function(ev){if(ev.target.id!=='calQ')return;clearTimeout(CS.t);CS.t=setTimeout(csRun,350);});
 document.addEventListener('keydown',function(ev){if(ev.target.id==='calQ'&&ev.key==='Escape')csClose();if(ev.target.id==='calQ'&&ev.key==='Enter'){ev.preventDefault();clearTimeout(CS.t);csRun();}});
+
+/* Office files (PowerPoint etc.) preview: Google turns a temporary copy into a PDF, then the copy is deleted right away */
+function pvOffice(it,blob,kind){var gm='application/vnd.google-apps.'+kind,acct=(it.f&&it.acct)?it.acct:OWNER,tmp=null;
+  var mk=(it.f&&it.acct)?api(acct,DAPI+'files/'+it.f.id+'/copy?fields=id&supportsAllDrives=true',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'(Command Center preview) '+(it.f.name||'file'),mimeType:gm})})
+    :(function(){var b='pv'+Date.now();var meta=new Blob(['--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:'(Command Center preview) '+(it.name||'file'),mimeType:gm})+'\r\n--'+b+'\r\nContent-Type: '+(blob.type||'application/octet-stream')+'\r\n\r\n']);var body=new Blob([meta,blob,'\r\n--'+b+'--']);return authFetch(OWNER,DUP+'files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:body}).then(function(r){return r.json();});})();
+  var del=function(){if(tmp)authFetch(acct,DAPI+'files/'+tmp+'?supportsAllDrives=true',{method:'DELETE'}).catch(function(){});};
+  return mk.then(function(d){if(!d||!d.id)throw 0;tmp=d.id;return authFetch(acct,DAPI+'files/'+tmp+'/export?mimeType=application/pdf');}).then(function(r){if(!r.ok)throw r.status;return r.blob();}).then(function(pdf){del();return new Blob([pdf],{type:'application/pdf'});},function(e){del();throw e;});}
 
 window.__ccok=1;
 })();
