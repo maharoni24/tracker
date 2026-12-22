@@ -1,22 +1,26 @@
 /* Command Center alerts: shows the notifications the key keeper sends, and opens the right screen when tapped. */
 self.addEventListener('install', function (e) { self.skipWaiting(); });
+function unent(t){return String(t).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/&nbsp;/g,' ');}
 self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: 'Command Center', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Command Center', {
-    body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag, icon: '/hub/cc-192.png', badge: '/hub/cc-192.png',
-    data: { url: d.url || '/hub/' }
+    body: unent(d.body || ''), tag: d.tag || undefined, renotify: !!d.tag, icon: '/hub/cc-192.png', badge: '/hub/cc-192.png',
+    data: { url: d.url || '/hub/', tag: d.tag || '' }
   }));
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
   var url = (e.notification.data && e.notification.data.url) || '/hub/';
+  // a single new email: open that exact email (with a quick Delete bar), not just the inbox
+  var tg = (e.notification.data && e.notification.data.tag) || '', mid = /^mail-[0-9a-f]{8,}$/i.test(tg) ? tg.slice(5) : '';
+  if (mid) url = '/hub/?mail=' + mid + '#inbox';
   var external = /^https?:\/\//.test(url) && url.indexOf(self.location.origin) !== 0;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
     if (!external) {
       for (var i = 0; i < list.length; i++) {
         var c = list[i];
-        if (c.url.indexOf('/hub') >= 0) { c.postMessage({ cc: 'go', hash: (url.split('#')[1] || '') }); return c.focus(); }
+        if (c.url.indexOf('/hub') >= 0) { c.postMessage({ cc: 'go', hash: (url.split('#')[1] || ''), mail: mid }); return c.focus(); }
       }
     }
     return self.clients.openWindow(url);
@@ -25,7 +29,7 @@ self.addEventListener('notificationclick', function (e) {
 
 /* Offline: keep the app itself, its fonts and icons on this device so the Command Center opens without a connection.
    The page is checked for updates first; the saved copy is used when the network is slow (2.5 s) or gone. */
-var SHELL = 'cc-shell-v5';
+var SHELL = 'cc-shell-v6';
 // A new version of this helper clears old saved copies and reloads any open Command Center once, so it never stays on an old copy.
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { var old = ks.filter(function (k) { return k !== SHELL && /^cc-shell/.test(k); }); return Promise.all(old.map(function (k) { return caches.delete(k); })).then(function () { return old.length; }); })

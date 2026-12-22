@@ -30,6 +30,9 @@
 @media (max-width:900px){.calsrch{width:38px;height:38px}.calsearch{margin:8px 0 6px}.csres .sevs{padding:0 12px 6px}.csres .cshd{padding:12px 12px 6px}}
 .oooneed{background:#fff7e6;border:1px solid #f0d08a;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45}.oooneed .pill{align-self:flex-start;height:36px}
 html.tdark .oooneed{background:#3a2f17;border-color:#6b5420}
+.pushbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:80;display:flex;gap:8px;background:#0f1a33;padding:8px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pushbar .pb{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border:0;border-radius:16px;background:#1e2a48;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.pushbar .pb.del{background:#d93025}.pushbar .pb.x{padding:0 12px}
+@media (min-width:901px){.pushbar{bottom:24px}}
 </style>
 <script>/* icons: never show their names as words while the icon font is still loading; retry the font if it fails */
 (function(){var F='24px "Material Symbols Outlined"',H=document.documentElement,n=0;
@@ -4695,7 +4698,7 @@ function alertSync(){
         .then(function(sub){return sub||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToU8(v.key)});});});})
     .then(function(sub){return keeper({action:'push_sub',sub:sub.toJSON(),prefs:{mail:ALERT.mail,chat:ALERT.chat,meet:ALERT.meet,remind:ALERT.remind!==false,brief:ALERT.brief!==false,recap:ALERT.recap!==false,news:ALERT.news!==false},chatMe:meId||''});});
 }
-if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&ev.data.cc==='go'&&ev.data.hash)go(ev.data.hash);
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(ev){if(ev.data&&ev.data.cc==='go'&&ev.data.hash)go(ev.data.hash);if(ev.data&&ev.data.cc==='go'&&ev.data.mail)pushOpenMail(ev.data.mail);
   if(ev.data&&ev.data.cc==='update'){var busy=document.querySelector('.modal.on,#compose.on,#ed.on')||document.body.classList.contains('replyopen');   // a newer Command Center is ready
     if(!busy&&performance.now()<20000){location.reload();return;}var el=$('toast');el.innerHTML='A new version is ready <button type="button" class="undob" id="ccUpd">Refresh</button>';el.classList.add('on');clearTimeout(toast.h);$('ccUpd').onclick=function(){location.reload();};}});
 if(ALERT.on&&'serviceWorker' in navigator&&device)setTimeout(function(){alertSync().catch(function(){});},5000);
@@ -7008,6 +7011,20 @@ function pvOffice(it,blob,kind){var gm='application/vnd.google-apps.'+kind,acct=
 /* chat always opens on the newest message (iPhone can reset the scroll when the Chat tab is re-shown, and pictures grow the list after it loads) */
 function chBottom(){var go2=function(){var b=$('cmsgs');if(b&&b.offsetParent)b.scrollTop=b.scrollHeight;};go2();requestAnimationFrame(go2);[60,250,600,1200].forEach(function(t){setTimeout(go2,t);});}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&current==='chat'&&curSpace)chBottom();});
+
+/* tapping a new-email alert opens that exact email with a quick Delete / Archive bar
+   (iPhone doesn't allow buttons on web-app alerts, so this is the closest to "hold and delete") */
+function pushOpenMail(mid){if(!mid)return;go('inbox');
+  var tryAcct=function(i){var L=accounts||[];if(i>=L.length)return Promise.reject(0);var a=L[i].email||L[i];return api(a,G+'messages/'+mid+'?format=minimal').then(function(x){return {acct:a,tid:x.threadId};},function(){return tryAcct(i+1);});};
+  var wait=function(n){return (accounts&&accounts.length)||n>40?Promise.resolve():new Promise(function(r){setTimeout(r,250);}).then(function(){return wait(n+1);});};
+  wait(0).then(function(){return tryAcct(0);}).then(function(f){var ab=document.querySelector('#chips [data-filter="all"]');if(filter!=='all'&&ab)ab.click();
+    return loadInbox().then(function(){var m=mail.filter(function(x){return x.id===f.tid;})[0];if(!m){toast('That email is no longer in your inbox.');return;}openMsg(f.tid);pushBar(true);});})
+  .catch(function(){toast('Could not find that email.');});}
+function pushBar(on){var b=$('pushBar');if(!on){if(b)b.remove();return;}if(!b){b=document.createElement('div');b.id='pushBar';b.className='pushbar';document.body.appendChild(b);}
+  b.innerHTML='<button type="button" class="pb del" data-pb="trash">'+ms('delete')+'Delete</button><button type="button" class="pb" data-pb="archive">'+ms('archive')+'Archive</button><button type="button" class="pb x" data-pb="close" aria-label="Keep it">'+ms('close')+'</button>';
+  clearTimeout(pushBar.t);pushBar.t=setTimeout(function(){pushBar(false);},45000);}
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-pb]');if(!t)return;var k=t.dataset.pb;pushBar(false);if(k==='close')return;doAction(k);});
+(function(){try{var q=new URLSearchParams(location.search),mid=q.get('mail');if(mid){history.replaceState(null,'',location.pathname+location.hash);setTimeout(function(){pushOpenMail(mid);},600);}}catch(e){}})();
 
 window.__ccok=1;
 })();
