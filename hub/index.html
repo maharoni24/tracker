@@ -2309,6 +2309,7 @@ function go(v){if(v==='web')v='search';document.body.classList.remove('replyopen
   if(typeof spShow==='function'){if(v==='sports')spShow();else spStop();}
   if(v==='news'&&typeof nwShow==='function')nwShow();
   if(v==='games')gmShow();
+  if(v==='chat')chBottom();
   if(v==='settings')setShow(PHONE?'':(load('cc_setsec','set-acc')||'set-acc'));
   if(v==='search'&&typeof sxShow==='function')sxShow();
   if(v==='settings')setTimeout(renderSettings,0);
@@ -3304,7 +3305,7 @@ function loadMsgs(scroll,older){if(CEDIT&&!scroll&&!older)return;
       var lastName=list.length?list[list.length-1].name:'',isNew=CHN.last&&lastName!==CHN.last;CHN.last=lastName;CHN.busy=false;
       if(html===box._h&&box._sp===name){markRead(name);return;}   // nothing new: don't touch the screen
       box._h=html;box._sp=name;box.innerHTML=html;
-      if(scroll||atBottom)box.scrollTop=box.scrollHeight;
+      if(scroll)chBottom();else if(atBottom)box.scrollTop=box.scrollHeight;
       else if(anc){var el=box.querySelector('.cm[data-cm="'+(window.CSS&&CSS.escape?CSS.escape(anc):anc)+'"]');if(el)box.scrollTop+=(el.getBoundingClientRect().top-box.getBoundingClientRect().top)-ancTop;}
       if(isNew&&!scroll&&!atBottom)chNewPill(true);
       loadChatImgs(box,scroll||atBottom);
@@ -7003,6 +7004,10 @@ function pvOffice(it,blob,kind){var gm='application/vnd.google-apps.'+kind,acct=
     :(function(){var b='pv'+Date.now();var meta=new Blob(['--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:'(Command Center preview) '+(it.name||'file'),mimeType:gm})+'\r\n--'+b+'\r\nContent-Type: '+(blob.type||'application/octet-stream')+'\r\n\r\n']);var body=new Blob([meta,blob,'\r\n--'+b+'--']);return authFetch(OWNER,DUP+'files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:body}).then(function(r){return r.json();});})();
   var del=function(){if(tmp)authFetch(acct,DAPI+'files/'+tmp+'?supportsAllDrives=true',{method:'DELETE'}).catch(function(){});};
   return mk.then(function(d){if(!d||!d.id)throw 0;tmp=d.id;return authFetch(acct,DAPI+'files/'+tmp+'/export?mimeType=application/pdf');}).then(function(r){if(!r.ok)throw r.status;return r.blob();}).then(function(pdf){del();return new Blob([pdf],{type:'application/pdf'});},function(e){del();throw e;});}
+
+/* chat always opens on the newest message (iPhone can reset the scroll when the Chat tab is re-shown, and pictures grow the list after it loads) */
+function chBottom(){var go2=function(){var b=$('cmsgs');if(b&&b.offsetParent)b.scrollTop=b.scrollHeight;};go2();requestAnimationFrame(go2);[60,250,600,1200].forEach(function(t){setTimeout(go2,t);});}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&current==='chat'&&curSpace)chBottom();});
 
 window.__ccok=1;
 })();
