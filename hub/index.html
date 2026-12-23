@@ -7077,7 +7077,7 @@ var CIO=null;function ccWatch(){var box=$('cmsgs');if(!box)return;var imgs=box.q
   if(!('IntersectionObserver' in window)){[].forEach.call(imgs,function(im){im.src=im.dataset.csrc;});return;}
   if(!CIO||CIO.root!==box){if(CIO)CIO.disconnect();CIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var im=e.target;CIO.unobserve(im);if(!im.getAttribute('src'))im.src=im.dataset.csrc;}});},{root:box,rootMargin:'500px 0px'});}
   [].forEach.call(imgs,function(im){CIO.observe(im);});}
-new MutationObserver(function(){if(current==='chat')ccWatch();}).observe(document.documentElement,{childList:true,subtree:true});
+var ccwT=0;new MutationObserver(function(){if(current!=='chat'||ccwT)return;ccwT=setTimeout(function(){ccwT=0;ccWatch();},120);}).observe(document.documentElement,{childList:true,subtree:true});
 
 window.__ccok=1;
 })();
