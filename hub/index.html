@@ -46,6 +46,7 @@ html.tdark .oooneed{background:#3a2f17;border-color:#6b5420}
  .ltools.has{position:sticky;top:0;z-index:5}
 }
 .ccimg.ccfail{display:flex;align-items:center;gap:8px;padding:14px;color:var(--mute);font-size:13.5px;min-height:0!important;height:auto!important}
+.ccimg img:not([src]){aspect-ratio:4/5;background:#eef1f7}
 </style>
 <script>/* icons: never show their names as words while the icon font is still loading; retry the font if it fails */
 (function(){var F='24px "Material Symbols Outlined"',H=document.documentElement,n=0;
@@ -3244,7 +3245,7 @@ function chatCards(m){   // Google Chat cards (pictures, text, buttons) sent by 
   return cards.map(function(c){var h='<div class="ccard">';
     if(c.header&&(c.header.title||c.header.subtitle))h+='<div class="cch">'+(safe(c.header.imageUrl)?'<img src="'+safe(c.header.imageUrl)+'" alt="">':'')+'<div><b>'+esc(c.header.title||'')+'</b>'+(c.header.subtitle?'<small>'+esc(c.header.subtitle)+'</small>':'')+'</div></div>';
     (c.sections||[]).forEach(function(sec){if(sec.header)h+='<div class="ccsh">'+cardTxt(sec.header)+'</div>';(sec.widgets||[]).forEach(function(w){
-      if(w.image&&safe(w.image.imageUrl))h+='<button class="ccimg" data-cimgurl="'+safe(w.image.imageUrl)+'" aria-label="Open picture"><img src="'+safe(w.image.imageUrl)+'" alt="'+esc(w.image.altText||'')+'" referrerpolicy="no-referrer" decoding="async"></button>';
+      if(w.image&&safe(w.image.imageUrl))h+='<button class="ccimg" data-cimgurl="'+safe(w.image.imageUrl)+'" aria-label="Open picture"><img data-csrc="'+safe(w.image.imageUrl)+'" alt="'+esc(w.image.altText||'')+'" referrerpolicy="no-referrer"></button>';
       else if(w.textParagraph)h+='<div class="cct">'+cardTxt(w.textParagraph.text)+'</div>';
       else if(w.decoratedText)h+='<div class="ccd">'+(w.decoratedText.topLabel?'<small>'+esc(w.decoratedText.topLabel)+'</small>':'')+'<div>'+cardTxt(w.decoratedText.text)+'</div>'+(w.decoratedText.bottomLabel?'<small>'+esc(w.decoratedText.bottomLabel)+'</small>':'')+'</div>';
       else if(w.keyValue)h+='<div class="ccd">'+(w.keyValue.topLabel?'<small>'+esc(w.keyValue.topLabel)+'</small>':'')+'<div>'+cardTxt(w.keyValue.content)+'</div></div>';
@@ -7069,6 +7070,14 @@ document.addEventListener('click',function(ev){if(!document.body.classList.conta
 document.addEventListener('error',function(ev){var im=ev.target;if(!im||im.tagName!=='IMG'||!im.closest||!im.closest('.ccimg'))return;
   if(!im.dataset.retry){im.dataset.retry='1';var u=im.getAttribute('src');setTimeout(function(){im.src=u+(u.indexOf('?')<0?'?':'&')+'r='+Date.now();},1200);return;}
   var b=im.closest('.ccimg');b.classList.add('ccfail');b.innerHTML='<span class="ms">image</span><span>Picture didn\'t load. Tap to open it.</span>';},true);
+
+/* chat card pictures load only when they're on (or near) the screen: a chat with 30 big quote pictures
+   loading all at once overwhelms the iPhone and leaves blank or half-drawn frames */
+var CIO=null;function ccWatch(){var box=$('cmsgs');if(!box)return;var imgs=box.querySelectorAll('img[data-csrc]:not([src])');if(!imgs.length)return;
+  if(!('IntersectionObserver' in window)){[].forEach.call(imgs,function(im){im.src=im.dataset.csrc;});return;}
+  if(!CIO||CIO.root!==box){if(CIO)CIO.disconnect();CIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var im=e.target;CIO.unobserve(im);if(!im.getAttribute('src'))im.src=im.dataset.csrc;}});},{root:box,rootMargin:'500px 0px'});}
+  [].forEach.call(imgs,function(im){CIO.observe(im);});}
+new MutationObserver(function(){if(current==='chat')ccWatch();}).observe(document.documentElement,{childList:true,subtree:true});
 
 window.__ccok=1;
 })();
