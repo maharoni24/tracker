@@ -45,6 +45,7 @@ html.tdark .oooneed{background:#3a2f17;border-color:#6b5420}
  body.mselmode .mrow .cb input,body.msel .mrow .cb input{opacity:1}
  .ltools.has{position:sticky;top:0;z-index:5}
 }
+.ccimg.ccfail{display:flex;align-items:center;gap:8px;padding:14px;color:var(--mute);font-size:13.5px;min-height:0!important;height:auto!important}
 </style>
 <script>/* icons: never show their names as words while the icon font is still loading; retry the font if it fails */
 (function(){var F='24px "Material Symbols Outlined"',H=document.documentElement,n=0;
@@ -3243,7 +3244,7 @@ function chatCards(m){   // Google Chat cards (pictures, text, buttons) sent by 
   return cards.map(function(c){var h='<div class="ccard">';
     if(c.header&&(c.header.title||c.header.subtitle))h+='<div class="cch">'+(safe(c.header.imageUrl)?'<img src="'+safe(c.header.imageUrl)+'" alt="">':'')+'<div><b>'+esc(c.header.title||'')+'</b>'+(c.header.subtitle?'<small>'+esc(c.header.subtitle)+'</small>':'')+'</div></div>';
     (c.sections||[]).forEach(function(sec){if(sec.header)h+='<div class="ccsh">'+cardTxt(sec.header)+'</div>';(sec.widgets||[]).forEach(function(w){
-      if(w.image&&safe(w.image.imageUrl))h+='<button class="ccimg" data-cimgurl="'+safe(w.image.imageUrl)+'" aria-label="Open picture"><img src="'+safe(w.image.imageUrl)+'" alt="'+esc(w.image.altText||'')+'" loading="lazy"></button>';
+      if(w.image&&safe(w.image.imageUrl))h+='<button class="ccimg" data-cimgurl="'+safe(w.image.imageUrl)+'" aria-label="Open picture"><img src="'+safe(w.image.imageUrl)+'" alt="'+esc(w.image.altText||'')+'" referrerpolicy="no-referrer" decoding="async"></button>';
       else if(w.textParagraph)h+='<div class="cct">'+cardTxt(w.textParagraph.text)+'</div>';
       else if(w.decoratedText)h+='<div class="ccd">'+(w.decoratedText.topLabel?'<small>'+esc(w.decoratedText.topLabel)+'</small>':'')+'<div>'+cardTxt(w.decoratedText.text)+'</div>'+(w.decoratedText.bottomLabel?'<small>'+esc(w.decoratedText.bottomLabel)+'</small>':'')+'</div>';
       else if(w.keyValue)h+='<div class="ccd">'+(w.keyValue.topLabel?'<small>'+esc(w.keyValue.topLabel)+'</small>':'')+'<div>'+cardTxt(w.keyValue.content)+'</div></div>';
@@ -7063,6 +7064,11 @@ document.addEventListener('click',function(ev){if(!document.body.classList.conta
   document.addEventListener('touchmove',function(ev){if(!lp)return;var t=ev.touches[0];if(Math.abs(t.clientX-lp.x)>10||Math.abs(t.clientY-lp.y)>10){clearTimeout(lp.tm);lp=null;}},{passive:true});
   document.addEventListener('touchend',function(ev){if(lp){clearTimeout(lp.tm);lp=null;}if(fired){fired=false;ev.preventDefault();}},{passive:false});
 })();
+
+/* chat card pictures: if one fails (slow phone connection), try again once, then show a tap-to-open line instead of a blank box */
+document.addEventListener('error',function(ev){var im=ev.target;if(!im||im.tagName!=='IMG'||!im.closest||!im.closest('.ccimg'))return;
+  if(!im.dataset.retry){im.dataset.retry='1';var u=im.getAttribute('src');setTimeout(function(){im.src=u+(u.indexOf('?')<0?'?':'&')+'r='+Date.now();},1200);return;}
+  var b=im.closest('.ccimg');b.classList.add('ccfail');b.innerHTML='<span class="ms">image</span><span>Picture didn\'t load. Tap to open it.</span>';},true);
 
 window.__ccok=1;
 })();
