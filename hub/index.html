@@ -2532,7 +2532,7 @@ function fetchThread(acct,id){   // one conversation: newest message on top of t
     var names=[];msgs.forEach(function(m){var n=parseFrom(hdrs(m).from).name.split(' ')[0];if(n&&names.indexOf(n)<0)names.push(n);});
     var lab={};msgs.forEach(function(m){(m.labelIds||[]).forEach(function(x){lab[x]=1;});});
     if(folder==='sent'){var mine=msgs.filter(function(m){return (m.labelIds||[]).indexOf('SENT')>=0;}),lm=mine[mine.length-1]||last,tn=String(hdrs(lm).to||'').split(',').map(function(x){return parseFrom(x).name.split(' ')[0];}).filter(Boolean);names=['To: '+(tn.slice(0,3).join(', ')||'(no one)')];}
-    return {acct:acct,id:t.id,threadId:t.id,count:msgs.length,fromName:f.name,fromEmail:f.email,starred:!!lab.STARRED,hasDraft:!!lab.DRAFT,labels:lab,people:folder==='sent'?names[0]:names.length>1?names.slice(-3).join(', '):f.name,subject:hf.subject||hl.subject||'(No subject)',snippet:last.snippet||'',date:Number(last.internalDate)||0,unread:msgs.some(function(m){return (m.labelIds||[]).indexOf('UNREAD')>=0;})};
+    return {_at:Date.now(),acct:acct,id:t.id,threadId:t.id,count:msgs.length,fromName:f.name,fromEmail:f.email,starred:!!lab.STARRED,hasDraft:!!lab.DRAFT,labels:lab,people:folder==='sent'?names[0]:names.length>1?names.slice(-3).join(', '):f.name,subject:hf.subject||hl.subject||'(No subject)',snippet:last.snippet||'',date:Number(last.internalDate)||0,unread:msgs.some(function(m){return (m.labelIds||[]).indexOf('UNREAD')>=0;})};
   });
 }
 function loadInbox(more,quiet){
@@ -2594,6 +2594,8 @@ function isScopeErr(e){return e&&e.status===403&&/insufficient|scope|PERMISSION/
 /* mail you just moved out of a folder stays gone, even while Gmail's search catches up */
 var GONE=load('cc_gone',{});function goneClear(m){if(m&&GONE[m.acct+'|'+m.id]){delete GONE[m.acct+'|'+m.id];save('cc_gone',GONE);}}function goneMark(m,kind){if(!m)return;GONE[m.acct+'|'+m.id]={t:Date.now(),k:kind};var cut=Date.now()-30*60000;Object.keys(GONE).forEach(function(k){if(GONE[k].t<cut)delete GONE[k];});save('cc_gone',GONE);}
 function mailKeep(m){if(!m||m.isDraftRow)return true;var g=GONE[m.acct+'|'+m.id],q=typeof query!=='undefined'&&query;
+  // freshly-read labels say it's back in the Inbox (e.g. you undid a delete, or put it back from another device) → stop hiding it
+  if(g&&m._at&&m._at>g.t+3000&&m.labels&&m.labels.INBOX&&!m.labels.TRASH&&!m.labels.SPAM){delete GONE[m.acct+'|'+m.id];save('cc_gone',GONE);g=null;}
   if(g&&!((m.date||0)>g.t-5000)&&Date.now()-g.t<30*60000&&folder!=='trash'&&!(g.k==='restore'||g.k==='untrash'||g.k==='notspam'||g.k==='read'||g.k==='unread'||g.k==='star'||g.k==='unstar'))return false;
   var L=m.labels;if(!L||!Object.keys(L).length)return true;
   if(folder==='inbox'&&!q&&!L.INBOX)return false;   // a conversation is in the Inbox if any message in it is
