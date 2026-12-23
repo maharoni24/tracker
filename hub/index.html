@@ -3161,7 +3161,8 @@ function renderSpaces(){if(typeof chatSearchBtn==='function')setTimeout(chatSear
   if(CHF==='unread')body=unr.length?sec('',unr):'<div class="empty">You\'re all caught up.</div>';
   else if(CHF==='dm')body=sec('',all.filter(function(x){return x.spaceType==='DIRECT_MESSAGE';}),60);
   else if(CHF==='sp')body=sec('',all.filter(function(x){return x.spaceType!=='DIRECT_MESSAGE';}),60);
-  else{var pin=pl.map(function(n){return all.filter(function(x){return x.name===n;})[0];}).filter(Boolean);body=sec('Pinned',pin)+sec(pin.length?'Recent':'',all.filter(function(x){return pl.indexOf(x.name)<0;}),40);}
+  else{ // one list, newest conversation first; pinned chats keep their pin and are never cut off by the 'See all' limit
+    var lim=CHALL||q?all.length:40,shown=all.filter(function(x,i){return i<lim||pl.indexOf(x.name)>=0;});body=shown.map(row).join('')+(shown.length<all.length?'<button class="chall" data-chall="1">See all '+all.length+'</button>':'');}
   var chip=function(k,l,n){return '<button type="button" data-chf="'+k+'" class="'+(CHF===k?'on':'')+'">'+l+(n?' <i>'+n+'</i>':'')+'</button>';};
   var keep=$('chq')&&document.activeElement===$('chq'),ocl=document.querySelector('#spaces .chlist'),ost=ocl?ocl.scrollTop:0;
   var html='<div class="chhead"><h1 class="serif">Chat</h1><span class="cha"><button class="icb" id="chatRefresh" title="Refresh" aria-label="Refresh">'+ms('refresh')+'</button><a class="icb" href="https://mail.google.com/chat/u/'+esc(CHAT_ACCT)+'/#chat/home" target="_blank" rel="noopener" title="Open Google Chat" aria-label="Open Google Chat">'+ms('open_in_new')+'</a><button class="pill gold chnewb" type="button" data-newact="chat">'+ms('edit_square')+'New chat</button></span></div>'+
