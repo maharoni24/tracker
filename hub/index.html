@@ -3244,7 +3244,7 @@ function chatCards(m){   // Google Chat cards (pictures, text, buttons) sent by 
   return cards.map(function(c){var h='<div class="ccard">';
     if(c.header&&(c.header.title||c.header.subtitle))h+='<div class="cch">'+(safe(c.header.imageUrl)?'<img src="'+safe(c.header.imageUrl)+'" alt="">':'')+'<div><b>'+esc(c.header.title||'')+'</b>'+(c.header.subtitle?'<small>'+esc(c.header.subtitle)+'</small>':'')+'</div></div>';
     (c.sections||[]).forEach(function(sec){if(sec.header)h+='<div class="ccsh">'+cardTxt(sec.header)+'</div>';(sec.widgets||[]).forEach(function(w){
-      if(w.image&&safe(w.image.imageUrl))h+='<button class="ccimg" data-cimgurl="'+safe(w.image.imageUrl)+'" aria-label="Open picture"><img src="'+safe(w.image.imageUrl)+'" alt="'+esc(w.image.altText||'')+'" loading="lazy"></button>';
+      if(w.image&&safe(w.image.imageUrl))h+='<button class="ccimg" data-cimgurl="'+safe(w.image.imageUrl)+'" aria-label="Open picture"><img src="'+esc(ccSmall(w.image.imageUrl))+'" data-orig="'+safe(w.image.imageUrl)+'" alt="'+esc(w.image.altText||'')+'" loading="lazy" decoding="async"></button>';
       else if(w.textParagraph)h+='<div class="cct">'+cardTxt(w.textParagraph.text)+'</div>';
       else if(w.decoratedText)h+='<div class="ccd">'+(w.decoratedText.topLabel?'<small>'+esc(w.decoratedText.topLabel)+'</small>':'')+'<div>'+cardTxt(w.decoratedText.text)+'</div>'+(w.decoratedText.bottomLabel?'<small>'+esc(w.decoratedText.bottomLabel)+'</small>':'')+'</div>';
       else if(w.keyValue)h+='<div class="ccd">'+(w.keyValue.topLabel?'<small>'+esc(w.keyValue.topLabel)+'</small>':'')+'<div>'+cardTxt(w.keyValue.content)+'</div></div>';
@@ -7067,6 +7067,7 @@ document.addEventListener('click',function(ev){if(!document.body.classList.conta
 
 /* chat card pictures: if one fails (slow phone connection), try again once, then show a tap-to-open line instead of a blank box */
 document.addEventListener('error',function(ev){var im=ev.target;if(!im||im.tagName!=='IMG'||!im.closest||!im.closest('.ccimg'))return;
+  if(im.dataset.orig&&im.getAttribute('src')!==im.dataset.orig&&!im.dataset.fb){im.dataset.fb='1';im.src=im.dataset.orig;return;}
   if(!im.dataset.retry){im.dataset.retry='1';var u=im.getAttribute('src');setTimeout(function(){im.src=u+(u.indexOf('?')<0?'?':'&')+'r='+Date.now();},1200);return;}
   var b=im.closest('.ccimg');b.classList.add('ccfail');b.innerHTML='<span class="ms">image</span><span>Picture didn\'t load. Tap to open it.</span>';},true);
 
@@ -7077,6 +7078,10 @@ var CIO=null;function ccWatch(){var box=$('cmsgs');if(!box)return;var imgs=box.q
   if(!CIO||CIO.root!==box){if(CIO)CIO.disconnect();CIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var im=e.target;CIO.unobserve(im);if(!im.getAttribute('src'))im.src=im.dataset.csrc;}});},{root:box,rootMargin:'500px 0px'});}
   [].forEach.call(imgs,function(im){CIO.observe(im);});}
 
+
+/* chat card pictures are big (1080x1350); 30 of them at full size is more than an iPhone will draw in one chat,
+   so the chat shows a lighter copy sized for the screen (tap still opens the full picture) */
+function ccSmall(u){u=String(u||'');if(!/^https:\/\//i.test(u)||/^data:/.test(u))return u;return 'https://wsrv.nl/?url='+encodeURIComponent(u.replace(/^https:\/\//i,''))+'&w=720&q=82&output=jpg';}
 
 window.__ccok=1;
 })();
