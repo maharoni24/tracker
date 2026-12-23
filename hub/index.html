@@ -5937,7 +5937,7 @@ function pinUnlockUI(){var box=$('lockPin');if(!box)return;var on=LOCK.kind==='p
     var t=ev.target.closest&&ev.target.closest('[data-f2inbox]');if(t&&typeof QF!=='undefined'&&QF.length){QF=[];}
   },true);
   document.addEventListener('click',function(ev){
-    var t=ev.target.closest&&ev.target.closest('[data-amode],#acctBtn,[data-fmore],[data-rmore],[data-rearl],#refresh2,#chkClear,#popMenu [data-filter],#popMenu [data-folder],#popMenu [data-qf],#popMenu [data-do],#popMenu [data-mailset]');if(!t)return;
+    var t=ev.target.closest&&ev.target.closest('[data-amode],#acctBtn,[data-fmore],[data-rmore],[data-rearl],#refresh2,#chkClear,#selMode,#popMenu [data-filter],#popMenu [data-folder],#popMenu [data-qf],#popMenu [data-do],#popMenu [data-mailset]');if(!t)return;
     if(t.hasAttribute('data-amode')){closePop();filter='all';folder=t.getAttribute('data-amode');checked={};query='';$('q').value='';selected=null;if(typeof QF!=='undefined')QF=[];document.body.classList.remove('reading');$('reader').innerHTML='<div class="empty">Choose an email to read it here.</div>';renderAccts();loadInbox();return;}
     if(t.closest('#popMenu')){setTimeout(closePop,0);return;}
     if(t.id==='acctBtn'){if($('popMenu')&&$('popMenu').dataset.k==='acct'){closePop();return;}
