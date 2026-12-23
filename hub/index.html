@@ -2722,9 +2722,12 @@ function openMsg(id){document.body.classList.remove('replyopen');
     var acts=L.TRASH?'<button class="rib lbl" data-do="untrash" title="Move to Inbox">'+ms('move_to_inbox')+'<span>Move to Inbox</span></button>'+IB('forever','delete_forever','Delete forever',' style="color:#b42318"'):L.SPAM?IB('notspam','report_off','Not spam')+IB('forever','delete_forever','Delete forever',' style="color:#b42318"'):
       (L.INBOX?IB('archive','archive','Archive'):IB('inbox','move_to_inbox','Move to Inbox'))+IB('trash','delete','Delete')+IB('unread','mark_email_unread','Mark unread')+IB('snooze','schedule',folder==='snoozed'?'Unsnooze':'Snooze')+IB('label','label','Label')+IB(L.STARRED?'unstar':'star','star',L.STARRED?'Remove star':'Star',L.STARRED?' style="color:#c9921b"':'')+'<button class="rib" data-print="mail" title="Print" aria-label="Print">'+ms('print')+'</button><button class="rib" data-rmore="1" title="More" aria-label="More">'+ms('more_horiz')+'</button>';
     var np=m.parts.length,fold=np>3?np-2:0;
+    // open on the newest message you RECEIVED (not your own sent reply)
+    var lastRecv=-1;for(var q=np-1;q>=0;q--){if(accounts.indexOf(String(m.parts[q].f.email||'').toLowerCase())<0){lastRecv=q;break;}}
+    if(lastRecv>0&&fold)fold=Math.min(fold,lastRecv);if(fold===1)fold=0;m._focus=lastRecv>=0?lastRecv:np-1;
     r.innerHTML='<div class="ractions"><button class="rib back" data-back title="Back" aria-label="Back">'+ms('arrow_back')+'</button>'+acts+'<span class="sp"></span></div>'+
       '<h2 class="rsubj">'+esc(m.subject)+'</h2><div class="mtags rtags"><span class="mtag" style="background:'+a.t+';color:'+a.c+'">'+esc(a.name)+'</span>'+(np>1?'<span class="mtag">'+np+' messages</span>':'')+'</div>'+
-      m.parts.map(function(pt,i){var open=i===m.parts.length-1||(i===m.parts.length-2&&m.parts.length<=3);
+      m.parts.map(function(pt,i){var open=lastRecv>=0?(i===lastRecv):(i===m.parts.length-1||(i===m.parts.length-2&&m.parts.length<=3));
         return (fold&&i===1?'<button type="button" class="rearl" data-rearl>'+ms('unfold_more')+(fold-1)+' earlier message'+(fold-1>1?'s':'')+'</button>':'')+'<div class="tmsg'+(fold&&i>0&&i<fold?' tfold':'')+'" style=""border-top:1px solid #f0f2f7;padding-top:14px;display:flex;flex-direction:column;gap:10px">'+
           msgHead(m,pt,i,open,a)+
           '<div id="tb'+i+'" style="display:'+(open?'block':'none')+'"><iframe class="body" data-fr="'+i+'" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin" title="Email"></iframe>'+
@@ -2741,6 +2744,7 @@ function openMsg(id){document.body.classList.remove('replyopen');
     richify('replyText');
     if(L.TRASH||L.SPAM){$('replyBox').style.display='none';$('rBar').style.display='none';}else{setReply(m,m.parts.length-1,false,true);if(!rRestore())loadThreadDraft(m,t);}
     m.parts.forEach(function(pt,i){if($('tb'+i).style.display!=='none')fillFrame(m,i);});try{attThumbs(m);}catch(e){}
+    if(m._focus>0){var fh=r.querySelector('[data-togd="'+m._focus+'"]');if(fh)setTimeout(function(){try{fh.scrollIntoView({block:'start'});}catch(e){}},80);}
     m.parts.forEach(function(pt,i){pt.reacts=m.reacts.filter(function(r){var id=pt.h['message-id']||'';return id&&r.to.indexOf(id)>=0;});});
     m.reacts.forEach(function(r){if(!m.parts.some(function(pt){return pt.reacts.indexOf(r)>=0;})&&m.parts.length)m.parts[m.parts.length-1].reacts.push(r);});
     m.parts.forEach(function(pt,i){renderMailReacts(m,i);});
