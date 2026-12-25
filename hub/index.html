@@ -11,6 +11,48 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b1f4d">
 <script>try{var _t=JSON.parse(localStorage.getItem("cc_theme")||"\"light\"");if(_t==="dark"||(_t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("tdark");}catch(e){}</script>
+<script>/* time zone: show every date and time in the zone where Mac is (from his location), even when this device's clock is still set to another zone */
+(function(){
+  var N=Date,P=N.prototype,NDTF=Intl.DateTimeFormat,dev='';try{dev=new NDTF().resolvedOptions().timeZone||'';}catch(e){}
+  var Z=null,FC={},OC={};
+  var nat={};['valueOf','setTime','getFullYear','getMonth','getDate','getHours','getMinutes','getSeconds','getMilliseconds','getDay','getTimezoneOffset','toLocaleString','toLocaleDateString','toLocaleTimeString','toString','toDateString','toTimeString','setFullYear','setMonth','setDate','setHours','setMinutes','setSeconds','setMilliseconds'].forEach(function(k){nat[k]=P[k];});
+  function ok(z){try{new NDTF('en-US',{timeZone:z});return true;}catch(e){return false;}}
+  function off(ms){ // minutes the zone is ahead of UTC at this moment (cached per hour)
+    var hk=Z+'|'+Math.floor(ms/3600000);if(OC[hk]!=null)return OC[hk];
+    var f=FC[Z]||(FC[Z]=new NDTF('en-US',{timeZone:Z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}));
+    var p={};f.formatToParts(new N(ms)).forEach(function(x){p[x.type]=x.value;});
+    var u=N.UTC(+p.year,+p.month-1,+p.day,(+p.hour)%24,+p.minute,+p.second),o=Math.round((u-(ms-((ms%1000)+1000)%1000))/60000);
+    if(Object.keys(OC).length>4000)OC={};OC[hk]=o;return o;}
+  function L(d){var t=nat.valueOf.call(d);return isNaN(t)?null:new N(t+off(t)*60000);} // a Date whose UTC fields are the zone's local fields
+  function fromLocal(lm){var g=lm-off(lm)*60000;return lm-off(g)*60000;}
+  function get(k,uk){P[k]=function(){if(!Z)return nat[k].apply(this,arguments);var l=L(this);return l?l[uk]():NaN;};}
+  get('getFullYear','getUTCFullYear');get('getMonth','getUTCMonth');get('getDate','getUTCDate');get('getHours','getUTCHours');get('getMinutes','getUTCMinutes');get('getSeconds','getUTCSeconds');get('getMilliseconds','getUTCMilliseconds');get('getDay','getUTCDay');
+  P.getTimezoneOffset=function(){if(!Z)return nat.getTimezoneOffset.call(this);var t=nat.valueOf.call(this);return isNaN(t)?NaN:-off(t);};
+  function set(k,uk){P[k]=function(){if(!Z)return nat[k].apply(this,arguments);var l=L(this);if(!l)return NaN;N.prototype[uk].apply(l,arguments);var lm=l.valueOf();if(isNaN(lm)){nat.setTime.call(this,NaN);return NaN;}var u=fromLocal(lm);nat.setTime.call(this,u);return u;};}
+  set('setFullYear','setUTCFullYear');set('setMonth','setUTCMonth');set('setDate','setUTCDate');set('setHours','setUTCHours');set('setMinutes','setUTCMinutes');set('setSeconds','setUTCSeconds');set('setMilliseconds','setUTCMilliseconds');
+  function loc(k){P[k]=function(l,o){if(!Z||(o&&o.timeZone))return nat[k].apply(this,arguments);var o2={};if(o)for(var x in o)o2[x]=o[x];o2.timeZone=Z;return nat[k].call(this,l,o2);};}
+  loc('toLocaleString');loc('toLocaleDateString');loc('toLocaleTimeString');
+  var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p2=function(n){return (n<10?'0':'')+n;};
+  function ds(d){var l=L(d);return l?DN[l.getUTCDay()]+' '+MN[l.getUTCMonth()]+' '+p2(l.getUTCDate())+' '+l.getUTCFullYear():'Invalid Date';}
+  function ts(d){var l=L(d);if(!l)return 'Invalid Date';var o=off(nat.valueOf.call(d)),a=Math.abs(o);return p2(l.getUTCHours())+':'+p2(l.getUTCMinutes())+':'+p2(l.getUTCSeconds())+' GMT'+(o<0?'-':'+')+p2(Math.floor(a/60))+p2(a%60);}
+  P.toDateString=function(){return Z?ds(this):nat.toDateString.call(this);};
+  P.toTimeString=function(){return Z?ts(this):nat.toTimeString.call(this);};
+  P.toString=function(){if(!Z)return nat.toString.call(this);var d=ds(this);return d==='Invalid Date'?d:d+' '+ts(this);};
+  // new Date(2026,11,25,9,0) and "2026-12-25T09:00" mean 9:00 in the zone, not on this device's clock
+  var noTz=/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?$/;
+  var D=new Proxy(N,{construct:function(t,a,nt){
+    if(Z&&a.length>=2){var lm=N.UTC.apply(null,a);return Reflect.construct(t,[isNaN(lm)?NaN:fromLocal(lm)],nt);}
+    if(Z&&a.length===1&&typeof a[0]==='string'&&noTz.test(a[0].trim())){var d0=Reflect.construct(t,a,nt),v=nat.valueOf.call(d0);if(isNaN(v))return d0;
+      var lm2=N.UTC(nat.getFullYear.call(d0),nat.getMonth.call(d0),nat.getDate.call(d0),nat.getHours.call(d0),nat.getMinutes.call(d0),nat.getSeconds.call(d0),nat.getMilliseconds.call(d0));nat.setTime.call(d0,fromLocal(lm2));return d0;}
+    return Reflect.construct(t,a,nt);}});
+  window.Date=D;
+  var DTF=function(l,o){if(Z&&!(o&&o.timeZone)){var o2={};if(o)for(var x in o)o2[x]=o[x];o2.timeZone=Z;o=o2;}return new NDTF(l,o);};
+  DTF.prototype=NDTF.prototype;DTF.supportedLocalesOf=NDTF.supportedLocalesOf;try{Intl.DateTimeFormat=DTF;}catch(e){}
+  function eff(){var m='auto',lz='';try{m=JSON.parse(localStorage.getItem('cc_tz_mode')||'"auto"');lz=JSON.parse(localStorage.getItem('cc_tz_loc')||'""');}catch(e){}
+    var z=m==='device'?'':m==='auto'?lz:m;return z&&z!==dev&&ok(z)?z:null;}
+  window.ccTZ={dev:dev,now:function(){return Z||dev;},apply:function(){var z=eff(),ch=z!==Z;Z=z;OC={};return ch;}};
+  try{Z=eff();}catch(e){Z=null;}
+})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Command Center">
@@ -1906,7 +1948,7 @@ html.tdark .setback{color:#cfd8ea}
       <div class="setbody"><button type="button" class="setback" id="setBack"><span class="ms">chevron_left</span>Settings</button>
         <section class="card setsec" id="set-acc"><div class="hd"><h2>Accounts</h2></div><p class="sethelp">Accounts stay signed in until you sign out here. Use the arrows to set the order your accounts appear in everywhere. Each account has its own labels, filters and out-of-office buttons. The order carries over to your other devices.</p><div id="mList"></div><div class="btns" style="justify-content:flex-start"><button type="button" class="pill ghost" id="mConnect">+ Connect an account</button><button type="button" class="pill dark" id="mOutAll">Sign out of everything</button></div></section>
         <section class="card setsec" id="set-look"><div class="hd"><h2>Look</h2></div><p class="sethelp">Dark mode is easier on the eyes at night. "Match my device" follows your iPhone, iPad or computer setting. This carries over to your other devices.</p><div class="seg2" id="setTheme"><button data-theme="light"><span class="ms">light_mode</span>Light</button><button data-theme="dark"><span class="ms">dark_mode</span>Dark</button><button data-theme="auto"><span class="ms">contrast</span>Match my device</button></div></section>
-        <section class="card setsec" id="set-today"><div class="hd"><h2>Today page</h2></div><p class="sethelp">Choose which cards show on Today and their order. This carries over to your other devices.</p><div id="setTodayCards"></div><p class="sethelp" style="margin-top:10px">Where the weather comes from.</p><div class="seg2" id="setWx"><button data-setwx="here"><span class="ms">my_location</span>Where I am</button><button data-setwx="home"><span class="ms">home_pin</span>Always Commack 11725</button></div></section>
+        <section class="card setsec" id="set-today"><div class="hd"><h2>Today page</h2></div><p class="sethelp">Choose which cards show on Today and their order. This carries over to your other devices.</p><div id="setTodayCards"></div><p class="sethelp" style="margin-top:10px">Where the weather comes from.</p><div class="seg2" id="setWx"><button data-setwx="here"><span class="ms">my_location</span>Where I am</button><button data-setwx="home"><span class="ms">home_pin</span>Always Commack 11725</button></div><p class="sethelp" style="margin-top:14px">Time zone for the calendar, email times and everything else.</p><div class="seg2" id="setTz"><button data-settz="auto"><span class="ms">travel_explore</span>Where I am</button><button data-settz="device"><span class="ms">schedule</span>This device's clock</button></div><p class="sethelp" id="setTzNote" style="margin-top:8px"></p></section>
         <section class="card setsec" id="set-deals"><div class="hd"><h2>Deals</h2></div><label class="setrow"><input type="checkbox" id="setCloseCal"><span><b>Put closing dates on my calendar</b><small>Adds each closing from the Deal Tracker to the Admin Calendar in your Personal Gmail, in gold, and keeps it updated when a date changes. Guests are never invited.</small></span></label><button type="button" class="pill ghost" id="csyncNow" style="align-self:flex-start;height:36px">Update calendar now</button></section>
         <section class="card setsec" id="set-web"><div class="hd"><h2>Web links</h2></div><label class="setrow"><input type="checkbox" id="setWbLinks"><span><b>Open links from emails and chats in the reader first</b><small>Sign-in, DocuSign, SkySlope, Zoom, Meet and file links always open in Safari.</small></span></label></section>
         <section class="card setsec" id="set-notif"><div class="hd"><h2>Notifications</h2></div><div class="alertset" id="alertSet"></div></section>
@@ -3744,8 +3786,8 @@ function loadWeather(force){
     var pts=load('cc_wx_pts',{}),pt=pts[key];
     var ptP=pt?Promise.resolve(pt):wxGet('https://api.weather.gov/points/'+key).then(function(p){var rl=p.properties.relativeLocation&&p.properties.relativeLocation.properties||{};
       return wxGet(p.properties.observationStations).then(function(st){return st.features&&st.features[0]&&st.features[0].properties.stationIdentifier;}).catch(function(){return '';}).then(function(sid){
-        var x={f:p.properties.forecast,h:p.properties.forecastHourly,sid:sid||'KISP',city:rl.city||'',st:rl.state||''};var keys=Object.keys(pts);if(keys.length>20)delete pts[keys[0]];pts[key]=x;save('cc_wx_pts',pts);return x;});});
-    return ptP.then(function(p){WX.place=home?'Commack 11725':(p.city?p.city+', '+p.st:'Your location');return wxFetchAll(p,key,home);});
+        var x={tz:p.properties.timeZone||'',f:p.properties.forecast,h:p.properties.forecastHourly,sid:sid||'KISP',city:rl.city||'',st:rl.state||''};var keys=Object.keys(pts);if(keys.length>20)delete pts[keys[0]];pts[key]=x;save('cc_wx_pts',pts);return x;});});
+    return ptP.then(function(p){WX.place=home?'Commack 11725':(p.city?p.city+', '+p.st:'Your location');tzFromWx(home?'':p.tz,key,home);return wxFetchAll(p,key,home);});
   }).catch(function(){WX.busy=false;if(WX.data)renderWeather();else{var el=$('wx');if(el)el.innerHTML='<div class="wxmsg">Weather is unavailable here right now'+(WX.here?' (the National Weather Service covers the U.S. only)':'')+'. <button class="addlink" data-wxre>Try again</button></div>';}});
 }
 function wxFetchAll(p,key,home){
@@ -5296,6 +5338,7 @@ function renderSettings(){
   var th=themePref();document.querySelectorAll('#setTheme [data-theme]').forEach(function(b){b.classList.toggle('on',b.dataset.theme===th);});
   var wm=(typeof WX!=='undefined'&&WX.mode)||'here';document.querySelectorAll('#setWx [data-setwx]').forEach(function(b){b.classList.toggle('on',b.dataset.setwx===wm);});
   if($('setWbLinks'))$('setWbLinks').checked=!!WEB.linksHere;
+  try{var tm=load('cc_tz_mode','auto');document.querySelectorAll('#setTz [data-settz]').forEach(function(b){b.classList.toggle('on',b.dataset.settz===tm);});if($('setTzNote'))$('setTzNote').textContent='Showing '+tzName(ccTZ.now())+(ccTZ.now()!==ccTZ.dev?' (this device\'s clock is on '+tzName(ccTZ.dev)+')':'')+'.';}catch(e){}
 }
 
 /* ---- Needs your attention (Today) ---- */
@@ -5465,6 +5508,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
   if(t.dataset.more){if($('moreSheet').classList.contains('on'))closeMore();else openMore();return;}
   if(t.dataset.moresearch){closeMore();var sb=$('mtSearch');if(sb)sb.click();return;}
   if(t.dataset.theme){setPref('theme',t.dataset.theme);applyTheme();renderSettings();toast(t.dataset.theme==='dark'?'Dark mode on':t.dataset.theme==='light'?'Light mode on':'Following your device');return;}
+  if(t.dataset.settz){save('cc_tz_mode',t.dataset.settz);tzApply(true);renderSettings();return;}
   if(t.dataset.setwx){WX.mode=t.dataset.setwx;save('cc_wx_mode',WX.mode);WX.locErr='';loadWeather(true);renderSettings();toast(WX.mode==='home'?'Weather shows Commack 11725':'Weather follows where you are');return;}
   if(t.dataset.setjump){ev.preventDefault();if(current!=='settings')go('settings');setShow(t.dataset.setjump);return;}
   if(t.dataset.attn){var k=t.dataset.attn;
@@ -7084,6 +7128,19 @@ var CIO=null;function ccWatch(){var box=$('cmsgs');if(!box)return;var imgs=box.q
 /* chat card pictures are big (1080x1350); 30 of them at full size is more than an iPhone will draw in one chat,
    so the chat shows a lighter copy sized for the screen (tap still opens the full picture) */
 function ccSmall(u){u=String(u||'');if(!/^https:\/\//i.test(u)||/^data:/.test(u))return u;return 'https://wsrv.nl/?url='+encodeURIComponent(u.replace(/^https:\/\//i,''))+'&w=720&q=82&output=jpg';}
+
+/* ---- time zone follows where you are (from the weather location) ---- */
+function tzName(z){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:z,timeZoneName:'long'}).formatToParts(new Date()).filter(function(x){return x.type==='timeZoneName';})[0];var c=String(z).split('/').pop().replace(/_/g,' ');return (p?p.value:z)+' — '+c;}catch(e){return z;}}
+function tzApply(say){if(!window.ccTZ)return;if(!ccTZ.apply())return;
+  try{renderToday();}catch(e){}try{if(calsLoaded)loadCal();}catch(e){}try{renderList();}catch(e){}
+  if(say)toast('Times now show '+tzName(ccTZ.now()).split(' — ')[0]);}
+function tzFromWx(z,key,home){
+  if(home){save('cc_tz_loc','');tzApply(true);return;}
+  if(z){if(load('cc_tz_loc','')!==z){save('cc_tz_loc',z);tzApply(true);}return;}
+  // older saved locations have no time zone yet: ask the Weather Service once
+  wxGet('https://api.weather.gov/points/'+key).then(function(p){var tz=p.properties.timeZone||'';var pts=load('cc_wx_pts',{});if(pts[key]){pts[key].tz=tz;save('cc_wx_pts',pts);}if(tz)tzFromWx(tz,key,false);}).catch(function(){});
+}
+setTimeout(function(){tzApply(false);},0);
 
 window.__ccok=1;
 })();
