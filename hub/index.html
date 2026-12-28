@@ -2555,7 +2555,7 @@ function addTodo(title,tag){todos.unshift({id:Date.now()+''+Math.random().toStri
 /* ---------- Inbox ---------- */
 var filter='all',tab='primary',query='',inboxLoaded=false,mail=[],pages={},selected=null;
 var NOTMAIN='';   // one inbox, like Mac's Gmail (no Promotions/Social/Updates tabs)
-var folder='inbox',folderCounts={},labelsBy={},sendAs=load('cc_sendas',{});
+var folder='all',folderCounts={},labelsBy={},sendAs=load('cc_sendas',{});
 var IC={inbox:'<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',starred:'<path d="M12 3l2.8 6 6.2.6-4.8 4.1 1.6 6.3L12 16.6 6.2 20l1.6-6.3L3 9.6 9.2 9z"/>',snoozed:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3 2 6M19 3l3 3"/>',important:'<path d="M4 6h11l5 6-5 6H4l4-6z"/>',sent:'<path d="M4 12 20 4l-6 16-3-7z"/>',drafts:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',scheduled:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',all:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',spam:'<path d="M12 3 21 19H3z"/><path d="M12 10v4M12 17v.01"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',label:'<path d="M3 12 12 3h9v9l-9 9z"/><circle cx="16.5" cy="7.5" r="1.3"/>'};
 var FOLDERS=[{id:'inbox',name:'Inbox',q:'in:inbox'},{id:'starred',name:'Starred',q:'is:starred'},{id:'snoozed',name:'Snoozed',q:'{in:snoozed label:cc-snoozed}'},{id:'important',name:'Important',q:'is:important'},{id:'sent',name:'Sent',q:'in:sent'},{id:'drafts',name:'Drafts'},{id:'scheduled',name:'Scheduled',q:'in:scheduled'},{id:'all',name:'All Mail',q:''},{id:'spam',name:'Spam',q:'in:spam',st:1},{id:'trash',name:'Trash',q:'in:trash',st:1}];
 function svgI(k){return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(IC[k]||IC.label)+'</svg>';}
@@ -2777,17 +2777,17 @@ function renderList(){
   Object.keys(checked).forEach(function(k){if(!mail.some(function(m){return rowKey(m)===k;}))delete checked[k];});renderTools();
   var hovActs=folderActs().filter(function(k){return k!=='spam'&&k!=='unread'&&k!=='read';});
   var lastDay='',grp=folder!=='scheduled';
-  var ML=(window.DRF&&folder==='inbox'&&!query)?mail.filter(function(m){return m.hasDraft&&!m.isDraftRow;}):mail;
+  var ML=(window.DRF&&(folder==='inbox'||folder==='all')&&!query)?mail.filter(function(m){return m.hasDraft&&!m.isDraftRow;}):mail;
   $('msgs').innerHTML=ML.length?ML.map(function(m){var a=meta(m.acct),k=rowKey(m),hv=hovActs.concat(folder==='drafts'?[]:[m.unread?'read':'unread']);
     var dl=grp?dayLbl(m.date):'',hd='';if(dl&&dl!==lastDay){lastDay=dl;hd='<div class="mday">'+dl+'</div>';}
     var tags=(filter==='all'?'<span class="mtag" style="background:'+a.t+';color:'+a.c+'">'+esc(a.name)+'</span>':'')+(m.hasDraft&&!m.isDraftRow?'<span class="mtag drready">'+ms('edit_note')+'Draft ready</span>':'');
-    return hd+'<div class="mrow'+(checked[k]?' chk':'')+'"><label class="cb"><input type="checkbox" data-chk="'+esc(k)+'"'+(checked[k]?' checked':'')+' aria-label="Select"></label><button class="msg'+(m.unread?' unread':'')+(selected&&selected.id===m.id?' sel':'')+'" data-msg="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+(m.unread?'<s class="ud"></s>':'')+'</span><span class="m"><span class="r1"><b>'+(m.starred?'<span class="star">★</span> ':'')+(m.isDraftRow?'<span class="drf">Draft</span> ':'')+esc(m.people)+(m.count>1?' <span class="cnt2">'+m.count+'</span>':'')+'</b><small>'+fmtWhen(m.date)+'</small></span><span class="s">'+esc(m.subject)+'</span><span class="sn">'+esc(unent(m.snippet))+'</span>'+(tags?'<span class="mtags">'+tags+'</span>':'')+'</span></button><div class="hov">'+hv.map(function(x){return '<button data-rowdo="'+x+'" data-key="'+esc(k)+'" title="'+ACTNAME[x]+'" aria-label="'+ACTNAME[x]+'">'+ico(x==='discard'?'trash':x)+'</button>';}).join('')+'</div></div>';}).join('')+(more?'<button class="pill ghost more" id="moreBtn">Load more</button>':''):'<div class="empty">'+(query?'No emails match that search.':window.DRF&&folder==='inbox'?'No drafts waiting for you right now.':folder==='inbox'?'You\'re all caught up here.':'Nothing in '+esc(curFolder().name)+'.')+'</div>';
+    return hd+'<div class="mrow'+(checked[k]?' chk':'')+'"><label class="cb"><input type="checkbox" data-chk="'+esc(k)+'"'+(checked[k]?' checked':'')+' aria-label="Select"></label><button class="msg'+(m.unread?' unread':'')+(selected&&selected.id===m.id?' sel':'')+'" data-msg="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+(m.unread?'<s class="ud"></s>':'')+'</span><span class="m"><span class="r1"><b>'+(m.starred?'<span class="star">★</span> ':'')+(m.isDraftRow?'<span class="drf">Draft</span> ':'')+esc(m.people)+(m.count>1?' <span class="cnt2">'+m.count+'</span>':'')+'</b><small>'+fmtWhen(m.date)+'</small></span><span class="s">'+esc(m.subject)+'</span><span class="sn">'+esc(unent(m.snippet))+'</span>'+(tags?'<span class="mtags">'+tags+'</span>':'')+'</span></button><div class="hov">'+hv.map(function(x){return '<button data-rowdo="'+x+'" data-key="'+esc(k)+'" title="'+ACTNAME[x]+'" aria-label="'+ACTNAME[x]+'">'+ico(x==='discard'?'trash':x)+'</button>';}).join('')+'</div></div>';}).join('')+(more?'<button class="pill ghost more" id="moreBtn">Load more</button>':''):'<div class="empty">'+(query?'No emails match that search.':window.DRF&&(folder==='inbox'||folder==='all')?'No drafts waiting for you right now.':folder==='inbox'?'You\'re all caught up here.':'Nothing in '+esc(curFolder().name)+'.')+'</div>';
   renderNeeds();
 }
 function dayLbl(t){if(!t)return '';var d=new Date(t),n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),df=Math.round((a-b)/864e5);
   if(df<=0)return 'Today';if(df===1)return 'Yesterday';if(df<7)return 'This week';if(d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth())return 'Earlier this month';return d.toLocaleString([], {month:'long',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'});}
 function renderNeeds(){
-  if(folder!=='inbox'||query)return;
+  if((folder!=='inbox'&&folder!=='all')||query)return;
   var list=mail.filter(function(m){return m.unread;}).slice(0,5);
   $('tMail').innerHTML=list.length?list.map(function(m){var a=meta(m.acct);return '<button class="mini" data-open="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+'</span><span><b>'+esc(m.people)+(m.count>1?' ('+m.count+')':'')+'</b><small>'+esc(m.subject)+'</small></span></button>';}).join(''):'<div class="empty">'+(accounts.length?'No unread priority mail.':'Connect an account to see what needs you.')+'</div>';
 }
@@ -7197,7 +7197,7 @@ setTimeout(function(){tzApply(false);},0);
 /* ---- phone email v3: header chips, folder menu, reader dock, compose button ---- */
 (function(){
   window.DRF=false;
-  function qc2(){var el=$('qc2');if(!el)return;var q=typeof QF!=='undefined'?QF:[],inb=folder==='inbox'&&!query;
+  function qc2(){var el=$('qc2');if(!el)return;var q=typeof QF!=='undefined'?QF:[],inb=(folder==='inbox'||folder==='all')&&!query;
     var un=filter==='all'?totalUnread():(unread[filter]||0),dr=0;try{dr=mail.filter(function(m){return m.hasDraft&&!m.isDraftRow;}).length;}catch(e){}
     var B=function(k,l,on,n){return '<button type="button" data-qc2="'+k+'" class="'+(on?'on':'')+'" aria-pressed="'+(on?'true':'false')+'">'+l+(n?' <i>'+n+'</i>':'')+'</button>';};
     el.innerHTML=B('all','All',inb&&!q.length&&!DRF)+B('unread','Unread',inb&&q.indexOf('unread')>=0,un)+B('agent','Agents',inb&&q.indexOf('agent')>=0)+B('draft','Drafts ready',inb&&DRF,inb&&!q.length?dr:0)+B('att','Attachments',inb&&q.indexOf('att')>=0);}
@@ -7207,7 +7207,7 @@ setTimeout(function(){tzApply(false);},0);
   document.addEventListener('click',function(ev){
     var c=ev.target.closest&&ev.target.closest('[data-qc2]');
     if(c){var k=c.dataset.qc2;
-      var toInbox=folder!=='inbox'||!!query;if(toInbox){folder='inbox';query='';$('q').value='';selected=null;checked={};document.body.classList.remove('reading');}
+      var toInbox=(folder!=='inbox'&&folder!=='all')||!!query;if(toInbox){folder='all';query='';$('q').value='';selected=null;checked={};document.body.classList.remove('reading');}
       if(k==='all'){QF=[];DRF=false;}
       else if(k==='draft'){DRF=!DRF;QF=[];if(!toInbox){loadInbox();return;}}
       else{DRF=false;var i=QF.indexOf(k);if(i>=0)QF.splice(i,1);else QF=[k];if(k==='agent'&&!AG.rows.length){try{renderQf();}catch(e){}loadAgents().then(function(){loadInbox();});return;}}
