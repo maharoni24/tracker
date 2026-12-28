@@ -3960,7 +3960,11 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
 });
 document.addEventListener('change',function(ev){if(ev.target.id==='setWbLinks'){WEB.linksHere=ev.target.checked;save('cc_web_links',WEB.linksHere);toast(WEB.linksHere?'Links will open in the reader first':'Links will open in Safari');return;}if(ev.target.id==='wbLinks'){WEB.linksHere=ev.target.checked;save('cc_web_links',WEB.linksHere);toast(WEB.linksHere?'Links from emails and chats now open in the reader':'Links open in Safari again');}});
 /* links from emails (inside their frames) and chats */
-function maybeReader(ev,a){if(!WEB.linksHere||!a)return false;var h=a.getAttribute('href')||'';if(!/^https?:/i.test(h)||/\.(pdf|zip|docx?|xlsx?|pptx?|mp4|mov)(\?|$)/i.test(h)||/(docusign|skyslope|accounts\.google|login|signin|auth|unsubscribe|calendar\.google|meet\.google|zoom\.us)/i.test(h))return false;ev.preventDefault();ev.stopPropagation();readerOpen(h);return true;}
+/* on the iPhone/iPad Home Screen app, a link would open in a pop-up browser inside the Command Center; x-safari- hands it to the real Safari app (iOS 17+) */
+function ccIOSApp(){var ua=navigator.userAgent||'',ios=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),st=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);var v=(ua.match(/OS (\d+)_/)||ua.match(/Version\/(\d+)/)||[])[1];return ios&&st&&(+v||17)>=17;}
+function toSafari(ev,a){if(!a||!ccIOSApp())return false;var h=a.href||a.getAttribute('href')||'';if(!/^https?:/i.test(h))return false;ev.preventDefault();ev.stopPropagation();location.href='x-safari-'+h;return true;}
+if(!load('cc_links_safari1',false)){save('cc_links_safari1',true);save('cc_web_links',false);WEB.linksHere=false;}
+function maybeReader(ev,a){if(a&&!WEB.linksHere&&toSafari(ev,a))return true;if(!WEB.linksHere||!a)return false;var h=a.getAttribute('href')||'';if(!/^https?:/i.test(h)||/\.(pdf|zip|docx?|xlsx?|pptx?|mp4|mov)(\?|$)/i.test(h)||/(docusign|skyslope|accounts\.google|login|signin|auth|unsubscribe|calendar\.google|meet\.google|zoom\.us)/i.test(h))return false;ev.preventDefault();ev.stopPropagation();readerOpen(h);return true;}
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('#cmsgs a[href], .cm a[href]');if(a)maybeReader(ev,a);},true);
 
 setTimeout(readerFrameClicks,0);
