@@ -2750,7 +2750,7 @@ function emptyFolder(){
     if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw.dead=true;return;}if(Math.abs(dx)<12)return;
       if((dx<0&&!sw.L)||(dx>0&&!sw.R)){sw.dead=true;return;}sw.on=true;
       var bg=document.createElement('div');bg.className='swbg';sw.bg=bg;sw.row.insertBefore(bg,sw.row.firstChild);
-      sw.kids=[].slice.call(sw.row.children).filter(function(x){return x!==bg;});sw.kids.forEach(function(x){x.style.position='relative';x.style.zIndex='2';x.style.background='#fff';});}
+      sw.kids=[].slice.call(sw.row.children).filter(function(x){return x!==bg;});sw.kids.forEach(function(x){x.style.position='relative';x.style.zIndex='2';x.style.background='var(--card,#fff)';});}
     if(ev.cancelable)ev.preventDefault();
     if((dx<0&&!sw.L)||(dx>0&&!sw.R))dx=0;sw.dx=dx;
     sw.kids.forEach(function(x){x.style.transform='translateX('+dx+'px)';});
