@@ -1762,6 +1762,52 @@ html.tdark .setback{color:#cfd8ea}
 .finadd{display:inline-flex;align-items:center;gap:6px;margin:10px 0 4px;height:36px}
 @media (max-width:900px){.finmain{padding:14px 12px 90px}.fint tr td:first-child,.fint tr th:first-child{min-width:150px}.fint td{min-width:88px}}
 </style>
+<style>/* ===== Phone email, v3 (Dec 28, 2026): one slim navy header, full-width rows, action dock ===== */
+.rdock{display:none}#qc2{display:none}
+@media (max-width:900px){
+ #v-inbox{padding:0!important;gap:0!important}
+ #v-inbox .ibar{flex-wrap:wrap;background:#0b1f4d;padding:4px 14px 12px;gap:10px;height:auto;align-items:center;margin:0;border-radius:0}
+ #v-inbox .ibar h1#iTitle{display:flex!important;align-items:center;gap:2px;flex:1;min-width:0;color:#fff;font-size:27px;line-height:1.15;margin:0;cursor:pointer;white-space:nowrap;overflow:hidden;-webkit-tap-highlight-color:transparent}
+ #v-inbox .ibar h1#iTitle::after{content:'expand_more';font-family:'Material Symbols Outlined';font-size:26px;color:#e2b04a;font-weight:400;flex:none}
+ #v-inbox .ibar .acct2{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);height:40px;border-radius:20px;color:#fff;order:2}
+ #v-inbox .ibar .acct2 .ms{color:#fff}
+ #v-inbox .ibar .acct2 .n2{background:#e2b04a;color:#0b1f4d}
+ #v-inbox .ibar .search{order:3;flex:1 1 100%;height:42px;background:rgba(255,255,255,.13);border:0;box-shadow:none;border-radius:21px}
+ #v-inbox .ibar .search svg{stroke:rgba(255,255,255,.75)}
+ #v-inbox .ibar #q{color:#fff;font-size:16px;background:transparent}
+ #v-inbox .ibar #q::placeholder{color:rgba(255,255,255,.7)}
+ #v-inbox .ibar .search:focus-within{background:#fff}#v-inbox .ibar .search:focus-within svg{stroke:#56617a}#v-inbox .ibar .search:focus-within #q{color:#1f2a44}
+ #qc2{order:4;flex:1 1 100%;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}#qc2::-webkit-scrollbar{display:none}
+ #qc2 button{flex:none;height:32px;border-radius:16px;padding:0 13px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-size:13.5px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+ #qc2 button.on{background:#e2b04a;border-color:#e2b04a;color:#0b1f4d}
+ #qc2 button i{font-style:normal;font-size:12px;opacity:.85}
+ #v-inbox #fchips{display:none!important}
+ #v-inbox .split{background:transparent!important;margin:0!important}
+ #v-inbox .card.list{border-radius:0!important;border:0!important;box-shadow:none!important;margin:0!important;min-height:calc(100vh - 160px)}
+ #v-inbox .mday{padding:12px 16px 5px;font-size:12.5px;letter-spacing:.02em}
+ #v-inbox .msg .sn{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35}
+ #v-inbox .msg .s{font-size:15px}
+ #v-inbox .msg .r1 b{font-size:16px}
+ #v-inbox .msg.unread .r1 small{color:#b8860b;font-weight:800}
+ #v-inbox .mtags{margin-top:4px;gap:10px}
+ #v-inbox .mtags .mtag:not(.drready){background:transparent!important;padding:0;font-size:12px;font-weight:700}
+ #v-inbox .mtags .mtag:not(.drready)::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:3px}
+ #v-inbox .mtags .mtag.drready{padding:2px 9px}
+ #v-inbox #msgs{padding-bottom:110px}
+ #fab[data-v="inbox"]{width:60px;height:60px;padding:0!important;justify-content:center;border-radius:30px;transition:transform .25s ease,opacity .25s ease}
+ #fab[data-v="inbox"] #fabT{display:none}#fab[data-v="inbox"] .ms{font-size:26px;margin:0}
+ #fab.away{transform:translateY(140px);opacity:0;pointer-events:none}
+ body.reading .rdock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card,#fff);border-top:1px solid var(--line,#e3e7ef);padding:4px 2px calc(env(safe-area-inset-bottom,0px) + 4px);justify-content:space-around;box-shadow:0 -4px 14px rgba(16,26,51,.06)}
+ .rdock button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:0;font:inherit;font-size:11.5px;font-weight:700;color:var(--ink,#1f2a44);min-height:56px;-webkit-tap-highlight-color:transparent;border-radius:12px}
+ .rdock button:active{background:rgba(11,31,77,.07)}
+ .rdock .ms{font-size:25px}
+ .rdock .dk-del{color:#b42318}
+ body.reading .reader{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)!important}
+ body.reading #rBar{display:none!important}
+ body.reading:has(.replybox:not(.rclosed)) .rdock{display:none}
+ body.reading .ractions [data-do="archive"],body.reading .ractions [data-do="inbox"],body.reading .ractions [data-do="trash"],body.reading .ractions [data-do="untrash"],body.reading .ractions [data-do="forever"],body.reading .ractions [data-do="notspam"]{display:none!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1846,7 +1892,7 @@ html.tdark .setback{color:#cfd8ea}
       <h1 class="serif" id="iTitle">Inbox</h1>
       <button type="button" class="acct2" id="acctBtn" aria-label="Choose inbox"></button>
       <form class="search" id="searchForm"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56617a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label class="sr" for="q">Search all inboxes</label><input id="q" placeholder="Search all mail" type="search"></form>
-      <button class="pill gold cmp2" data-act="compose"><span class="ms">edit</span><span class="lbl">Compose</span></button>
+      <div id="qc2" role="toolbar" aria-label="Quick filters"></div><button class="pill gold cmp2" data-act="compose"><span class="ms">edit</span><span class="lbl">Compose</span></button>
     </div>
     <div class="chips" id="chips"></div>
     <div class="pbar" id="pbar"></div>
@@ -2729,10 +2775,11 @@ function renderList(){
   Object.keys(checked).forEach(function(k){if(!mail.some(function(m){return rowKey(m)===k;}))delete checked[k];});renderTools();
   var hovActs=folderActs().filter(function(k){return k!=='spam'&&k!=='unread'&&k!=='read';});
   var lastDay='',grp=folder!=='scheduled';
-  $('msgs').innerHTML=mail.length?mail.map(function(m){var a=meta(m.acct),k=rowKey(m),hv=hovActs.concat(folder==='drafts'?[]:[m.unread?'read':'unread']);
+  var ML=(window.DRF&&folder==='inbox'&&!query)?mail.filter(function(m){return m.hasDraft&&!m.isDraftRow;}):mail;
+  $('msgs').innerHTML=ML.length?ML.map(function(m){var a=meta(m.acct),k=rowKey(m),hv=hovActs.concat(folder==='drafts'?[]:[m.unread?'read':'unread']);
     var dl=grp?dayLbl(m.date):'',hd='';if(dl&&dl!==lastDay){lastDay=dl;hd='<div class="mday">'+dl+'</div>';}
     var tags=(filter==='all'?'<span class="mtag" style="background:'+a.t+';color:'+a.c+'">'+esc(a.name)+'</span>':'')+(m.hasDraft&&!m.isDraftRow?'<span class="mtag drready">'+ms('edit_note')+'Draft ready</span>':'');
-    return hd+'<div class="mrow'+(checked[k]?' chk':'')+'"><label class="cb"><input type="checkbox" data-chk="'+esc(k)+'"'+(checked[k]?' checked':'')+' aria-label="Select"></label><button class="msg'+(m.unread?' unread':'')+(selected&&selected.id===m.id?' sel':'')+'" data-msg="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+(m.unread?'<s class="ud"></s>':'')+'</span><span class="m"><span class="r1"><b>'+(m.starred?'<span class="star">★</span> ':'')+(m.isDraftRow?'<span class="drf">Draft</span> ':'')+esc(m.people)+(m.count>1?' <span class="cnt2">'+m.count+'</span>':'')+'</b><small>'+fmtWhen(m.date)+'</small></span><span class="s">'+esc(m.subject)+'</span><span class="sn">'+esc(unent(m.snippet))+'</span>'+(tags?'<span class="mtags">'+tags+'</span>':'')+'</span></button><div class="hov">'+hv.map(function(x){return '<button data-rowdo="'+x+'" data-key="'+esc(k)+'" title="'+ACTNAME[x]+'" aria-label="'+ACTNAME[x]+'">'+ico(x==='discard'?'trash':x)+'</button>';}).join('')+'</div></div>';}).join('')+(more?'<button class="pill ghost more" id="moreBtn">Load more</button>':''):'<div class="empty">'+(query?'No emails match that search.':folder==='inbox'?'You\'re all caught up here.':'Nothing in '+esc(curFolder().name)+'.')+'</div>';
+    return hd+'<div class="mrow'+(checked[k]?' chk':'')+'"><label class="cb"><input type="checkbox" data-chk="'+esc(k)+'"'+(checked[k]?' checked':'')+' aria-label="Select"></label><button class="msg'+(m.unread?' unread':'')+(selected&&selected.id===m.id?' sel':'')+'" data-msg="'+m.id+'"><span class="ini" style="background:'+a.t+';color:'+a.c+'">'+esc(initials(m.fromName))+(m.unread?'<s class="ud"></s>':'')+'</span><span class="m"><span class="r1"><b>'+(m.starred?'<span class="star">★</span> ':'')+(m.isDraftRow?'<span class="drf">Draft</span> ':'')+esc(m.people)+(m.count>1?' <span class="cnt2">'+m.count+'</span>':'')+'</b><small>'+fmtWhen(m.date)+'</small></span><span class="s">'+esc(m.subject)+'</span><span class="sn">'+esc(unent(m.snippet))+'</span>'+(tags?'<span class="mtags">'+tags+'</span>':'')+'</span></button><div class="hov">'+hv.map(function(x){return '<button data-rowdo="'+x+'" data-key="'+esc(k)+'" title="'+ACTNAME[x]+'" aria-label="'+ACTNAME[x]+'">'+ico(x==='discard'?'trash':x)+'</button>';}).join('')+'</div></div>';}).join('')+(more?'<button class="pill ghost more" id="moreBtn">Load more</button>':''):'<div class="empty">'+(query?'No emails match that search.':window.DRF&&folder==='inbox'?'No drafts waiting for you right now.':folder==='inbox'?'You\'re all caught up here.':'Nothing in '+esc(curFolder().name)+'.')+'</div>';
   renderNeeds();
 }
 function dayLbl(t){if(!t)return '';var d=new Date(t),n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),b=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),df=Math.round((a-b)/864e5);
@@ -2767,11 +2814,13 @@ function openMsg(id){document.body.classList.remove('replyopen');
     var nonDraft=(t.messages||[]).filter(function(x){return (x.labelIds||[]).indexOf('DRAFT')<0;}),every=function(l){return nonDraft.length&&nonDraft.every(function(x){return (x.labelIds||[]).indexOf(l)>=0;});};var L=Object.assign({},m.labels);if(!(every('TRASH')||folder==='trash'))delete L.TRASH;if(!(every('SPAM')||folder==='spam'))delete L.SPAM;m.labels=L;var IB=function(d,ic,t,x){return '<button class="rib" data-do="'+d+'" title="'+t+'" aria-label="'+t+'"'+(x||'')+'>'+ms(ic)+'</button>';};
     var acts=L.TRASH?'<button class="rib lbl" data-do="untrash" title="Move to Inbox">'+ms('move_to_inbox')+'<span>Move to Inbox</span></button>'+IB('forever','delete_forever','Delete forever',' style="color:#b42318"'):L.SPAM?IB('notspam','report_off','Not spam')+IB('forever','delete_forever','Delete forever',' style="color:#b42318"'):
       (L.INBOX?IB('archive','archive','Archive'):IB('inbox','move_to_inbox','Move to Inbox'))+IB('trash','delete','Delete')+IB('unread','mark_email_unread','Mark unread')+IB('snooze','schedule',folder==='snoozed'?'Unsnooze':'Snooze')+IB('label','label','Label')+IB(L.STARRED?'unstar':'star','star',L.STARRED?'Remove star':'Star',L.STARRED?' style="color:#c9921b"':'')+'<button class="rib" data-print="mail" title="Print" aria-label="Print">'+ms('print')+'</button><button class="rib" data-rmore="1" title="More" aria-label="More">'+ms('more_horiz')+'</button>';
+    var DK=function(at,k,ic,t,c){return '<button type="button" '+at+'="'+k+'"'+(c?' class="'+c+'"':'')+'>'+ms(ic)+t+'</button>';};
+    var dock='<div class="rdock" role="toolbar" aria-label="Email actions">'+DK('data-rdk','reply','reply','Reply')+DK('data-rdk','fwd','forward','Forward')+(L.TRASH?DK('data-do','untrash','move_to_inbox','Restore')+DK('data-do','forever','delete_forever','Delete','dk-del'):L.SPAM?DK('data-do','notspam','report_off','Not spam')+DK('data-do','forever','delete_forever','Delete','dk-del'):(L.INBOX?DK('data-do','archive','archive','Archive'):DK('data-do','inbox','move_to_inbox','To Inbox'))+DK('data-do','trash','delete','Delete','dk-del'))+DK('data-rmore','1','more_horiz','More')+'</div>';
     var np=m.parts.length,fold=np>3?np-2:0;
     // open on the newest message you RECEIVED (not your own sent reply)
     var lastRecv=-1;for(var q=np-1;q>=0;q--){if(accounts.indexOf(String(m.parts[q].f.email||'').toLowerCase())<0){lastRecv=q;break;}}
     if(lastRecv>0&&fold)fold=Math.min(fold,lastRecv);if(fold===1)fold=0;m._focus=lastRecv>=0?lastRecv:np-1;
-    r.innerHTML='<div class="ractions"><button class="rib back" data-back title="Back" aria-label="Back">'+ms('arrow_back')+'</button>'+acts+'<span class="sp"></span></div>'+
+    r.innerHTML=dock+'<div class="ractions"><button class="rib back" data-back title="Back" aria-label="Back">'+ms('arrow_back')+'</button>'+acts+'<span class="sp"></span></div>'+
       '<h2 class="rsubj">'+esc(m.subject)+'</h2><div class="mtags rtags"><span class="mtag" style="background:'+a.t+';color:'+a.c+'">'+esc(a.name)+'</span>'+(np>1?'<span class="mtag">'+np+' messages</span>':'')+'</div>'+
       m.parts.map(function(pt,i){var open=lastRecv>=0?(i===lastRecv):(i===m.parts.length-1||(i===m.parts.length-2&&m.parts.length<=3));
         return (fold&&i===1?'<button type="button" class="rearl" data-rearl>'+ms('unfold_more')+(fold-1)+' earlier message'+(fold-1>1?'s':'')+'</button>':'')+'<div class="tmsg'+(fold&&i>0&&i<fold?' tfold':'')+'" style=""border-top:1px solid #f0f2f7;padding-top:14px;display:flex;flex-direction:column;gap:10px">'+
@@ -7142,6 +7191,42 @@ function tzFromWx(z,key,home){
   wxGet('https://api.weather.gov/points/'+key).then(function(p){var tz=p.properties.timeZone||'';var pts=load('cc_wx_pts',{});if(pts[key]){pts[key].tz=tz;save('cc_wx_pts',pts);}if(tz)tzFromWx(tz,key,false);}).catch(function(){});
 }
 setTimeout(function(){tzApply(false);},0);
+
+/* ---- phone email v3: header chips, folder menu, reader dock, compose button ---- */
+(function(){
+  window.DRF=false;
+  function qc2(){var el=$('qc2');if(!el)return;var q=typeof QF!=='undefined'?QF:[],inb=folder==='inbox'&&!query;
+    var un=filter==='all'?totalUnread():(unread[filter]||0),dr=0;try{dr=mail.filter(function(m){return m.hasDraft&&!m.isDraftRow;}).length;}catch(e){}
+    var B=function(k,l,on,n){return '<button type="button" data-qc2="'+k+'" class="'+(on?'on':'')+'" aria-pressed="'+(on?'true':'false')+'">'+l+(n?' <i>'+n+'</i>':'')+'</button>';};
+    el.innerHTML=B('all','All',inb&&!q.length&&!DRF)+B('unread','Unread',inb&&q.indexOf('unread')>=0,un)+B('agent','Agents',inb&&q.indexOf('agent')>=0)+B('draft','Drafts ready',inb&&DRF,inb&&!q.length?dr:0)+B('att','Attachments',inb&&q.indexOf('att')>=0);}
+  window.qc2=qc2;
+  var _rm=window.renderMail2;if(_rm)window.renderMail2=function(){_rm.apply(this,arguments);qc2();};
+  var _rl=renderList;renderList=function(){_rl.apply(this,arguments);qc2();};
+  document.addEventListener('click',function(ev){
+    var c=ev.target.closest&&ev.target.closest('[data-qc2]');
+    if(c){var k=c.dataset.qc2;
+      var toInbox=folder!=='inbox'||!!query;if(toInbox){folder='inbox';query='';$('q').value='';selected=null;checked={};document.body.classList.remove('reading');}
+      if(k==='all'){QF=[];DRF=false;}
+      else if(k==='draft'){DRF=!DRF;QF=[];if(!toInbox){loadInbox();return;}}
+      else{DRF=false;var i=QF.indexOf(k);if(i>=0)QF.splice(i,1);else QF=[k];if(k==='agent'&&!AG.rows.length){try{renderQf();}catch(e){}loadAgents().then(function(){loadInbox();});return;}}
+      try{renderQf();}catch(e){}try{renderFolders();}catch(e){}loadInbox();return;}
+    var r=ev.target.closest&&ev.target.closest('[data-rdk]');
+    if(r){var b=document.querySelector('#rBar [data-rb="'+r.dataset.rdk+'"]');if(b)b.click();else doAction(r.dataset.rdk==='fwd'?'forward':'reply');return;}
+    var h=ev.target.closest&&ev.target.closest('#v-inbox #iTitle');
+    if(h&&window.matchMedia('(max-width:900px)').matches){if($('popMenu')&&$('popMenu').dataset.k==='ftitle'){closePop();return;}
+      var it=function(id,ic,l,n){return '<button type="button" data-folder="'+id+'">'+ms(ic)+l+(n?' ('+n+')':'')+(folder===id&&!query?' ✓':'')+'</button>';};
+      var hh=it('inbox','inbox','Inbox',filter==='all'?totalUnread():(unread[filter]||0))+it('starred','star','Starred')+it('snoozed','schedule','Snoozed')+it('important','label_important','Important')+it('sent','send','Sent')+it('scheduled','schedule_send','Scheduled')+it('drafts','draft','Drafts',sumCount('drafts'))+it('all','all_inbox','All Mail')+it('spam','report','Spam',sumCount('spam'))+it('trash','delete','Trash');
+      var ls=filter!=='all'?(labelsBy[filter]||[]):[];
+      if(ls.length)hh+='<div class="nmh">Labels · '+esc(meta(filter).name)+'</div>'+ls.map(function(l){return '<button type="button" data-folder="L:'+esc(l.id)+'">'+ms('label')+esc(l.name)+'</button>';}).join('');
+      else hh+='<div class="nmh" style="text-transform:none;letter-spacing:0;font-weight:600">Pick one account (top right) to see its labels.</div>';
+      var mn=popMenu(h,hh);mn.dataset.k='ftitle';return;}
+  });
+  // a folder picked from the menu clears the quick filters
+  document.addEventListener('click',function(ev){var f=ev.target.closest&&ev.target.closest('#popMenu [data-folder]');if(f){DRF=false;if(typeof QF!=='undefined')QF=[];}},true);
+  // the Compose button tucks away while you scroll down the list and comes back when you scroll up
+  var ly=window.scrollY||0;window.addEventListener('scroll',function(){var f=$('fab');if(!f)return;if(f.dataset.v!=='inbox'){f.classList.remove('away');ly=window.scrollY||0;return;}var y=window.scrollY||0;if(y>ly+8&&y>120)f.classList.add('away');else if(y<ly-8||y<120)f.classList.remove('away');ly=y;},{passive:true});
+  setTimeout(qc2,0);
+})();
 
 window.__ccok=1;
 })();
