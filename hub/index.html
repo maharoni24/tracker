@@ -3907,10 +3907,10 @@ var WXHOME={lat:40.8429,lon:-73.2929,zip:'11725',city:'Commack',st:'NY'};
 var WX={lat:WXHOME.lat,lon:WXHOME.lon,zip:WXHOME.zip,place:'Commack 11725',mode:load('cc_wx_mode','here'),here:false,data:load('cc_wx',null),open:-1,busy:false};
 function wxWhere(){   // your current location (rounded to about half a mile), or Commack when location is off
   if(WX.mode!=='here'||!navigator.geolocation)return Promise.resolve(null);
-  /* the iPhone Home Screen app forgets the location okay each time it opens, so only ask when the saved spot is over 6 hours old
+  /* the iPhone Home Screen app forgets the location okay each time it opens, so only ask once a day, or right away when the phone's time zone changes (you traveled)
      (or when the browser says location is already allowed, which asks nothing) */
-  var last=load('cc_loc',null),fresh=last&&last.t&&Date.now()-last.t<6*3600000,keep=last?{lat:last.lat,lon:last.lon}:null;
-  var ask=function(){return new Promise(function(res){var done=false,fin=function(v){if(!done){done=true;if(v)save('cc_loc',{lat:v.lat,lon:v.lon,t:Date.now()});res(v||keep);}};
+  var dtz='';try{dtz=(window.ccTZ&&ccTZ.dev)||'';}catch(e){}var last=load('cc_loc',null),fresh=last&&last.t&&Date.now()-last.t<24*3600000&&(!last.z||last.z===dtz),keep=last?{lat:last.lat,lon:last.lon}:null;
+  var ask=function(){return new Promise(function(res){var done=false,fin=function(v){if(!done){done=true;if(v)save('cc_loc',{lat:v.lat,lon:v.lon,t:Date.now(),z:dtz});res(v||keep);}};
     navigator.geolocation.getCurrentPosition(function(p){fin({lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100});},function(e){WX.locErr=e&&e.code===1?'denied':'unavailable';fin(null);},{enableHighAccuracy:false,maximumAge:6*3600000,timeout:12000});
     setTimeout(function(){fin(null);},14000);});};
   var perm=navigator.permissions&&navigator.permissions.query?navigator.permissions.query({name:'geolocation'}).then(function(p){return p.state;},function(){return 'prompt';}):Promise.resolve('prompt');
