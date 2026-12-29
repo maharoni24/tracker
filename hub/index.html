@@ -3444,9 +3444,13 @@ function chatAttGet(a){
   return Promise.reject({status:0});
 }
 function loadChatImgs(box,stick){
-  [].forEach.call(box.querySelectorAll('img[data-cimg]'),function(img){var k=img.getAttribute('data-cimg'),pp=k.split('|'),m=CHATMSG[pp[0]],a=m&&m.attachment&&m.attachment[+pp[1]];if(!a)return;
+  /* newest pictures first, three at a time, so the latest posts show right away */
+  var Q=[].slice.call(box.querySelectorAll('img[data-cimg]')).reverse(),run=0;
+  var next=function(){while(run<3&&Q.length){var img=Q.shift();if(!box.contains(img)||!img.getAttribute('data-cimg'))continue;run++;one(img).then(function(){run--;next();},function(){run--;next();});}};
+  var one=function(img){var k=img.getAttribute('data-cimg'),pp=k.split('|'),m=CHATMSG[pp[0]],a=m&&m.attachment&&m.attachment[+pp[1]];if(!a)return Promise.resolve();
     var key=a.attachmentDataRef&&a.attachmentDataRef.resourceName||a.name;
-    (CHATIMG[key]?Promise.resolve(CHATIMG[key]):chatAttGet(a).then(function(b){CHATIMG[key]=URL.createObjectURL(b);return CHATIMG[key];})).then(function(u){img.src=u;img.removeAttribute('data-cimg');if(stick)img.addEventListener('load',function(){if(box.scrollHeight-box.scrollTop-box.clientHeight<img.offsetHeight+160)box.scrollTop=box.scrollHeight;},{once:true});}).catch(function(){var b=img.closest('button');if(b)b.innerHTML=ms('image')+'<span>'+esc(a.contentName||'Picture')+'</span>',b.className='att';});});
+    return (CHATIMG[key]?Promise.resolve(CHATIMG[key]):chatAttGet(a).then(function(b){CHATIMG[key]=URL.createObjectURL(b);return CHATIMG[key];})).then(function(u){img.src=u;img.removeAttribute('data-cimg');if(stick)img.addEventListener('load',function(){if(box.scrollHeight-box.scrollTop-box.clientHeight<img.offsetHeight+160)box.scrollTop=box.scrollHeight;},{once:true});}).catch(function(){var b=img.closest('button');if(b)b.innerHTML=ms('image')+'<span>'+esc(a.contentName||'Picture')+'</span>',b.className='att';});};
+  next();
 }
 /* reactions */
 var QUICK_EMO=['👍','❤️','😂','🎉','🙏','👏','🔥','💯','🙌','😮','😢','✅'],EMOCB=null,EMOKEEP=false;
@@ -3487,6 +3491,7 @@ document.addEventListener('scroll',function(ev){var b=ev.target;if(!b||b.id!=='c
 document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#chNew,[data-cmore]');if(!t)return;if(t.id==='chNew'){var b=$('cmsgs');if(b)b.scrollTo({top:b.scrollHeight,behavior:'smooth'});chNewPill(false);return;}chOlder();});
 function loadMsgs(scroll,older){if(CEDIT&&!scroll&&!older)return;
   var name=curSpace;if(!name)return;if(scroll){CHN.size=60;CHN.more=true;CHN.last='';}
+  if(scroll&&!older&&window.CHC&&CHC[name]){var bx0=$('cmsgs');if(bx0&&bx0._sp!==name){bx0.innerHTML=CHC[name];bx0._h=CHC[name];bx0._sp=name;chBottom();try{loadChatImgs(bx0,true);}catch(e){}}}   // reopening a chat: show it instantly, then refresh
   api(CHAT_ACCT,CHATAPI+name+'/messages?pageSize='+CHN.size+'&orderBy=createTime%20desc').then(function(r){CHN.more=!!r.nextPageToken;
     if(name!==curSpace)return;
     var list=(r.messages||[]).slice().reverse();
@@ -3519,7 +3524,7 @@ function loadMsgs(scroll,older){if(CEDIT&&!scroll&&!older)return;
       }).join(''):'<div class="empty">No messages yet. Say hello.</div>');
       var lastName=list.length?list[list.length-1].name:'',isNew=CHN.last&&lastName!==CHN.last;CHN.last=lastName;CHN.busy=false;
       if(html===box._h&&box._sp===name){markRead(name);return;}   // nothing new: don't touch the screen
-      box._h=html;box._sp=name;box.innerHTML=html;
+      box._h=html;box._sp=name;box.innerHTML=html;(window.CHC=window.CHC||{})[name]=html;
       if(scroll)chBottom();else if(atBottom)box.scrollTop=box.scrollHeight;
       else if(anc){var el=box.querySelector('.cm[data-cm="'+(window.CSS&&CSS.escape?CSS.escape(anc):anc)+'"]');if(el)box.scrollTop+=(el.getBoundingClientRect().top-box.getBoundingClientRect().top)-ancTop;}
       if(isNew&&!scroll&&!atBottom)chNewPill(true);
