@@ -1895,6 +1895,7 @@ body.dual .dualbtn{background:#e2b04a;color:#0b1f4d;border-color:#e2b04a}body.du
 </style>
 <style>.aldev{margin-top:8px;display:grid;gap:6px;font-size:13.5px}.aldev>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.aldev .ms{font-size:18px;color:#b8860b}</style>
 <style>.pvshort{display:none}@media (max-width:900px){#pvm .pvtxt.hasshort{flex-direction:column;gap:1px;width:auto!important;min-width:58px;padding:4px 8px!important;border-radius:16px!important;height:auto!important;min-height:48px}#pvm .pvtxt.hasshort .pvshort{display:block;font-size:10.5px;font-weight:800;line-height:1.1;white-space:nowrap}#pvm .pvtxt.hasshort .ms{font-size:20px}}</style>
+<style>.dfp{position:fixed;inset:0;z-index:3000;background:rgba(9,17,38,.55);display:flex;align-items:center;justify-content:center;padding:16px}.dfpc{background:var(--card,#fff);color:var(--ink,#1f2a44);width:min(520px,100%);max-height:min(640px,calc(100dvh - 32px));border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}.dfph{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}.dfph b{font-size:17px;display:block}.dfph small{display:block;color:var(--muted,#56617a);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px}.dfpx{width:38px;height:38px;border-radius:19px;border:0;background:rgba(11,31,77,.06);display:flex;align-items:center;justify-content:center;color:inherit;flex:none}.dfpb{display:flex;align-items:center;flex-wrap:wrap;gap:2px;padding:4px 14px 8px;font-size:13.5px;border-bottom:1px solid var(--line,#e3e7ef)}.dfpb button{border:0;background:none;font:inherit;font-weight:700;color:#0b1f4d;padding:4px 6px;border-radius:8px}.dfpb button:last-child{color:#b8860b}.dfpb .ms{font-size:16px;color:var(--muted,#8a93a8)}.dfpl{flex:1;overflow:auto;padding:6px 8px;min-height:160px}.dfpk{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#56617a);padding:10px 10px 4px}.dfpr{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;font:inherit;font-size:15px;color:inherit;text-align:left;padding:12px 10px;border-radius:12px}.dfpr:hover,.dfpr:active{background:rgba(11,31,77,.06)}.dfpr span:not(.ms){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dfpr .ms:first-child{color:#b8860b}.dfpr .ms:last-child{color:var(--muted,#8a93a8);font-size:20px}.dfpf{display:flex;gap:10px;justify-content:space-between;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);border-top:1px solid var(--line,#e3e7ef)}.dfpf .pill{display:inline-flex;align-items:center;gap:6px}.dfpf .gold{max-width:60%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}</style>
 </head>
 <body>
 <div class="app">
@@ -3755,7 +3756,7 @@ document.addEventListener('keydown',function(ev){if(!$('pvm').classList.contains
 function mailPreviewItems(m){
   return (m.atts||[]).map(function(x){return {name:x.name,mime:x.type,size:x.size,sub:'From '+(m.fromName||'')+' · '+meta(m.acct).name,
     get:function(){if(x._blob)return Promise.resolve(x._blob);return api(m.acct,G+'messages/'+(x.msg||m.id)+'/attachments/'+x.id).then(function(r){x._blob=b64ToBlob(r.data,x.type);return x._blob;});},
-    actions:DRIVE_ACCTS.filter(function(a){return accounts.indexOf(a)>=0;}).map(function(a){return {k:'save:'+a,icon:'add_to_drive',label:'Save to '+(a===OWNER?'my':'CB')+' Drive',short:(a===OWNER?'My Drive':'CB Drive'),run:function(it){it.get().then(function(b){return driveUpload(a,b,it.name,'root');}).then(function(){toast('Saved to '+meta(a).name+' Drive');}).catch(function(e){if(e&&(e.status===403||e.status===401)){toast('Allow Google Drive for '+meta(a).name+' first (Drive tab).');}else toast('Could not save to Drive.');});}};})};});
+    actions:DRIVE_ACCTS.filter(function(a){return accounts.indexOf(a)>=0;}).map(function(a){return {k:'save:'+a,icon:'add_to_drive',label:'Save to '+(a===OWNER?'my':'CB')+' Drive',short:(a===OWNER?'My Drive':'CB Drive'),run:function(it){var where;drivePickFolder(a,it.name).then(function(f){where=f;return it.get();}).then(function(b){return driveUpload(a,b,it.name,where.id);}).then(function(){toast('Saved to '+(a===OWNER?'My Drive':'CB Drive')+(where.id==='root'?'':' › '+where.name));},function(e){if(e==='cancel')return;throw e;}).catch(function(e){if(e&&(e.status===403||e.status===401)){toast('Allow Google Drive for '+meta(a).name+' first (Drive tab).');}else toast('Could not save to Drive.');});}};})};});
 }
 
 /* ---------- Google Drive (Personal Gmail + Coldwell Banker) ---------- */
@@ -7400,6 +7401,40 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
   window.addEventListener('resize',function(){var on=!!DUAL&&WIDE();if(on!==document.body.classList.contains('dual'))dualApply();});
   setTimeout(function(){if(DUAL){dualApply();if(DUAL&&WIDE()){try{viewLoad(DUAL);}catch(e){}}}},300);
 })();
+
+
+/* ===== Choose a Drive folder before saving (attachments) ===== */
+function drivePickFolder(acct,fileName){return new Promise(function(res,rej){
+  var old=$('dfp');if(old)old.remove();
+  var rk='cc_dfp_recent_'+acct,recent=load(rk,[]),path=[{id:'root',name:acct===OWNER?'My Drive':'CB Drive'}],sel=null;
+  var m=document.createElement('div');m.id='dfp';m.className='dfp';m.setAttribute('role','dialog');m.setAttribute('aria-label','Choose a folder');
+  m.innerHTML='<div class="dfpc"><div class="dfph"><button type="button" class="dfpx" data-dfp="x" aria-label="Cancel">'+ms('close')+'</button><div><b>Save to '+esc(path[0].name)+'</b><small>'+esc(fileName||'')+'</small></div></div>'+
+    '<div class="dfpb" id="dfpB"></div><div class="dfpl" id="dfpL"><div class="empty">Loading folders…</div></div>'+
+    '<div class="dfpf"><button type="button" class="pill ghost" data-dfp="new">'+ms('create_new_folder')+'New folder</button><button type="button" class="pill gold" data-dfp="save" id="dfpS">Save here</button></div></div>';
+  document.body.appendChild(m);
+  var done=function(v){m.remove();document.removeEventListener('keydown',kd);if(v){var r2=[v].concat(load(rk,[]).filter(function(x){return x.id!==v.id;})).filter(function(x){return x.id!=='root';}).slice(0,5);save(rk,r2);res(v);}else rej('cancel');};
+  var kd=function(e){if(e.key==='Escape')done(null);};document.addEventListener('keydown',kd);
+  var cur=function(){return path[path.length-1];};
+  var draw=function(){var c=cur();
+    $('dfpB').innerHTML=path.map(function(p,i){return (i?'<span class="ms">chevron_right</span>':'')+'<button type="button" data-dfpi="'+i+'">'+esc(p.name)+'</button>';}).join('');
+    $('dfpS').innerHTML=ms('save')+'Save in '+esc(c.name);
+    $('dfpL').innerHTML='<div class="empty">Loading folders…</div>';
+    var q="'"+c.id+"' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false";
+    api(acct,DAPI+'files?q='+encodeURIComponent(q)+'&orderBy=name&pageSize=200&fields=files(id,name)&supportsAllDrives=true&includeItemsFromAllDrives=true').then(function(r){
+      if(cur()!==c)return;var fs=r.files||[],h='';
+      if(c.id==='root'&&recent.length)h+='<div class="dfpk">Recent</div>'+recent.map(function(f){return '<button type="button" class="dfpr" data-dfpgo="'+esc(f.id)+'" data-n="'+esc(f.name)+'" data-rec="1">'+ms('history')+'<span>'+esc(f.name)+'</span>'+ms('chevron_right')+'</button>';}).join('')+'<div class="dfpk">Folders</div>';
+      h+=fs.length?fs.map(function(f){return '<button type="button" class="dfpr" data-dfpgo="'+esc(f.id)+'" data-n="'+esc(f.name)+'">'+ms('folder')+'<span>'+esc(f.name)+'</span>'+ms('chevron_right')+'</button>';}).join(''):'<div class="empty">No folders in here. Save here, or make a new folder.</div>';
+      $('dfpL').innerHTML=h;}).catch(function(e){$('dfpL').innerHTML='<div class="empty">'+(e&&(e.status===401||e.status===403)?'Google Drive needs your okay for this account first.':'Could not load folders.')+'</div>';});};
+  m.addEventListener('click',function(ev){var t=ev.target.closest('[data-dfp],[data-dfpi],[data-dfpgo]');if(ev.target===m){done(null);return;}if(!t)return;
+    if(t.dataset.dfp==='x'){done(null);return;}
+    if(t.dataset.dfp==='save'){done({id:cur().id,name:cur().name});return;}
+    if(t.dataset.dfpi!==undefined){path=path.slice(0,+t.dataset.dfpi+1);draw();return;}
+    if(t.dataset.dfpgo){if(t.dataset.rec)path=path.slice(0,1);path.push({id:t.dataset.dfpgo,name:t.dataset.n});draw();return;}
+    if(t.dataset.dfp==='new'){var nm=prompt('Name for the new folder in '+cur().name+':','');if(!nm||!nm.trim())return;
+      api(acct,DAPI+'files?fields=id,name&supportsAllDrives=true',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm.trim(),mimeType:'application/vnd.google-apps.folder',parents:[cur().id]})}).then(function(f){path.push({id:f.id,name:f.name});draw();toast('Folder made');}).catch(function(){toast('Could not make that folder.');});}
+  });
+  draw();
+});}
 
 window.__ccok=1;
 })();
