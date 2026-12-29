@@ -1894,6 +1894,7 @@ body.dual .dualbtn{background:#e2b04a;color:#0b1f4d;border-color:#e2b04a}body.du
 }
 </style>
 <style>.aldev{margin-top:8px;display:grid;gap:6px;font-size:13.5px}.aldev>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.aldev .ms{font-size:18px;color:#b8860b}</style>
+<style>.pvshort{display:none}@media (max-width:900px){#pvm .pvtxt.hasshort{flex-direction:column;gap:1px;width:auto!important;min-width:58px;padding:4px 8px!important;border-radius:16px!important;height:auto!important;min-height:48px}#pvm .pvtxt.hasshort .pvshort{display:block;font-size:10.5px;font-weight:800;line-height:1.1;white-space:nowrap}#pvm .pvtxt.hasshort .ms{font-size:20px}}</style>
 </head>
 <body>
 <div class="app">
@@ -3721,7 +3722,7 @@ function showPreview(){
   var it=PV.items[PV.i];if(!it)return;if(PV.url){URL.revokeObjectURL(PV.url);PV.url=null;}PV.blob=null;
   var many=PV.items.length>1,b='';
   b+='<button class="icb" data-pvclose title="Close" aria-label="Close">'+ms('close')+'</button><div class="t"><b>'+esc(it.name)+'</b><small>'+esc([it.sub,it.size?fmtSize(it.size):'',many?(PV.i+1)+' of '+PV.items.length:''].filter(Boolean).join(' · '))+'</small></div>';
-  (it.actions||[]).forEach(function(a){b+='<button class="pvtxt" data-pvact="'+a.k+'" title="'+esc(a.label)+'">'+ms(a.icon)+'<span class="lbl">'+esc(a.label)+'</span></button>';});
+  (it.actions||[]).forEach(function(a){b+='<button class="pvtxt'+(a.short?' hasshort':'')+'" data-pvact="'+a.k+'" title="'+esc(a.label)+'" aria-label="'+esc(a.label)+'">'+ms(a.icon)+'<span class="lbl">'+esc(a.label)+'</span>'+(a.short?'<span class="pvshort">'+esc(a.short)+'</span>':'')+'</button>';});
   if(it.open)b+='<a class="pvtxt" href="'+esc(it.open)+'" target="_blank" rel="noopener">'+ms('open_in_new')+'<span class="lbl">Open</span></a>';
   b+='<button class="pvtxt" data-pvact="download" title="Download">'+ms('download')+'<span class="lbl">Download</span></button>';
   $('pvBar').innerHTML=b;
@@ -3754,7 +3755,7 @@ document.addEventListener('keydown',function(ev){if(!$('pvm').classList.contains
 function mailPreviewItems(m){
   return (m.atts||[]).map(function(x){return {name:x.name,mime:x.type,size:x.size,sub:'From '+(m.fromName||'')+' · '+meta(m.acct).name,
     get:function(){if(x._blob)return Promise.resolve(x._blob);return api(m.acct,G+'messages/'+(x.msg||m.id)+'/attachments/'+x.id).then(function(r){x._blob=b64ToBlob(r.data,x.type);return x._blob;});},
-    actions:DRIVE_ACCTS.filter(function(a){return accounts.indexOf(a)>=0;}).map(function(a){return {k:'save:'+a,icon:'add_to_drive',label:'Save to '+(a===OWNER?'my':'CB')+' Drive',run:function(it){it.get().then(function(b){return driveUpload(a,b,it.name,'root');}).then(function(){toast('Saved to '+meta(a).name+' Drive');}).catch(function(e){if(e&&(e.status===403||e.status===401)){toast('Allow Google Drive for '+meta(a).name+' first (Drive tab).');}else toast('Could not save to Drive.');});}};})};});
+    actions:DRIVE_ACCTS.filter(function(a){return accounts.indexOf(a)>=0;}).map(function(a){return {k:'save:'+a,icon:'add_to_drive',label:'Save to '+(a===OWNER?'my':'CB')+' Drive',short:(a===OWNER?'My Drive':'CB Drive'),run:function(it){it.get().then(function(b){return driveUpload(a,b,it.name,'root');}).then(function(){toast('Saved to '+meta(a).name+' Drive');}).catch(function(e){if(e&&(e.status===403||e.status===401)){toast('Allow Google Drive for '+meta(a).name+' first (Drive tab).');}else toast('Could not save to Drive.');});}};})};});
 }
 
 /* ---------- Google Drive (Personal Gmail + Coldwell Banker) ---------- */
