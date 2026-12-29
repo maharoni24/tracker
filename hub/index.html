@@ -3063,7 +3063,7 @@ function inlineCids(m,pt,html){
 }
 function fillFrame(m,i){
   var fr=document.querySelector('iframe[data-fr="'+i+'"]');if(!fr||fr.dataset.done)return;fr.dataset.done=1;
-  if(!fr.dataset.rdhook){fr.dataset.rdhook=1;fr.addEventListener('load',function(){try{fr.contentDocument.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(a)maybeReader(ev,a);},true);}catch(e){}});}
+  if(!fr.dataset.rdhook){fr.dataset.rdhook=1;fr.addEventListener('load',function(){try{var d0=fr.contentDocument;if(d0&&!d0._ccl){d0._ccl=1;d0.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(a)maybeReader(ev,a);},true);}}catch(e){}});}
   var pt=m.parts[i];
   if(pt.html&&/cid:/i.test(pt.html)&&!pt.cidDone){var raw=pt.html;fr.dataset.done='';inlineCids(m,pt,raw).then(function(h){pt.html=h;pt.cidDone=1;fillFrame(m,i);});return;}
   var body=pt.html||'<pre style="white-space:pre-wrap;font:15px/1.6 -apple-system,sans-serif">'+esc(pt.text)+'</pre>';
@@ -4065,7 +4065,15 @@ document.addEventListener('change',function(ev){if(ev.target.id==='setWbLinks'){
 /* links from emails (inside their frames) and chats */
 /* on the iPhone/iPad Home Screen app, a link would open in a pop-up browser inside the Command Center; x-safari- hands it to the real Safari app (iOS 17+) */
 function ccIOSApp(){var ua=navigator.userAgent||'',ios=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),st=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);var v=(ua.match(/OS (\d+)_/)||ua.match(/Version\/(\d+)/)||[])[1];return ios&&st&&(+v||17)>=17;}
-function toSafari(ev,a){if(!a||!ccIOSApp())return false;var h=a.href||a.getAttribute('href')||'';if(!/^https?:/i.test(h))return false;ev.preventDefault();ev.stopPropagation();location.href='x-safari-'+h;return true;}
+function toSafari(ev,a){if(!a||!ccIOSApp())return false;var h=a.href||a.getAttribute('href')||'';if(!/^https?:/i.test(h))return false;ev.preventDefault();ev.stopPropagation();
+  var gone=false,vh=function(){if(document.hidden)gone=true;};document.addEventListener('visibilitychange',vh);
+  try{location.href='x-safari-'+h;}catch(e){}
+  setTimeout(function(){document.removeEventListener('visibilitychange',vh);if(!gone&&!document.hidden)window.open(h,'_blank','noopener');},900);   // older iPhones: fall back to a normal link
+  return true;}
+/* make sure every email frame (including ones redrawn later) sends its link taps through here */
+function ccHookFrames(){document.querySelectorAll('iframe.body').forEach(function(fr){try{var d=fr.contentDocument;if(d&&!d._ccl){d._ccl=1;d.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest&&ev.target.closest('a[href]');if(a)maybeReader(ev,a);},true);}}catch(e){}});}
+setInterval(function(){if(document.body.classList.contains('reading')||document.querySelector('iframe.body'))ccHookFrames();},800);
+document.addEventListener('load',function(ev){if(ev.target&&ev.target.tagName==='IFRAME')setTimeout(ccHookFrames,0);},true);
 if(!load('cc_links_safari1',false)){save('cc_links_safari1',true);save('cc_web_links',false);WEB.linksHere=false;}
 function maybeReader(ev,a){if(a&&!WEB.linksHere&&toSafari(ev,a))return true;if(!WEB.linksHere||!a)return false;var h=a.getAttribute('href')||'';if(!/^https?:/i.test(h)||/\.(pdf|zip|docx?|xlsx?|pptx?|mp4|mov)(\?|$)/i.test(h)||/(docusign|skyslope|accounts\.google|login|signin|auth|unsubscribe|calendar\.google|meet\.google|zoom\.us)/i.test(h))return false;ev.preventDefault();ev.stopPropagation();readerOpen(h);return true;}
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('#cmsgs a[href], .cm a[href]');if(a)maybeReader(ev,a);},true);
