@@ -1810,6 +1810,48 @@ html.tdark .setback{color:#cfd8ea}
  body.reading .ractions{gap:0!important}body.reading .ractions .rib{min-width:36px}body.reading .ractions [data-do="trash"],body.reading .ractions [data-do="forever"]{color:#b42318}
 }
 </style>
+<style>/* ===== Side by side: two sections at once (Dec 29, 2026) ===== */
+#dualRail{display:none}
+.dualbtn{display:flex;align-items:center;gap:10px;margin:8px 16px 0;height:38px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.dualbtn:hover{background:rgba(255,255,255,.08)}
+.dualbtn .ms{font-size:20px;color:#e2b04a}
+body.dual .dualbtn{background:#e2b04a;color:#0b1f4d;border-color:#e2b04a}body.dual .dualbtn .ms{color:#0b1f4d}
+.nav button{position:relative}
+.nav .nsplit{margin-left:auto;display:none;width:28px;height:28px;border-radius:8px;align-items:center;justify-content:center;color:#e2b04a}
+.nav .nsplit .ms{font-size:18px}
+.nav button:hover .nsplit{display:inline-flex}
+.nav .nsplit:hover{background:rgba(226,176,74,.18)}
+.nav button.on2{background:rgba(226,176,74,.14);box-shadow:inset 3px 0 0 #e2b04a}
+@media (max-width:900px){.dualbtn,.nav .nsplit{display:none!important}}
+@media (min-width:901px){
+ body.dual main{display:grid;grid-template-columns:minmax(0,var(--dl,1fr)) 16px minmax(0,var(--dr,1fr));grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+ body.dual main>.mtop{display:none}
+ body.dual main>.banner{grid-column:1/-1;grid-row:1}
+ body.dual .view{padding:18px 16px}
+ body.dual .view.on{display:flex;grid-column:1;grid-row:2}
+ body.dual .view.on2{display:flex;grid-column:3;grid-row:2}
+ body.dual #dualRail{display:flex;grid-column:2;grid-row:2;flex-direction:column;align-items:center;gap:8px;padding-top:20px;cursor:col-resize;position:relative;user-select:none;-webkit-user-select:none;touch-action:none}
+ body.dual #dualRail::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--line,#dfe3ea)}
+ body.dual #dualRail button{position:relative;z-index:1;width:30px;height:30px;border-radius:15px;border:1px solid var(--line,#dfe3ea);background:var(--card,#fff);color:var(--ink,#1f2a44);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(16,26,51,.08)}
+ body.dual #dualRail button .ms{font-size:18px}
+ body.dual #dualRail button:hover{border-color:#e2b04a;color:#b8860b}
+ body.dual #dualRail .dgrip{position:relative;z-index:1;margin-top:auto;margin-bottom:auto;width:6px;height:44px;border-radius:3px;background:var(--line,#c9d0dc)}
+ body.dual.dragging{cursor:col-resize}body.dual.dragging iframe{pointer-events:none}
+ /* email in a half-width pane: list first, then the email full width with a back button (like the iPhone) */
+ body.dual #v-inbox .split{display:block}
+ body.dual #v-inbox .split>.list{width:auto!important;height:100%;border-right:0}
+ body.dual #v-inbox .split>.rsz{display:none}
+ body.dual #v-inbox .split>.reader{display:none}
+ body.dual.reading #v-inbox .split>.list{display:none}
+ body.dual.reading #v-inbox .split>.reader{display:flex;height:100%}
+ body.dual.reading #v-inbox .ractions .back{display:inline-flex!important}
+ body.dual #v-inbox .ibar{flex-wrap:wrap}
+ /* narrower side panels */
+ body.dual .calside,body.dual .calwrap>.rsz{display:none!important}
+ body.dual .drside{width:190px!important}
+ body.dual .ibar h1{font-size:24px}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1817,6 +1859,7 @@ html.tdark .setback{color:#cfd8ea}
   <div class="brand"><span class="mark">MA</span><div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>Command Center</b><small>Good to see you, Mac</small></div><button class="aib sbref" style="margin-left:auto" title="Automations" aria-label="Automations that need you"><span class="ms">smart_toy</span><span class="n an"></span></button><button class="bellb sbref" style="margin-left:6px" title="Notifications" aria-label="Notifications"><span class="ms">notifications</span><span class="n bn"></span></button><button class="ccref sbref" title="Refresh" aria-label="Refresh" style="margin-left:6px"><span class="ms">refresh</span></button></div>
   <label class="gsearch"><span class="ms">search</span><input id="gsearch" placeholder="Search everything" aria-label="Search everything"></label>
   <button class="newbtn" id="newBtn"><span class="ms">add</span>New</button>
+  <button class="dualbtn" id="dualBtn" type="button"><span class="ms">splitscreen_right</span><span>Side by side</span></button>
   <nav class="nav" id="nav"></nav>
   <div class="accts">
     <span class="lbl">YOUR INBOXES</span>
@@ -1831,6 +1874,7 @@ html.tdark .setback{color:#cfd8ea}
   <div class="mtop" id="mtop"><span class="mk">MA</span><b>Command Center</b><button class="ccref" title="Refresh" aria-label="Refresh"><span class="ms">refresh</span></button><button id="mtSearch" title="Search everything" aria-label="Search everything"><span class="ms">search</span></button><button id="mtLock" title="Lock now" aria-label="Lock now" style="display:none"><span class="ms">lock</span></button><button class="aib" title="Automations" aria-label="Automations that need you"><span class="ms">smart_toy</span><span class="n an"></span></button><button class="bellb" title="Notifications" aria-label="Notifications"><span class="ms">notifications</span><span class="n bn"></span></button><button data-go="settings" title="Settings" aria-label="Settings"><span class="ms">settings</span><span class="n" id="mtBroken"></span></button></div>
   <div class="banner" id="banner"><span id="bannerText"></span></div>
 
+  <div id="dualRail" aria-label="Side by side controls"><button type="button" id="dualSwap" title="Swap sides" aria-label="Swap sides"><span class="ms">swap_horiz</span></button><button type="button" id="dualClose" title="Close the right side" aria-label="Close the right side"><span class="ms">close</span></button><span class="dgrip" title="Drag to resize"></span></div>
   <section class="view" id="v-today">
     <div class="hero">
       <svg class="rings" aria-hidden="true" width="520" height="260" viewBox="0 0 520 260"><circle cx="300" cy="120" r="200" fill="none" stroke="#3b6fe0" stroke-width="1.5"/><circle cx="300" cy="120" r="140" fill="none" stroke="#3b6fe0" stroke-width="1.5"/><circle cx="300" cy="120" r="80" fill="none" stroke="#e2b04a" stroke-width="1.5"/></svg>
@@ -2385,7 +2429,7 @@ var NAV=[['today','Today','Today'],['tracker','Deal Tracker','Deals'],['agents',
 var current=(location.hash||'#today').slice(1);if(current==='web')current='search';if(!ICONS[current])current='today';
 function svg(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+ICONS[k]+'</svg>';}
 function renderNav(){
-  $('nav').innerHTML=NAV.slice(0,1).concat(NAV.slice(1).sort(function(x,y){return x[1].localeCompare(y[1]);})).map(function(n){   /* Today first, then A to Z like the phone's More menu */return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+'">'+svg(n[0])+n[1]+'<span class="badge" id="nb-'+n[0]+'"></span></button>';}).join('');
+  $('nav').innerHTML=NAV.slice(0,1).concat(NAV.slice(1).sort(function(x,y){return x[1].localeCompare(y[1]);})).map(function(n){   /* Today first, then A to Z like the phone's More menu */return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+(n[0]===window.DUAL?' on2':'')+'">'+svg(n[0])+n[1]+'<span class="badge" id="nb-'+n[0]+'"></span>'+(n[0]!==current&&n[0]!=='settings'?'<span class="nsplit" data-dual="'+n[0]+'" role="button" title="Open on the right, side by side" aria-label="Open '+n[1]+' side by side"><span class="ms">splitscreen_right</span></span>':'')+'</button>';}).join('');
   var MAIN=['today','inbox','calendar','chat'];
   $('tabbar').innerHTML=NAV.filter(function(n){return MAIN.indexOf(n[0])>=0;}).map(function(n){return '<button data-go="'+n[0]+'" class="'+(n[0]===current?'on':'')+'">'+svg(n[0])+n[2]+'<span class="badge" id="tb-'+n[0]+'"></span></button>';}).join('')+
     '<button data-more="1" class="'+(MAIN.indexOf(current)<0?'on':'')+'">'+svg('more')+'More<span class="badge" id="tb-more"></span></button>';
@@ -2398,10 +2442,16 @@ window.addEventListener('message',function(ev){if(!/-script\.googleusercontent\.
 /* the Deal Tracker (a Google Apps Script app) takes a while to start, so it loads in the background right away and stays open */
 setTimeout(preloadTracker,1200);
 function setFab(v){var f=$('fab');if(!f)return;var map={inbox:['edit','Compose'],calendar:['add','New event'],contacts:['person_add','Create contact']},x=map[v]||(['tracker','settings','web','search','chat','sports','news','games','finance'].indexOf(v)<0?['add','New']:null);if(x&&!map[v])v='new';f.classList.toggle('hide',!x);if(x){f.querySelector('.ms').textContent=x[0];$('fabT').textContent=x[1];f.dataset.v=v;}}
-function go(v){if(v==='web')v='search';document.body.classList.remove('replyopen');if(typeof closeMore==='function')closeMore();
-  current=v;setFab(v);if(v!=='chat')document.body.classList.remove('chatopen');history.replaceState(null,'','#'+v);document.body.classList.remove('reading');
+function go(v){if(v==='web')v='search';var prevV=current;document.body.classList.remove('replyopen');if(typeof closeMore==='function')closeMore();
+  current=v;setFab(v);if(v!=='chat'&&window.DUAL!=='chat')document.body.classList.remove('chatopen');history.replaceState(null,'','#'+v);document.body.classList.remove('reading');
   document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});
+  if(window.DUAL!==undefined&&window.DUAL===v){DUAL=(prevV&&prevV!==v)?prevV:null;}
   renderNav();
+  viewLoad(v);
+  if(window.dualApply)dualApply();
+  if(v!=='chat'&&window.DUAL!=='chat')clearInterval(chatTimer);
+}
+function viewLoad(v){
   if(v==='tracker')preloadTracker();
   if(v==='inbox'){if(!inboxLoaded)loadInbox();else if(Date.now()-(window.INBOX_AT||0)>30000)loadInbox(false,true);}   // coming back to Inbox brings in anything new
   if(v==='calendar')loadCal();
@@ -2413,7 +2463,7 @@ function go(v){if(v==='web')v='search';document.body.classList.remove('replyopen
   if(v==='web')renderWeb();
   if(v==='notes'&&typeof nbShow==='function')nbShow();
   if(v==='finance'&&typeof finShow==='function'){if(typeof FIN!=='undefined'&&FIN)finShow();}
-  if(typeof spShow==='function'){if(v==='sports')spShow();else spStop();}
+  if(typeof spShow==='function'){if(v==='sports')spShow();else if(window.DUAL!=='sports'&&current!=='sports')spStop();}
   if(v==='news'&&typeof nwShow==='function')nwShow();
   if(v==='games')gmShow();
   if(v==='chat')chBottom();
@@ -2422,7 +2472,6 @@ function go(v){if(v==='web')v='search';document.body.classList.remove('replyopen
   if(v==='settings')setTimeout(renderSettings,0);
   if(v==='agents')setTimeout(renderAgents,0);
   if(v==='pipeline')setTimeout(renderPipeline,0);
-  if(v!=='chat')clearInterval(chatTimer);
 }
 
 /* ---------- accounts + banner ---------- */
@@ -7232,6 +7281,53 @@ setTimeout(function(){tzApply(false);},0);
   // the Compose button tucks away while you scroll down the list and comes back when you scroll up
   var ly=window.scrollY||0;window.addEventListener('scroll',function(){var f=$('fab');if(!f)return;if(f.dataset.v!=='inbox'){f.classList.remove('away');ly=window.scrollY||0;return;}var y=window.scrollY||0;if(y>ly+8&&y>120)f.classList.add('away');else if(y<ly-8||y<120)f.classList.remove('away');ly=y;},{passive:true});
   setTimeout(qc2,0);
+})();
+
+/* ---- Side by side: a second section on the right (computer and iPad held sideways) ---- */
+(function(){
+  var WIDE=function(){return window.matchMedia('(min-width:901px)').matches;};
+  window.DUAL=load('cc_dual',null)||null;
+  var names={};try{NAV.forEach(function(n){names[n[0]]=n[1];});}catch(e){}
+  window.dualApply=function(){
+    if(DUAL&&(DUAL===current||!$('v-'+DUAL)))DUAL=null;
+    var on=!!DUAL&&WIDE();
+    document.body.classList.toggle('dual',on);
+    document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on2',on&&v.id==='v-'+DUAL);});
+    var w=load('cc_dual_w',50);document.querySelector('main').style.setProperty('--dl',w+'fr');document.querySelector('main').style.setProperty('--dr',(100-w)+'fr');
+    save('cc_dual',DUAL);
+    try{renderNav();}catch(e){}
+  };
+  function open2(v){
+    if(!WIDE()){toast('Side by side works on your computer and on the iPad turned sideways.');return;}
+    if(v===current){toast((names[v]||'That')+' is already open on the left.');return;}
+    var before=DUAL;DUAL=v;dualApply();
+    if(before!==v){try{viewLoad(v);}catch(e){}}
+    toast((names[v]||'It')+' is open on the right');
+  }
+  window.open2=open2;
+  function menu(btn){
+    var hh='<div class="nmh">Open on the right</div>'+NAV.filter(function(n){return n[0]!==current&&n[0]!=='settings';}).slice().sort(function(a,b){return a[0]==='today'?-1:b[0]==='today'?1:a[1].localeCompare(b[1]);}).map(function(n){return '<button type="button" data-dual="'+n[0]+'">'+svg(n[0])+esc(n[1])+(n[0]===DUAL?' ✓':'')+'</button>';}).join('');
+    if(DUAL)hh+='<hr><button type="button" data-dualoff="1">'+ms('close')+'Close the right side</button>';
+    var m=popMenu(btn,hh);m.dataset.k='dual';
+  }
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-dual],[data-dualoff],#dualBtn,#dualSwap,#dualClose');if(!t)return;
+    ev.preventDefault();ev.stopPropagation();
+    if(t.id==='dualBtn'){if($('popMenu')&&$('popMenu').dataset.k==='dual'){closePop();return;}menu(t);return;}
+    try{if(t.closest('#popMenu'))closePop();}catch(e){}
+    if(t.dataset.dual){open2(t.dataset.dual);return;}
+    if(t.dataset.dualoff!==undefined||t.id==='dualClose'){var was=DUAL;DUAL=null;dualApply();if(was==='chat')clearInterval(chatTimer);if(was==='sports'&&current!=='sports'&&typeof spStop==='function')spStop();return;}
+    if(t.id==='dualSwap'&&DUAL){var right=DUAL,left=current;DUAL=left;go(right);DUAL=left;dualApply();try{viewLoad(left);}catch(e){}return;}
+  },true);
+  // drag the middle rail to make one side bigger
+  var rail=$('dualRail');
+  if(rail)rail.addEventListener('pointerdown',function(ev){if(ev.target.closest('button'))return;var main=document.querySelector('main'),r=main.getBoundingClientRect();document.body.classList.add('dragging');rail.setPointerCapture(ev.pointerId);
+    var mv=function(e){var p=Math.round((e.clientX-r.left)/r.width*100);p=Math.max(25,Math.min(75,p));main.style.setProperty('--dl',p+'fr');main.style.setProperty('--dr',(100-p)+'fr');save('cc_dual_w',p);};
+    var up=function(){document.body.classList.remove('dragging');rail.removeEventListener('pointermove',mv);rail.removeEventListener('pointerup',up);rail.removeEventListener('pointercancel',up);};
+    rail.addEventListener('pointermove',mv);rail.addEventListener('pointerup',up);rail.addEventListener('pointercancel',up);});
+  if(rail)rail.addEventListener('dblclick',function(){save('cc_dual_w',50);dualApply();});
+  window.addEventListener('resize',function(){var on=!!DUAL&&WIDE();if(on!==document.body.classList.contains('dual'))dualApply();});
+  setTimeout(function(){if(DUAL){dualApply();if(DUAL&&WIDE()){try{viewLoad(DUAL);}catch(e){}}}},300);
 })();
 
 window.__ccok=1;
