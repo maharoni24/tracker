@@ -1823,6 +1823,44 @@ body.dual .dualbtn{background:#e2b04a;color:#0b1f4d;border-color:#e2b04a}body.du
 .nav .nsplit:hover{background:rgba(226,176,74,.18)}
 .nav button.on2{background:rgba(226,176,74,.14);box-shadow:inset 3px 0 0 #e2b04a}
 @media (max-width:900px){.dualbtn,.nav .nsplit{display:none!important}}
+@media (max-width:900px){
+ body.dual main{display:grid;height:100dvh;box-sizing:border-box;overflow:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,var(--dl,1fr)) 40px minmax(0,var(--dr,1fr))}
+ body.dual main>.banner{grid-row:1}
+ body.dual .view.on{display:flex;grid-row:2;grid-column:1;overflow:auto;position:relative;min-height:0;-webkit-overflow-scrolling:touch}
+ body.dual .view.on2{display:flex;grid-row:4;grid-column:1;overflow:auto;position:relative;min-height:0;-webkit-overflow-scrolling:touch}
+ body.dual #dualRail{display:flex;grid-row:3;grid-column:1;flex-direction:row;justify-content:center;align-items:center;gap:14px;background:var(--bg,#eef1f7);border-top:1px solid var(--line,#dfe3ea);border-bottom:1px solid var(--line,#dfe3ea);touch-action:none;user-select:none;-webkit-user-select:none}
+ body.dual #dualRail button{width:32px;height:32px;border-radius:16px;border:1px solid var(--line,#dfe3ea);background:var(--card,#fff);color:var(--ink,#1f2a44);display:flex;align-items:center;justify-content:center}
+ body.dual #dualRail button .ms{font-size:19px}
+ body.dual #dualRail #dualSwap .ms{transform:rotate(90deg)}
+ body.dual #dualRail .dgrip{order:-1;width:44px;height:6px;border-radius:3px;background:var(--line,#c9d0dc);margin-right:auto;margin-left:14px}
+ body.dual #dualRail button:last-of-type{margin-right:14px}
+ body.dual #dualRail{justify-content:flex-end}
+ body.dual #fab{display:none!important}
+ body.dual .view{padding:12px 12px 16px!important}
+ body.dual #v-inbox{padding:0!important}
+ body.dual #v-inbox #qc2{display:none!important}
+ body.dual #v-inbox .ibar{padding:8px 12px 10px;gap:8px}
+ body.dual #v-inbox .ibar h1#iTitle{font-size:21px}
+ body.dual #v-inbox .ibar .search{height:38px}
+ body.dual #v-inbox #msgs{padding-bottom:16px}
+ body.dual #v-inbox .card.list{min-height:0!important}
+ body.dual.reading #v-inbox .reader{position:absolute!important;inset:0!important;padding:0 12px 0!important;overflow:auto;z-index:3}
+ body.dual.reading .ractions{position:sticky!important;top:0!important;padding-top:6px!important}
+ body.dual.reading .rdock{position:sticky!important;bottom:0;order:99;margin:0 -12px}
+ body.dual.reading .reader{padding-bottom:0!important}
+ body.dual.chatopen .tabbar{display:grid}
+}
+@media (max-width:900px) and (orientation:landscape){
+ body.dual main{grid-template-columns:minmax(0,var(--dl,1fr)) 44px minmax(0,var(--dr,1fr));grid-template-rows:auto minmax(0,1fr)}
+ body.dual main>.banner{grid-column:1/-1}
+ body.dual .view.on{grid-row:2;grid-column:1}
+ body.dual .view.on2{grid-row:2;grid-column:3}
+ body.dual #dualRail{grid-row:2;grid-column:2;flex-direction:column;justify-content:center;border:0;border-left:1px solid var(--line,#dfe3ea);border-right:1px solid var(--line,#dfe3ea)}
+ body.dual #dualRail #dualSwap .ms{transform:none}
+ body.dual #dualRail .dgrip{order:0;width:6px;height:44px;margin:0}
+ body.dual #dualRail button:last-of-type{margin:0}
+}
+
 @media (min-width:901px){
  body.dual main{display:grid;grid-template-columns:minmax(0,var(--dl,1fr)) 16px minmax(0,var(--dr,1fr));grid-template-rows:auto minmax(0,1fr);overflow:hidden}
  body.dual main>.mtop{display:none}
@@ -5424,7 +5462,7 @@ function undoToast(msg,fn){var el=$('toast');el.innerHTML=esc(msg)+' <button typ
 
 /* ---- More sheet (phone) ---- */
 var MORE=[['agents','Agents'],['contacts','Contacts'],['tracker','Deals'],['docs','Docs'],['drive','Drive'],['finance','Finance'],['games','Games'],['meet','Meet'],['news','News'],['notes','Notes'],['pipeline','Pipeline'],['search','Search & Web'],['settings','Settings'],['sports','Sports']];
-function openMore(){$('msTiles').innerHTML=MORE.map(function(x){return '<button '+(x[0]==='search'?'data-moresearch="1"':'data-go="'+x[0]+'"')+' class="'+(current===x[0]?'on':'')+'"><span class="mti">'+svg(x[0])+'</span>'+x[1]+'</button>';}).join('');$('moreSheet').classList.add('on');document.body.classList.add('moreopen');}
+function openMore(){$('msTiles').innerHTML='<button data-dualpick="1" class="'+(window.DUAL?'on':'')+'"><span class="mti"><span class="ms" style="font-size:26px;color:#e2b04a">splitscreen</span></span>'+(window.DUAL?'Split screen ✓':'Split screen')+'</button>'+MORE.map(function(x){return '<button '+(x[0]==='search'?'data-moresearch="1"':'data-go="'+x[0]+'"')+' class="'+(current===x[0]?'on':'')+'"><span class="mti">'+svg(x[0])+'</span>'+x[1]+'</button>';}).join('');$('moreSheet').classList.add('on');document.body.classList.add('moreopen');}
 function closeMore(){var m=$('moreSheet');if(m)m.classList.remove('on');document.body.classList.remove('moreopen');}
 
 /* ---- Settings page ---- */
@@ -7283,9 +7321,16 @@ setTimeout(function(){tzApply(false);},0);
   setTimeout(qc2,0);
 })();
 
+/* split picker */
+/* split screen picker in the phone's More sheet */
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-dualpick],#msTiles [data-dual],#msTiles [data-dualoff]');if(!t)return;
+  if(t.dataset.dualpick){ev.preventDefault();ev.stopPropagation();
+    $('msTiles').innerHTML='<div class="msdh" style="grid-column:1/-1;font-weight:800;font-size:14px;color:var(--muted,#56617a);padding:2px 4px 6px">Show with '+esc((NAV.filter(function(n){return n[0]===current;})[0]||['',''])[1])+' — pick the second section</div>'+NAV.filter(function(n){return n[0]!==current&&n[0]!=='settings';}).map(function(n){return '<button data-dual="'+n[0]+'" class="'+(n[0]===window.DUAL?'on':'')+'"><span class="mti">'+svg(n[0])+'</span>'+esc(n[1])+'</button>';}).join('')+(window.DUAL?'<button data-dualoff="1"><span class="mti"><span class="ms" style="font-size:26px">close</span></span>Close split</button>':'');return;}
+  setTimeout(closeMore,0);},true);
+
 /* ---- Side by side: a second section on the right (computer and iPad held sideways) ---- */
 (function(){
-  var WIDE=function(){return window.matchMedia('(min-width:901px)').matches;};
+  var WIDE=function(){return true;};
   window.DUAL=load('cc_dual',null)||null;
   var names={};try{NAV.forEach(function(n){names[n[0]]=n[1];});}catch(e){}
   window.dualApply=function(){
@@ -7298,11 +7343,10 @@ setTimeout(function(){tzApply(false);},0);
     try{renderNav();}catch(e){}
   };
   function open2(v){
-    if(!WIDE()){toast('Side by side works on your computer and on the iPad turned sideways.');return;}
     if(v===current){toast((names[v]||'That')+' is already open on the left.');return;}
     var before=DUAL;DUAL=v;dualApply();
     if(before!==v){try{viewLoad(v);}catch(e){}}
-    toast((names[v]||'It')+' is open on the right');
+    toast((names[v]||'It')+(window.matchMedia('(max-width:900px) and (orientation:portrait)').matches?' is open on the bottom':' is open on the right'));
   }
   window.open2=open2;
   function menu(btn){
@@ -7322,7 +7366,7 @@ setTimeout(function(){tzApply(false);},0);
   // drag the middle rail to make one side bigger
   var rail=$('dualRail');
   if(rail)rail.addEventListener('pointerdown',function(ev){if(ev.target.closest('button'))return;var main=document.querySelector('main'),r=main.getBoundingClientRect();document.body.classList.add('dragging');rail.setPointerCapture(ev.pointerId);
-    var mv=function(e){var p=Math.round((e.clientX-r.left)/r.width*100);p=Math.max(25,Math.min(75,p));main.style.setProperty('--dl',p+'fr');main.style.setProperty('--dr',(100-p)+'fr');save('cc_dual_w',p);};
+    var vert=window.matchMedia('(max-width:900px) and (orientation:portrait)').matches;var mv=function(e){var p=vert?Math.round((e.clientY-r.top)/r.height*100):Math.round((e.clientX-r.left)/r.width*100);p=Math.max(25,Math.min(75,p));main.style.setProperty('--dl',p+'fr');main.style.setProperty('--dr',(100-p)+'fr');save('cc_dual_w',p);};
     var up=function(){document.body.classList.remove('dragging');rail.removeEventListener('pointermove',mv);rail.removeEventListener('pointerup',up);rail.removeEventListener('pointercancel',up);};
     rail.addEventListener('pointermove',mv);rail.addEventListener('pointerup',up);rail.addEventListener('pointercancel',up);});
   if(rail)rail.addEventListener('dblclick',function(){save('cc_dual_w',50);dualApply();});
