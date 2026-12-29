@@ -7230,7 +7230,15 @@ function pvOffice(it,blob,kind){var gm='application/vnd.google-apps.'+kind,acct=
   return mk.then(function(d){if(!d||!d.id)throw 0;tmp=d.id;return authFetch(acct,DAPI+'files/'+tmp+'/export?mimeType=application/pdf');}).then(function(r){if(!r.ok)throw r.status;return r.blob();}).then(function(pdf){del();return new Blob([pdf],{type:'application/pdf'});},function(e){del();throw e;});}
 
 /* chat always opens on the newest message (iPhone can reset the scroll when the Chat tab is re-shown, and pictures grow the list after it loads) */
-function chBottom(){var go2=function(){var b=$('cmsgs');if(b&&b.offsetParent)b.scrollTop=b.scrollHeight;};go2();requestAnimationFrame(go2);[60,250,600,1200].forEach(function(t){setTimeout(go2,t);});}
+function chBottom(){var go2=function(){var b=$('cmsgs');if(b&&b.offsetParent)b.scrollTop=b.scrollHeight;};go2();requestAnimationFrame(go2);[60,250,600,1200,2500].forEach(function(t){setTimeout(go2,t);});
+  /* pictures above keep loading after we jump down and push the newest posts out of view: stay pinned to the newest post for 12 s, until you scroll yourself */
+  var box=$('cmsgs');if(!box)return;box._pin=Date.now()+12000;
+  if(!box._pinHook){box._pinHook=1;
+    var stick=function(){if(box._pin&&Date.now()<box._pin&&box.offsetParent)box.scrollTop=box.scrollHeight;};
+    box.addEventListener('load',stick,true);
+    try{new ResizeObserver(stick).observe(box);var mo=new MutationObserver(function(){try{Array.prototype.forEach.call(box.children,function(c){if(!c._ro){c._ro=1;ro2.observe(c);}});}catch(e){}stick();});var ro2=new ResizeObserver(stick);mo.observe(box,{childList:true});Array.prototype.forEach.call(box.children,function(c){c._ro=1;ro2.observe(c);});}catch(e){}
+    var stop=function(){box._pin=0;};box.addEventListener('touchstart',stop,{passive:true});box.addEventListener('wheel',stop,{passive:true});box.addEventListener('mousedown',stop);}
+}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&current==='chat'&&curSpace)chBottom();});
 
 /* tapping a new-email alert opens that exact email with a quick Delete / Archive bar
