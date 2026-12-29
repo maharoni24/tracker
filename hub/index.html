@@ -1824,7 +1824,7 @@ body.dual .dualbtn{background:#e2b04a;color:#0b1f4d;border-color:#e2b04a}body.du
 .nav button.on2{background:rgba(226,176,74,.14);box-shadow:inset 3px 0 0 #e2b04a}
 @media (max-width:900px){.dualbtn,.nav .nsplit{display:none!important}}
 @media (max-width:900px){
- body.dual main{display:grid;height:100dvh;box-sizing:border-box;overflow:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,var(--dl,1fr)) 40px minmax(0,var(--dr,1fr))}
+ body.dual main{display:grid!important;height:100vh!important;height:100dvh!important;max-height:100dvh;min-height:0!important;box-sizing:border-box;overflow:hidden!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,var(--dl,1fr)) 40px minmax(0,var(--dr,1fr))}
  body.dual main>.banner{grid-row:1}
  body.dual .view.on{display:flex;grid-row:2;grid-column:1;overflow:auto;position:relative;min-height:0;-webkit-overflow-scrolling:touch}
  body.dual .view.on2{display:flex;grid-row:4;grid-column:1;overflow:auto;position:relative;min-height:0;-webkit-overflow-scrolling:touch}
