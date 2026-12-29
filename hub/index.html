@@ -2894,7 +2894,12 @@ function openMsg(id){document.body.classList.remove('replyopen');
   selected=m;renderList();document.body.classList.add('reading');
   var r=$('reader');r.innerHTML='<div class="empty">Opening…</div>';
   api(m.acct,G+'threads/'+id+'?format=full').then(function(t){
-    var msgs=(t.messages||[]).filter(function(x){return (x.labelIds||[]).indexOf('DRAFT')<0;}),a=meta(m.acct);m.atts=[];m.parts=[];m.labels={};m.reacts=[];
+    var msgs=(t.messages||[]).filter(function(x){return (x.labelIds||[]).indexOf('DRAFT')<0;}),a=meta(m.acct);
+    /* a conversation that is only your unsent draft (shows up in All Mail): open it in the editor so you can send it */
+    if(!msgs.length&&(t.messages||[]).length){var dmid=t.messages[t.messages.length-1].id;r.innerHTML='<div class="empty">Opening your draft…</div>';
+      api(m.acct,G+'drafts?maxResults=200').then(function(dr){var d=(dr.drafts||[]).filter(function(x){return x.message&&x.message.id===dmid;})[0];
+        if(d){document.body.classList.remove('reading');selected=null;renderList();openDraft(m.acct,d.id);}else r.innerHTML='<div class="empty">Could not open that draft.</div>';}).catch(function(){r.innerHTML='<div class="empty">Could not open that draft.</div>';});
+      return;}m.atts=[];m.parts=[];m.labels={};m.reacts=[];
     (t.messages||[]).forEach(function(x){(x.labelIds||[]).forEach(function(l){m.labels[l]=1;});});if(!msgs.length)msgs=t.messages||[];m.lastId=msgs[msgs.length-1].id;
     msgs.forEach(function(x,i){
       var h=hdrs(x),f=parseFrom(h.from),html=findPart(x.payload,'text/html'),txt=findPart(x.payload,'text/plain');
