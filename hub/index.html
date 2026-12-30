@@ -2936,7 +2936,7 @@ function openMsg(id){document.body.classList.remove('replyopen');
       '<label class="sr" for="replyText">Reply</label><textarea id="replyText" placeholder="Write your reply…"></textarea>'+
       '<div class="files" id="rFiles"></div>'+
       '<div class="sigbox rsig" id="rSigBox"><label class="sigtog"><input type="checkbox" id="rSigOn" checked> Signature</label><button type="button" class="addlink" id="rSigShow">Show</button><iframe id="rSig" sandbox="allow-same-origin" title="Signature preview"></iframe></div>'+
-      '<div class="rfoot"><button class="pill dark" type="submit" id="rSend">'+ms('send')+'Send</button><button type="button" class="icb" id="rFmt" title="Formatting" aria-label="Show formatting">'+ms('text_format')+'</button><label class="icb" title="Attach files" aria-label="Attach files">'+ms('attach_file')+'<input type="file" id="rPick" multiple class="sr"></label><button type="button" class="icb emoins" data-emoins="replyText" title="Insert emoji" aria-label="Insert emoji">'+ms('mood')+'</button><button type="button" class="icb" id="rTpl" title="Saved replies" aria-label="Saved replies">'+ms('article')+'</button>'+nudgeSel('rNudge')+'<span class="rsaved" id="rSaved"></span><button type="button" class="icb" id="rTrash" title="Discard" aria-label="Discard reply">'+ms('delete')+'</button></div></form>';replyFiles=[];renderSig('rSig','rSigBox',m.acct);
+      '<div class="rfoot"><button class="pill dark" type="submit" id="rSend">'+ms('send')+'Send</button><button type="button" class="icb" id="rSched" title="Schedule send" aria-label="Schedule send">'+ms('schedule_send')+'</button><button type="button" class="icb" id="rFmt" title="Formatting" aria-label="Show formatting">'+ms('text_format')+'</button><label class="icb" title="Attach files" aria-label="Attach files">'+ms('attach_file')+'<input type="file" id="rPick" multiple class="sr"></label><button type="button" class="icb emoins" data-emoins="replyText" title="Insert emoji" aria-label="Insert emoji">'+ms('mood')+'</button><button type="button" class="icb" id="rTpl" title="Saved replies" aria-label="Saved replies">'+ms('article')+'</button>'+nudgeSel('rNudge')+'<span class="rsaved" id="rSaved"></span><button type="button" class="icb" id="rTrash" title="Discard" aria-label="Discard reply">'+ms('delete')+'</button></div></form>';replyFiles=[];renderSig('rSig','rSigBox',m.acct);
     richify('replyText');
     if(L.TRASH||L.SPAM){$('replyBox').style.display='none';$('rBar').style.display='none';}else{setReply(m,m.parts.length-1,false,true);if(!rRestore())loadThreadDraft(m,t);}
     m.parts.forEach(function(pt,i){if($('tb'+i).style.display!=='none')fillFrame(m,i);});try{attThumbs(m);}catch(e){}
@@ -2996,6 +2996,7 @@ function loadThreadDraft(m,t){
   m.draftId=null;var dm=(t.messages||[]).filter(function(x){return (x.labelIds||[]).indexOf('DRAFT')>=0;}).pop();if(!dm)return;
   api(m.acct,G+'drafts?maxResults=100').then(function(r){
     var d=(r.drafts||[]).filter(function(x){return x.message&&x.message.id===dm.id;})[0];if(!d||selected!==m||!$('replyText'))return;
+    return (JOBS.length?Promise.resolve(JOBS):loadJobs()).then(function(js){if(js.some(function(j){return j.kind==='send'&&j.draftId===d.id;})||selected!==m||!$('replyText'))return;
     var h=hdrs(dm),txt=findPart(dm.payload,'text/plain'),html=findPart(dm.payload,'text/html'),hb=html?b64urlDecode(html.body.data):'';
     var body=txt?b64urlDecode(txt.body.data):(hb?htmlToText(hb):'');
     body=body.split(/\r?\n(?:On .{5,200}wrote:|-{5,} ?Original Message|-- \r?\n)/)[0].replace(/\s+$/,'');
@@ -3005,6 +3006,7 @@ function loadThreadDraft(m,t){
     if(h.to)$('rTo').value=h.to;if(h.subject&&$('rSubj'))$('rSubj').value=h.subject;if(h.cc){$('rCc').value=h.cc;$('rCcRow').style.display='';}if(h.bcc){$('rBcc').value=h.bcc;$('rBccRow').style.display='';}
     if(/gmail_signature/.test(hb)&&$('rSigOn')){$('rSigOn').checked=false;$('rSigOn').dispatchEvent(new Event('change',{bubbles:true}));}
     $('rMode').innerHTML='<span class="tag" style="background:#fdf3dc;color:#8a5a00;font-weight:700;flex-shrink:0">Draft</span><span>Reply</span><small>from <b style="color:'+meta(m.acct).c+'">'+esc(meta(m.acct).name)+'</b></small><button type="button" class="icb" id="rDiscard" title="Discard draft" aria-label="Discard draft" style="color:#b42318;width:32px;height:32px;flex-shrink:0;margin-left:auto">'+ms('delete')+'</button>';try{rSummary();}catch(e){}
+    });
   }).catch(function(){});
 }
 document.addEventListener('click',function(ev){if(!ev.target.closest||!ev.target.closest('#rDiscard'))return;var m=selected;if(!m||!m.draftId)return;
@@ -4912,6 +4914,30 @@ function scheduleSend(t){
    .then(function(j){if(!j||!j.ok)throw {k:j&&j.error};JOBS.push(j.job);$('compose').classList.remove('on');composeFiles=[];composeDraft=null;toast('Scheduled for '+fmtAt(t));afterDraftChange();if(folder==='scheduled')loadInbox();})
    .catch(function(e){toast(e&&e.big?'Too large to schedule. Send it now instead.':'Could not schedule it. Try again.');}).then(function(){b.disabled=false;});
 }
+/* schedule a reply from the reply box (Reply / Reply all): same Gmail draft + key keeper job as Compose, kept in the same conversation */
+function scheduleReply(t){
+  var m=selected,tx=$('replyText');if(!m||!tx)return;var txt=tx.value.trim();
+  if(!txt&&!replyFiles.length){toast('Write something first.');tx.focus();return;}
+  if(t<Date.now()+60000){toast('Pick a time in the future.');return;}
+  var rp=m.parts[RPL.i]||m.parts[m.parts.length-1],h=rp.h||{},to=$('rTo').value.trim(),rcc=$('rCc').value.trim(),rbcc=$('rBcc').value.trim(),subj=($('rSubj')&&$('rSubj').value.trim())||('Re: '+String(m.subject||'').replace(/^(\s*(re|aw|sv)\s*:\s*)+/i,'')),mid=h['message-id'];
+  if(!to&&!rcc){toast('Add who the reply goes to.');return;}
+  var extra=mid?['In-Reply-To: '+mid,'References: '+((h.references?h.references+' ':'')+mid)]:[];if(rbcc)extra.push('Bcc: '+rbcc);
+  if(totalMB(replyFiles)>MAXMB){toast('Attachments are over Gmail\'s 25 MB limit.');return;}
+  var b=$('rSched'),nd=+(($('rNudge')&&$('rNudge').value)||0),dId=m.draftId,rkey=rKey(),acct=m.acct;if(b)b.disabled=true;
+  var J=function(o,msg){return {method:o?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o?{id:o,message:msg}:{message:msg})};};
+  resolveFiles(replyFiles).then(function(fs){var raw=mime(acct,to,rcc,subj,txt,extra,fs,$('rSigOn')&&$('rSigOn').checked?sigOf(acct):'');if(raw.length>4000000)throw {big:1};
+    var msg={raw:b64url(raw)};if(m.threadId)msg.threadId=m.threadId;
+    if(!dId)return api(acct,G+'drafts',J(null,msg));
+    return api(acct,G+'drafts/'+dId,J(dId,msg)).catch(function(e){if(e&&e.status===404)return api(acct,G+'drafts',J(null,msg));throw e;});})
+   .then(function(d){var old=JOBS.filter(function(j){return j.kind==='send'&&j.draftId===d.id;});return Promise.all(old.map(function(j){return keeper({action:'job_cancel',id:j.id});})).then(function(){JOBS=JOBS.filter(function(j){return old.indexOf(j)<0;});return keeper({action:'job_add',job:{kind:'send',email:acct,draftId:d.id,at:t,label:'Reply to '+(to||rcc).slice(0,60)+' — '+(subj||'(No subject)')}});});})
+   .then(function(j){if(!j||!j.ok)throw {k:j&&j.error};JOBS.push(j.job);m.draftId=null;
+     if(selected===m&&$('replyText')){$('replyText').value='';replyFiles=[];renderFiles('rFiles',replyFiles,'r');if($('rSaved'))$('rSaved').textContent='';if($('rNudge'))$('rNudge').value='';closeReply();try{setReply(m,m.parts.length-1,false,true);}catch(e){}}
+     try{localStorage.removeItem(rkey);}catch(e){}
+     var nt='';if(nd&&m.threadId){var na=new Date(t+nd*864e5);na.setHours(9,0,0,0);var who=String(to||rcc).split(',')[0].replace(/<.*>/,'').replace(/"/g,'').trim();
+       todos.unshift({id:Date.now()+''+Math.random().toString(36).slice(2,6),title:'No reply yet? '+(subj||'(no subject)'),tag:'Sent to '+(who||'them')+' · '+meta(acct).name,done:false,remind:na.getTime(),nr:{acct:acct,thread:m.threadId,at:t}});saveTodos();renderTodos();nt=' · nudge '+fmtRem(na.getTime())+' if no reply';}
+     toast('Scheduled for '+fmtAt(t)+nt);afterDraftChange();if(folder==='scheduled')loadInbox();})
+   .catch(function(e){console.warn(e);toast(e&&e.big?'Too large to schedule. Send it now instead.':'Could not schedule it. Try again.');}).then(function(){if(b)b.disabled=false;});
+}
 function snoozeLabel(acct){return acctLabels(acct).then(function(ls){var l=ls.filter(function(x){return x.name==='CC Snoozed';})[0];if(l)return l.id;
   return api(acct,G+'labels',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'CC Snoozed',labelListVisibility:'labelHide',messageListVisibility:'hide'})}).then(function(x){labelsBy[acct].push(x);return x.id;});});}
 function snoozeThread(m,t){
@@ -5230,9 +5256,10 @@ document.addEventListener('click',function(ev){
   if(t.dataset.pin){togglePin(t.dataset.pin);return;}
   if(t.dataset.allowscope){var sc=t.dataset.allowscope;if(sc.indexOf('drive:')===0)connect(sc.slice(6),DRIVE_SCOPE);else if(sc.indexOf('tasks:')===0){taskOk[sc.slice(6)]=1;save('cc_tasks_ok',taskOk);delete taskLists[sc.slice(6)];connect(sc.slice(6),TASKS_SCOPE);}else if(sc==='contacts')connect(OWNER,CONTACT_SCOPES);else if(sc.indexOf('meet:')===0)connect(sc.slice(5),MEET_SCOPES);return;}
   if(t.id==='cSchedule'){whenMenu(t,'send');return;}
+  if(t.id==='rSched'){whenMenu(t,'rsend');return;}
   if(t.id==='cUnsched'){var dj=JOBS.filter(function(j){return composeDraft&&j.kind==='send'&&j.draftId===composeDraft.id;});Promise.all(dj.map(function(j){return keeper({action:'job_cancel',id:j.id});})).then(function(){JOBS=JOBS.filter(function(j){return dj.indexOf(j)<0;});schedBanner();toast('Schedule canceled. It\'s a draft again.');if(folder==='scheduled')loadInbox();});return;}
-  if(t.dataset.when){closePop();var wt=Number(t.dataset.when);if(t.dataset.wkind==='snooze'){if(selected)snoozeThread(selected,wt);}else scheduleSend(wt);return;}
-  if(t.dataset.whenpick){var dv=$('whenD').value,tv=$('whenT').value||'08:00',k2=t.dataset.whenpick;if(!dv)return;var wt2=new Date(dv+'T'+tv).getTime();closePop();if(k2==='snooze'){if(selected)snoozeThread(selected,wt2);}else scheduleSend(wt2);return;}
+  if(t.dataset.when){closePop();var wt=Number(t.dataset.when);if(t.dataset.wkind==='snooze'){if(selected)snoozeThread(selected,wt);}else if(t.dataset.wkind==='rsend')scheduleReply(wt);else scheduleSend(wt);return;}
+  if(t.dataset.whenpick){var dv=$('whenD').value,tv=$('whenT').value||'08:00',k2=t.dataset.whenpick;if(!dv)return;var wt2=new Date(dv+'T'+tv).getTime();closePop();if(k2==='snooze'){if(selected)snoozeThread(selected,wt2);}else if(k2==='rsend')scheduleReply(wt2);else scheduleSend(wt2);return;}
   if(t.dataset.dealrow){saveEmailToDeal(t.dataset.dealrow);return;}
   if(t.dataset.ctcrm){var cp2=findContact(t.dataset.ctcrm);if(cp2)openCRM(pName(cp2),((cp2.emailAddresses||[])[0]||{}).value,((cp2.phoneNumbers||[])[0]||{}).value);return;}
   if(t.id==='alRecapNow'){keeper({action:'recap_test'}).then(function(r){toast(r&&r.ok?'Weekly recap sent to this device':r&&r.error==='unknown_action'?'The recap needs the Key Keeper update.':'The recap didn\'t go through.');}).catch(function(){toast('The recap didn\'t go through.');});return;}
