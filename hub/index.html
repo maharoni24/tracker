@@ -1897,6 +1897,74 @@ body.dual .dualbtn{background:#e2b04a;color:#0b1f4d;border-color:#e2b04a}body.du
 <style>.pvshort{display:none}@media (max-width:900px){#pvm .pvtxt.hasshort{flex-direction:column;gap:1px;width:auto!important;min-width:58px;padding:4px 8px!important;border-radius:16px!important;height:auto!important;min-height:48px}#pvm .pvtxt.hasshort .pvshort{display:block;font-size:10.5px;font-weight:800;line-height:1.1;white-space:nowrap}#pvm .pvtxt.hasshort .ms{font-size:20px}}</style>
 <style>.dfp{position:fixed;inset:0;z-index:3000;background:rgba(9,17,38,.55);display:flex;align-items:center;justify-content:center;padding:16px}.dfpc{background:var(--card,#fff);color:var(--ink,#1f2a44);width:min(520px,100%);max-height:min(640px,calc(100dvh - 32px));border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}.dfph{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}.dfph b{font-size:17px;display:block}.dfph small{display:block;color:var(--muted,#56617a);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px}.dfpx{width:38px;height:38px;border-radius:19px;border:0;background:rgba(11,31,77,.06);display:flex;align-items:center;justify-content:center;color:inherit;flex:none}.dfpb{display:flex;align-items:center;flex-wrap:wrap;gap:2px;padding:4px 14px 8px;font-size:13.5px;border-bottom:1px solid var(--line,#e3e7ef)}.dfpb button{border:0;background:none;font:inherit;font-weight:700;color:#0b1f4d;padding:4px 6px;border-radius:8px}.dfpb button:last-child{color:#b8860b}.dfpb .ms{font-size:16px;color:var(--muted,#8a93a8)}.dfpl{flex:1;overflow:auto;padding:6px 8px;min-height:160px}.dfpk{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#56617a);padding:10px 10px 4px}.dfpr{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;font:inherit;font-size:15px;color:inherit;text-align:left;padding:12px 10px;border-radius:12px}.dfpr:hover,.dfpr:active{background:rgba(11,31,77,.06)}.dfpr span:not(.ms){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dfpr .ms:first-child{color:#b8860b}.dfpr .ms:last-child{color:var(--muted,#8a93a8);font-size:20px}.dfpf{display:flex;gap:10px;justify-content:space-between;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);border-top:1px solid var(--line,#e3e7ef)}.dfpf .pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}.dfpf .gold{max-width:60%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}</style>
 <style>.sfbar{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:3500;background:#0b1f4d;color:#fff;border-radius:16px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14px;font-weight:600}.sfbar span{flex:1 1 100%}.sfbar button{border:0;border-radius:12px;padding:8px 12px;font:inherit;font-size:13.5px;background:rgba(255,255,255,.14);color:#fff;display:inline-flex;align-items:center;gap:5px}.sfbar button[data-sf=copy]{background:#e2b04a;color:#0b1f4d}.sfbar button[data-sf=x]{margin-left:auto;padding:8px}</style>
+<style>
+/* ===== Phone email v4 (Jan 1, 2027): Gmail-style. One search bar, side drawer, clean rows, simple reader ===== */
+#g4menu,#g4av,#g4lbl,#g4dr,#g4scrim{display:none}
+@media (max-width:900px){
+ #v-inbox .ibar{background:var(--bg,#f3f5f9)!important;padding:6px 12px 6px!important;flex-wrap:nowrap!important;gap:0!important;position:sticky;top:0;z-index:20}
+ #v-inbox .ibar h1#iTitle,#v-inbox #qc2,#v-inbox .ibar .cmp2,#v-inbox .ibar .acct2{display:none!important}
+ #v-inbox .ibar .search{order:2;flex:1 1 auto!important;height:48px!important;border-radius:24px!important;background:var(--card,#fff)!important;box-shadow:0 1px 3px rgba(16,26,51,.14)!important;border:0!important;padding:0 52px 0 50px!important;position:relative}
+ #v-inbox .ibar .search svg{display:none}
+ #v-inbox .ibar #q{color:var(--ink,#1f2a44)!important;font-size:16px!important}
+ #v-inbox .ibar #q::placeholder{color:var(--mute,#6b7489)!important}
+ #g4menu{display:flex;position:absolute;left:16px;top:10px;z-index:2;width:40px;height:40px;border:0;background:none;border-radius:20px;align-items:center;justify-content:center;color:var(--ink,#1f2a44);-webkit-tap-highlight-color:transparent}
+ #g4menu .ms{font-size:24px}
+ #g4av{display:flex;position:absolute;right:20px;top:12px;z-index:2;width:34px;height:34px;border-radius:17px;border:0;align-items:center;justify-content:center;font:inherit;font-size:12.5px;font-weight:800;-webkit-tap-highlight-color:transparent}
+ #g4av i{position:absolute;top:-4px;right:-6px;min-width:17px;height:17px;border-radius:9px;background:#e2b04a;color:#0b1f4d;font-style:normal;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+ #g4lbl{display:flex;align-items:center;gap:8px;padding:10px 18px 4px;font-size:12.5px;font-weight:700;color:var(--mute,#6b7489);letter-spacing:.02em}
+ #g4lbl .x{margin-left:auto;border:0;background:none;color:#b8860b;font:inherit;font-weight:800;font-size:12.5px;padding:4px 2px}
+ /* rows: avatar, name, time, subject, one line of preview */
+ #v-inbox .mday{display:none!important}
+ #v-inbox .card.list{background:var(--bg,#f3f5f9)!important}
+ #v-inbox .msg{padding:11px 16px 11px 14px!important;gap:13px!important;background:transparent!important;border:0!important;border-radius:0!important}
+ #v-inbox .msg .ini{width:40px!important;height:40px!important;border-radius:20px!important;font-size:14px!important;flex:none}
+ #v-inbox .msg .r1 b{font-size:15.5px!important;font-weight:600!important;color:var(--ink,#1f2a44)}
+ #v-inbox .msg.unread .r1 b,#v-inbox .msg.unread .s{font-weight:800!important}
+ #v-inbox .msg .r1 small{font-size:12px!important}
+ #v-inbox .msg .s{font-size:14.5px!important;font-weight:500}
+ #v-inbox .msg .sn{-webkit-line-clamp:1!important;font-size:14px!important;color:var(--mute,#6b7489)}
+ #v-inbox .msg:not(.unread) .s{color:var(--mute,#6b7489)}
+ #v-inbox .mtags{margin-top:3px!important}
+ #v-inbox .mtags .mtag:not(.drready){font-size:11.5px!important;opacity:.9}
+ #v-inbox .mrow{border-bottom:0!important}
+ /* Compose: gold pill at the top of the list, shrinks to a round button while you scroll */
+ #fab[data-v="inbox"]{width:auto!important;height:56px!important;padding:0 22px 0 18px!important;border-radius:18px!important;gap:10px;transition:width .2s,padding .2s,transform .25s,opacity .25s}
+ #fab[data-v="inbox"] #fabT{display:inline!important;font-weight:800;font-size:15px}
+ #fab[data-v="inbox"].away{transform:none!important;opacity:1!important;pointer-events:auto!important;padding:0 16px!important}
+ #fab[data-v="inbox"].away #fabT{display:none!important}
+ body.reading #fab[data-v="inbox"]{display:none!important}
+ /* side drawer */
+ #g4scrim{display:block;position:fixed;inset:0;background:rgba(10,18,38,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+ #g4dr{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;width:min(84vw,340px);background:var(--card,#fff);z-index:61;transform:translateX(-105%);transition:transform .22s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 calc(env(safe-area-inset-bottom,0px) + 24px);box-shadow:4px 0 24px rgba(0,0,0,.18)}
+ body.g4open #g4dr{transform:none}body.g4open #g4scrim{opacity:1;pointer-events:auto}
+ #g4dr .g4h{display:flex;align-items:center;gap:10px;padding:2px 18px 12px;font-family:var(--serif,Georgia,serif);font-size:22px;font-weight:700;color:var(--ink,#1f2a44)}
+ #g4dr .g4h b{color:#b8860b}
+ #g4dr .g4s{padding:14px 22px 6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute,#6b7489)}
+ #g4dr .g4i{display:flex;align-items:center;gap:16px;width:calc(100% - 12px);min-height:46px;margin:0;padding:0 16px 0 22px;border:0;background:none;border-radius:0 23px 23px 0;font:inherit;font-size:15px;font-weight:600;color:var(--ink,#1f2a44);text-align:left;-webkit-tap-highlight-color:transparent}
+ #g4dr .g4i .ms{font-size:22px;color:var(--mute,#56617a)}
+ #g4dr .g4i span.t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #g4dr .g4i small{font-size:12.5px;font-weight:800;color:var(--mute,#6b7489)}
+ #g4dr .g4i.on{background:rgba(226,176,74,.22);font-weight:800}
+ #g4dr .g4i.on .ms{color:#8a6412}
+ #g4dr .g4i .dd{width:26px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;flex:none;margin-left:-2px}
+ #g4dr .g4line{height:1px;background:var(--line,#e3e7ef);margin:8px 18px}
+ /* reader: back + 3 icons on top, Reply / Reply all / Forward at the bottom */
+ body.reading #reader .ractions .rib:not(.back):not([data-do="archive"]):not([data-do="inbox"]):not([data-do="trash"]):not([data-do="untrash"]):not([data-do="forever"]):not([data-do="notspam"]):not([data-do="unread"]):not([data-rmore]){display:none!important}
+ body.reading #reader .ractions .rib.lbl span{display:none}
+ body.reading #reader .ractions{display:flex!important;gap:2px}
+ body.reading #reader .ractions .back{margin-right:auto;order:-1}
+ body.reading #reader .ractions .sp{display:none}
+ body.reading #reader .rsubj{font-size:21px!important;line-height:1.25;margin:6px 0 2px!important}
+ body.reading #reader .msgfoot{display:none!important}
+ body.reading #reader .mshort{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px!important}
+ body.reading #reader .mshort::-webkit-scrollbar{display:none}
+ body.reading #reader .mshort button{flex:none;white-space:nowrap}
+ body.reading .rdock{gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px)!important;justify-content:stretch!important}
+ body.reading .rdock [data-do],body.reading .rdock [data-rmore]{display:none!important}
+ body.reading .rdock button{flex:1;flex-direction:row!important;gap:6px!important;min-height:44px!important;border:1px solid var(--line,#d5dbe6)!important;border-radius:22px!important;font-size:14px!important;font-weight:700!important}
+ body.reading .rdock .ms{font-size:20px!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -2724,7 +2792,7 @@ function loadInbox(more,quiet){
   inboxLoaded=true;window.INBOX_AT=Date.now();quiet=quiet&&!!document.querySelector('#msgs .mrow');
   var targets=(filter==='all'?accounts:[filter]).filter(ok);
   if(!more){mail=quiet?mail:[];pages={};if(!quiet)$('msgs').innerHTML='<div class="empty">Loading…</div>';
-    if(INBOX_SNAP&&filter==='all'&&folder==='inbox'&&!query){try{mail=INBOX_SNAP.map(function(m){m.date=+m.date||Date.parse(m.date)||0;return m;}).filter(mailKeep);renderList();}catch(e){}mail=[];INBOX_SNAP=null;}}
+    if(INBOX_SNAP&&!Array.isArray(INBOX_SNAP)&&INBOX_SNAP.f!==folder)INBOX_SNAP=null;if(INBOX_SNAP&&!Array.isArray(INBOX_SNAP))INBOX_SNAP=INBOX_SNAP.rows;if(INBOX_SNAP&&filter==='all'&&(folder==='inbox'||folder==='all')&&!query){try{mail=INBOX_SNAP.map(function(m){m.date=+m.date||Date.parse(m.date)||0;return m;}).filter(mailKeep);renderList();}catch(e){}mail=[];INBOX_SNAP=null;}}
   if(!targets.length){$('msgs').innerHTML='<div class="empty">'+(accounts.length?'Connect your accounts again to load mail.':'Connect an account to see your mail.')+'</div>';renderNeeds();return Promise.resolve();}
   if(!more){renderFolders();loadFolderCounts();}
   var q=tabQuery(),cf=curFolder(),isDraft=folder==='drafts'&&!query,myFolder=folder+'|'+filter+'|'+query+'|'+tab+'|'+(typeof QF!=='undefined'&&QF?QF.join():'');loadInbox.key=myFolder;try{$('q').placeholder=cf.st?'Search '+(filter==='all'?'all ':'')+cf.name.toLowerCase():'Search all mail';}catch(e){}
@@ -5694,7 +5762,7 @@ function snapLoad(){var o=load('cc_snap',null);if(!o||Date.now()-o.at>3*864e5)re
   SNAP_IDS.forEach(function(id){var e=$(id);if(e&&o.h[id]&&(!e.innerHTML.trim()||/Loading…|^–$/.test(e.innerHTML)))e.innerHTML=o.h[id];});
   Object.keys(o.show||{}).forEach(function(id){var e=$(id);if(e&&o.show[id])e.style.display='';});}
 var INBOX_SNAP=load('cc_inbox_snap',null);
-function inboxSnapSave(){try{if(filter!=='all'||folder!=='inbox'||query||!mail.length)return;var s=JSON.stringify(mail.slice(0,40));if(s.length<500000)localStorage.setItem('cc_inbox_snap',s);}catch(e){}}
+function inboxSnapSave(){try{if(filter!=='all'||(folder!=='inbox'&&folder!=='all')||query||!mail.length||(typeof QF!=='undefined'&&QF.length)||window.DRF)return;var s=JSON.stringify({f:folder,rows:mail.slice(0,40)});if(s.length<500000)localStorage.setItem('cc_inbox_snap',s);}catch(e){}}
 
 /* ---- Pull to refresh (phone) — turned off at Mac's request; the refresh button on top does it ---- */
 (function(){return;var y0=null,pull=0,ptr=$('ptr');
@@ -7482,6 +7550,86 @@ function drivePickFolder(acct,fileName){return new Promise(function(res,rej){
   });
   draw();
 });}
+
+/* ---- phone email v4: Gmail-style drawer, avatar, label, reader extras, faster opening ---- */
+(function(){
+  var PH=function(){return window.matchMedia('(max-width:900px)').matches;};
+  var FN={inbox:['inbox','Inbox'],starred:['star','Starred'],snoozed:['schedule','Snoozed'],important:['label_important','Important'],sent:['send','Sent'],scheduled:['schedule_send','Scheduled'],drafts:['draft','Drafts'],all:['all_inbox','All Mail'],spam:['report','Spam'],trash:['delete','Trash']};
+  function fname(){if(folder.indexOf('L:')===0){var id=folder.slice(2),l=(labelsBy[filter]||[]).filter(function(x){return x.id===id;})[0];return l?l.name:'Label';}return (FN[folder]||['','Mail'])[1];}
+  function setup(){
+    var bar=document.querySelector('#v-inbox .ibar');if(!bar||$('g4menu'))return;
+    bar.style.position='relative';
+    var mb=document.createElement('button');mb.type='button';mb.id='g4menu';mb.setAttribute('aria-label','Open folders and accounts');mb.innerHTML=ms('menu');bar.appendChild(mb);
+    var av=document.createElement('button');av.type='button';av.id='g4av';av.setAttribute('aria-label','Choose account');bar.appendChild(av);
+    var lb=document.createElement('div');lb.id='g4lbl';var list=document.querySelector('#v-inbox .card.list');if(list)list.insertBefore(lb,list.firstChild);
+    var sc=document.createElement('div');sc.id='g4scrim';document.body.appendChild(sc);
+    var dr=document.createElement('nav');dr.id='g4dr';dr.setAttribute('aria-label','Mail folders and accounts');document.body.appendChild(dr);
+  }
+  function paint(){setup();
+    var av=$('g4av');if(av){var n=filter==='all'?totalUnread():(unread[filter]||0),m=filter==='all'?null:meta(filter);
+      av.style.background=m?m.c:'#0b1f4d';av.style.color='#fff';av.innerHTML=(m?esc(m.ini):'All')+(n?'<i>'+(n>99?'99+':n)+'</i>':'');}
+    var lb=$('g4lbl');if(lb){var q=typeof QF!=='undefined'?QF:[],fl=[];if(q.indexOf('unread')>=0)fl.push('Unread');if(q.indexOf('agent')>=0)fl.push('From agents');if(q.indexOf('att')>=0)fl.push('Attachments');if(window.DRF)fl.push('Drafts ready');
+      lb.innerHTML=esc(query?'Search results':fname())+' · '+esc(filter==='all'?'All accounts':meta(filter).name)+(fl.length?' · '+esc(fl.join(', ')):'')+(fl.length||query?'<button type="button" class="x" data-g4clear="1">Clear</button>':'');}
+    if(document.body.classList.contains('g4open'))drawer();
+  }
+  function drawer(){var d=$('g4dr');if(!d)return;var q=typeof QF!=='undefined'?QF:[],plain=!query&&!q.length&&!window.DRF;
+    var I=function(attr,icon,label,n,on,dot){return '<button type="button" class="g4i'+(on?' on':'')+'" '+attr+'>'+(dot||ms(icon))+'<span class="t">'+esc(label)+'</span>'+(n?'<small>'+n+'</small>':'')+'</button>';};
+    var h='<div class="g4h"><span>Command Center <b>Mail</b></span></div>';
+    h+=['all','inbox','starred','snoozed','important','sent','scheduled','drafts','spam','trash'].map(function(k){var n=k==='inbox'?(filter==='all'?totalUnread():(unread[k]||unread[filter]||0)):k==='drafts'?sumCount('drafts'):k==='spam'?sumCount('spam'):0;return I('data-folder="'+k+'" data-g4f="1"',FN[k][0],FN[k][1],n,plain&&folder===k);}).join('');
+    h+=I('data-amode="trash" data-g4f="1"','delete_sweep','All trash (every account)',0,false);
+    h+='<div class="g4line"></div><div class="g4s">Quick filters</div>'+
+      I('data-qc2="unread" data-g4f="1"','mark_email_unread','Unread',0,q.indexOf('unread')>=0)+I('data-qc2="agent" data-g4f="1"','badge','From agents',0,q.indexOf('agent')>=0)+I('data-qc2="draft" data-g4f="1"','edit_note','Drafts ready to send',0,!!window.DRF)+I('data-qc2="att" data-g4f="1"','attach_file','Has attachments',0,q.indexOf('att')>=0);
+    h+='<div class="g4line"></div><div class="g4s">Accounts</div>'+I('data-filter="all" data-g4f="1"','','All accounts',totalUnread(),filter==='all','<span class="dd" style="background:#0b1f4d;color:#fff">All</span>')+
+      accounts.map(function(e){var m=meta(e);return I('data-filter="'+esc(e)+'" data-g4f="1"','',m.name,unread[e]||0,filter===e,'<span class="dd" style="background:'+m.c+';color:#fff">'+esc(m.ini)+'</span>');}).join('');
+    var ls=filter!=='all'?(labelsBy[filter]||[]):[];
+    if(ls.length)h+='<div class="g4line"></div><div class="g4s">Labels · '+esc(meta(filter).name)+'</div>'+ls.map(function(l){return I('data-folder="L:'+esc(l.id)+'" data-g4f="1"','label',l.name,0,folder==='L:'+l.id);}).join('');
+    h+='<div class="g4line"></div>'+I('data-go="settings" data-g4f="1"','settings','Mail settings',0,false);
+    d.innerHTML=h;}
+  function openDr(){drawer();document.body.classList.add('g4open');}
+  function closeDr(){document.body.classList.remove('g4open');}
+  window.g4paint=paint;
+  var _rm=window.renderMail2;if(_rm)window.renderMail2=function(){_rm.apply(this,arguments);try{paint();}catch(e){}};
+  var _rl=renderList;renderList=function(){_rl.apply(this,arguments);try{paint();}catch(e){}prefetchTop();};
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest&&ev.target.closest('#g4menu,#g4scrim,#g4av,[data-g4f],[data-g4clear],[data-g4x]');if(!t)return;
+    if(t.id==='g4menu'){openDr();return;}
+    if(t.id==='g4scrim'){closeDr();return;}
+    if(t.id==='g4av'){ev.stopPropagation();var b=$('acctBtn');if(!b)return;var r=t.getBoundingClientRect();b.getBoundingClientRect=function(){return r;};b.click();delete b.getBoundingClientRect;return;}
+    if(t.hasAttribute('data-g4clear')){if(typeof QF!=='undefined')QF=[];window.DRF=false;if(query){query='';$('q').value='';}try{renderQf();}catch(e){}loadInbox();return;}
+    if(t.hasAttribute('data-g4x')){ev.stopPropagation();closePop();var sel=t.getAttribute('data-g4x'),real=document.querySelector('#reader .ractions '+sel),mb=document.querySelector('#reader .ractions [data-rmore]');
+      if(real){var rr=mb?mb.getBoundingClientRect():null;if(rr)real.getBoundingClientRect=function(){return rr;};real.click();setTimeout(function(){delete real.getBoundingClientRect;},0);}return;}
+    if(t.hasAttribute('data-g4f')){
+      // the quick filters start from every folder, so clear a folder first
+      if(t.hasAttribute('data-filter')||t.hasAttribute('data-folder')||t.hasAttribute('data-amode')){window.DRF=false;if(typeof QF!=='undefined')QF=[];}
+      setTimeout(closeDr,60);}
+  },true);
+  // the More menu in a message on the phone also holds snooze, label, star and print
+  document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#reader [data-rmore]');if(!t||!PH())return;
+    setTimeout(function(){var mn=$('popMenu');if(!mn||mn.dataset.k!=='rmore')return;var L=(selected&&selected.labels)||{};
+      var add=function(sel,ic,l){if(!document.querySelector('#reader .ractions '+sel))return '';return '<button type="button" data-g4x=\''+sel+'\'>'+ms(ic)+l+'</button>';};
+      mn.insertAdjacentHTML('afterbegin',add('[data-do="snooze"]','schedule',folder==='snoozed'?'Unsnooze':'Snooze')+add('[data-do="label"]','label','Label')+add(L.STARRED?'[data-do="unstar"]':'[data-do="star"]','star',L.STARRED?'Remove star':'Star'));
+    },0);});
+  // Reply all in the bottom bar when the email went to more than one person
+  function dockAll(){var d=document.querySelector('#reader .rdock');if(!d||d.querySelector('[data-rdk="all"]'))return;if(!document.querySelector('#rBar [data-rb="all"]'))return;
+    var f=d.querySelector('[data-rdk="fwd"]');if(f)f.insertAdjacentHTML('beforebegin','<button type="button" data-rdk="all">'+ms('reply_all')+'Reply all</button>');}
+  var rd=$('reader');if(rd&&window.MutationObserver)new MutationObserver(dockAll).observe(rd,{childList:true});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeDr();});
+  // swipe the drawer closed
+  var sx=null;document.addEventListener('touchstart',function(ev){if(document.body.classList.contains('g4open'))sx=ev.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(ev){if(sx!==null){var dx=ev.changedTouches[0].clientX-sx;if(dx<-60)closeDr();}sx=null;},{passive:true});
+
+  /* ---- faster: start loading an email the moment your finger touches it, and keep the newest few ready ---- */
+  var PF={};window.G4PF=PF;
+  function pf(acct,id){var k=acct+'|'+id,e=PF[k];if(e&&Date.now()-e.at<90000)return e.p;var p=api(acct,G+'threads/'+id+'?format=full');p.catch(function(){delete PF[k];});PF[k]={at:Date.now(),p:p};return p;}
+  var _api=api;api=function(acct,url){var m=/threads\/([^?\/]+)\?format=full$/.exec(url||'');if(m&&!api._pf){var k=acct+'|'+m[1],e=PF[k];if(e&&Date.now()-e.at<90000){delete PF[k];return e.p;}}return _api.apply(this,arguments);};
+  var _pfraw=function(acct,id){api._pf=1;try{return pf(acct,id);}finally{api._pf=0;}};
+  document.addEventListener('pointerdown',function(ev){var b=ev.target.closest&&ev.target.closest('#msgs [data-msg]');if(!b)return;var m=mail.filter(function(x){return x.id===b.dataset.msg;})[0];if(m&&!m.isDraftRow)_pfraw(m.acct,m.id);},{passive:true});
+  var pft=null;function prefetchTop(){clearTimeout(pft);pft=setTimeout(function(){if(document.hidden)return;(mail||[]).filter(function(m){return !m.isDraftRow&&m.unread;}).slice(0,4).forEach(function(m){_pfraw(m.acct,m.id);});},2500);}
+  // any change to an email drops its ready copy so you never see an old one
+  var _da=window.doAction;if(typeof _da==='function')window.doAction=function(){PF={};window.G4PF=PF;return _da.apply(this,arguments);};
+  window.addEventListener('resize',function(){try{paint();}catch(e){}});
+  setTimeout(paint,0);
+})();
 
 window.__ccok=1;
 })();
